@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel Moth — Native WebGPU evaluator</title>
+<style>
+:root{color-scheme:dark;font:17px/1.6 system-ui,sans-serif;background:#050b10;color:#d4e7e4}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px}
+main{width:min(900px,100%);padding:clamp(24px,5vw,60px);background:linear-gradient(135deg,#132b2b,#09141b 60%);border:1px solid #345a5c;border-radius:10px}
+.eyebrow{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:#91c6be}
+h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.12;letter-spacing:-.035em;max-width:760px;margin:18px 0 22px}
+p{max-width:670px;color:#b6ccc9}.actions{display:flex;flex-wrap:wrap;gap:14px;margin:30px 0}
+a{color:#a4dfd1}a.button{display:inline-block;background:#a9ead6;color:#0a2421;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:5px}
+a.button.secondary{background:#1e383e;color:#d7e9e5;border:1px solid #57797a}
+a:focus-visible{outline:3px solid #ffe1a1;outline-offset:5px}
+table{border-collapse:collapse;width:100%;max-width:670px;font-size:.92rem}td{padding:9px 0;border-bottom:1px solid #294044}td:first-child{color:#e8d8a8;width:45%}
+footer{margin-top:30px;font-size:.8rem;color:#7ca5a2}code{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+<div class="eyebrow">Native WebGPU evaluator · Draft / Hold</div>
+<h1>The Small Machine<br>at the Edge of Night</h1>
+<p>Explore nine rooms of quiet machinery, flooded passages and changing light.
+Wake the orchard relays, recover machine fragments and follow Mote to the edge.</p>
+<div class="actions">
+<a class="button" href="index.html?rendererBackend=webgpu">Play with WebGPU</a>
+<a class="button secondary" href="index.html?rendererBackend=webgl2">Play with WebGL2</a>
+</div>
+<p>WebGPU runs the experimental native renderer. WebGL2 is the preserved
+compatibility path. Graphics and backend controls remain available with <b>G</b>
+during play. Auto keeps WebGL2 until the release admission gates pass.</p>
+<table aria-label="Game controls">
+<tr><td>WASD or arrow keys</td><td>Move</td></tr>
+<tr><td>Mouse</td><td>Aim the flashlight</td></tr>
+<tr><td>Space or E</td><td>Pulse near the current objective</td></tr>
+<tr><td>G · P · L</td><td>Graphics · Pause · Revisit unlocked rooms</td></tr>
+<tr><td>F2</td><td>Open the room editor</td></tr>
+</table>
+<footer>
+<div id="identity">Reading evaluator source identity…</div>
+<p>Physical GPU qualification and owner acceptance remain open.
+<a href="docs/NATIVE_WEBGPU_EVALUATOR.md">Evaluator notes</a></p>
+</footer>
+</main>
+<script>
+fetch('EVALUATOR_SOURCE.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('identity unavailable');return r.json()}).then(m=>{
+  document.querySelector('#identity').textContent='Source '+m.source.commit+' · '+m.launcher.target;
+}).catch(()=>{document.querySelector('#identity').textContent='Use the packaged evaluator to verify its exact source identity.'});
+</script>
+</body>
+</html>

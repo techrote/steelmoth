@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 CHECKS = [
+    ("native-dark-bloom-dispatch", "regression", ["node", "tools/validate_webgpu_dark_bloom_dispatch.js"]),
     ("native-campaign-evidence", "regression", [PY, "tools/validate_native_gameplay_campaign.py"]),
     ("native-effect-units", "regression", ["node", "tools/validate_webgpu_effect_native_units.js"]),
     ("python-compile", "source", [PY, "-m", "compileall", "-q", "tools"]),

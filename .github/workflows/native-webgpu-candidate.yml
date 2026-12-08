@@ -1,20 +1,52 @@
 name: Native WebGPU playable candidate
-
 on:
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
   actions: read
-
 concurrency:
   group: native-playable-${{ github.ref }}
   cancel-in-progress: false
-
 jobs:
+  interop:
+    name: Qualify hosted canvas interoperability
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      software_profile: ${{ steps.profile.outputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - name: Test actual native canvas and retained WebGL2 compositor pixels
+        run: python tools/diagnose_native_canvas_interop.py --out artifacts/native-interop --timeout 45
+      - name: Select an explicitly verified software profile
+        id: profile
+        run: |
+          python - <<'PY'
+          import json, os, pathlib
+          data=json.loads(pathlib.Path('artifacts/native-interop/report.json').read_text())
+          passed=[row['variant'] for row in data['variants'] if row['ok']]
+          if not passed:
+              raise SystemExit('No usable native canvas compositor')
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              out.write('profile='+passed[0]+'\n')
+          print('Verified software profile:',passed[0])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-canvas-interop-${{ github.run_id }}
+          path: artifacts/native-interop
+          if-no-files-found: error
   presentation:
     name: Ordinary WebGPU presentation and actual device-loss fallback
+    needs: interop
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -26,33 +58,19 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
       - name: Present the ordinary game and exercise lifecycle
-        run: python tools/run_native_gameplay_campaign.py --mode presentation --adapter software --backend webgpu --out artifacts/native-presentation --timeout 600
-      - name: Print bounded campaign result
+        run: python tools/run_native_gameplay_campaign.py --mode presentation --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-presentation --timeout 600
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
-          python - <<'PY'
-          import json, pathlib
-          for p in pathlib.Path('artifacts/native-presentation').glob('*.json'):
-              d=json.loads(p.read_text())
-              print(p.name, json.dumps(d, default=str)[-35000:])
-          PY
-      - name: Retain exact-source gameplay captures and failure evidence
-        if: always()
-        uses: actions/upload-artifact@v4
         with:
           name: native-presentation-${{ github.run_id }}
           path: artifacts/native-presentation
           if-no-files-found: error
-
-  campaign:
-    name: Nine-room campaign (${{ matrix.backend }})
-    needs: presentation
+  diagnose:
+    name: Isolate ordinary-game producer completion on failure
+    needs: [interop, presentation]
+    if: failure() && needs.interop.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
-    strategy:
-      fail-fast: false
-      matrix:
-        backend: [webgpu, webgl2, auto]
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,21 +79,99 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - name: Walk the authored campaign and retain every room
-        run: python tools/run_native_gameplay_campaign.py --adapter software --backend ${{ matrix.backend }} --out artifacts/campaign-${{ matrix.backend }} --timeout 1800
-      - name: Print bounded campaign result
+      - run: python tools/run_native_gameplay_campaign.py --mode presentation --stage-probe --width 640 --height 360 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-stage-probe --timeout 480
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
-          python - <<'PY'
-          import json, pathlib
-          for p in pathlib.Path('artifacts').glob('campaign-*/*.json'):
-              d=json.loads(p.read_text())
-              print(p.name, json.dumps(d, default=str)[-35000:])
-          PY
-      - name: Retain campaign evidence
-        if: always()
-        uses: actions/upload-artifact@v4
         with:
-          name: native-campaign-${{ matrix.backend }}-${{ github.run_id }}
+          name: native-stage-probe-${{ github.run_id }}
+          path: artifacts/native-stage-probe
+          if-no-files-found: error
+  campaign:
+    name: Nine-room native WebGPU campaign
+    needs: [interop, presentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: python tools/run_native_gameplay_campaign.py --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/campaign-webgpu --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-campaign-webgpu-${{ github.run_id }}
+          path: artifacts/campaign-webgpu
+          if-no-files-found: error
+  fallback:
+    name: Nine-room fallback campaign (${{ matrix.backend }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [webgl2, auto]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: python tools/run_native_gameplay_campaign.py --adapter software --backend ${{ matrix.backend }} --out artifacts/campaign-${{ matrix.backend }} --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fallback-campaign-${{ matrix.backend }}-${{ github.run_id }}
           path: artifacts/campaign-${{ matrix.backend }}
+          if-no-files-found: error
+  portable:
+    name: Source-matched portable evaluator (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-amd64
+          - os: ubuntu-latest
+            target: linux-amd64
+    env:
+      GO111MODULE: 'off'
+      GOTOOLCHAIN: local
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24.x'
+          cache: false
+      - run: go test ./tools/native_evaluator
+      - name: Build the exact checked-out candidate
+        run: python tools/build_native_evaluator.py --target ${{ matrix.target }} --out artifacts/steelmoth-native-evaluator-${{ matrix.target }}.zip
+      - name: Verify the compiled launcher against extracted source
+        shell: python
+        run: |
+          import pathlib, platform, subprocess, zipfile
+          archive=next(pathlib.Path('artifacts').glob('*.zip'))
+          with zipfile.ZipFile(archive) as z:
+              z.extractall('artifacts/extracted')
+          root=pathlib.Path('artifacts/extracted/steelmoth-native-evaluator').resolve()
+          exe=root/('steelmoth-evaluator.exe' if platform.system()=='Windows' else 'steelmoth-evaluator')
+          exe.chmod(0o755)
+          subprocess.run([str(exe),'--verify-only'],check=True,timeout=30)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: steelmoth-native-evaluator-${{ matrix.target }}-${{ github.run_id }}
+          path: artifacts/*.zip
           if-no-files-found: error

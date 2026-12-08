@@ -506,7 +506,11 @@ fn full_depth(p:vec2<i32>)->f32{
       const roomId=String(source.roomId||plan.roomId||'unknown-room');if(this.lastRoomId!==null&&roomId!==this.lastRoomId)this.invalidate('room-change');
       const quality=qualityName(options.quality||this.options.quality),settings=qualitySettings(quality,options.qualityOverrides||{}),low=lowDimensions(width,height);
       const hierarchyBindings=source.hierarchyBindings||null;
-      const gpuTier=!!(hierarchyBindings?.jobs&&hierarchyBindings?.members&&hierarchyBindings?.tiles&&hierarchyBindings?.tileRefs&&plan.activeTiles?.length);
+      // SM-304 uploads current plus stale tiles (all tiles on a cold frame).
+      // Its buffer and dispatch count are one borrowed contract; active tiles
+      // alone do not describe the prefix stored in that buffer.
+      const tierTileCount=hierarchyBindings?.dispatchTileCount;
+      const gpuTier=!!(hierarchyBindings?.jobs&&hierarchyBindings?.members&&hierarchyBindings?.tiles&&hierarchyBindings?.tileRefs&&Number.isInteger(tierTileCount)&&tierTileCount>0);
       const tiers=this.registry.require(this._name('tiers')).handle,params=this.registry.require(this._name('params')).handle;
       let tier=null,tierReused=false;
       if(!gpuTier){
@@ -523,7 +527,7 @@ fn full_depth(p:vec2<i32>)->f32{
       this.queue.writeBuffer(params,0,new Uint8Array(paramBuffer));
       let tierParams=null;
       if(gpuTier){
-        const tp=new Uint32Array([width,height,low.width,low.height,plan.grid.tileSize,plan.activeTiles.length,plan.jobs.length,SCALE]);
+        const tp=new Uint32Array([width,height,low.width,low.height,plan.grid.tileSize,tierTileCount,plan.jobs.length,SCALE]);
         tierParams=this.registry.require(this._name('tier-params')).handle;this.queue.writeBuffer(tierParams,0,tp);this.uploadCount+=2;
       }else this.uploadCount+=tierReused?1:2;
       await this._pipelines();
@@ -532,11 +536,13 @@ fn full_depth(p:vec2<i32>)->f32{
       const reducedBind=this.device.createBindGroup({label:'SteelMothDarkBloom:reduced-bind',layout:this.bloomPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:source.hardMaskView},{binding:1,resource:source.depthRangeView},{binding:2,resource:{buffer:tiers}},{binding:3,resource:{buffer:params}},{binding:4,resource:lowView}]});
       const upsampleBind=this.device.createBindGroup({label:'SteelMothDarkBloom:upsample-bind',layout:this.upsamplePipeline.getBindGroupLayout(0),entries:[{binding:0,resource:lowView},{binding:1,resource:source.hardMaskView},{binding:2,resource:source.depthRangeView},{binding:3,resource:{buffer:params}},{binding:4,resource:fullView}]});
       const encoder=this.device.createCommandEncoder({label:'SteelMothDarkBloom:encoder'});
-      if(gpuTier){const pass=encoder.beginComputePass({label:'SteelMothDarkBloom:tier-map'});pass.setPipeline(this.tierPipeline);pass.setBindGroup(0,tierBind);pass.dispatchWorkgroups(plan.activeTiles.length,1,1);pass.end();}
+      // A whole-buffer clear also makes a CPU/GPU tier-source transition safe;
+      // no old tier can survive outside this frame's uploaded dispatch list.
+      if(gpuTier){encoder.clearBuffer(tiers);const pass=encoder.beginComputePass({label:'SteelMothDarkBloom:tier-map'});pass.setPipeline(this.tierPipeline);pass.setBindGroup(0,tierBind);pass.dispatchWorkgroups(tierTileCount,1,1);pass.end();}
       {const pass=encoder.beginComputePass({label:'SteelMothDarkBloom:reduced'});pass.setPipeline(this.bloomPipeline);pass.setBindGroup(0,reducedBind);pass.dispatchWorkgroups(Math.ceil(low.width/8),Math.ceil(low.height/8));pass.end();}
       {const pass=encoder.beginComputePass({label:'SteelMothDarkBloom:upsample'});pass.setPipeline(this.upsamplePipeline);pass.setBindGroup(0,upsampleBind);pass.dispatchWorkgroups(Math.ceil(width/8),Math.ceil(height/8));pass.end();}
       this.queue.submit([encoder.finish()]);if(typeof this.queue.onSubmittedWorkDone==='function'&&options.wait!==false)await this.queue.onSubmittedWorkDone();
-      this.snapshot={schema:SNAPSHOT_SCHEMA,roomId,quality,settings,width,height,lowWidth:low.width,lowHeight:low.height,tierCounts:tier?.counts||null,sourceHierarchySignature:plan.signature,diagnostics:{boundedRadius:true,maxRadiusReduced:settings.farRadius,maxRadiusPixels:settings.farRadius*SCALE,peakBound:settings.farStrength,nearContribution:settings.nearStrength,farContribution:settings.farStrength,depthAwareUpsample:true,temporalAccumulation:false,tierSource:gpuTier?'gpu-sm304-active-tiles':(tierReused?'cpu-reference-cache':'cpu-reference-fallback'),tierMapReused:tierReused,tierMapBuilds:this.tierBuildCount,tierMapReuses:this.tierReuseCount,tierMap:gpuTier?{jobCount:plan.jobs.length,tileCount:plan.activeTiles.length,spatialIndex:'gpu-sm304-active-tiles'}:(tier?.diagnostics||null)}};
+      this.snapshot={schema:SNAPSHOT_SCHEMA,roomId,quality,settings,width,height,lowWidth:low.width,lowHeight:low.height,tierCounts:tier?.counts||null,sourceHierarchySignature:plan.signature,diagnostics:{boundedRadius:true,maxRadiusReduced:settings.farRadius,maxRadiusPixels:settings.farRadius*SCALE,peakBound:settings.farStrength,nearContribution:settings.nearStrength,farContribution:settings.farStrength,depthAwareUpsample:true,temporalAccumulation:false,tierSource:gpuTier?'gpu-sm304-active-tiles':(tierReused?'cpu-reference-cache':'cpu-reference-fallback'),tierMapReused:tierReused,tierMapBuilds:this.tierBuildCount,tierMapReuses:this.tierReuseCount,tierMap:gpuTier?{jobCount:plan.jobs.length,tileCount:tierTileCount,activeTileCount:plan.activeTiles.length,dispatchTileCount:tierTileCount,clearedBeforeDispatch:true,spatialIndex:'gpu-sm304-current-and-stale-tiles'}:(tier?.diagnostics||null)}};
       this.valid=true;this.lastRoomId=roomId;this.lastInvalidationReason='';this.updateCount++;this.dispatchCount+=gpuTier?3:2;return this.diagnostics();
     }
     bindings(){return{residual:this._record('full').handle.createView(),reduced:this._record('low').handle.createView(),format:'r32float',quality:this.snapshot.quality,generation:this.generation};}
@@ -555,3 +561,4 @@ fn full_depth(p:vec2<i32>)->f32{
 
   return{SCHEMA,SNAPSHOT_SCHEMA,SCALE,QUALITY,DEFAULTS,TIER_WGSL,BLOOM_WGSL,UPSAMPLE_WGSL,qualityName,qualitySettings,lowDimensions,tierAtPoint,tierForJobAtPoint,buildTierMap,reducedCore,depthCompatible,referenceFromTierMap,buildReference,bloomMetrics,WebGPUDarkBloom};
 });
+

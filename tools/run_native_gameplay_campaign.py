@@ -34,6 +34,13 @@ for(const event of ['error','unhandledrejection'])addEventListener(event,e=>{
 // Cosmetic random choices receive a reproducible seed. Gameplay methods, maps,
 // objectives, physics, time APIs and renderer source remain the ordinary game.
 (()=>{let seed=1397572098;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let x=seed;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296}})();
+// Remove only the ornamental two-pixel frame margin for an exact requested
+// framebuffer extent. No scene, material, game data or quality values change.
+addEventListener('DOMContentLoaded',()=>{
+  const style=document.createElement('style');style.id='native-campaign-extent';
+  style.textContent='#app{padding:0!important}#frame{border:0!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important}';
+  document.head.append(style);
+},{once:true});
 """
 
 
@@ -45,7 +52,7 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n', encoding='utf-8')
 
 
-def source_identity(root):
+def source_identity(root, extra_observers=()):
     def git(*args):
         result = subprocess.run(['git', '-C', str(root), *args], capture_output=True,
                                 text=True, timeout=30, check=True)
@@ -56,7 +63,7 @@ def source_identity(root):
                                         'manifest.webmanifest', 'DEPLOYMENT_MANIFEST.json'))
     result = {'runtimeFileSha256': {p.relative_to(root).as_posix(): sha(p) for p in sorted(files)},
               'observerSha256': {name: sha(ROOT / 'tools' / name) for name in
-                                ('native_gameplay_campaign.js', 'run_native_gameplay_campaign.py')},
+                                ('native_gameplay_campaign.js', 'run_native_gameplay_campaign.py') + tuple(extra_observers)},
               'boundary': 'Runtime asset hashes identify the exact served candidate; observer hashes identify the injected controller and runner. No fixture scene is substituted.'}
     try:
         result.update(commit=git('rev-parse', 'HEAD'), tree=git('rev-parse', 'HEAD^{tree}'),
@@ -115,11 +122,17 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-def wait(cdp, expression, deadline, label):
+def wait(cdp, expression, deadline, label, fail_on_fallback=False):
     while time.monotonic() < deadline:
         state = cdp.evaluate(expression)
         if state:
             return state
+        if fail_on_fallback:
+            backend = cdp.evaluate("globalThis.steelMothBackendRuntime?.diagnostics?.()||null")
+            if backend and str(backend.get('status', '')).startswith('fallback'):
+                raise RuntimeError('Requested presentation failed during startup: ' + json.dumps({
+                    key: backend.get(key) for key in ('requestedBackend', 'activeBackend', 'presentationBackend',
+                    'status', 'fallbackReason', 'lastError', 'failureSnapshotCount')}))
         time.sleep(.1)
     raise TimeoutError('Timed out: ' + label)
 
@@ -135,6 +148,21 @@ def capture(cdp, out, name):
     return {'file': path.name, 'sha256': sha(path), 'bytes': len(raw), **metadata}
 
 
+# Explicit environment profiles; chosen by the independent two-canvas interop
+# diagnostic before ordinary gameplay. These flags never change game settings.
+SOFTWARE_PROFILES = {
+    'baseline': ['--use-angle=swiftshader'],
+    'forced-webgpu': ['--use-angle=swiftshader', '--use-webgpu-adapter=swiftshader'],
+    'swiftshader-vulkan': ['--use-angle=swiftshader', '--use-vulkan=swiftshader', '--enable-features=Vulkan'],
+    'vulkan': ['--use-gl=angle', '--use-angle=vulkan', '--enable-features=Vulkan',
+               '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader', '--disable-vulkan-surface'],
+    'vulkan-from-angle': ['--use-gl=angle', '--use-angle=swiftshader',
+                         '--enable-features=Vulkan,VulkanFromANGLE',
+                         '--use-vulkan=swiftshader', '--use-webgpu-adapter=swiftshader',
+                         '--disable-vulkan-surface'],
+}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='New directory; original evidence is never overwritten')
@@ -142,7 +170,9 @@ def main():
     parser.add_argument('--browser', help='Installed Chrome/Chromium/Edge executable')
     parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
+    parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default='baseline', help='Explicit software launch profile selected by the two-canvas interoperability probe')
     parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
+    parser.add_argument('--stage-probe', action='store_true', help='Diagnostic producer completion fences; serializes stages and is invalid for performance claims')
     parser.add_argument('--width', type=int, default=960)
     parser.add_argument('--height', type=int, default=540)
     parser.add_argument('--timeout', type=int, default=1800)
@@ -150,6 +180,8 @@ def main():
     args = parser.parse_args()
     if not 320 <= args.width <= 3840 or not 180 <= args.height <= 2160 or not 30 <= args.timeout <= 3600 or not 1 <= args.render_every_steps <= 600:
         parser.error('extent 320..3840 by 180..2160, timeout 30..3600, render interval 1..600 required')
+    if args.adapter != 'software' and args.software_profile != 'baseline':
+        parser.error('--software-profile requires --adapter software')
     root, out = args.root.resolve(), args.out.resolve()
     if out.exists():
         parser.error('--out must be new; preserve original attempts')
@@ -158,15 +190,18 @@ def main():
     report = {'schema': 'steelmoth-native-gameplay-browser/v1', 'ok': False,
               'startedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
               'configuration': {'requestedBackend': args.backend, 'expectedPresentation': expected_backend,
-                                'adapterRequest': args.adapter, 'width': args.width, 'height': args.height,
-                                'dpr': 1, 'mode': args.mode, 'seed': 1397572098},
+                                'adapterRequest': args.adapter, 'softwareProfile': args.software_profile if args.adapter == 'software' else None,
+                                'width': args.width, 'height': args.height,
+                                'dpr': 1, 'mode': args.mode, 'seed': 1397572098,
+                                'stageCompletionProbe': args.stage_probe},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
               'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
     cdp = proc = server = None
+    extra_observers = ('native_stage_completion_probe.js',) if args.stage_probe else ()
     started = time.monotonic()
     try:
-        report['source'] = source_identity(root)
+        report['source'] = source_identity(root, extra_observers)
         executable = browser_path(args.browser)
         if not executable:
             raise RuntimeError('Installed Chrome/Chromium/Edge executable unavailable')
@@ -182,7 +217,7 @@ def main():
                        f'--window-size={args.width},{args.height}', '--remote-debugging-port=0',
                        '--remote-allow-origins=*', f'--user-data-dir={profile}']
             if args.adapter == 'software':
-                command += ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+                command += ['--no-sandbox', '--enable-unsafe-swiftshader', *SOFTWARE_PROFILES[args.software_profile]]
             command.append('about:blank')
             report['browserCommand'] = [v if not v.startswith('--user-data-dir=') else '--user-data-dir=<fresh-isolated-profile>' for v in command]
             deadline = time.monotonic() + args.timeout
@@ -199,15 +234,21 @@ def main():
                     cdp.call('Emulation.setDeviceMetricsOverride', {'width': args.width, 'height': args.height, 'deviceScaleFactor': 1, 'mobile': False})
                     cdp.call('Page.addScriptToEvaluateOnNewDocument', {'source': PRELOAD})
                     (out / 'preload.js').write_text(PRELOAD, encoding='utf-8')
+                    if args.stage_probe:
+                        stage_observer = (ROOT / 'tools/native_stage_completion_probe.js').read_text(encoding='utf-8')
+                        (out / 'injected-stage-probe.js').write_text(stage_observer, encoding='utf-8')
+                        cdp.call('Page.addScriptToEvaluateOnNewDocument', {'source': stage_observer})
                     cdp.call('Page.navigate', {'url': url})
-                    wait(cdp, "document.body?.dataset.ready==='1' && !!globalThis.steelMothBackendRuntime && !!game?.renderSceneBridge", deadline, 'ordinary game startup')
-                    wait(cdp, f"steelMothBackendRuntime.presentationBackend==={json.dumps(expected_backend)} && steelMothBackendRuntime.status==='ready'", deadline, 'requested normal-game presentation')
+                    wait(cdp, "document.body?.dataset.ready==='1' && !!globalThis.steelMothBackendRuntime && !!game?.renderSceneBridge", min(deadline, time.monotonic() + 180), 'ordinary game startup')
+                    wait(cdp, f"steelMothBackendRuntime.presentationBackend==={json.dumps(expected_backend)} && steelMothBackendRuntime.status==='ready'", min(deadline, time.monotonic() + 180), 'requested normal-game presentation', fail_on_fallback=expected_backend == 'webgpu')
                     controller = (ROOT / 'tools/native_gameplay_campaign.js').read_text(encoding='utf-8')
                     (out / 'injected-campaign.js').write_text(controller, encoding='utf-8')
                     cdp.evaluate(controller)
                     options = {'backend': expected_backend, 'renderEverySteps': args.render_every_steps}
                     cdp.evaluate('globalThis.nativeCampaign=new NativeGameplayCampaign(' + json.dumps(options) + '); nativeCampaign.start()')
                     report['initial'] = cdp.evaluate('nativeCampaign.snapshot()')
+                    if args.stage_probe:
+                        report['stageProbe'] = cdp.evaluate('globalThis.__smNativeStageProbe||null')
                     report['adapter'] = cdp.evaluate("(()=>{const r=steelMothBackendRuntime,g=game.renderer.gl,e=g.getExtension('WEBGL_debug_renderer_info');return {webgpu:r.diagnostics().webgpu?.adapterInfo||null,isFallbackAdapter:r.manager?.adapter?.isFallbackAdapter??r.manager?.adapter?.info?.isFallbackAdapter??null,webgl2:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()")
                     report['captures'].append(capture(cdp, out, '00-ordinary-startup-' + expected_backend))
                     cdp.evaluate('nativeCampaign.modalAndInputChecks()')
@@ -260,7 +301,7 @@ def main():
                     if cdp:
                         try:
                             cdp.deadline = None; cdp.timeout = 10
-                            report['failureState'] = cdp.evaluate("({ready:document.body?.dataset.ready||null,runtime:globalThis.steelMothBackendRuntime?.diagnostics?.()||null,game:globalThis.game?.diagnostics?.()||null,campaign:globalThis.nativeCampaign?.report||null,errors:globalThis.__smNativeCampaignErrors||[]})")
+                            report['failureState'] = cdp.evaluate("({ready:document.body?.dataset.ready||null,runtime:globalThis.steelMothBackendRuntime?.diagnostics?.()||null,game:globalThis.game?.diagnostics?.()||null,campaign:globalThis.nativeCampaign?.report||null,errors:globalThis.__smNativeCampaignErrors||[],stageProbe:globalThis.__smNativeStageProbe||null})")
                             report['captures'].append(capture(cdp, out, 'failure-preserved'))
                         except Exception as capture_error:
                             report['failureCaptureError'] = str(capture_error)
@@ -282,7 +323,7 @@ def main():
         if server:
             server.shutdown(); server.server_close()
         try:
-            report['sourceAfter'] = source_identity(root)
+            report['sourceAfter'] = source_identity(root, extra_observers)
             report['sourceUnchanged'] = source_equal(report['source'], report['sourceAfter'])
             if not report['sourceUnchanged']:
                 report['ok'] = False; report['sourceError'] = 'Source changed during campaign'
@@ -295,7 +336,38 @@ def main():
         (out / 'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(out).as_posix()}\n' for p in files), encoding='utf-8')
     print('NATIVE GAMEPLAY', 'PASS' if report['ok'] else 'FAIL', args.backend, args.mode, str(out))
     if not report['ok']:
-        print(report.get('error', report.get('sourceError', 'unspecified failure')))
+        failure = report.get('failureState') or {}
+        runtime = failure.get('runtime') or {}
+        game_state = failure.get('game') or {}
+        campaign = failure.get('campaign') or {}
+        summary = {
+            'error': str(report.get('error', report.get('sourceError', 'unspecified failure')))[:4000],
+            'configuration': report['configuration'], 'adapter': report.get('adapter'),
+            'runtime': {key: runtime.get(key) for key in ('requestedBackend', 'activeBackend',
+                        'presentationBackend', 'status', 'fallbackReason', 'lastError', 'failureSnapshotCount')},
+            'failureErrors': {key: (runtime.get(key) or {}).get('error') for key in ('firstFailure', 'lastFailure')},
+            'game': {key: game_state.get(key) for key in ('room', 'position', 'frameErrorCount', 'lastFrameError')},
+            'completedRooms': [item.get('key') for item in campaign.get('rooms') or []],
+            'objectiveEvents': len(campaign.get('objectives') or []),
+            'recentChecks': [{'name': item.get('name'), 'ok': item.get('ok'),
+                              'evidence': json.dumps({k: v for k, v in item.items() if k not in ('name', 'ok')})[:1000]}
+                             for item in (campaign.get('checks') or [])[-16:]],
+            'javascriptErrors': (failure.get('errors') or [])[-8:],
+            'failureCaptureError': report.get('failureCaptureError'), 'stageProbe': failure.get('stageProbe')}
+        log_path = out / 'browser.log'
+        if log_path.is_file():
+            with log_path.open('rb') as stream:
+                stream.seek(max(0, log_path.stat().st_size - 6000))
+                summary['browserLogTail'] = stream.read().decode('utf-8', errors='replace')
+        print('NATIVE_GAMEPLAY_FAILURE_JSON ' + json.dumps(summary, allow_nan=False))
+    else:
+        print('NATIVE_GAMEPLAY_SUMMARY_JSON ' + json.dumps({
+            'sourceCommit': (report.get('source') or {}).get('commit'),
+            'adapter': report.get('adapter'), 'configuration': report['configuration'],
+            'rooms': len((report.get('campaign') or {}).get('rooms') or []),
+            'objectives': len((report.get('campaign') or {}).get('objectives') or []),
+            'captures': len(report['captures']), 'sourceUnchanged': report.get('sourceUnchanged'),
+            'deviceLossFallback': (report.get('deviceLoss') or {}).get('runtime', {}).get('presentationBackend')}))
     return 0 if report['ok'] else 1
 
 

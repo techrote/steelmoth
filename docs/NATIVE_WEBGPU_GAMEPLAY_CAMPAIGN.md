@@ -25,7 +25,9 @@ python tools/run_native_gameplay_campaign.py --adapter software --backend webgl2
 omits software-adapter forcing; it does not itself certify physical GPU identity.
 `--browser` accepts an installed executable, `--root` selects a source checkout or
 extracted evaluator, and `--width`/`--height` retain the actual chosen native
-extent. The default is 960 x 540 at DPR 1 for bounded software correctness work;
+extent. A recorded observer-only CSS rule removes the ornamental frame border
+and app padding, making the game framebuffer match that viewport exactly; no
+scene/material/quality settings change. The default is 960 x 540 at DPR 1 for bounded software correctness work;
 1080p results require explicitly requesting and executing 1920 x 1080.
 
 Every output directory must be new. Failed attempts retain partial campaign
