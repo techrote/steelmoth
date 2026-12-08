@@ -38,7 +38,12 @@ packaged source/runtime file, launcher executable, and launcher build toolchain.
 `SHA256SUMS.txt` provides an independent extraction inventory. Runtime engine,
 map and image bytes are copied from that committed source without rewriting.
 The launcher itself is compiled from `tools/native_evaluator/main.go`, included
-with its tests. All runtime JavaScript source is included.
+with its tests. All runtime JavaScript source is included. The manifest also
+records the traversed ordinary HTML/module/data/atlas dependency graph, so a
+missing imported module, material image or PWA icon fails packaging before a
+candidate is published. The complete engine, game data and generated asset
+directories cover dynamic consumers as well; browser campaign execution remains
+the check that those dependencies actually run.
 
 The launcher verifies every listed file before serving and checks the exact
 served bytes again for each request. Missing/changed files fail visibly. Only
@@ -61,8 +66,21 @@ The builder rejects uncommitted/untracked package sources, source links, hardlin
 nonregular files, Windows-unsafe names and portable name collisions. It compiles
 with CGO disabled and does not download dependencies. Before publication it
 rechecks source hashes, validates every ZIP member against the embedded manifest,
-then atomically publishes a new archive. Existing candidate archives are not
-overwritten. The archive includes the matching engine/launcher source.
+then atomically publishes a new archive using a same-filesystem exclusive
+hard link. A concurrent publisher cannot overwrite an existing candidate.
+The executable is compiled from the verified staged Go source that is included
+in the ZIP. The archive includes the matching engine/launcher source.
+
+Run the 14 adversarial Python packaging tests with:
+
+```text
+python tools/validate_native_evaluator.py
+```
+
+These tests exercise missing dependencies, link/path aliases, dirty sources,
+source drift, deterministic inventories, archive corruption and publication
+races. They stub Go compilation to isolate packaging behavior; the actual clean
+build and Go HTTP tests separately compile and execute the launcher.
 
 Run the launcher HTTP/integrity tests on Linux/macOS with:
 

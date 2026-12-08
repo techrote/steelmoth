@@ -43,15 +43,15 @@ class NativeGameplayCampaign {
       simulationSteps: this.report.simulationSteps, renderedFrames: this.report.renderedFrames};
   }
   healthy(label) {
-    const g = this.game, d = this.runtime.diagnostics();
+    const g = this.game, d = this.runtime;
     if (g.frameErrorCount !== 0 || g.contextLost || g.renderer.gl.isContextLost()) {
       throw new Error(label + ': game/fallback fault ' + JSON.stringify(g.diagnostics()));
     }
     if (d.presentationBackend !== this.expectedBackend || d.activeBackend !== this.expectedBackend) {
-      throw new Error(label + ': unexpected backend ' + JSON.stringify(d));
+      throw new Error(label + ': unexpected backend ' + JSON.stringify(d.diagnostics()));
     }
-    if (d.autoWebGPUEnabled !== false) throw new Error(label + ': Auto admission gate was changed');
-    if ((d.webgpu?.uncapturedErrors || []).length) throw new Error(label + ': uncaptured WebGPU errors');
+    if (globalThis.SteelMothWebGPUDevice?.AUTO_WEBGPU_ENABLED !== false) throw new Error(label + ': Auto admission gate was changed');
+    if ((d.manager?.uncapturedErrors || []).length) throw new Error(label + ': uncaptured WebGPU errors');
     if ((globalThis.__smNativeCampaignErrors || []).length) throw new Error(label + ': JavaScript errors ' + JSON.stringify(globalThis.__smNativeCampaignErrors));
     if (!Number.isFinite(g.x + g.y)) throw new Error(label + ': non-finite player position');
   }
@@ -242,6 +242,16 @@ class NativeGameplayCampaign {
     g.canvas.dispatchEvent(new PointerEvent('pointermove', {clientX: rect.left + rect.width * .9, clientY: rect.top + rect.height * .15, bubbles: true}));
     const aimed = g.playerLightCone();
     this.check('pointer controls flashlight independently', g.mouseAimActive && (aimed.dx !== cone.dx || aimed.dy !== cone.dy) && g.x === before[0] && g.y === before[1]);
+    const room = g.room, tile = room.tile(g.x, g.y);
+    const adjacent = [[tile[0] + 1, tile[1]], [tile[0] - 1, tile[1]],
+      [tile[0], tile[1] + 1], [tile[0], tile[1] - 1]].find(point =>
+        point[0] > 1 && point[0] < 38 && point[1] > 1 && point[1] < 17 &&
+        room.centerClear(point, 2.4) && room.edgeClear(tile, point, 2.4));
+    this.check('ordinary movement has a collision-clear adjacent tile', !!adjacent);
+    const movement = await this.walk(room.center(adjacent), 3, 'ordinary keyboard movement');
+    this.check('ordinary keyboard movement advances player',
+      movement.steps > 0 && Math.hypot(g.x - before[0], g.y - before[1]) > 8,
+      {before, after: [g.x, g.y], simulationSteps: movement.steps});
     return this.render('input and graphics controls');
   }
   async editorRoundTrip() {

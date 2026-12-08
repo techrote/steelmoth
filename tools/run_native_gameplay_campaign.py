@@ -22,8 +22,6 @@ import threading
 import time
 import urllib.parse
 
-from diagnose_sm505_presentation import ObserverCDP
-from validate_webgpu_ssgi_browser import browser_path, stop_browser, wait_for_page
 
 ROOT = Path(__file__).resolve().parents[1]
 PRELOAD = r"""'use strict';
@@ -164,13 +162,15 @@ SOFTWARE_PROFILES = {
 
 
 def main():
+    from diagnose_sm505_presentation import ObserverCDP
+    from validate_webgpu_ssgi_browser import browser_path, stop_browser, wait_for_page
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='New directory; original evidence is never overwritten')
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--browser', help='Installed Chrome/Chromium/Edge executable')
     parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
-    parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default='baseline', help='Explicit software launch profile selected by the two-canvas interoperability probe')
+    parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default=None, help='Software profile; defaults to the pixel-qualified swiftshader-vulkan profile. baseline preserves the original failing environment for diagnosis')
     parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
     parser.add_argument('--stage-probe', action='store_true', help='Diagnostic producer completion fences; serializes stages and is invalid for performance claims')
     parser.add_argument('--width', type=int, default=960)
@@ -178,6 +178,8 @@ def main():
     parser.add_argument('--timeout', type=int, default=1800)
     parser.add_argument('--render-every-steps', type=int, default=120)
     args = parser.parse_args()
+    if args.software_profile is None:
+        args.software_profile = 'swiftshader-vulkan' if args.adapter == 'software' else 'baseline'
     if not 320 <= args.width <= 3840 or not 180 <= args.height <= 2160 or not 30 <= args.timeout <= 3600 or not 1 <= args.render_every_steps <= 600:
         parser.error('extent 320..3840 by 180..2160, timeout 30..3600, render interval 1..600 required')
     if args.adapter != 'software' and args.software_profile != 'baseline':
@@ -251,7 +253,8 @@ def main():
                         report['stageProbe'] = cdp.evaluate('globalThis.__smNativeStageProbe||null')
                     report['adapter'] = cdp.evaluate("(()=>{const r=steelMothBackendRuntime,g=game.renderer.gl,e=g.getExtension('WEBGL_debug_renderer_info');return {webgpu:r.diagnostics().webgpu?.adapterInfo||null,isFallbackAdapter:r.manager?.adapter?.isFallbackAdapter??r.manager?.adapter?.info?.isFallbackAdapter??null,webgl2:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()")
                     report['captures'].append(capture(cdp, out, '00-ordinary-startup-' + expected_backend))
-                    cdp.evaluate('nativeCampaign.modalAndInputChecks()')
+                    report['controlsAndMovement'] = cdp.evaluate('nativeCampaign.modalAndInputChecks()')
+                    report['captures'].append(capture(cdp, out, '00-controls-and-movement-' + expected_backend))
                     if args.mode == 'campaign':
                         for room_index in range(9):
                             checkpoint = cdp.evaluate(f'nativeCampaign.room({room_index})')

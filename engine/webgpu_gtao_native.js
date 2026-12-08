@@ -59,7 +59,7 @@
         this.valid=true;this.lastInvalidationReason='';this.updateCount++;
         this.snapshot={schema:SCHEMA,width,height,halfWidth:Math.ceil(width/2),halfHeight:Math.ceil(height/2),options:cfg,worldScale:scale,nativeRadius:cfg.radius*scale,authoredRadius:cfg.radius,shaderPolicy:'accepted SM-600 WGSL; native-unit parameters only',temporalHistory:false};
         return this.diagnostics();
-      }finally{this.updating=false;}
+      }finally{this.updating=false;if(this.closed)this.close();}
     }
   }
   return{SCHEMA,parameterBytes,WebGPUGTAONative};

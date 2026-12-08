@@ -1,0 +1,124 @@
+# NATIVE-WEBGPU-RENAISSANCE-001
+
+## Disposition
+
+**Draft / HOLD.** Explicit WebGPU is a development candidate. Auto remains WebGL2.
+No physical GTX 1650 SUPER, 1080p timing admission, Firefox native acceptance,
+owner visual acceptance, merge or issue closure is inferred from hosted software runs.
+
+The parent supervises exactly three specialists: native scene/ownership/lifecycle;
+lighting and environmental effects; performance/compatibility/gameplay/delivery.
+Production stays raw WebGPU/WGSL. Gameplay, authored content and the accepted
+WebGL2 path are preserved.
+
+## Intake and cumulative source
+
+The cumulative branch starts at PR #118 commit
+`020f8813613b04d54c8edc682e66355674fba5ad`, with main
+`19701149dfbfa7378b853f0d365ca24b8402b399` unchanged.
+SM-505 remained unaccepted: owner rejected overly weak/blurred shadows.
+SM-700/701 remain open and the optional-effects full-frame budget is unproven.
+
+Reviewed and reconciled integration work:
+
+| Donor | Cumulative treatment |
+| --- | --- |
+| #121 | Fail-closed source collection, portable path safety and verified atomic archive publication; retain the release candidate's workflow contracts and extracted checks. |
+| #122 | Capture readiness stages and bounded failure evidence; preserve SM-505 inspection/benchmark isolation. |
+| #123 / #124 | DSO browser-stage evidence and file-backed browser logging without pipe deadlock. |
+| #119 / #120 / #125 | Corrected disabled CPU volumetric reference and conservative supercover; this alone does not implement native atmosphere. |
+
+Canonical ownership/depth remain unchanged. Native raster coordinates convert to
+authored units before the shared depth kernel. Unowned floor material receives
+lighting without acquiring invented object/depth ownership.
+
+## First ordinary-game presentation gate
+
+The inherited release candidate and the first cumulative hosted run failed before
+a displayable native frame. Retain runs
+[48183666487](https://github.com/techrote/steelmoth/actions/runs/48183666487)
+and [48185097460](https://github.com/techrote/steelmoth/actions/runs/48185097460).
+The latter showed the browser failing to allocate a WebGPU swapchain shared image,
+followed by device loss. Passing isolated GPU textures was insufficient evidence.
+
+A two-canvas diagnostic required both GPU queue completion and actual compositor
+pixels: red retained WebGL2 and green WebGPU. Only the tested
+`swiftshader-vulkan` profile passed. `VulkanFromANGLE` completed GPU commands but
+produced white pixels and correctly failed. The chosen software profile uses
+`--use-angle=swiftshader --use-vulkan=swiftshader --enable-features=Vulkan`.
+This is an environment workaround, not a game feature or physical GPU result.
+
+**Ordinary presentation was then established on commit
+`600c6e2f46944b102c3087367931571dbd029ed3` before enabling new visual effects.**
+Run [48187336644](https://github.com/techrote/steelmoth/actions/runs/48187336644),
+job `147906334710`, presents normal `index.html` at exactly 960×540, DPR 1,
+without a fixture scene or per-stage completion fences. It retains actual PNGs,
+completed-frame counters, source hashes, backend switches, resize round-trip and
+a real `GPUDevice.destroy()` fallback. No JavaScript exceptions were recorded.
+Startup capture SHA-256:
+`bb3e85cee151a40241867165b35047f21a0babb20d0ea05c9fa868f7e9e0f7ca`.
+This proves display and lifecycle correctness; the very dark early captures
+require separate presentation grading and do not constitute owner visual approval.
+
+## Rendering repairs
+
+Opaque ground/grass material coverage is restored. Rooted HD materials preserve
+their four bend bands, taper, root and stable owner. Native HD sampling is nearest;
+legacy glows keep their original filtering. Forward subrectangle UVs are retained,
+and the 640-source-sprite bound remains independent of four-band vertex capacity.
+
+Capture failure retires native presentation and resources before WebGL2 replay.
+Unhealthy scene bridges refuse native reselection. Partial initialization and
+repeated close are handled without leaving a native canvas over fallback.
+
+Dark Bloom now consumes the actual current-plus-stale tile list uploaded by SM-304,
+including all tiles on cold frames. Its tier map is cleared before the GPU rebuild.
+The former active-tile count could index the wrong uploaded prefix and leave stale
+lighting. The regression includes off-origin cold tiles, motion, disappearance and
+CPU/GPU source transitions.
+
+Native GTAO/SSGI/forward inputs have explicit authored/native scale adapters.
+Optional effect activation, grade and performance measurements are separately
+qualified; CPU unit checks alone are not accepted as visual integration evidence.
+
+## Campaign and delivery evidence
+
+The ordinary campaign controller uses real keyboard events and collision-constrained
+movement. It does not set player coordinates, room indices, completed objectives
+or collectibles. Required outcomes include nine rooms, 27 objectives, nine
+fragments, eight door transitions, Mote recruitment/release, controls, editor
+undo/redo, persistence, backend lifecycle and exact source retention.
+
+On `600c6e2f`, both WebGL2 and Auto nine-room campaigns passed in the run above.
+The native campaign runs after the ordinary presentation gate. Later candidate
+heads must repeat the campaign; success on an older head is not final-head evidence.
+
+The standalone evaluator contains a local read-only host, the actual runtime and
+a per-file SHA-256 manifest identifying its source commit/tree. Windows and Linux
+binaries were compiled, tested and verified against extracted packages in the
+same run. New source heads require rebuilt evaluators. No Python, Node or Go
+installation is required for the recipient to play the compiled evaluator.
+
+## Remaining acceptance work
+
+Retain exact-source native/Firefox gameplay results, visual comparisons, raw
+matched-quality GPU timestamp data and resource-lifetime evidence. Software
+profiling is descriptive only. The physical programme remains 1920×1080 on the
+GTX 1650 SUPER, with the established 300 warm-up / 600 retained samples,
+three repetitions across eight canonical scenes, mean ≤12 ms and p95 ≤14.5 ms,
+plus browser/driver identity and the existing physical guard. Owner acceptance
+and Auto admission remain separate, unfulfilled gates.
+
+## First optional native integration
+
+After the ordinary presentation gate, the native presenter now instantiates the
+optional effects coordinator. GTAO and SSGI have independent Off/Medium/High/Ultra
+settings; water and foliage lighting have separate switches. Raw/Detail/Soft
+shadow modes preserve independent light ownership. Original/Night grading is
+native-only and does not mutate the authored graphics or WebGL2 settings.
+
+Defaults remain the recorded baseline: optional effects Off, Soft shadows,
+Original grade. Night removes the destructive negative shadow toe and excess
+contrast while retaining exposure, palette and emissive lighting. Matched actual
+captures must establish its visual result. This is implemented candidate code;
+the following hosted run must validate GPU execution and all combined settings.

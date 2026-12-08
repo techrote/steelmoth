@@ -49,6 +49,14 @@
     return JSON.parse(json);
   }
 
+  function presentationHUDText(value,backend){
+    const text=String(value??'');if(!/\b(?:WEBGL2|WEBGPU)\b/.test(text))return text;
+    const native=backend===Device.BACKENDS.WEBGPU;
+    // The inherited FPS counter measures simulation/CPU loop cadence. Native
+    // submission is asynchronous, so never present that count as displayed FPS.
+    return text.replace(/\b(?:WEBGL2|WEBGPU)\b/g,native?'WEBGPU':'WEBGL2').replace(/\b(?:SIM )?FPS\b/,native?'SIM FPS':'FPS');
+  }
+
   class BackendRuntime{
     constructor(options={}){
       this.root=options.root||root||null;this.documentRef=options.documentRef||this.root?.document||null;this.locationRef=options.locationRef||this.root?.location||null;
@@ -57,6 +65,7 @@
       this.presenterFactory=options.presenterFactory||((opts)=>this.root?.SteelMothWebGPUScenePresenter?.create?.(opts)||null);
       this.requestedBackend=Device.BACKENDS.AUTO;this.activeBackend=Device.BACKENDS.WEBGL2;this.presentationBackend=Device.BACKENDS.WEBGL2;
       this.selectionSource='default';this.policy=Device.resolveBackendPolicy(Device.BACKENDS.AUTO);this.manager=null;this.infrastructure=null;this.presenter=null;this._pendingPresenter=null;this.probeCanvas=null;this.status='idle';this.fallbackReason='';this.lastError=null;this.lastTransitionAt=0;this._generation=0;this._attachedGame=null;this._originalDiagnostics=null;this._controlsInstalled=false;this._readyPromise=null;
+      this._presentationHUDObserver=null;this._presentationHUDNode=null;
       this._firstFailureSnapshot=null;this._lastFailureSnapshot=null;this._failureSnapshotCount=0;
     }
     _query(){try{return new URLSearchParams(this.locationRef?.search||'')}catch(_error){return new URLSearchParams()}}
@@ -160,8 +169,19 @@
       try{const consumed=this.presenter.consume?.(scene);if(consumed!==true)throw new Error('SM-505 WebGPU presenter rejected a normal-game RenderScene');return true}
       catch(error){this._presenterFailed(this.presenter,error);return false}
     }
+    _syncPresentationHUD(){
+      const node=this.documentRef?.querySelector?.('#fps');if(!node)return;
+      const text=presentationHUDText(node.textContent,this.presentationBackend);if(text!==node.textContent)node.textContent=text;
+    }
+    _watchPresentationHUD(){
+      const node=this.documentRef?.querySelector?.('#fps'),Observer=this.root?.MutationObserver;
+      if(!node||typeof Observer!=='function'||node===this._presentationHUDNode)return;
+      this._presentationHUDObserver?.disconnect?.();this._presentationHUDNode=node;
+      this._presentationHUDObserver=new Observer(()=>this._syncPresentationHUD());
+      this._presentationHUDObserver.observe(node,{childList:true,characterData:true,subtree:true});
+    }
     attachGame(game){
-      if(!game||game===this._attachedGame)return game;this._attachedGame=game;game.backendRuntime=this;
+      if(!game||game===this._attachedGame)return game;this._attachedGame=game;game.backendRuntime=this;this._watchPresentationHUD();this._syncPresentationHUD();
       if(typeof game.diagnostics==='function'&&!game.__smBackendDiagnosticsWrapped){const runtime=this,original=game.diagnostics.bind(game);this._originalDiagnostics=original;game.diagnostics=function(){const base=original();base.backend=runtime.diagnostics();return base};game.__smBackendDiagnosticsWrapped=true}
       if(this.activeBackend===Device.BACKENDS.WEBGPU&&this.manager?.status==='ready'&&this.presentationBackend!==Device.BACKENDS.WEBGPU){const generation=this._generation;this._activatePresenter(generation).catch(error=>{if(generation===this._generation)this._fallback(error,'fallback')})}
       return game;
@@ -173,12 +193,12 @@
       this._controlsInstalled=true;this.updateControls();
     }
     updateControls(){
-      if(!this.documentRef)return;const select=this.documentRef.querySelector?.('#backendSelect'),status=this.documentRef.querySelector?.('#backendStatus');if(select&&select.value!==this.requestedBackend)select.value=this.requestedBackend;
+      if(!this.documentRef)return;this._syncPresentationHUD();const select=this.documentRef.querySelector?.('#backendSelect'),status=this.documentRef.querySelector?.('#backendStatus');if(select&&select.value!==this.requestedBackend)select.value=this.requestedBackend;
       if(status){const auto=this.requestedBackend===Device.BACKENDS.AUTO?'Auto remains WebGL2 until the SM-505 physical release gate. ':'';const candidate=this.presentationBackend===Device.BACKENDS.WEBGPU?'WebGPU is consuming and presenting normal RenderScene frames. ':(this.activeBackend===Device.BACKENDS.WEBGPU?'WebGPU platform is ready; presentation is not yet owned by WebGPU. ':'');const fallback=this.fallbackReason?`Fallback: ${this.fallbackReason}. `:'';status.textContent=`${auto}${candidate}${fallback}requested=${this.requestedBackend} · active=${this.activeBackend} · presentation=${this.presentationBackend}`}
     }
     diagnostics(){return {schema:'steelmoth-backend-runtime/v2',requestedBackend:this.requestedBackend,activeBackend:this.activeBackend,presentationBackend:this.presentationBackend,status:this.status,selectionSource:this.selectionSource,policy:clone(this.policy),autoWebGPUEnabled:Device.AUTO_WEBGPU_ENABLED,autoPolicy:Device.AUTO_POLICY,fallbackReason:this.fallbackReason,lastError:this.lastError?{...this.lastError}:null,lastTransitionAt:this.lastTransitionAt,webgpu:this.manager?.diagnostics?.()||null,webgpuInfrastructure:this.infrastructure?.diagnostics?.()||null,webgpuPresenter:this.presenter?.diagnostics?.()||null,firstFailure:clone(this._firstFailureSnapshot),lastFailure:clone(this._lastFailureSnapshot),failureSnapshotCount:this._failureSnapshotCount,note:'SM-505 reports WebGPU presentation only after the normal-game RenderScene consumer owns the presentation canvas. Auto remains WebGL2 pending exact-candidate physical acceptance.'}}
     async start(){if(this._readyPromise)return this._readyPromise;const mode=this.initialSelection(),persist=this.selectionSource!=='query';this._readyPromise=this.select(mode,{persist}).then(result=>{this.installControls();return result});return this._readyPromise}
-    close(){this._generation++;this._closePresenter();this._closeInfrastructure();try{this.manager?.close?.()}catch(_error){}this.manager=null;this.probeCanvas=null;this.activeBackend=Device.BACKENDS.WEBGL2;this.presentationBackend=Device.BACKENDS.WEBGL2;this._setStatus('closed')}
+    close(){this._generation++;this._presentationHUDObserver?.disconnect?.();this._presentationHUDObserver=null;this._presentationHUDNode=null;this._closePresenter();this._closeInfrastructure();try{this.manager?.close?.()}catch(_error){}this.manager=null;this.probeCanvas=null;this.activeBackend=Device.BACKENDS.WEBGL2;this.presentationBackend=Device.BACKENDS.WEBGL2;this._setStatus('closed')}
   }
 
   function install(target=root,options={}){
@@ -189,6 +209,6 @@
     return runtime;
   }
 
-  const api={STORAGE_KEY,BackendRuntime,install};
+  const api={STORAGE_KEY,BackendRuntime,install,presentationHUDText};
   return api;
 });

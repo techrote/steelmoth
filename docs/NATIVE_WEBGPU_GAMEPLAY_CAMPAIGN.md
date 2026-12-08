@@ -87,3 +87,47 @@ python tools/validate_native_gameplay_campaign.py
 They reject incomplete/reordered progress, silent backend fallback, changed Auto
 policy, failed checks, manufactured hardware/visual acceptance, and source drift.
 They do not substitute for execution of the actual browser campaign.
+
+## Hosted software profile
+
+The runner's software default is `swiftshader-vulkan`: ANGLE SwiftShader plus
+`--use-vulkan=swiftshader --enable-features=Vulkan`. The independent native-canvas
+interop run 48187336644 verified both retained WebGL2 red pixels and native WebGPU
+green pixels on Chrome 158; all four alternative profiles failed that gate.
+This is an environment configuration for software correctness runs. It does not
+alter game quality, select physical hardware, or qualify performance.
+
+`--software-profile baseline` preserves the original environment for diagnosis.
+`--adapter default` applies no SwiftShader/Vulkan forcing. Every report records
+the selected profile, full browser command and actual adapter identity. The
+short presentation run now records actual collision-constrained keyboard
+movement and its before/after position in addition to the startup capture,
+modal/input controls and renderer lifecycle checks.
+
+## Actual Firefox campaign
+
+`tools/run_native_gameplay_firefox.py` uses the same collision-constrained
+campaign controller in the installed native Firefox process. It inserts only
+the minimal seed/error/extent observer before ordinary index scripts; there is
+no render fixture or harness. Install Selenium in the engineering environment,
+then provide explicit installed browser/driver paths:
+
+```text
+python tools/run_native_gameplay_firefox.py --browser <firefox.exe> --geckodriver <geckodriver.exe> --backend webgpu --mode presentation --out artifacts/firefox-native
+python tools/run_native_gameplay_firefox.py --browser <firefox.exe> --geckodriver <geckodriver.exe> --backend webgl2 --mode campaign --out artifacts/firefox-webgl2
+```
+
+The runner never invokes Selenium Manager or installs a browser. Stock WebGPU
+preferences are retained; `--webgpu-preference-override` is a separately recorded
+experimental configuration. `--window-mode headless|windowed` is also explicit.
+The existing guarded physical Firefox diagnostic remains unchanged.
+
+Native API/adapter unavailability is recorded as `unavailable`. The natural
+WebGL2 fallback can still complete movement or the full campaign, but a requested
+native run exits 2 and remains a native non-pass. A renderer/shader fault is
+`failed` and exits 1. Only actual normal-game native presentation and all requested
+checks produce a native PASS. Independent WebGL2/Auto campaigns can pass on their
+own terms. No case claims physical GPU, performance or owner acceptance.
+
+Run `python tools/validate_native_gameplay_firefox.py` for the five observer and
+capability negative controls. These do not substitute for browser execution.

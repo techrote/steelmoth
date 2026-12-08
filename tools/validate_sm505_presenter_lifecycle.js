@@ -1,6 +1,7 @@
 'use strict';
 const assert=require('assert');
 const {WebGPUScenePresenter}=require('../engine/webgpu_scene_presenter.js');
+const NightGrade=require('../engine/webgpu_night_grade.js');
 
 function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject}}
 async function until(predicate){for(let i=0;i<100;i++){if(predicate())return;await Promise.resolve()}throw new Error('deferred lifecycle stage was not reached')}
@@ -35,7 +36,8 @@ function environment(blockedStage=null){
     Occluders:{WebGPUOccluderBins:producer('occluders')},Clusters:{WebGPUOccluderClusters:producer('clusters')},Dominance:{WebGPUDominantOccluders:producer('dominance')},DSO:{WebGPUDSOHardCore:producer('dso')},DSOHierarchy:{WebGPUDSOHierarchy:producer('dsoHierarchy')},
     Bloom:{WebGPUDarkBloom:producer('bloom')},BloomTemporal:{WebGPUDarkBloomTemporal:producer('bloomTemporal')},Visibility:{WebGPUVisibilityComposition:producer('visibility')},Water:{WebGPUWaterPass:producer('water')},
     Foliage:{FoliageFrameAuthority:class{},WebGPUFoliagePass:producer('foliage')},Post:{WebGPUPost:producer('post')},Transparent:{WebGPUTransparentFX:producer('fx')},
-    Scene:{validateRenderScene(){}},Pseudo:{},Quality:{localShadowSettings:()=>({})},Ordering:{buildFramePlan:()=>({})}
+    Scene:{validateRenderScene(){}},Pseudo:{},Quality:{localShadowSettings:()=>({})},Ordering:{buildFramePlan:()=>({})},
+    Effects:{WebGPUSceneEffects:producer('effects'),shadowSettings:base=>({...base})},NightGrade
   };
   const game={renderer:{nativeW:64,nativeH:36,webgpuPresentationSources:{}},canvas:{parentNode:{insertBefore(){events.push('insert-canvas')}}},art:{manifest:{}},graphics:{}};
   const p=new WebGPUScenePresenter({root:{document:{createElement:()=>canvas}},game,manager:{device,format:'bgra8unorm'},api,onFailure:()=>state.failures++});
@@ -62,7 +64,7 @@ async function testInitializationCancellation(){
   assert(e.events.includes('_buildCompositePipelines'));assert(e.events.includes('_uploadBackdrop'));e.p.close();assert(e.owned.every(r=>!r.live));
 }
 
-const renderStages=['gb','depth','shadows','occluders','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water','direct','completion'];
+const renderStages=['gb','depth','shadows','occluders','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water','direct','completion','ambient','indirect'];
 function prepareRender(e){
   const p=e.p;p.width=64;p.height=36;p.ready=true;p.canvas={remove(){}};p.context=e.context;
   const fields=['gb','depth','shadows','occ','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water'];
@@ -70,6 +72,12 @@ function prepareRender(e){
     const r=e.resource(renderStages[i]);p[fields[i]]=r;
     const run=async()=>e.stage('render:'+r.name,r);r.renderInstances=run;r.buildFromOwnership=run;r.render=run;r.update=run;r.sourceFromPaths=()=>({});r.invalidate=()=>{};
   }
+  p.effects=Object.assign(e.resource('effects'),{
+    beginFrame(){e.events.push('effects-begin');return{waterLighting:false,foliageLighting:false,presentationGrade:'Original'}},
+    async updateAmbient(){await e.stage('render:ambient')},
+    async resolveColour(){await e.stage('render:indirect');return{label:'resolved-colour'}},
+    ambientProducer(){return null},invalidate(){e.events.push('effects-invalidate')}
+  });
   p.api.Lighting.buildCanonicalLights=()=>[];p.api.Shadows.selectSelfShadowLights=()=>[];p.api.Shadows.selectContactLight=()=>({id:'fallback'});
   p.visibility.bindings=()=>({visibility:{}});
   p.lighting.accumulateDirect=async()=>e.stage('render:direct',p.lighting);
@@ -94,9 +102,10 @@ async function testRenderCancellation(){
     assert.deepEqual(e.events.slice(count),[],'no later render stage/submission after cancellation: '+name);
     await assert.rejects(e.p._render(scene),/presenter is closed/);
   }
-  const e=environment(),scene=prepareRender(e);await e.p._drain(scene);
+  const e=environment(),scene=prepareRender(e),originalSettings=JSON.stringify(scene.settings);await e.p._drain(scene);
   assert.equal(e.p.presentedFrames,1,'live render still presents');assert.equal(e.state.failures,0);assert(e.events.includes('post'));assert(e.events.includes('submit'));
-  assert.deepEqual(e.events.filter(x=>['render:gb','background-receivers','render:depth','render:shadows','render:direct','render:lighting'].includes(x)),['render:gb','background-receivers','render:depth','render:shadows','render:direct','render:shadows','render:lighting'],'background receivers precede depth, streamed direct and final lighting; forward masks are restored');
+  assert.deepEqual(e.events.filter(x=>['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:lighting','render:indirect','opaque-composite'].includes(x)),['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:shadows','render:lighting','render:indirect','opaque-composite'],'ambient follows canonical depth; SSGI follows direct-only light and precedes world composition');
+  assert.equal(JSON.stringify(scene.settings),originalSettings,'native grade cannot mutate shared game graphics');
   assert.deepEqual(e.events.slice(e.events.indexOf('post')),['post','fx:overlay:post-effects','fx:topLegacy:top-additive','fx:topHd:top-additive','fx:topLegacy:top-alpha','fx:topHd:top-alpha','fx:overlay:objective','fx:overlay:guide','submit','render:completion'],'real _render must execute canonical ordering and await completion before counting a frame');e.p.close();
 }
 
@@ -110,14 +119,16 @@ async function testRebuildCancellation(){
 }
 
 async function testUnexpectedFailuresStillReport(){
-  const e=environment('render:gb'),scene=prepareRender(e),drain=e.p._drain(scene);await until(()=>e.state.entered);
-  e.gate.reject(new Error('actual live producer failure'));await drain;
-  assert.equal(e.state.failures,1);assert.match(e.p.lastError,/actual live producer failure/);assert.equal(e.p.ready,false);assert.equal(e.p.closed,false);e.p.close();
+  for(const name of ['gb','ambient','indirect']){
+    const e=environment('render:'+name),scene=prepareRender(e),drain=e.p._drain(scene);await until(()=>e.state.entered);
+    e.gate.reject(new Error('actual live '+name+' producer failure'));await drain;
+    assert.equal(e.state.failures,1);assert.match(e.p.lastError,/actual live .* producer failure/);assert.equal(e.p.ready,false);assert.equal(e.p.closed,false);e.p.close();
+  }
   const init=environment('init:atlases'),promise=init.p.initialize();await until(()=>init.state.entered);init.gate.reject(new Error('actual initialization failure'));
   await assert.rejects(promise,/actual initialization failure/);assert.equal(init.p.closed,true);assert(init.owned.every(r=>!r.live));
 }
 
 (async()=>{
   await testInitializationCancellation();await testRenderCancellation();await testRebuildCancellation();await testUnexpectedFailuresStillReport();
-  console.log('SM-505 PRESENTER LIFECYCLE PASS: 12 deferred initialization and 15 render cancellation boundaries, streamed lighting, resize cancellation, live success, canonical post/top/overlay ordering, closed-entry refusal and real-failure reporting');
+  console.log('SM-505 PRESENTER LIFECYCLE PASS: 12 deferred initialization and 17 render cancellation boundaries (all original 15 plus ambient and indirect), streamed lighting, effects close, resize cancellation, live success, canonical post/top/overlay ordering, immutable grade inputs, closed-entry refusal and real-failure reporting');
 })().catch(error=>{console.error(error?.stack||error);process.exit(1)});

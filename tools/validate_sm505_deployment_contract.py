@@ -1,34 +1,47 @@
 #!/usr/bin/env python3
+"""Validate cumulative native deployment without granting Auto admission."""
 from __future__ import annotations
-import json,re,sys
+import json, subprocess, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
-def read(path):return (ROOT/path).read_text(encoding='utf-8')
+def read(path): return (ROOT/path).read_text(encoding='utf-8')
 def need(value,label,errors):
-    if not value:errors.append(label)
+    if not value: errors.append(label)
 
 def main():
-    errors=[];sw=read('sw.js');manifest=json.loads(read('DEPLOYMENT_MANIFEST.json'));deploy=read('DEPLOY.md');readme=read('README_WEBAPP.md');index=read('index.html');webapp=read('webapp.js');device=read('engine/webgpu_device.js');presenter=read('engine/webgpu_scene_presenter.js')
-    revision='small-machine-web-v1.2.3-r30'
-    need(f"const CACHE = '{revision}'" in sw,'service worker cache is not r30',errors)
-    need(manifest.get('distribution_revision')==30,'deployment manifest distribution_revision is not 30',errors)
-    need(manifest.get('service_worker_cache')==revision,'deployment manifest cache identity does not match r30',errors)
-    need(manifest.get('renderer_candidate')=='sm505-normal-webgpu-presentation','deployment manifest missing SM-505 candidate identity',errors)
-    need(manifest.get('renderer_presentation_asset_revision')=='sm505-7','deployment manifest missing sm505-7 presentation revision',errors)
-    need(manifest.get('auto_webgpu_enabled') is False,'deployment manifest must keep Auto WebGPU disabled',errors)
-    need("const AUTO_WEBGPU_ENABLED=false" in device,'source Auto WebGPU gate must remain false',errors)
-    for path in ['engine/game.js?v=sm505-7','webapp.js?v=sm505-7']:
-        need(path in sw and path in index,f'entry asset revision is not coherent for {path}',errors)
-    for path in ['engine/webgl2_scene_adapter.js?v=sm505-7','engine/webgpu_scene_presenter.js?v=sm505-7','engine/backend_runtime.js?v=sm505-7']:
-        need(path in sw and path in webapp,f'presentation asset revision is not coherent for {path}',errors)
-    need(revision in deploy and revision in readme,'deployment/PWA docs do not both name r30',errors)
-    need('small-machine-web-v1.2.3-r1' not in deploy and 'small-machine-web-v1.2.3-r1' not in readme,'stale r1 deployment identity remains in live docs',errors)
-    need('webgpu_gtao' not in presenter.lower(),'SM-505 presenter must not auto-enable later GTAO work',errors)
-    need("gtao:false" in presenter and "gtaoEnabled:false" in presenter,'SM-505 presenter must explicitly retain GTAO-off candidate semantics',errors)
+    errors=[]
+    sw=read('sw.js'); manifest=json.loads(read('DEPLOYMENT_MANIFEST.json'))
+    deploy=read('DEPLOY.md'); readme=read('README_WEBAPP.md')
+    index=read('index.html'); webapp=read('webapp.js'); device=read('engine/webgpu_device.js')
+    revision='small-machine-web-v1.2.3-r31'; assets='renaissance-001-1'
+    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r31 cache',errors)
+    need(manifest.get('distribution_revision')==31,'distribution_revision must be 31',errors)
+    need(manifest.get('service_worker_cache')==revision,'manifest/cache disagreement',errors)
+    need(manifest.get('renderer_candidate')=='native-webgpu-renaissance-001','native candidate identity missing',errors)
+    need(manifest.get('renderer_presentation_asset_revision')==assets,'native presentation revision missing',errors)
+    need(manifest.get('auto_webgpu_enabled') is False,'Auto WebGPU must stay disabled',errors)
+    need(manifest.get('release_disposition')=='Draft/HOLD','candidate must retain Draft/HOLD',errors)
+    need("const AUTO_WEBGPU_ENABLED=false" in device,'source Auto admission gate changed',errors)
+    for path in [f'engine/game.js?v={assets}',f'webapp.js?v={assets}']:
+        need(path in sw and path in index,f'entry asset revision disagrees: {path}',errors)
+    for name in ['webgl2_scene_adapter','webgpu_scene_presenter','backend_runtime','webgpu_gtao_native','webgpu_night_grade','webgpu_scene_effects']:
+        path=f'engine/{name}.js?v={assets}'
+        need(path in sw and path in webapp,f'presentation import/cache disagrees: {path}',errors)
+    for name in ['webgpu_gtao','webgpu_gtao_readback','webgpu_ssgi']:
+        need(f'engine/{name}.js?v=' in sw and f'engine/{name}.js?v=' in webapp,f'optional producer missing from import/cache: {name}',errors)
+    need(revision in deploy and revision in readme,'deployment/PWA docs must name current cache',errors)
+    for old in ['small-machine-web-v1.2.3-r1','small-machine-web-v1.2.3-r30']:
+        need(old not in deploy and old not in readme,f'stale live deployment identity: {old}',errors)
+    run=subprocess.run(['node','-e',"const e=require('./engine/webgpu_scene_effects.js');console.log(JSON.stringify(e.normalizeOptions()))"],cwd=ROOT,capture_output=True,text=True)
+    try:
+        defaults=json.loads(run.stdout) if run.returncode==0 else {}
+    except ValueError:
+        defaults={}
+    need(defaults=={'gtao':'Off','ssgi':'Off','waterLighting':False,'foliageLighting':False,'shadowEdges':'Soft','presentationGrade':'Original'},'optional effects must remain independent and opt-in; inherited baseline defaults changed',errors)
     if errors:
-        print('SM-505 DEPLOYMENT CONTRACT FAIL',file=sys.stderr)
-        for e in errors:print(' -',e,file=sys.stderr)
+        print('NATIVE DEPLOYMENT CONTRACT FAIL',file=sys.stderr)
+        for error in errors: print(' -',error,file=sys.stderr)
         return 1
-    print('SM-505 DEPLOYMENT CONTRACT PASS: r30/sm505-7 cache, manifest, docs, entry assets and GTAO-off candidate identity are coherent')
+    print('NATIVE DEPLOYMENT CONTRACT PASS: r31 import/cache/manifest coherence, opt-in native effects, exact baseline defaults, Draft/HOLD and unchanged Auto gate')
     return 0
-if __name__=='__main__':raise SystemExit(main())
+if __name__=='__main__': raise SystemExit(main())

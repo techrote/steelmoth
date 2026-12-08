@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""Ordinary-game Firefox campaign and explicit native-capability evidence.
+
+This hosted correctness runner does not replace the separately guarded physical
+Firefox qualification entrypoint. Unsupported native WebGPU remains an explicit
+non-pass even when the complete natural WebGL2 fallback campaign passes.
+"""
+from __future__ import annotations
+
+import argparse
+import functools
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import platform
+import re
+import subprocess
+import tempfile
+import threading
+import time
+import urllib.parse
+
+from run_native_gameplay_campaign import (PRELOAD, sha, source_equal, source_identity,
+                                           validate_campaign, write_json)
+
+ROOT = Path(__file__).resolve().parents[1]
+PRELOAD_URL = '/__native_gameplay_firefox_observer__/preload.js'
+
+
+def observer_payload(root):
+    original = (root / 'index.html').read_bytes()
+    marker = re.search(br'<head\b[^>]*>', original, re.IGNORECASE)
+    if not marker:
+        raise ValueError('ordinary index has no head insertion point')
+    tag = ('\n<script src="' + PRELOAD_URL + '"></script>\n').encode('ascii')
+    served = original[:marker.end()] + tag + original[marker.end():]
+    preload = PRELOAD.encode('utf-8')
+    return {'index': served, 'preload': preload, 'identity': {
+        'originalIndexSha256': hashlib.sha256(original).hexdigest(),
+        'servedIndexSha256': hashlib.sha256(served).hexdigest(),
+        'preloadSha256': hashlib.sha256(preload).hexdigest(),
+        'boundary': 'Only the errors/seed/exact-extent observer is inserted. No fixture adapter, render harness, game-state writes or runtime source substitutions.'}}
+
+
+class ObserverHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, observer, **kwargs):
+        self.observer = observer
+        super().__init__(*args, **kwargs)
+
+    def log_message(self, *_):
+        pass
+
+    def do_GET(self):
+        name = urllib.parse.urlsplit(self.path).path
+        if name in ('/', '/index.html', PRELOAD_URL):
+            payload = self.observer['preload'] if name == PRELOAD_URL else self.observer['index']
+            self.send_response(200)
+            self.send_header('Content-Type', 'text/javascript; charset=utf-8' if name == PRELOAD_URL else 'text/html; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Length', str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        else:
+            super().do_GET()
+
+
+def firefox_preferences(override=False):
+    values = {'layout.css.devPixelsPerPx': '1.0', 'browser.cache.disk.enable': False,
+              'browser.cache.memory.enable': False, 'network.http.use-cache': False}
+    if override:
+        values['dom.webgpu.enabled'] = True
+    return values
+
+
+class FirefoxSession:
+    def __init__(self, driver, client, deadline):
+        self.driver, self.client, self.deadline = driver, client, deadline
+
+    def remaining(self):
+        result = self.deadline - time.monotonic()
+        if result <= 0:
+            raise TimeoutError('ordinary Firefox workload deadline')
+        return result
+
+    def call(self, method, *args, timeout=240):
+        self.client.timeout = min(timeout, self.remaining())
+        return method(*args)
+
+    def evaluate(self, expression):
+        script_timeout = min(235, self.remaining())
+        self.call(self.driver.set_script_timeout, script_timeout)
+        result = self.call(self.driver.execute_async_script, """
+const done=arguments[arguments.length-1],source=arguments[0];
+Promise.resolve().then(()=>eval(source)).then(value=>done({ok:true,value}),error=>done({ok:false,error:String(error?.stack||error)}));
+""", expression)
+        if not isinstance(result, dict) or result.get('ok') is not True:
+            raise RuntimeError('Firefox evaluation failed: ' + str(result))
+        return result.get('value')
+
+    def wait(self, expression, label, seconds=180):
+        limit = min(self.deadline, time.monotonic() + seconds)
+        while time.monotonic() < limit:
+            result = self.evaluate(expression)
+            if result:
+                return result
+            time.sleep(.1)
+        raise TimeoutError(label)
+
+
+def prepare_viewport(session, width, height):
+    session.call(session.driver.set_window_size, width, height)
+    for _ in range(4):
+        actual = session.evaluate('({inner:[innerWidth,innerHeight],outer:[outerWidth,outerHeight],dpr:devicePixelRatio})')
+        if actual.get('inner') == [width, height] and actual.get('dpr') == 1:
+            return actual
+        inner, outer = actual['inner'], actual['outer']
+        session.call(session.driver.set_window_size, width + outer[0] - inner[0], height + outer[1] - inner[1])
+    raise RuntimeError('Firefox could not establish exact requested viewport at DPR1')
+
+
+def capture(session, out, name):
+    payload = session.call(session.driver.get_screenshot_as_png)
+    if not payload.startswith(b'\x89PNG\r\n\x1a\n'):
+        raise RuntimeError('actual Firefox compositor PNG missing')
+    file = out / (name + '.png')
+    file.write_bytes(payload)
+    state = session.evaluate("""(()=>{const r=globalThis.steelMothBackendRuntime,g=globalThis.game;return{
+room:g?.room?.key,position:g?[g.x,g.y]:null,completed:g?[...g.state.completed]:[],
+presentationBackend:r?.presentationBackend,completedFrames:r?.presenter?.completedFrames??null,
+canvas:g?[g.canvas.width,g.canvas.height]:null,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio}})()""")
+    return {'file': file.name, 'sha256': sha(file), 'bytes': len(payload), **state}
+
+
+def capability_status(navigator_gpu, runtime):
+    if navigator_gpu and runtime.get('activeBackend') == 'webgpu' and runtime.get('presentationBackend') == 'webgpu':
+        return {'status': 'presented', 'reason': 'ordinary production presenter owns presentation'}
+    if not navigator_gpu:
+        return {'status': 'unavailable', 'reason': 'stock-profile navigator.gpu is unavailable'}
+    message = str(runtime.get('fallbackReason') or '') + ' ' + str(runtime.get('lastError') or '')
+    if re.search(r'WebGPU unavailable|requestAdapter(?:\(\))?\s+returned\s+null|(no|unavailable|failed to (?:get|request))\s+(?:compatible\s+)?(?:WebGPU\s+)?adapter|adapter\s+(?:is\s+)?(?:unavailable|not found)', message, re.IGNORECASE):
+        return {'status': 'unavailable', 'reason': 'native adapter unavailable: ' + message[:1000]}
+    return {'status': 'failed', 'reason': 'native presentation not established: ' + message[:1000]}
+
+
+def run(args, out, report):
+    from selenium import webdriver
+    from selenium.webdriver.firefox.options import Options
+    from selenium.webdriver.firefox.remote_connection import FirefoxRemoteConnection
+    from selenium.webdriver.firefox.service import Service
+    from selenium.webdriver.remote.client_config import ClientConfig
+    import selenium
+
+    root = args.root.resolve()
+    binary, gecko = Path(args.browser).resolve(), Path(args.geckodriver).resolve()
+    if not binary.is_file() or not gecko.is_file():
+        raise RuntimeError('explicit installed Firefox and geckodriver executables are required')
+    report['executables'] = {name: {'path': str(path), 'sha256': sha(path)}
+                             for name, path in (('firefox', binary), ('geckodriver', gecko))}
+    observer = observer_payload(root)
+    report['observer'] = observer['identity']
+    (out / 'observer-preload.js').write_bytes(observer['preload'])
+    (out / 'observer-index.html').write_bytes(observer['index'])
+    controller = (ROOT / 'tools/native_gameplay_campaign.js').read_text(encoding='utf-8')
+    (out / 'injected-controller.js').write_text(controller, encoding='utf-8')
+    handler = functools.partial(ObserverHandler, directory=str(root), observer=observer)
+    server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    service = driver = session = profile = None
+    started = time.monotonic()
+    try:
+        profile = tempfile.TemporaryDirectory(prefix='steelmoth-firefox-campaign-', ignore_cleanup_errors=True)
+        options = Options()
+        options.binary_location = str(binary)
+        if args.window_mode == 'headless':
+            options.add_argument('-headless')
+        options.add_argument('-profile'); options.add_argument(profile.name)
+        preferences = firefox_preferences(args.webgpu_preference_override)
+        for key, value in preferences.items():
+            options.set_preference(key, value)
+        service = Service(executable_path=str(gecko), log_output=str(out / 'geckodriver.log'))
+        if Path(service.path).resolve() != gecko:
+            raise RuntimeError('Selenium environment changed the explicit geckodriver path')
+        service.start()
+        client = ClientConfig(remote_server_addr=service.service_url, timeout=60,
+                              init_args_for_pool_manager={'init_args_for_pool_manager': {'retries': False}})
+        connection = FirefoxRemoteConnection(service.service_url, client_config=client)
+        driver = webdriver.Remote(command_executor=connection, options=options)
+        session = FirefoxSession(driver, client, started + args.timeout)
+        caps = driver.capabilities
+        report['browser'] = {'kind': caps.get('browserName'), 'version': caps.get('browserVersion'),
+                             'buildId': caps.get('moz:buildID'), 'processId': caps.get('moz:processID'),
+                             'seleniumVersion': selenium.__version__, 'preferences': preferences,
+                             'windowMode': args.window_mode, 'freshProfile': True, 'webdriverHttpRetries': False}
+        if str(caps.get('browserName')).lower() != 'firefox' or not caps.get('moz:processID'):
+            raise RuntimeError('owned native Firefox browser/process identity unavailable')
+        report['viewportSetup'] = prepare_viewport(session, args.width, args.height)
+        query = urllib.parse.urlencode({'rendererBackend': args.backend})
+        report['localUrl'] = f'http://127.0.0.1:{server.server_port}/index.html?{query}'
+        session.call(driver.set_page_load_timeout, min(60, session.remaining()))
+        session.call(driver.get, report['localUrl'])
+        session.wait("document.body?.dataset.ready==='1' && !!globalThis.game?.renderSceneBridge && !!globalThis.steelMothBackendRuntime",
+                     'ordinary Firefox game/bootstrap')
+        if args.backend == 'webgpu':
+            session.wait("""(()=>{const r=steelMothBackendRuntime;return r.presentationBackend==='webgpu'||String(r.status).startsWith('fallback')})()""",
+                         'ordinary Firefox native presentation or explicit fallback')
+        report['startupRuntime'] = session.evaluate('steelMothBackendRuntime.diagnostics()')
+        report['navigatorGPU'] = session.evaluate('!!navigator.gpu')
+        report['nativeCapability'] = capability_status(report['navigatorGPU'], report['startupRuntime']) if args.backend == 'webgpu' else {
+            'status': 'not-requested', 'reason': 'independent compatibility campaign'}
+        status = report['nativeCapability']['status']
+        if status == 'failed':
+            raise RuntimeError(report['nativeCapability']['reason'])
+        expected = 'webgpu' if args.backend == 'webgpu' and status == 'presented' else 'webgl2'
+        report['configuration']['actualCampaignBackend'] = expected
+        report['adapter'] = session.evaluate("""(()=>{const r=steelMothBackendRuntime,gl=game.renderer.gl,e=gl.getExtension('WEBGL_debug_renderer_info');return{
+webgpu:r.manager?.diagnostics?.().adapterInfo??null,isFallbackAdapter:r.manager?.adapter?.info?.isFallbackAdapter??r.manager?.adapter?.isFallbackAdapter??null,
+webgl2:e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()""")
+        session.evaluate(controller)
+        session.evaluate("globalThis.nativeCampaign=new NativeGameplayCampaign(" + json.dumps({
+            'backend': expected, 'renderEverySteps': args.render_every_steps, 'frameTimeoutMs': 60000}) + ");nativeCampaign.start()")
+        report['captures'].append(capture(session, out, '00-ordinary-startup-' + expected))
+        report['controlsAndMovement'] = session.evaluate('nativeCampaign.modalAndInputChecks()')
+        report['captures'].append(capture(session, out, '00-controls-and-movement-' + expected))
+        if args.mode == 'campaign':
+            for index in range(9):
+                checkpoint = session.evaluate(f'nativeCampaign.room({index})')
+                write_json(out / f'{index + 1:02d}-{checkpoint["key"]}.json', checkpoint)
+                report['captures'].append(capture(session, out, f'{index + 1:02d}-{checkpoint["key"]}'))
+                report['campaignPartial'] = session.evaluate('nativeCampaign.report')
+                write_json(out / 'report.json', report)
+                if index < 8:
+                    session.evaluate('nativeCampaign.next()')
+            report['editor'] = session.evaluate('nativeCampaign.editorRoundTrip()')
+            report['captures'].append(capture(session, out, '10-editor-restored'))
+            report['campaign'] = session.evaluate('nativeCampaign.finish()')
+            report.pop('campaignPartial', None)
+            failures = validate_campaign(report['campaign'], expected)
+            if failures:
+                raise RuntimeError('; '.join(failures))
+        if expected == 'webgpu':
+            report['switchToWebGL2'] = session.evaluate("nativeCampaign.switchBackend('webgl2')")
+            report['captures'].append(capture(session, out, '11-explicit-webgl2-fallback'))
+            report['switchToWebGPU'] = session.evaluate("nativeCampaign.switchBackend('webgpu')")
+            report['captures'].append(capture(session, out, '12-restored-webgpu'))
+            for width, height, label in ((max(450, args.width // 2), max(300, args.height // 2), 'resize-small'),
+                                         (args.width, args.height, 'resize-restored')):
+                prepare_viewport(session, width, height)
+                result = session.evaluate('nativeCampaign.render(' + json.dumps(label) + ')')
+                if result['canvas'] != [width, height]:
+                    raise RuntimeError('Firefox native resize extent mismatch')
+                report[label] = result
+            report['deviceLoss'] = session.evaluate('nativeCampaign.deviceLoss()')
+            report['captures'].append(capture(session, out, '13-actual-device-loss-fallback'))
+        if args.mode == 'campaign':
+            session.call(driver.refresh)
+            session.wait("document.body?.dataset.ready==='1' && !!globalThis.game && game.state.completed.size===27",
+                         'Firefox fresh bootstrap loading completed save')
+            progress = session.evaluate("({room:game.room.index,completed:[...game.state.completed],collectibles:[...game.state.moths],companions:[...game.state.robots],released:[...game.state.released],errors:game.frameErrorCount})")
+            report['reloadedProgress'] = progress
+            if progress['room'] != 8 or len(progress['completed']) != 27 or len(progress['collectibles']) != 9 or 'mote' not in progress['released'] or progress['errors']:
+                raise RuntimeError('Firefox completed campaign failed fresh-bootstrap persistence')
+        report['javascriptErrors'] = session.evaluate('globalThis.__smNativeCampaignErrors||[]')
+        if report['javascriptErrors']:
+            raise RuntimeError('unexpected Firefox JavaScript errors')
+        report['fallbackGameplayPassed'] = expected == 'webgl2'
+        report['requestedBackendPassed'] = args.backend != 'webgpu' or status == 'presented'
+        report['ok'] = report['requestedBackendPassed']
+        if not report['ok']:
+            report['error'] = report['nativeCapability']['reason']
+    except Exception:
+        if session:
+            try:
+                session.deadline = time.monotonic() + 10
+                report['failureState'] = session.evaluate("({runtime:globalThis.steelMothBackendRuntime?.diagnostics?.(),game:globalThis.game?.diagnostics?.(),campaign:globalThis.nativeCampaign?.report,errors:globalThis.__smNativeCampaignErrors||[]})")
+                report['captures'].append(capture(session, out, 'failure-preserved'))
+            except Exception as error:
+                report['failureCaptureError'] = str(error)
+        raise
+    finally:
+        if driver:
+            try:
+                if session:
+                    session.client.timeout = 5
+                driver.quit()
+                report['webdriverSessionQuit'] = True
+            except Exception as error:
+                report['driverQuitError'] = str(error)
+        if service:
+            try:
+                service.stop()
+            except Exception as error:
+                report['serviceStopError'] = str(error)
+            report['geckodriverExited'] = service.process is None or service.process.poll() is not None
+        server.shutdown(); server.server_close()
+        if profile:
+            profile.cleanup()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True)
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--browser', required=True)
+    parser.add_argument('--geckodriver', required=True)
+    parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
+    parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
+    parser.add_argument('--window-mode', choices=('headless', 'windowed'), default='headless')
+    parser.add_argument('--webgpu-preference-override', action='store_true')
+    parser.add_argument('--width', type=int, default=960)
+    parser.add_argument('--height', type=int, default=540)
+    parser.add_argument('--timeout', type=int, default=1800)
+    parser.add_argument('--render-every-steps', type=int, default=120)
+    args = parser.parse_args()
+    if not 450 <= args.width <= 3840 or not 300 <= args.height <= 2160 or not 30 <= args.timeout <= 3600 or not 1 <= args.render_every_steps <= 600:
+        parser.error('extent 450..3840 by 300..2160, timeout 30..3600, render interval 1..600 required')
+    out, root = args.out.resolve(), args.root.resolve()
+    if out.exists():
+        parser.error('--out must be new; preserve earlier attempts')
+    out.mkdir(parents=True)
+    report = {'schema': 'steelmoth-native-gameplay-firefox/v1', 'ok': False, 'captures': [],
+              'configuration': {'requestedBackend': args.backend, 'mode': args.mode,
+                                'width': args.width, 'height': args.height, 'dpr': 1,
+                                'webgpuPreferenceOverride': args.webgpu_preference_override},
+              'host': {'platform': platform.platform(), 'processor': platform.processor()},
+              'physicalAcceptance': False, 'visualAcceptance': False, 'performanceAcceptance': False,
+              'boundary': 'Actual installed Firefox, ordinary index and authored campaign. No forced physical claims. Native unavailability is a non-pass even if the complete fallback campaign succeeds. Guarded physical Firefox tools remain separate and unchanged.'}
+    started = time.monotonic()
+    extras = ('run_native_gameplay_firefox.py',)
+    try:
+        report['source'] = source_identity(root, extras)
+        run(args, out, report)
+    except Exception as error:
+        report['error'] = str(error)
+        report['ok'] = False
+    finally:
+        try:
+            report['sourceAfter'] = source_identity(root, extras)
+            report['sourceUnchanged'] = source_equal(report.get('source') or {}, report['sourceAfter'])
+            if not report['sourceUnchanged']:
+                report['ok'] = False
+                report['sourceError'] = 'source changed during Firefox execution'
+        except Exception as error:
+            report['ok'] = False; report['sourceError'] = str(error)
+        report['durationSeconds'] = time.monotonic() - started
+        write_json(out / 'report.json', report)
+        files = sorted(p for p in out.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt')
+        (out / 'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(out).as_posix()}\n' for p in files), encoding='utf-8')
+    campaign = report.get('campaign') or (report.get('failureState') or {}).get('campaign') or {}
+    print('NATIVE_FIREFOX_GAMEPLAY_JSON ' + json.dumps({
+        'ok': report['ok'], 'sourceCommit': (report.get('source') or {}).get('commit'),
+        'sourceUnchanged': report.get('sourceUnchanged'), 'browser': report.get('browser'),
+        'configuration': report['configuration'], 'adapter': report.get('adapter'),
+        'nativeCapability': report.get('nativeCapability'), 'fallbackGameplayPassed': report.get('fallbackGameplayPassed', False),
+        'rooms': len(campaign.get('rooms') or []), 'objectives': len(campaign.get('objectives') or []),
+        'captures': len(report['captures']), 'error': str(report.get('error', report.get('sourceError', '')))[:4000],
+        'recentChecks': [{'name': item.get('name'), 'ok': item.get('ok')} for item in (campaign.get('checks') or [])[-12:]]}), flush=True)
+    if report['ok']:
+        return 0
+    return 2 if (report.get('nativeCapability') or {}).get('status') == 'unavailable' and report.get('fallbackGameplayPassed') and report.get('sourceUnchanged') else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

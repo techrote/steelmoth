@@ -59,6 +59,7 @@ def main():
     exe=browser_path(args.browser);path=args.report if args.report.is_absolute() else ROOT/args.report;path.parent.mkdir(parents=True,exist_ok=True);shot=path.with_suffix('.png');webgpu_shot=path.with_suffix('.webgpu.png');failure_shot=path.with_suffix('.failure.png');log_path=path.with_suffix('.browser.log')
     report={'schema':'steelmoth-sm505-presentation-browser/v1','ok':False,'browserExecutable':exe,'requireWebGPU':args.require_webgpu,'evidenceBoundary':'Hosted/software WebGPU validates normal-application RenderScene consumption, truthful presentation ownership and compatibility fallback. It is not GTX 1650 SUPER timing or physical browser acceptance.'}
     report['browserLogFile']=log_path.name
+    report['softwareProfile']='swiftshader-vulkan; pixel-qualified native/retained canvas interop run 48187336644'
     if not exe:
         report['error']='Chrome/Chromium executable not found'+(f': {args.browser}' if args.browser else '')
         log_path.write_text('Browser not launched: '+report['error']+'\n',encoding='utf-8');path.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8');print('SM-505 PRESENTATION BROWSER FAIL: '+report['error']);return 1
@@ -66,7 +67,7 @@ def main():
     try:
         profile=tempfile.TemporaryDirectory(prefix='steelmoth-sm505-chrome-',ignore_cleanup_errors=True)
         log=log_path.open('wb')
-        debug=free_port();url=f'http://127.0.0.1:{port}/index.html?rendererBackend=webgpu&renderTest=1';cmd=[exe,'--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-sync','--metrics-recording-only','--no-first-run','--enable-webgl','--enable-unsafe-webgpu','--remote-allow-origins=*',f'--remote-debugging-port={debug}',f'--user-data-dir={profile.name}',url]
+        debug=free_port();url=f'http://127.0.0.1:{port}/index.html?rendererBackend=webgpu&renderTest=1';cmd=[exe,'--headless=new','--no-sandbox','--disable-dev-shm-usage','--disable-background-networking','--disable-component-update','--disable-default-apps','--disable-sync','--metrics-recording-only','--no-first-run','--enable-webgl','--use-angle=swiftshader','--use-vulkan=swiftshader','--enable-features=Vulkan','--enable-unsafe-swiftshader','--enable-unsafe-webgpu','--remote-allow-origins=*',f'--remote-debugging-port={debug}',f'--user-data-dir={profile.name}',url]
         report['browserCommand']=[v if not v.startswith('--user-data-dir=') else '--user-data-dir=<fresh-isolated-profile>' for v in cmd[:-1]]+['<local-sm505-url>']
         proc=subprocess.Popen(cmd,cwd=ROOT,stdout=log,stderr=log,start_new_session=os.name!='nt',creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0) if os.name=='nt' else 0);report['browserProcessId']=proc.pid;report['freshProfile']=True;deadline=time.monotonic()+args.timeout;target=None
         while time.monotonic()<deadline and proc.poll() is None:

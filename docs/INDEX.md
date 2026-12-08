@@ -52,6 +52,7 @@ Do not silently promote a historical suggestion into a requirement.
 - [`WEBGPU_VALIDATION_PLAN.md`](WEBGPU_VALIDATION_PLAN.md) — API, WGSL, readback, visual, editor, browser and hardware testing.
 - [`CI_AND_VERIFICATION.md`](CI_AND_VERIFICATION.md) — stable local/CI entrypoints, failure-report schema, package extraction gate, and evidence boundaries.
 - [`LIGHTING_FIDELITY_ROADMAP.md`](LIGHTING_FIDELITY_ROADMAP.md) — post-migration lighting/material/indirect-light development sequence.
+- [`WEBGPU_VOLUMETRIC_SM700.md`](WEBGPU_VOLUMETRIC_SM700.md) — disabled-only SM-700 non-temporal CPU visibility/reference oracle, test boundaries and future production/hardware gates; issue #39 remains open.
 - [`COLOUR_PIPELINE.md`](COLOUR_PIPELINE.md) — canonical WebGPU source/linear-HDR/display colour-space contract and numeric fixtures.
 - [`DEPENDENCY_AND_CONCURRENCY.md`](DEPENDENCY_AND_CONCURRENCY.md) — dependency graph, serialization points and safe parallel lanes.
 - [`RESEARCH_AND_DECISIONS.md`](RESEARCH_AND_DECISIONS.md) — external research findings, assumptions, ADR-style decisions and unresolved questions.
@@ -132,3 +133,5 @@ SM-500 layers optional measurement on the stable SM-102/103 platform without alt
 The root/foot authority, per-pixel ownership representation, shared depth hierarchy, canonical opaque light representation and local self/contact visibility are therefore implemented prerequisites for later shadow and clustering/DSO work. Downstream systems must consume the resolved ownership/depth/light contracts rather than treating G2.R local height as ownership depth or inventing independent light conventions.
 
 Historical context in `RAG_REFERENCE_STEELMOTH.md` remains useful for intent and provenance, but source-level implementation claims should defer to the imported code, its validation records, the SM-004 audit, implemented subsystem contracts, and current verification reports.
+
+- [Native WebGPU Renaissance 001](NATIVE_WEBGPU_RENAISSANCE_001.md) — cumulative Draft/HOLD candidate, ordinary-game evidence and remaining admission gates.
