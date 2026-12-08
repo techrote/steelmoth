@@ -6,6 +6,7 @@
 <script id="webgpuOwnershipResult" type="application/json">{"schema":"steelmoth-webgpu-ownership-browser-smoke/v1","ok":false,"status":"pending"}</script>
 <script src="engine/webgpu_device.js?v=sm102-1"></script>
 <script src="engine/webgpu_resources.js?v=sm103-1"></script>
+<script src="engine/render_transform.js?v=sm101-1"></script>
 <script src="engine/webgpu_gbuffer.js?v=sm200-1"></script>
 <script src="engine/pseudo_depth.js?v=sm201-1"></script>
 <script src="engine/webgpu_ownership.js?v=sm202-1"></script>
@@ -50,6 +51,37 @@
     await gb.renderInstances([front]);await gb.renderInstances([]);const cleared=await gb.readPixel(overlap.x,overlap.y);check(cleared.objectId===0&&near(cleared.depth,1,1e-7),'empty/deleted frame clears object ID and depth ownership to deterministic defaults',cleared);result.fixtures.deletion=cleared;
 
     const debugTarget=manager.device.createTexture({size:{width:64,height:64,depthOrArrayLayers:1},format:'rgba8unorm',usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.COPY_SRC});await gb.renderInstances([rear,front]);for(const mode of O.DEBUG_MODES)await gb.renderDebug(debugTarget,mode,'rgba8unorm');debugTarget.destroy();check(O.DEBUG_MODES.includes('object-id')&&O.DEBUG_MODES.includes('depth'),'object-ID and depth debug views compile and execute');
+
+
+    // Native normal-game rooted material coverage uses actual RenderScene
+    // instances, rather than manually prepared rectangles. Ground grass must
+    // not disappear, and foreground grass must stay above its fixed draw foot.
+    const rooted=[];
+    for(const scale of [1,2,3]){
+      gb.resize(64*scale,64*scale);
+      const rootedSprite={id:'native-rooted-grass',atlas:'hd',spriteId:'front',category:'ground',primitive:'rooted-hd-quad',root:{x:32*scale,y:44*scale,anchorMode:'bottom'},transform:{x:32*scale,y:44*scale,w:26*scale,h:16*scale,rotation:0,flip:false},sway:2*scale,style:{alpha:1,tint:[1,1,1]}};
+      const nativeMeta={...meta,world_scale:scale},scene={frame:{logicalSize:[64*scale,64*scale]},sprites:[rootedSprite],materials:[]};
+      const bands=O.buildOwnershipSceneInstances(scene,nativeMeta),owner=G.objectIdForStableId(rootedSprite.id);
+      check(bands.length===4&&bands.every(b=>b.objectId===owner),'native rooted grass has four bands and one stable owner at '+scale+'x');
+      await gb.renderInstances(bands,{worldScale:scale});
+      const body=await gb.readPixel(32*scale,40*scale),tip=await gb.readPixel(32*scale,29*scale),below=await gb.readPixel(32*scale,44*scale+1),bentTip=await gb.readPixel(46*scale,29*scale),fixedBase=await gb.readPixel(46*scale,42*scale);
+      check(body.objectId===owner&&tip.objectId===owner,'rooted ground sprite owns both body and tip at '+scale+'x',{body,tip});
+      check(below.objectId===0&&near(below.depth,1,1e-7),'rooted sprite cannot own pixels below its draw foot at '+scale+'x',below);
+      check(bentTip.objectId===owner&&fixedBase.objectId===0,'wind moves the tip while preserving the rooted base at '+scale+'x',{bentTip,fixedBase});
+      const reference=P.projectFragment({fragmentScreenY:(40*scale+.5)/scale,localHeight:body.g2[0],alpha:1,category:'ground'});
+      check(near(body.depth,reference.depth01,4e-5),'native rooted ownership retains canonical logical depth at '+scale+'x',{gpu:body.depth,cpu:reference.depth01});
+      rooted.push({scale,body,tip,below,bentTip,fixedBase,owner,instances:bands.length});
+
+      const actor={...make('rear','native-actor',44),x:32*scale,y:36*scale,w:26*scale,h:16*scale,rootY:44*scale};
+      await gb.renderInstances([...bands,actor],{worldScale:scale});const covered=await gb.readPixel(32*scale,40*scale);
+      await gb.renderInstances([actor,...bands],{worldScale:scale});const reverse=await gb.readPixel(32*scale,40*scale);
+      check(covered.objectId===actor.objectId&&reverse.objectId===actor.objectId,'ordinary actor wins over ground grass in both submission orders at '+scale+'x',{covered,reverse});
+      const frontBands=O.buildOwnershipSceneInstances({...scene,sprites:[{...rootedSprite,category:'foreground'}]},nativeMeta);
+      await gb.renderInstances([actor,...frontBands],{worldScale:scale});const foreground=await gb.readPixel(32*scale,40*scale);
+      check(foreground.objectId===owner,'foreground rooted grass uses only its declared lane advantage at '+scale+'x',foreground);
+    }
+    result.fixtures.nativeRootedCoverage=rooted;
+    gb.resize(64,64);
 
     result.diagnostics=gb.diagnostics();result.ok=true;
   }catch(error){result.error=String(error?.stack||error);try{result.diagnostics=gb?.diagnostics?.()||null}catch(_e){}}

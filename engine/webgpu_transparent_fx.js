@@ -10,6 +10,7 @@
   const SCHEMA='steelmoth-webgpu-transparent-fx/v1';
   const MAX_SHADER_FX=16;
   const MAX_TRANSPARENT_SPRITES=640;
+  const MAX_QUADS_PER_SPRITE=4;
   const VERTEX_FLOATS=9;
   const VERTEX_STRIDE=VERTEX_FLOATS*4;
   const ADVANCED_VERTEX_FLOATS=17;
@@ -27,6 +28,7 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
   const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+  const transformApi=()=>root?.SteelMothRenderTransform||((typeof module==='object'&&module.exports)?require('./render_transform.js'):null);
   const gpuBufferUsage=(...names)=>names.reduce((v,n)=>v|Number(root?.GPUBufferUsage?.[n]??FALLBACK_BUFFER_USAGE[n]??0),0);
   const color4=(v,a=1)=>Array.isArray(v)?[finite(v[0],1),finite(v[1],1),finite(v[2],1),finite(a,1)]:[1,1,1,finite(a,1)];
 
@@ -34,24 +36,43 @@
     const s=meta.source_size||meta.sourceSize||meta.size||[meta.width,meta.height];
     return [Math.max(1,Math.round(finite(s?.[0],1))),Math.max(1,Math.round(finite(s?.[1],1)))];
   }
-  function atlasRegion(meta={},name){
+  function atlasRegion(meta={},name,subrect=null){
     const r=meta.regions?.[name]??meta.s?.[name];if(!r)return null;
     const [aw,ah]=normalizeAtlasSize(meta);
+    if(subrect){
+      const full=Array.isArray(r)?r:[r.x,r.y,r.w,r.h],x=finite(full[0])+finite(subrect.sx),y=finite(full[1])+finite(subrect.sy),w=Math.max(1,finite(subrect.sw,full[2])),h=Math.max(1,finite(subrect.sh,full[3]));
+      return{x,y,w,h,atlasWidth:aw,atlasHeight:ah,u0:clamp((x+.5)/aw,0,1),v0:clamp((y+.5)/ah,0,1),u1:clamp((x+w-.5)/aw,0,1),v1:clamp((y+h-.5)/ah,0,1)};
+    }
     if(Array.isArray(r)){
       const x=finite(r[0]),y=finite(r[1]),w=Math.max(1,finite(r[2],1)),h=Math.max(1,finite(r[3],1));
       // Half-texel inset prevents sampling a neighboring packed sprite at the atlas edge.
-      return{x,y,w,h,u0:clamp((x+.5)/aw,0,1),v0:clamp((y+.5)/ah,0,1),u1:clamp((x+w-.5)/aw,0,1),v1:clamp((y+h-.5)/ah,0,1)};
+      return{x,y,w,h,atlasWidth:aw,atlasHeight:ah,u0:clamp((x+.5)/aw,0,1),v0:clamp((y+.5)/ah,0,1),u1:clamp((x+w-.5)/aw,0,1),v1:clamp((y+h-.5)/ah,0,1)};
     }
     const x=finite(r.x),y=finite(r.y),w=Math.max(1,finite(r.w,1)),h=Math.max(1,finite(r.h,1));
-    if(Number.isFinite(r.u0)&&Number.isFinite(r.v0)&&Number.isFinite(r.u1)&&Number.isFinite(r.v1))return{x,y,w,h,u0:r.u0,v0:r.v0,u1:r.u1,v1:r.v1};
-    return{x,y,w,h,u0:clamp((x+.5)/aw,0,1),v0:clamp((y+.5)/ah,0,1),u1:clamp((x+w-.5)/aw,0,1),v1:clamp((y+h-.5)/ah,0,1)};
+    if(Number.isFinite(r.u0)&&Number.isFinite(r.v0)&&Number.isFinite(r.u1)&&Number.isFinite(r.v1))return{x,y,w,h,atlasWidth:aw,atlasHeight:ah,u0:r.u0,v0:r.v0,u1:r.u1,v1:r.v1};
+    return{x,y,w,h,atlasWidth:aw,atlasHeight:ah,u0:clamp((x+.5)/aw,0,1),v0:clamp((y+.5)/ah,0,1),u1:clamp((x+w-.5)/aw,0,1),v1:clamp((y+h-.5)/ah,0,1)};
   }
   function effectDescriptorLayer(scene={}){const p=(scene.proceduralLayers||[]).find(q=>q?.kind==='effects'||q?.id==='procedural:effects');return Array.isArray(p?.descriptor)?p.descriptor:(Array.isArray(scene.effects)?scene.effects:[])}
   function spriteStage(sprite){const style=sprite?.style||{},category=String(sprite?.category||'dynamic'),blend=String(style.blend||'').toLowerCase(),additive=blend==='additive'||style.glow===true;if(category==='top')return additive?'top-additive':'top-alpha';return additive?'world-additive':'world-alpha'}
   function spriteEligible(sprite){if(!sprite||!sprite.spriteId)return false;const style=sprite.style||{},category=String(sprite.category||'dynamic');return sprite.atlas==='legacy'||style.glow===true||finite(style.alpha,1)<.999||category==='top'}
   function quadVertices(sprite,uv){
-    const t=sprite.transform||{},x=finite(t.x),y=finite(t.y),w=Math.max(0,finite(t.w,0)),h=Math.max(0,finite(t.h,0));if(w<=0||h<=0)return[];
+    const t=sprite.transform||{},x=finite(t.x),y=finite(t.y),w=Math.max(0,finite(t.w,uv.w)),h=Math.max(0,t.h==null?w*uv.h/uv.w:finite(t.h,0));if(w<=0||h<=0)return[];
     const rot=finite(t.rotation,0),co=Math.cos(rot),si=Math.sin(rot),hw=w*.5,hh=h*.5,style=sprite.style||{},c=color4(style.color||style.tint,style.alpha??1),depth=clamp(finite(sprite.depth01??sprite.depth?.depth01??.5,.5),0,1),flip=!!t.flip;
+    if(sprite.primitive==='rooted-hd-quad'){
+      const transform=transformApi();if(!transform?.rootedRasterBands)throw new Error('rooted transparent sprites require the shared raster transform');
+      return transform.rootedRasterBands({x,rootY:sprite.root?.y??y,w,h,sway:sprite.sway,sourceHeight:uv.h}).flatMap(part=>{
+        const sourceY=uv.y+uv.h*part.sourceY,sourceH=Math.max(1,uv.h*part.sourceHeight);
+        const bandUV={...uv,v0:(sourceY+.5)/uv.atlasHeight,v1:(sourceY+sourceH-.5)/uv.atlasHeight};
+        return quadVertices({...sprite,primitive:'hd-quad',transform:{...t,x:part.x,y:part.y,w:part.w,h:part.h}},bandUV);
+      });
+    }
+    if(sprite.primitive==='rooted-quad'){
+      const transform=transformApi();if(!transform?.rootedRasterRows)throw new Error('rooted transparent sprites require the shared raster transform');
+      const rows=transform.rootedRasterRows({x,rootY:sprite.root?.y??y,w,h,sway:sprite.sway}),out=[];
+      const u0=flip?uv.u1:uv.u0,u1=flip?uv.u0:uv.u1,vAt=row=>uv.v0+(uv.v1-uv.v0)*row.v;
+      for(let i=0;i<rows.length-1;i++){const a=rows[i],b=rows[i+1];for(const [px,py,u,v] of [[a.left,a.y,u0,vAt(a)],[a.right,a.y,u1,vAt(a)],[b.left,b.y,u0,vAt(b)],[b.left,b.y,u0,vAt(b)],[a.right,a.y,u1,vAt(a)],[b.right,b.y,u1,vAt(b)]])out.push(px,py,u,v,...c,depth)}
+      return out;
+    }
     let u0=uv.u0,u1=uv.u1;if(flip){const z=u0;u0=u1;u1=z}const pts=[[-hw,-hh,u0,uv.v0],[hw,-hh,u1,uv.v0],[-hw,hh,u0,uv.v1],[-hw,hh,u0,uv.v1],[hw,-hh,u1,uv.v0],[hw,hh,u1,uv.v1]],out=[];
     for(const [px,py,u,v] of pts)out.push(x+px*co-py*si,y+px*si+py*co,u,v,c[0],c[1],c[2],c[3],depth);return out;
   }
@@ -69,7 +90,7 @@
   }
   function buildCompatibilityFrame(scene={},atlasMeta={},options={}){
     const maxSprites=clamp(Math.round(finite(options.maxSprites,MAX_TRANSPARENT_SPRITES)),1,MAX_TRANSPARENT_SPRITES),maxFx=clamp(Math.round(finite(options.maxFx,MAX_SHADER_FX)),1,MAX_SHADER_FX),stages=Object.fromEntries(STAGES.map(s=>[s,[]])),unresolved=[],sourceSprites=Array.isArray(scene.sprites)?scene.sprites:[],copyGuard=clone(scene);let accepted=0,dropped=0;
-    for(let i=0;i<sourceSprites.length;i++){const s=sourceSprites[i];if(!spriteEligible(s))continue;if(accepted>=maxSprites){dropped++;continue}const uv=atlasRegion(atlasMeta,s.spriteId);if(!uv){unresolved.push({index:i,id:s.id||null,spriteId:s.spriteId});continue}const stage=spriteStage(s),vertices=quadVertices(s,uv);if(!vertices.length)continue;stages[stage].push({id:String(s.id||`transparent:${i}`),spriteId:String(s.spriteId),blend:stage.includes('additive')?'additive':'alpha',depthPolicy:stage.startsWith('world-')?'canonical-if-supplied':'always-top',vertices,forwardMaterial:normalizeForwardMaterial(s,stage)});accepted++}
+    for(let i=0;i<sourceSprites.length;i++){const s=sourceSprites[i];if(!spriteEligible(s))continue;if(accepted>=maxSprites){dropped++;continue}const uv=atlasRegion(atlasMeta,s.spriteId,s.subrect);if(!uv){unresolved.push({index:i,id:s.id||null,spriteId:s.spriteId});continue}const stage=spriteStage(s),vertices=quadVertices(s,uv);if(!vertices.length)continue;if(vertices.length>MAX_QUADS_PER_SPRITE*6*VERTEX_FLOATS)throw new RangeError('transparent sprite exceeds bounded quad count');stages[stage].push({id:String(s.id||`transparent:${i}`),spriteId:String(s.spriteId),blend:stage.includes('additive')?'additive':'alpha',depthPolicy:stage.startsWith('world-')?'canonical-if-supplied':'always-top',vertices,forwardMaterial:normalizeForwardMaterial(s,stage)});accepted++}
     const rawEffects=effectDescriptorLayer(scene),effects=rawEffects.slice(0,maxFx).map(normalizeEffect);if(rawEffects.length>maxFx)dropped+=rawEffects.length-maxFx;const overlays=scene.overlays||{};
     return{schema:SCHEMA,logicalSize:Array.isArray(scene.frame?.logicalSize)?scene.frame.logicalSize.slice(0,2):[640,360],stages,effects,objective:normalizeOverlay(overlays.objectiveMarker||scene.objectiveMarker),guide:normalizeOverlay(overlays.guide||scene.guide),stats:{sourceSpriteCount:sourceSprites.length,acceptedSprites:accepted,dropped,unresolvedCount:unresolved.length,effectCount:effects.length,maxSprites,maxFx},unresolved,sourceDigest:JSON.stringify(copyGuard)};
   }
@@ -114,7 +135,7 @@ struct Vout { @builtin(position) pos:vec4f,@location(0) uv:vec2f,@location(1) co
     if(!Forward?.HELPER_WGSL)throw new Error('SM-702 forward WGSL helpers are required');
     return `${Forward.HELPER_WGSL}
 struct Frame { logical:vec4f };
-struct ForwardParams { extent:vec4u,policy:vec4f,surface:vec4f };
+struct ForwardParams { extent:vec4u,policy:vec4f,surface:vec4f,units:vec4f };
 struct CanonicalLight { posRadius:vec4f,colorIntensity:vec4f,directionCone:vec4f,kindFlags:vec4f };
 struct GlassLighting { counts:vec4u,response:vec4f };
 @group(0) @binding(0) var samp:sampler;
@@ -149,12 +170,12 @@ fn smGlassDirect(p:vec2f,z:f32)->vec3f{
   var ownDiffuse=texel.rgb*v.color.rgb;var indirect=vec3f(0);var colour=ownDiffuse;
   if(v.material.x>0.0){
     if(v.material.z>0.5){ownDiffuse=smGlassLinear(texel.rgb)*smGlassLinear(v.color.rgb);}
-    let visibility=clamp(textureLoad(forwardVisibility,p,0),vec4f(0),vec4f(1));let direct=smGlassDirect(v.pos.xy,v.surface.x*SM_MAX_WORLD_Z);
+    let visibility=clamp(textureLoad(forwardVisibility,p,0),vec4f(0),vec4f(1));let direct=smGlassDirect(v.pos.xy,v.surface.x*SM_MAX_WORLD_Z*fp.units.x);
     colour=ownDiffuse*(1.0-v.material.x)+ownDiffuse*v.material.x*(glassLighting.response.x*visibility.b+direct*visibility.g);
     indirect=smForwardDiffuse(p,ownDiffuse*v.material.x,forwardIncident,forwardDepth,forwardObject,forwardNormal,forwardVisibility,fp.extent.xy,fp.policy);
   }
   var o:Fragment;o.depth=v.pos.z;
-  if(v.surface.w>0.0){o.depth=smOwnershipDepth(v.pos.y,v.surface.x,v.surface.y,v.surface.z);}
+  if(v.surface.w>0.0){o.depth=smOwnershipDepth(v.pos.y/fp.units.x,v.surface.x,v.surface.y,v.surface.z);}
   o.color=vec4f(colour+indirect,texel.a*v.color.a);
   if(frame.logical.z==1.0&&v.material.y>0.0){o.color=vec4f(indirect,texel.a*v.color.a);}
   if(frame.logical.z==2.0&&v.material.y>0.0){let reason=smForwardSupportReason(p,forwardDepth,forwardObject,forwardNormal,fp.extent.xy,fp.policy.zw);o.color=vec4f(f32(reason)/6.0,0,0,texel.a*v.color.a);}
@@ -183,10 +204,10 @@ fn ray(along:f32,across:f32,len:f32,width:f32)->f32{return exp(-abs(across)/widt
   else if(qmode==2u&&p.guide0.w>.5){let q=xy-p.guide0.xy;let d=length(q);let c=.70710678;let da=(q.x+q.y)*c;let db=(q.x-q.y)*c;let cardinal=ray(q.x,q.y,11.0,.62)+ray(q.y,q.x,11.0,.62);let diagonal=ray(da,db,10.0,.52)+ray(db,da,10.0,.52);let twinkle=.76+.24*sin(p.guide0.z*4.2);let star=(cardinal*.56+diagonal*.44)*twinkle;let core=gauss(d,3.2)*.9;let halo=gauss(d,12.0)*.14;let v=clamp(core+halo+star,0.0,1.35);sum=p.guide1.rgb*v;aa=clamp(v,0.0,1.0);}return vec4f(sum,aa);}`;
 
   class WebGPUTransparentFX{
-    constructor(options={}){if(!options.device)throw new Error('WebGPUTransparentFX requires GPUDevice');this.device=options.device;this.queue=options.queue||options.device.queue;this.width=Math.max(1,Math.round(options.width||640));this.height=Math.max(1,Math.round(options.height||360));this.format=String(options.format||'rgba8unorm');this.depthFormat=String(options.depthFormat||'depth32float');this.maxSprites=clamp(Math.round(finite(options.maxSprites,MAX_TRANSPARENT_SPRITES)),1,MAX_TRANSPARENT_SPRITES);this.labelPrefix=String(options.labelPrefix||'SteelMothTransparentFX');this.pipelines=new Map();this.spriteBuffers=new Map();this.procBuffers=new Map();this.frameBuffer=null;this.sampler=null;this.initialized=false;this.closed=false;this.compilation=[];this.renderCounts=Object.fromEntries(STAGES.map(s=>[s,0]));this.lastFrameStats=null;this.lastError=null;this.vertexCounts=new Map();this.spriteGroups=new WeakMap();this.procGroups=new Map();this.layouts=new Map();this.groupCreationCount=0;this.advancedPrepared=false;this.forwardOwner=null;this.glassLightingBuffer=null;this.lightGroups=[];this.logicalSize=[this.width,this.height]}
+    constructor(options={}){if(!options.device)throw new Error('WebGPUTransparentFX requires GPUDevice');this.device=options.device;this.queue=options.queue||options.device.queue;this.width=Math.max(1,Math.round(options.width||640));this.height=Math.max(1,Math.round(options.height||360));this.format=String(options.format||'rgba8unorm');this.depthFormat=String(options.depthFormat||'depth32float');this.maxSprites=clamp(Math.round(finite(options.maxSprites,MAX_TRANSPARENT_SPRITES)),1,MAX_TRANSPARENT_SPRITES);this.sampleFilter=options.sampleFilter==='nearest'?'nearest':'linear';this.labelPrefix=String(options.labelPrefix||'SteelMothTransparentFX');this.pipelines=new Map();this.spriteBuffers=new Map();this.procBuffers=new Map();this.frameBuffer=null;this.sampler=null;this.initialized=false;this.closed=false;this.compilation=[];this.renderCounts=Object.fromEntries(STAGES.map(s=>[s,0]));this.lastFrameStats=null;this.lastError=null;this.vertexCounts=new Map();this.spriteGroups=new WeakMap();this.procGroups=new Map();this.layouts=new Map();this.groupCreationCount=0;this.advancedPrepared=false;this.forwardOwner=null;this.glassLightingBuffer=null;this.lightGroups=[];this.logicalSize=[this.width,this.height]}
     async _module(code,label){const m=this.device.createShaderModule({label:`${this.labelPrefix}:${label}`,code}),info=await m.getCompilationInfo(),messages=Array.from(info.messages||[]).map(x=>({type:x.type,message:x.message,lineNum:x.lineNum,linePos:x.linePos}));if(this.closed)throw new Error('transparent FX closed during shader preparation');this.compilation.push({label,messages});const errors=messages.filter(x=>x.type==='error');if(errors.length)throw new Error(`${label} WGSL: ${errors.map(x=>x.message).join('; ')}`);return m}
     async _pipeline(descriptor){const pipeline=await this.device.createRenderPipelineAsync(descriptor);if(this.closed)throw new Error('transparent FX closed during pipeline preparation');return pipeline;}
-    async _initializeLegacy(){if(this.closed)throw new Error('transparent FX is closed');if(this.initialized)return this;try{this.spriteModule=await this._module(SPRITE_WGSL,'sprite');this.procModule=await this._module(PROCEDURAL_WGSL,'procedural');this.sampler=this.device.createSampler({label:`${this.labelPrefix}:sampler`,magFilter:'linear',minFilter:'linear',mipmapFilter:'nearest',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge'});this.frameBuffer=this.device.createBuffer({label:`${this.labelPrefix}:frame`,size:16,usage:gpuBufferUsage('UNIFORM','COPY_DST')});for(const stage of ['post-effects','objective','guide'])this.procBuffers.set(stage,this.device.createBuffer({label:`${this.labelPrefix}:${stage}:uniform`,size:1024,usage:gpuBufferUsage('UNIFORM','COPY_DST')}));const vertexLayout={arrayStride:VERTEX_STRIDE,attributes:[{shaderLocation:0,offset:0,format:'float32x2'},{shaderLocation:1,offset:8,format:'float32x2'},{shaderLocation:2,offset:16,format:'float32x4'},{shaderLocation:3,offset:32,format:'float32'}]},targets=mode=>[{format:this.format,blend:BLEND[mode]}],mk=async(mode,depth)=>this._pipeline({label:`${this.labelPrefix}:sprite:${mode}:${depth?'depth':'top'}`,layout:'auto',vertex:{module:this.spriteModule,entryPoint:'vs_main',buffers:[vertexLayout]},fragment:{module:this.spriteModule,entryPoint:'fs_main',targets:targets(mode)},primitive:{topology:'triangle-list'},depthStencil:depth?{format:this.depthFormat,depthWriteEnabled:false,depthCompare:'less-equal'}:undefined});for(const mode of ['alpha','additive']){this.pipelines.set(`sprite:${mode}:top`,await mk(mode,false));this.pipelines.set(`sprite:${mode}:depth`,await mk(mode,true))}this.pipelines.set('procedural',await this._pipeline({label:`${this.labelPrefix}:procedural`,layout:'auto',vertex:{module:this.procModule,entryPoint:'vs_main'},fragment:{module:this.procModule,entryPoint:'fs_main',targets:targets('additive')},primitive:{topology:'triangle-list'}}));this.initialized=true;return this}catch(e){this.lastError=String(e?.message||e);throw e}}
+    async _initializeLegacy(){if(this.closed)throw new Error('transparent FX is closed');if(this.initialized)return this;try{this.spriteModule=await this._module(SPRITE_WGSL,'sprite');this.procModule=await this._module(PROCEDURAL_WGSL,'procedural');this.sampler=this.device.createSampler({label:`${this.labelPrefix}:sampler`,magFilter:this.sampleFilter,minFilter:this.sampleFilter,mipmapFilter:'nearest',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge'});this.frameBuffer=this.device.createBuffer({label:`${this.labelPrefix}:frame`,size:16,usage:gpuBufferUsage('UNIFORM','COPY_DST')});for(const stage of ['post-effects','objective','guide'])this.procBuffers.set(stage,this.device.createBuffer({label:`${this.labelPrefix}:${stage}:uniform`,size:1024,usage:gpuBufferUsage('UNIFORM','COPY_DST')}));const vertexLayout={arrayStride:VERTEX_STRIDE,attributes:[{shaderLocation:0,offset:0,format:'float32x2'},{shaderLocation:1,offset:8,format:'float32x2'},{shaderLocation:2,offset:16,format:'float32x4'},{shaderLocation:3,offset:32,format:'float32'}]},targets=mode=>[{format:this.format,blend:BLEND[mode]}],mk=async(mode,depth)=>this._pipeline({label:`${this.labelPrefix}:sprite:${mode}:${depth?'depth':'top'}`,layout:'auto',vertex:{module:this.spriteModule,entryPoint:'vs_main',buffers:[vertexLayout]},fragment:{module:this.spriteModule,entryPoint:'fs_main',targets:targets(mode)},primitive:{topology:'triangle-list'},depthStencil:depth?{format:this.depthFormat,depthWriteEnabled:false,depthCompare:'less-equal'}:undefined});for(const mode of ['alpha','additive']){this.pipelines.set(`sprite:${mode}:top`,await mk(mode,false));this.pipelines.set(`sprite:${mode}:depth`,await mk(mode,true))}this.pipelines.set('procedural',await this._pipeline({label:`${this.labelPrefix}:procedural`,layout:'auto',vertex:{module:this.procModule,entryPoint:'vs_main'},fragment:{module:this.procModule,entryPoint:'fs_main',targets:targets('additive')},primitive:{topology:'triangle-list'}}));this.initialized=true;return this}catch(e){this.lastError=String(e?.message||e);throw e}}
     async initialize(options={}){if(this.closed)throw new Error('transparent FX is closed');if(!this.initialized){if(!this.initializing)this.initializing=this._initializeLegacy();try{await this.initializing;}finally{this.initializing=null;}}if(options.advanced===true)await this.prepareAdvanced();return this;}
     async prepareAdvanced(){
       if(!this.initialized)throw new Error('initialize() must complete before prepareAdvanced');
@@ -203,7 +224,7 @@ fn ray(along:f32,across:f32,len:f32,width:f32)->f32{return exp(-abs(across)/widt
     }
     _layout(pipe,index){let layouts=this.layouts.get(pipe);if(!layouts){layouts=new Map();this.layouts.set(pipe,layouts)}if(!layouts.has(index))layouts.set(index,pipe.getBindGroupLayout(index));return layouts.get(index)}
     _spriteGroup(pipe,atlasView,advanced){let groups=this.spriteGroups.get(atlasView);if(!groups){groups=new Map();this.spriteGroups.set(atlasView,groups)}if(!groups.has(pipe)){const entries=[{binding:0,resource:this.sampler},{binding:1,resource:atlasView},{binding:2,resource:{buffer:this.frameBuffer}}];if(advanced)entries.push({binding:3,resource:this.crispSampler});groups.set(pipe,this.device.createBindGroup({layout:this._layout(pipe,0),entries}));this.groupCreationCount++}return groups.get(pipe)}
-    _ensureSpriteBuffer(stage,bytes){const limit=this.maxSprites*6*(stage==='forward-world-alpha'?ADVANCED_VERTEX_STRIDE:VERTEX_STRIDE);if(bytes>limit)throw new RangeError('transparent stage exceeds bounded sprite capacity');let rec=this.spriteBuffers.get(stage);const want=Math.max(256,(bytes+255)&~255);if(!rec||rec.size<want){try{rec?.buffer?.destroy()}catch(_e){};rec={size:want,buffer:this.device.createBuffer({label:`${this.labelPrefix}:${stage}:vertices`,size:want,usage:gpuBufferUsage('VERTEX','COPY_DST')})};this.spriteBuffers.set(stage,rec)}return rec.buffer}
+    _ensureSpriteBuffer(stage,bytes){const limit=this.maxSprites*MAX_QUADS_PER_SPRITE*6*(stage==='forward-world-alpha'?ADVANCED_VERTEX_STRIDE:VERTEX_STRIDE);if(bytes>limit)throw new RangeError('transparent stage exceeds bounded sprite capacity');let rec=this.spriteBuffers.get(stage);const want=Math.max(256,(bytes+255)&~255);if(!rec||rec.size<want){try{rec?.buffer?.destroy()}catch(_e){};rec={size:want,buffer:this.device.createBuffer({label:`${this.labelPrefix}:${stage}:vertices`,size:want,usage:gpuBufferUsage('VERTEX','COPY_DST')})};this.spriteBuffers.set(stage,rec)}return rec.buffer}
     uploadFrame(frame){
       if(!this.initialized||this.closed)throw new Error('initialize() must complete before uploadFrame');
       const logical=frame.logicalSize||[this.width,this.height];this.logicalSize=[finite(logical[0],this.width),finite(logical[1],this.height)];this.queue.writeBuffer(this.frameBuffer,0,new Float32Array([...this.logicalSize,0,0]));
@@ -247,8 +268,8 @@ fn ray(along:f32,across:f32,len:f32,width:f32)->f32{return exp(-abs(across)/widt
         pass.setVertexBuffer(0,this.spriteBuffers.get(bufferStage).buffer);pass.draw(count);if(capture)Forward.assertFresh(capture);pass.end();pass=null;this.renderCounts[stage]++;return count/6;
       }catch(e){try{pass?.end()}catch(_e){}this.lastError=String(e?.message||e);throw e}
     }
-    diagnostics(){const spriteBufferBytes=Array.from(this.spriteBuffers.values()).reduce((n,r)=>n+r.size,0),forward=this.forwardOwner?.diagnostics()||null;return{schema:SCHEMA,extent:{width:this.width,height:this.height},format:this.format,depthFormat:this.depthFormat,maxTransparentSprites:this.maxSprites,maxShaderFx:MAX_SHADER_FX,stages:[...STAGES],stageOrder:{...STAGE_ORDER},blend:{alpha:clone(BLEND.alpha),additive:clone(BLEND.additive)},depthPolicy:{world:'canonical-if-supplied/less-equal/no-depth-write',top:'always-top/no-depth'},renderCounts:{...this.renderCounts},frameStats:clone(this.lastFrameStats),compilation:clone(this.compilation),advancedLighting:{prepared:this.advancedPrepared,defaultEnabled:false,vertexStride:ADVANCED_VERTEX_STRIDE,materials:{...FORWARD_MATERIALS},debugModes:[...FORWARD_DEBUG_MODES],bindings:forward,glassLightingBytes:this.glassLightingBuffer?32:0},spriteBufferBytes,estimatedResourceBytes:spriteBufferBytes+(this.frameBuffer?16:0)+this.procBuffers.size*1024+(forward?.estimatedBytes||0)+(this.glassLightingBuffer?32:0),groupCreationCount:this.groupCreationCount,resourcePolicy:'persistent-per-stage-buffers; bounded growth; no gameplay ownership',fallback:'WebGL2 compatibility renderer remains authoritative until promotion',lastError:this.lastError}}
+    diagnostics(){const spriteBufferBytes=Array.from(this.spriteBuffers.values()).reduce((n,r)=>n+r.size,0),forward=this.forwardOwner?.diagnostics()||null;return{schema:SCHEMA,extent:{width:this.width,height:this.height},format:this.format,depthFormat:this.depthFormat,maxTransparentSprites:this.maxSprites,maxQuadsPerSprite:MAX_QUADS_PER_SPRITE,sampleFilter:this.sampleFilter,maxShaderFx:MAX_SHADER_FX,stages:[...STAGES],stageOrder:{...STAGE_ORDER},blend:{alpha:clone(BLEND.alpha),additive:clone(BLEND.additive)},depthPolicy:{world:'canonical-if-supplied/less-equal/no-depth-write',top:'always-top/no-depth'},renderCounts:{...this.renderCounts},frameStats:clone(this.lastFrameStats),compilation:clone(this.compilation),advancedLighting:{prepared:this.advancedPrepared,defaultEnabled:false,vertexStride:ADVANCED_VERTEX_STRIDE,materials:{...FORWARD_MATERIALS},debugModes:[...FORWARD_DEBUG_MODES],bindings:forward,glassLightingBytes:this.glassLightingBuffer?32:0},spriteBufferBytes,estimatedResourceBytes:spriteBufferBytes+(this.frameBuffer?16:0)+this.procBuffers.size*1024+(forward?.estimatedBytes||0)+(this.glassLightingBuffer?32:0),groupCreationCount:this.groupCreationCount,resourcePolicy:'persistent-per-stage-buffers; bounded growth; no gameplay ownership',fallback:'WebGL2 compatibility renderer remains authoritative until promotion',lastError:this.lastError}}
     close(){if(this.closed)return;this.closed=true;for(const r of this.spriteBuffers.values())try{r.buffer.destroy()}catch(_e){};for(const b of this.procBuffers.values())try{b.destroy()}catch(_e){};try{this.frameBuffer?.destroy()}catch(_e){};this.forwardOwner?.close();this.glassLightingBuffer?.destroy();this.lightGroups=[];this.spriteBuffers.clear();this.procBuffers.clear();this.vertexCounts.clear();this.spriteGroups=new WeakMap();this.procGroups.clear();this.layouts.clear()}
   }
-  return{SCHEMA,MAX_SHADER_FX,MAX_TRANSPARENT_SPRITES,VERTEX_FLOATS,VERTEX_STRIDE,ADVANCED_VERTEX_FLOATS,ADVANCED_VERTEX_STRIDE,FORWARD_MATERIALS,FORWARD_DEBUG_MODES,GLASS_DIRECT_CAP,glassDirectReference,glassDiffuseReference,STAGES,STAGE_ORDER,BLEND,SPRITE_WGSL,PROCEDURAL_WGSL,advancedSpriteWGSL,normalizeForwardMaterial,normalizeAtlasSize,atlasRegion,spriteStage,spriteEligible,quadVertices,normalizeEffect,buildCompatibilityFrame,frameUnchanged,flattenStage,flattenAdvancedStage,packProcedural,WebGPUTransparentFX};
+  return{SCHEMA,MAX_SHADER_FX,MAX_TRANSPARENT_SPRITES,MAX_QUADS_PER_SPRITE,VERTEX_FLOATS,VERTEX_STRIDE,ADVANCED_VERTEX_FLOATS,ADVANCED_VERTEX_STRIDE,FORWARD_MATERIALS,FORWARD_DEBUG_MODES,GLASS_DIRECT_CAP,glassDirectReference,glassDiffuseReference,STAGES,STAGE_ORDER,BLEND,SPRITE_WGSL,PROCEDURAL_WGSL,advancedSpriteWGSL,normalizeForwardMaterial,normalizeAtlasSize,atlasRegion,spriteStage,spriteEligible,quadVertices,normalizeEffect,buildCompatibilityFrame,frameUnchanged,flattenStage,flattenAdvancedStage,packProcedural,WebGPUTransparentFX};
 });

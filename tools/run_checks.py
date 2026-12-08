@@ -7,6 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 CHECKS = [
+    ("native-campaign-evidence", "regression", [PY, "tools/validate_native_gameplay_campaign.py"]),
+    ("native-effect-units", "regression", ["node", "tools/validate_webgpu_effect_native_units.js"]),
     ("python-compile", "source", [PY, "-m", "compileall", "-q", "tools"]),
     ("js-game", "source", ["node", "--check", "engine/game.js"]),
     ("js-editor", "source", ["node", "--check", "engine/editor.js"]),
@@ -55,6 +57,9 @@ CHECKS = [
     ("webgpu-lifecycle", "regression", ["node", "tools/validate_webgpu_lifecycle.js"]),
     ("webgpu-contract", "regression", [PY, "tools/validate_webgpu_contract.py"]),
     ("sm505-presentation", "regression", ["node", "tools/validate_sm505_presentation.js"]),
+    ("native-scene-fallback", "regression", ["node", "tools/validate_native_scene_fallback.js"]),
+    ("native-material-coverage", "regression", ["node", "tools/validate_native_material_coverage.js"]),
+    ("native-forward-geometry", "regression", ["node", "tools/validate_native_forward_geometry.js"]),
     ("sm505-scene-scale", "regression", ["node", "tools/validate_sm505_scene_scale.js"]),
     ("sm505-native-units", "regression", ["node", "tools/validate_sm505_native_units.js"]),
     ("sm505-raster-anchor", "regression", ["node", "tools/validate_sm505_raster_anchor.js"]),

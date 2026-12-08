@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Capture the ordinary nine-room game through real WebGPU or WebGL2.
+
+This is correctness/playability regression. Software-adapter durations do not
+qualify physical performance, and captured pictures do not approve art quality.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import functools
+import hashlib
+import http.server
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import tempfile
+import threading
+import time
+import urllib.parse
+
+from diagnose_sm505_presentation import ObserverCDP
+from validate_webgpu_ssgi_browser import browser_path, stop_browser, wait_for_page
+
+ROOT = Path(__file__).resolve().parents[1]
+PRELOAD = r"""'use strict';
+globalThis.__smNativeCampaignErrors=[];
+for(const event of ['error','unhandledrejection'])addEventListener(event,e=>{
+  if(__smNativeCampaignErrors.length<64)__smNativeCampaignErrors.push({type:event,message:String(e.error?.stack||e.reason?.stack||e.reason||e.message||'unknown')});
+});
+// Cosmetic random choices receive a reproducible seed. Gameplay methods, maps,
+// objectives, physics, time APIs and renderer source remain the ordinary game.
+(()=>{let seed=1397572098;Math.random=()=>{seed=(seed+0x6D2B79F5)|0;let x=seed;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296}})();
+"""
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n', encoding='utf-8')
+
+
+def source_identity(root):
+    def git(*args):
+        result = subprocess.run(['git', '-C', str(root), *args], capture_output=True,
+                                text=True, timeout=30, check=True)
+        return result.stdout.strip()
+    files = {p for pattern in ('engine/*.js', 'game_data/*.json', 'assets/generated/**/*', 'icons/**/*')
+             for p in root.glob(pattern) if p.is_file()}
+    files.update(root / name for name in ('index.html', 'style.css', 'webapp.js', 'sw.js',
+                                        'manifest.webmanifest', 'DEPLOYMENT_MANIFEST.json'))
+    result = {'runtimeFileSha256': {p.relative_to(root).as_posix(): sha(p) for p in sorted(files)},
+              'observerSha256': {name: sha(ROOT / 'tools' / name) for name in
+                                ('native_gameplay_campaign.js', 'run_native_gameplay_campaign.py')},
+              'boundary': 'Runtime asset hashes identify the exact served candidate; observer hashes identify the injected controller and runner. No fixture scene is substituted.'}
+    try:
+        result.update(commit=git('rev-parse', 'HEAD'), tree=git('rev-parse', 'HEAD^{tree}'),
+                      status=git('status', '--porcelain=v1', '--untracked-files=all'))
+    except subprocess.CalledProcessError:
+        result.update(commit=None, tree=None, status='extracted evaluator; file hashes authoritative')
+    return result
+
+
+def source_equal(before, after):
+    return all(before.get(key) == after.get(key) for key in ('commit', 'tree', 'runtimeFileSha256', 'observerSha256'))
+
+
+def validate_campaign(payload, requested):
+    """Validate semantic completion; a renderer-only success cannot pass."""
+    errors = []
+    if payload.get('schema') != 'steelmoth-native-gameplay-campaign/v1' or payload.get('ok') is not True:
+        errors.append('gameplay report is not an explicit successful campaign')
+    rooms = payload.get('rooms') or []
+    if [r.get('index') for r in rooms] != list(range(9)):
+        errors.append('exactly nine sequential authored room results are required')
+    objectives = payload.get('objectives') or []
+    identifiers = [item.get('id') for item in objectives]
+    expected = [item for room in payload.get('authoredRooms') or [] for item in room.get('objectives') or []]
+    if len(identifiers) != 27 or len(set(identifiers)) != 27 or identifiers != expected:
+        errors.append('all 27 authored objective events in order are required')
+    transitions = payload.get('transitions') or []
+    if [(t.get('from'), t.get('to')) for t in transitions] != [(i, i + 1) for i in range(8)]:
+        errors.append('all eight real forward-door transitions are required')
+    if len(payload.get('collectibles') or []) != 9:
+        errors.append('all nine authored fragments are required')
+    checks = payload.get('checks') or []
+    if len(checks) < 70 or any(c.get('ok') is not True for c in checks):
+        errors.append('complete passing gameplay assertions are required')
+    initial = payload.get('initial') or {}
+    if (initial.get('runtime') or {}).get('presentationBackend') != requested:
+        errors.append('initial ordinary-game presentation must use the requested backend')
+    for room in rooms:
+        runtime = (room.get('snapshot') or {}).get('runtime') or {}
+        if runtime.get('presentationBackend') != requested:
+            errors.append('campaign room silently fell back from requested backend')
+        if runtime.get('autoWebGPUEnabled') is not False:
+            errors.append('Auto admission policy changed')
+    for name in ('physicalAcceptance', 'visualAcceptance', 'performanceAcceptance'):
+        if payload.get(name) is not False:
+            errors.append('campaign cannot manufacture ' + name)
+    return errors
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def end_headers(self):
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
+
+def wait(cdp, expression, deadline, label):
+    while time.monotonic() < deadline:
+        state = cdp.evaluate(expression)
+        if state:
+            return state
+        time.sleep(.1)
+    raise TimeoutError('Timed out: ' + label)
+
+
+def capture(cdp, out, name):
+    screenshot = cdp.call('Page.captureScreenshot', {'format': 'png', 'fromSurface': True})
+    raw = base64.b64decode(screenshot.get('data', ''), validate=True)
+    if not raw.startswith(b'\x89PNG\r\n\x1a\n'):
+        raise RuntimeError('Actual browser capture missing for ' + name)
+    path = out / (name + '.png')
+    path.write_bytes(raw)
+    metadata = cdp.evaluate("(()=>{const r=steelMothBackendRuntime,g=game;return {room:g.room.key,position:[g.x,g.y],completed:[...g.state.completed],presentationBackend:r.presentationBackend,completedFrames:r.presenter?.completedFrames??null,canvas:[g.canvas.width,g.canvas.height],dpr:devicePixelRatio}})()")
+    return {'file': path.name, 'sha256': sha(path), 'bytes': len(raw), **metadata}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, required=True, help='New directory; original evidence is never overwritten')
+    parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--browser', help='Installed Chrome/Chromium/Edge executable')
+    parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
+    parser.add_argument('--adapter', choices=('software', 'default'), default='software')
+    parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
+    parser.add_argument('--width', type=int, default=960)
+    parser.add_argument('--height', type=int, default=540)
+    parser.add_argument('--timeout', type=int, default=1800)
+    parser.add_argument('--render-every-steps', type=int, default=120)
+    args = parser.parse_args()
+    if not 320 <= args.width <= 3840 or not 180 <= args.height <= 2160 or not 30 <= args.timeout <= 3600 or not 1 <= args.render_every_steps <= 600:
+        parser.error('extent 320..3840 by 180..2160, timeout 30..3600, render interval 1..600 required')
+    root, out = args.root.resolve(), args.out.resolve()
+    if out.exists():
+        parser.error('--out must be new; preserve original attempts')
+    out.mkdir(parents=True)
+    expected_backend = 'webgl2' if args.backend == 'auto' else args.backend
+    report = {'schema': 'steelmoth-native-gameplay-browser/v1', 'ok': False,
+              'startedAt': dt.datetime.now(dt.timezone.utc).isoformat(),
+              'configuration': {'requestedBackend': args.backend, 'expectedPresentation': expected_backend,
+                                'adapterRequest': args.adapter, 'width': args.width, 'height': args.height,
+                                'dpr': 1, 'mode': args.mode, 'seed': 1397572098},
+              'host': {'platform': platform.platform(), 'processor': platform.processor()},
+              'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
+              'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
+    cdp = proc = server = None
+    started = time.monotonic()
+    try:
+        report['source'] = source_identity(root)
+        executable = browser_path(args.browser)
+        if not executable:
+            raise RuntimeError('Installed Chrome/Chromium/Edge executable unavailable')
+        report['browserExecutable'] = executable
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        query = urllib.parse.urlencode({'rendererBackend': args.backend, 'webgpuQuality': 'Medium'})
+        url = f'http://127.0.0.1:{server.server_address[1]}/index.html?{query}'
+        with tempfile.TemporaryDirectory(prefix='steelmoth-native-campaign-', ignore_cleanup_errors=True) as profile:
+            command = [executable, '--headless=new', '--no-first-run', '--no-default-browser-check',
+                       '--disable-background-networking', '--disable-component-update', '--disable-sync',
+                       '--enable-unsafe-webgpu', '--force-device-scale-factor=1', '--disable-dev-shm-usage',
+                       f'--window-size={args.width},{args.height}', '--remote-debugging-port=0',
+                       '--remote-allow-origins=*', f'--user-data-dir={profile}']
+            if args.adapter == 'software':
+                command += ['--no-sandbox', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+            command.append('about:blank')
+            report['browserCommand'] = [v if not v.startswith('--user-data-dir=') else '--user-data-dir=<fresh-isolated-profile>' for v in command]
+            deadline = time.monotonic() + args.timeout
+            with (out / 'browser.log').open('wb') as log:
+                proc = subprocess.Popen(command, cwd=root, stdout=log, stderr=log,
+                                        start_new_session=os.name != 'nt',
+                                        creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0) if os.name == 'nt' else 0)
+                try:
+                    target = wait_for_page(proc, Path(profile), deadline)
+                    cdp = ObserverCDP(target['webSocketDebuggerUrl'], timeout=240, deadline=deadline)
+                    for method in ('Runtime.enable', 'Page.enable', 'Log.enable'):
+                        cdp.call(method)
+                    report['browser'] = cdp.call('Browser.getVersion')
+                    cdp.call('Emulation.setDeviceMetricsOverride', {'width': args.width, 'height': args.height, 'deviceScaleFactor': 1, 'mobile': False})
+                    cdp.call('Page.addScriptToEvaluateOnNewDocument', {'source': PRELOAD})
+                    (out / 'preload.js').write_text(PRELOAD, encoding='utf-8')
+                    cdp.call('Page.navigate', {'url': url})
+                    wait(cdp, "document.body?.dataset.ready==='1' && !!globalThis.steelMothBackendRuntime && !!game?.renderSceneBridge", deadline, 'ordinary game startup')
+                    wait(cdp, f"steelMothBackendRuntime.presentationBackend==={json.dumps(expected_backend)} && steelMothBackendRuntime.status==='ready'", deadline, 'requested normal-game presentation')
+                    controller = (ROOT / 'tools/native_gameplay_campaign.js').read_text(encoding='utf-8')
+                    (out / 'injected-campaign.js').write_text(controller, encoding='utf-8')
+                    cdp.evaluate(controller)
+                    options = {'backend': expected_backend, 'renderEverySteps': args.render_every_steps}
+                    cdp.evaluate('globalThis.nativeCampaign=new NativeGameplayCampaign(' + json.dumps(options) + '); nativeCampaign.start()')
+                    report['initial'] = cdp.evaluate('nativeCampaign.snapshot()')
+                    report['adapter'] = cdp.evaluate("(()=>{const r=steelMothBackendRuntime,g=game.renderer.gl,e=g.getExtension('WEBGL_debug_renderer_info');return {webgpu:r.diagnostics().webgpu?.adapterInfo||null,isFallbackAdapter:r.manager?.adapter?.isFallbackAdapter??r.manager?.adapter?.info?.isFallbackAdapter??null,webgl2:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()")
+                    report['captures'].append(capture(cdp, out, '00-ordinary-startup-' + expected_backend))
+                    cdp.evaluate('nativeCampaign.modalAndInputChecks()')
+                    if args.mode == 'campaign':
+                        for room_index in range(9):
+                            checkpoint = cdp.evaluate(f'nativeCampaign.room({room_index})')
+                            write_json(out / f'room-{room_index:02d}.json', checkpoint)
+                            report['captures'].append(capture(cdp, out, f'{room_index + 1:02d}-{checkpoint["key"]}'))
+                            # Preserve growing evidence before the next room.
+                            report['campaignPartial'] = cdp.evaluate('nativeCampaign.report')
+                            write_json(out / 'report.json', report)
+                            if room_index < 8:
+                                cdp.evaluate('nativeCampaign.next()')
+                        report['editor'] = cdp.evaluate('nativeCampaign.editorRoundTrip()')
+                        report['captures'].append(capture(cdp, out, '10-editor-restored'))
+                        report['campaign'] = cdp.evaluate('nativeCampaign.finish()')
+                        report.pop('campaignPartial', None)
+                        failures = validate_campaign(report['campaign'], expected_backend)
+                        if failures:
+                            raise RuntimeError('; '.join(failures))
+                    if expected_backend == 'webgpu':
+                        report['switchToWebGL2'] = cdp.evaluate("nativeCampaign.switchBackend('webgl2')")
+                        report['captures'].append(capture(cdp, out, '11-explicit-webgl2-fallback'))
+                        report['switchToWebGPU'] = cdp.evaluate("nativeCampaign.switchBackend('webgpu')")
+                        report['captures'].append(capture(cdp, out, '12-restored-webgpu'))
+                        original_extent = [args.width, args.height]
+                        reduced_extent = [max(320, args.width // 2), max(180, args.height // 2)]
+                        for extent, label in ((reduced_extent, 'resize-small'), (original_extent, 'resize-restored')):
+                            cdp.call('Emulation.setDeviceMetricsOverride', {'width': extent[0], 'height': extent[1], 'deviceScaleFactor': 1, 'mobile': False})
+                            result = cdp.evaluate('nativeCampaign.render(' + json.dumps(label) + ')')
+                            if result['canvas'] != extent:
+                                raise RuntimeError('Resize did not reach exact native canvas extent: ' + str(result['canvas']))
+                            report[label] = result
+                        report['deviceLoss'] = cdp.evaluate('nativeCampaign.deviceLoss()')
+                        report['captures'].append(capture(cdp, out, '13-actual-device-loss-fallback'))
+                    # This reload exercises the real save/load/bootstrap, not a
+                    # synthetic StoryState instance or a direct state assignment.
+                    if args.mode == 'campaign':
+                        cdp.call('Page.reload', {'ignoreCache': True})
+                        wait(cdp, "document.body?.dataset.ready==='1' && !!globalThis.game && !!globalThis.steelMothBackendRuntime && game.state.completed.size===27", deadline, 'fresh bootstrap loading completed campaign')
+                        report['reloadedProgress'] = cdp.evaluate("({room:game.room.index,completed:[...game.state.completed],collectibles:[...game.state.moths],companions:[...game.state.robots],released:[...game.state.released],errors:game.frameErrorCount})")
+                        p = report['reloadedProgress']
+                        if p['room'] != 8 or len(p['completed']) != 27 or len(p['collectibles']) != 9 or 'mote' not in p['released'] or p['errors']:
+                            raise RuntimeError('Completed campaign failed fresh-bootstrap persistence')
+                    report['javascriptExceptions'] = cdp.exceptions
+                    if cdp.exceptions:
+                        raise RuntimeError('Unexpected browser JavaScript exception')
+                    report['ok'] = True
+                except Exception:
+                    if cdp:
+                        try:
+                            cdp.deadline = None; cdp.timeout = 10
+                            report['failureState'] = cdp.evaluate("({ready:document.body?.dataset.ready||null,runtime:globalThis.steelMothBackendRuntime?.diagnostics?.()||null,game:globalThis.game?.diagnostics?.()||null,campaign:globalThis.nativeCampaign?.report||null,errors:globalThis.__smNativeCampaignErrors||[]})")
+                            report['captures'].append(capture(cdp, out, 'failure-preserved'))
+                        except Exception as capture_error:
+                            report['failureCaptureError'] = str(capture_error)
+                    raise
+                finally:
+                    if cdp:
+                        report['javascriptExceptions'] = cdp.exceptions
+                        report['browserEvents'] = cdp.events[-128:]
+                        cdp.deadline = None; cdp.timeout = 5
+                    stop_browser(proc, cdp)
+                    report['browserExitCode'] = proc.poll()
+                    proc = cdp = None
+    except Exception as error:
+        report['error'] = str(error)
+        report['ok'] = False
+    finally:
+        if proc:
+            stop_browser(proc, cdp)
+        if server:
+            server.shutdown(); server.server_close()
+        try:
+            report['sourceAfter'] = source_identity(root)
+            report['sourceUnchanged'] = source_equal(report['source'], report['sourceAfter'])
+            if not report['sourceUnchanged']:
+                report['ok'] = False; report['sourceError'] = 'Source changed during campaign'
+        except Exception as error:
+            report['ok'] = False; report['sourceError'] = str(error)
+        report['durationSeconds'] = time.monotonic() - started
+        report['finishedAt'] = dt.datetime.now(dt.timezone.utc).isoformat()
+        write_json(out / 'report.json', report)
+        files = sorted(p for p in out.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt')
+        (out / 'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(out).as_posix()}\n' for p in files), encoding='utf-8')
+    print('NATIVE GAMEPLAY', 'PASS' if report['ok'] else 'FAIL', args.backend, args.mode, str(out))
+    if not report['ok']:
+        print(report.get('error', report.get('sourceError', 'unspecified failure')))
+    return 0 if report['ok'] else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

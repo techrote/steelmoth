@@ -24,6 +24,7 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
   const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+  const transformApi=()=>root?.SteelMothRenderTransform||((typeof module==='object'&&module.exports)?require('./render_transform.js'):null);
   const align=(v,m=256)=>Math.ceil(Math.max(0,Number(v)||0)/m)*m;
   const srgbChannelToLinear=v=>{v=clamp(finite(v,0),0,1);return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
   const srgbToLinear=value=>{const v=Array.isArray(value)?value:[value,value,value];return [srgbChannelToLinear(v[0]),srgbChannelToLinear(v[1]),srgbChannelToLinear(v[2])]};
@@ -50,14 +51,27 @@
   }
   function materialModeValue(mode){return MATERIAL_MODE[mode]??MATERIAL_MODE.normal}
   function defaultTintStrength(mode){return mode==='flat'?.18:mode==='tint'?1:.07}
+  function materialRasterParts(sprite,atlas){
+    const t=sprite.transform||{},region=regionRect(atlas,sprite.spriteId,sprite.subrect);
+    const w=t.w==null?region.w:finite(t.w,region.w),h=t.h==null?w*region.h/region.w:finite(t.h,region.h);
+    if(sprite.primitive!=='rooted-hd-quad')return[{region,x:finite(t.x),y:finite(t.y),w,h,subrect:sprite.subrect||null}];
+    const transform=transformApi();if(!transform?.rootedRasterBands)throw new Error('rooted material sprites require the shared raster transform');
+    return transform.rootedRasterBands({x:t.x,rootY:sprite.root?.y??t.y,w,h,sway:sprite.sway,sourceHeight:region.h}).map(part=>{
+      const subrect={sx:finite(sprite.subrect?.sx),sy:finite(sprite.subrect?.sy)+region.h*part.sourceY,sw:region.w,sh:region.h*part.sourceHeight};
+      return{...part,subrect,region:regionRect(atlas,sprite.spriteId,subrect)};
+    });
+  }
   function buildSceneInstances(scene,atlas,options={}){
-    const materials=new Map((scene?.materials||[]).map(m=>[m.id,m]));const allowed=new Set(options.categories||['static','dynamic','foreground']);const out=[];
+    const materials=new Map((scene?.materials||[]).map(m=>[m.id,m]));const allowed=new Set(options.categories||['static','ground','dynamic','foreground']);const out=[];
     let seq=0;
     for(const sprite of scene?.sprites||[]){
       const style=sprite?.style||{};
       if(sprite?.atlas!=='hd'||style.glow||finite(style.alpha,1)<.5||!allowed.has(sprite?.category))continue;
-      const region=regionRect(atlas,sprite.spriteId,sprite.subrect),material=materials.get(sprite.materialId)||{},t=sprite.transform||{},w=t.w==null?region.w:finite(t.w,region.w),h=t.h==null?region.h:finite(t.h,region.h),mode=String(style.materialMode||material.overrides?.mode||'normal'),rootY=finite(sprite.root?.y,t.y==null?0:t.y);
-      out.push({id:String(sprite.id),objectId:objectIdForStableId(sprite.id),category:String(sprite.category),sequence:seq++,rootY,spriteId:String(sprite.spriteId),x:finite(t.x,0),y:finite(t.y,0),w,h,rotation:finite(t.rotation,0),flip:!!t.flip,uv:[region.u0,region.v0,region.u1,region.v1],tint:srgbToLinear(Array.isArray(style.tint)?style.tint.slice(0,3).map(v=>finite(v,1)):[1,1,1]),alpha:finite(style.alpha,1),heightFactor:compatibilityHeightFactor(atlas,sprite.spriteId,h,sprite.subrect),tintStrength:style.tintStrength==null?defaultTintStrength(mode):finite(style.tintStrength,defaultTintStrength(mode)),materialMode:mode,materialModeValue:materialModeValue(mode)});
+      const material=materials.get(sprite.materialId)||{},t=sprite.transform||{},mode=String(style.materialMode||material.overrides?.mode||'normal'),rootY=finite(sprite.root?.y,t.y==null?0:t.y);
+      for(const part of materialRasterParts(sprite,atlas)){
+        const {region,x,y,w,h,subrect}=part;
+        out.push({id:String(sprite.id),objectId:objectIdForStableId(sprite.id),category:String(sprite.category),sequence:seq++,rootY,spriteId:String(sprite.spriteId),x,y,w,h,rotation:finite(t.rotation,0),flip:!!t.flip,uv:[region.u0,region.v0,region.u1,region.v1],tint:srgbToLinear(Array.isArray(style.tint)?style.tint.slice(0,3).map(v=>finite(v,1)):[1,1,1]),alpha:finite(style.alpha,1),heightFactor:compatibilityHeightFactor(atlas,sprite.spriteId,h,subrect),tintStrength:style.tintStrength==null?defaultTintStrength(mode):finite(style.tintStrength,defaultTintStrength(mode)),materialMode:mode,materialModeValue:materialModeValue(mode)});
+      }
     }
     out.sort((a,b)=>{const ca=CATEGORY_ORDER[a.category]??2,cb=CATEGORY_ORDER[b.category]??2;if(ca!==cb)return ca-cb;if(a.category==='dynamic'||a.category==='foreground')return a.rootY-b.rootY||a.sequence-b.sequence;return a.sequence-b.sequence});return out;
   }

@@ -26,7 +26,7 @@
     High:Object.freeze({enabled:true,rays:6,steps:8,radius:32,historyWeight:.88}),
     Ultra:Object.freeze({enabled:true,rays:8,steps:8,radius:40,historyWeight:.90})
   });
-  const DEFAULTS=Object.freeze({enabled:false,quality:'Medium',rays:4,steps:6,radius:24,pixelScale:1,depthSlope:.0005,thickness:.003,strength:.12,donorMax:1,energyMax:.08,saturation:.35,historyWeight:.85,depthThreshold:.012,normalThreshold:.84,deltaClamp:.025});
+  const DEFAULTS=Object.freeze({enabled:false,quality:'Medium',rays:4,steps:6,radius:24,pixelScale:1,worldScale:1,depthSlope:.0005,thickness:.003,strength:.12,donorMax:1,energyMax:.08,saturation:.35,historyWeight:.85,depthThreshold:.012,normalThreshold:.84,deltaClamp:.025});
   const FALLBACK_TEXTURE_USAGE={COPY_SRC:1,COPY_DST:2,TEXTURE_BINDING:4,STORAGE_BINDING:8};
   const FALLBACK_BUFFER_USAGE={MAP_READ:1,COPY_DST:8,UNIFORM:64};
   const textureUsage=names=>names.reduce((v,n)=>v|Number(root?.GPUTextureUsage?.[n]??FALLBACK_TEXTURE_USAGE[n]),0);
@@ -43,6 +43,9 @@
     for(const [key,range]of Object.entries(LIMITS))o[key]=clamp(finite(o[key],DEFAULTS[key]),...range);
     o.rays=Math.round(o.rays);o.steps=Math.round(o.steps);
     o.pixelScale=clamp(finite(o.pixelScale,1),.0625,4);
+    // Sampling radius and ownership coordinates are separate contracts. SM-505
+    // rasterizes at native scale but retains authored-unit ownership depth.
+    o.worldScale=clamp(finite(o.worldScale,1),1/16,16);
     // The depth/normal boundaries come from the adopted SM-601 Medium policy.
     const validity=Validity.resolveQuality('Medium').temporal;
     o.depthThreshold=validity.depthThreshold;o.normalThreshold=validity.normalThreshold;
@@ -55,9 +58,9 @@
   }
   function normalAt(values,i){return Validity.decodeNormal([values?.[i*4]??.5,values?.[i*4+1]??.5,values?.[i*4+2]??1]);}
   function pairAt(values,i,count){return Validity.pairAt(values,i,count);}
-  function layerAt(d,y,materialHeight){return Math.round((PseudoDepth.DEPTH_KEY_MAX-d*DEPTH_SPAN-y-clamp(finite(materialHeight),0,1)*PseudoDepth.MAX_WORLD_Z*PseudoDepth.Z_TO_SCREEN_Y)/PseudoDepth.LAYER_STRIDE);}
+  function layerAt(d,y,materialHeight,worldScale=1){return Math.round((PseudoDepth.DEPTH_KEY_MAX-d*DEPTH_SPAN-y/clamp(finite(worldScale,1),1/16,16)-clamp(finite(materialHeight),0,1)*PseudoDepth.MAX_WORLD_Z*PseudoDepth.Z_TO_SCREEN_Y)/PseudoDepth.LAYER_STRIDE);}
   function pixelAt(input,i,count,o){return Validity.pixelDiscontinuity(pairAt(input.currentDepth,i,count),pairAt(input.previousDepth,i,count),input.currentObject?.[i],input.previousObject?.[i],normalAt(input.currentNormal,i),normalAt(input.previousNormal,i),o);}
-  function rayDepth(d,dy,distance,o){return d-distance*(dy/DEPTH_SPAN+o.depthSlope/o.pixelScale);}
+  function rayDepth(d,dy,distance,o){return d-distance*(dy/(DEPTH_SPAN*clamp(finite(o.worldScale,1),1/16,16))+o.depthSlope/o.pixelScale);}
   function intersects(range,lo,hi){return Depth.rangeOccupied(range)&&range[0]<=hi&&range[1]>=lo;}
   function referenceSSGI(input={},options={}){
     const width=extent(input.width),height=extent(input.height),count=width*height,qw=quarter(width),qh=quarter(height),o=normalizeOptions(options);
@@ -67,7 +70,7 @@
     const radius=o.radius*o.pixelScale,levels=Depth.buildCPUHierarchy(depths,input.currentObject,width,height),level=Depth.chooseLevelForFootprint(radius/o.steps,levels.length-1),coarse=levels[level];
     for(let y=0;y<qh;y++)for(let x=0;x<qw;x++){
       const px=Math.min(width-1,x*4+2),py=Math.min(height-1,y*4+2),i=py*width+px,qi=(y*qw+x)*4,c=pairAt(input.currentDepth,i,count),owner=input.currentObject?.[i]||0;
-      let donors=0,rejected=0;const sum=[0,0,0],n=normalAt(input.currentNormal,i),centerLayer=layerAt(c[0],py,input.currentMaterial?.[i*4]);
+      let donors=0,rejected=0;const sum=[0,0,0],n=normalAt(input.currentNormal,i),centerLayer=layerAt(c[0],py,input.currentMaterial?.[i*4],o.worldScale);
       // Geometric donor records are written even on a cold enabled frame. The
       // first resolved-colour sample remains cold/neutral; the next frame can
       // reuse history only when this exact bounded donor set is unchanged.
@@ -82,7 +85,7 @@
             if(!intersects(cr,rd-o.thickness,rd+o.thickness))continue;
             const j=qy*width+qx,d=pairAt(input.currentDepth,j,count),id=input.currentObject?.[j]||0;
             if(!id||id===owner||!intersects(d,rd-o.thickness,rd+o.thickness))continue;
-            if(layerAt(d[0],qy,input.currentMaterial?.[j*4])!==centerLayer)continue;
+            if(layerAt(d[0],qy,input.currentMaterial?.[j*4],o.worldScale)!==centerLayer)continue;
             done=true;
             donorCoordinates[(y*qw+x)*DONOR_RECORDS+ray]=j;
             if(!valid)break;
@@ -138,8 +141,8 @@ const SM_Z_TO_SCREEN_Y:f32=${Number(PseudoDepth.Z_TO_SCREEN_Y).toFixed(1)};
 ${Depth.RANGE_HELPERS_WGSL}
 ${Validity.PIXEL_VALIDITY_WGSL}
 fn normalAt(t:texture_2d<f32>,p:vec2i)->vec3f{let n=textureLoad(t,p,0).xyz*2.0-1.0;return normalize(select(vec3f(0,0,1),n,length(n)>0.00001));}
-fn layerAt(d:f32,y:i32,h:f32)->i32{return i32(round((SM_DEPTH_KEY_MAX-d*SM_DEPTH_SPAN-f32(y)-clamp(h,0.0,1.0)*SM_MAX_WORLD_Z*SM_Z_TO_SCREEN_Y)/SM_LAYER_STRIDE));}
-fn rayDepth(d:f32,dy:f32,distance:f32,slope:f32)->f32{return d-distance*(dy/SM_DEPTH_SPAN+slope);}
+fn layerAt(d:f32,y:i32,h:f32,worldScale:f32)->i32{return i32(round((SM_DEPTH_KEY_MAX-d*SM_DEPTH_SPAN-f32(y)/worldScale-clamp(h,0.0,1.0)*SM_MAX_WORLD_Z*SM_Z_TO_SCREEN_Y)/SM_LAYER_STRIDE));}
+fn rayDepth(d:f32,dy:f32,distance:f32,slope:f32,worldScale:f32)->f32{return d-distance*(dy/(SM_DEPTH_SPAN*worldScale)+slope);}
 fn intersects(r:vec2f,lo:f32,hi:f32)->bool{return smDepthRangeOccupied(r)&&r.x<=hi&&r.y>=lo;}
 fn roundedOffset(v:vec2f)->vec2i{return vec2i(sign(v)*floor(abs(v)+vec2f(0.5001)));}
 fn finitePositive(v0:vec3f,cap:f32)->vec3f{let clean=select(vec3f(0),v0,v0==v0);let v=select(clean,vec3f(0),abs(clean)>vec3f(65504.0));return clamp(v,vec3f(0),vec3f(cap));}
@@ -165,7 +168,8 @@ fn indirectClamp(v0:vec3f,cap:f32,saturation:f32)->vec3f{let v=finitePositive(v0
   let p=min(vec2i(gid.xy)*4+vec2i(2),vec2i(params.extent.xy)-vec2i(1));
   let c=textureLoad(depthRange,p,0).rg;let owner=textureLoad(objectTex,p,0).x;
   let n=normalAt(normalTex,p);let m=textureLoad(materialTex,p,0);
-  let centerLayer=layerAt(c.x,p.y,m.r);var sum=vec3f(0);var donors=0u;var rejected=0u;
+  let worldScale=bitcast<f32>(params.integration.y);
+  let centerLayer=layerAt(c.x,p.y,m.r,worldScale);var sum=vec3f(0);var donors=0u;var rejected=0u;
   var coordinates=array<u32,8>(0xffffffffu,0xffffffffu,0xffffffffu,0xffffffffu,0xffffffffu,0xffffffffu,0xffffffffu,0xffffffffu);
   if(params.flags.x!=0u&&owner!=0u&&smDepthRangeOccupied(c)){
     let rays=params.flags.w;let steps=u32(params.validity.w);let stepDistance=params.trace.x/f32(steps);
@@ -177,12 +181,12 @@ fn indirectClamp(v0:vec3f,cap:f32,saturation:f32)->vec3f{let v=finitePositive(v0
         for(var refine:u32=0u;refine<3u;refine++){
           let distance2=distance-stepDistance+stepDistance*(f32(refine)+1.0)/3.0;let hit=p+roundedOffset(dir*distance2);
           if(any(hit<vec2i(0))||any(hit>=vec2i(params.extent.xy))){continue;}
-          let rd=rayDepth(c.x,dir.y,distance2,params.trace.y);
+          let rd=rayDepth(c.x,dir.y,distance2,params.trace.y,worldScale);
           let cr=textureLoad(coarseRange,hit/i32(params.flags.z),0).rg;
           if(!intersects(cr,rd-params.trace.z,rd+params.trace.z)){continue;}
           let d=textureLoad(depthRange,hit,0).rg;let id=textureLoad(objectTex,hit,0).x;
           if(id==0u||id==owner||!intersects(d,rd-params.trace.z,rd+params.trace.z)){continue;}
-          if(layerAt(d.x,hit.y,textureLoad(materialTex,hit,0).r)!=centerLayer){continue;}
+          if(layerAt(d.x,hit.y,textureLoad(materialTex,hit,0).r,worldScale)!=centerLayer){continue;}
           done=true;
           coordinates[ray]=u32(hit.y)*params.extent.x+u32(hit.x);
           if(params.flags.y==0u){break;}
@@ -288,6 +292,7 @@ fn indirectClamp(v0:vec3f,cap:f32,saturation:f32)->vec3f{let v=finitePositive(v0
     u.set([width,height,quarter(width),quarter(height),o.enabled?1:0,historyValid?1:0,coverage,o.rays]);
     f.set([o.radius*o.pixelScale,o.depthSlope/o.pixelScale,o.thickness,o.strength,o.donorMax,o.energyMax,o.saturation,o.historyWeight,o.depthThreshold,o.normalThreshold,o.deltaClamp,o.steps],8);
     u[20]=ambientPresent?1:0;
+    f[21]=o.worldScale;
     return new Uint8Array(buf);
   }
   function halfToFloat(v){const s=(v&0x8000)?-1:1,e=(v>>10)&31,m=v&1023;return e===0?s*m*2**-24:e===31?(m?NaN:s*Infinity):s*(1+m/1024)*2**(e-15);}
@@ -454,3 +459,4 @@ fn indirectClamp(v0:vec3f,cap:f32,saturation:f32)->vec3f{let v=finitePositive(v0
   }
   return{SCHEMA,OUTPUT_FORMAT,DONOR_FORMAT,DONOR_RECORDS,NO_DONOR,DEBUG_MODES,EXTRA_META_KEYS,DEFAULTS,LIMITS,QUALITY_PRESETS,resolveQuality,normalizeOptions,clampIndirect,layerAt,rayDepth,referenceSSGI,TRACE_WGSL,RESOLVE_WGSL,COMPOSE_WGSL,SNAPSHOT_WGSL,parameterBytes,halfToFloat,WebGPUSSGI};
 });
+

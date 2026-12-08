@@ -105,6 +105,7 @@
     }
     async _activatePresenter(generation=this._generation){
       if(generation!==this._generation||this.activeBackend!==Device.BACKENDS.WEBGPU||this.manager?.status!=='ready'||!this._attachedGame)return false;
+      if(this._attachedGame.renderSceneBridge?.disabled)throw new Error('WebGPU presentation requires a healthy RenderScene bridge; reload after a scene-capture failure');
       this._closePresenter();const manager=this.manager;
       const presenter=this.presenterFactory({root:this.root,game:this._attachedGame,manager,infrastructure:this.infrastructure,onFailure:(error,source)=>this._presenterFailed(source,error)});
       if(!presenter)throw new Error('SM-505 WebGPU presentation consumer is unavailable');
@@ -125,6 +126,14 @@
     }
     _presenterFailed(source,error){
       if(source&&source!==this.presenter&&source!==this._pendingPresenter)return;this._fallback(error||new Error('WebGPU presentation consumer failed'),'fallback-runtime');
+    }
+    sceneCaptureFailed(error,source=null){
+      // A failed scene bridge resumes direct WebGL2 submission. Retire the
+      // independent WebGPU canvas first, otherwise it hides the live fallback
+      // behind its last completed image (or its opaque initialization clear).
+      if(source&&source!==this._attachedGame?.renderSceneBridge)return false;
+      if(this.activeBackend!==Device.BACKENDS.WEBGPU&&!this.presenter&&!this._pendingPresenter)return false;
+      this._fallback(error||new Error('RenderScene capture failed'),'fallback-scene-capture');return true;
     }
     async select(mode,options={}){
       const persist=options.persist!==false;mode=Device.normalizeBackend(mode);const generation=++this._generation;

@@ -1,0 +1,81 @@
+name: Native WebGPU playable candidate
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: native-playable-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  presentation:
+    name: Ordinary WebGPU presentation and actual device-loss fallback
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - name: Present the ordinary game and exercise lifecycle
+        run: python tools/run_native_gameplay_campaign.py --mode presentation --adapter software --backend webgpu --out artifacts/native-presentation --timeout 600
+      - name: Print bounded campaign result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path('artifacts/native-presentation').glob('*.json'):
+              d=json.loads(p.read_text())
+              print(p.name, json.dumps(d, default=str)[-35000:])
+          PY
+      - name: Retain exact-source gameplay captures and failure evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-presentation-${{ github.run_id }}
+          path: artifacts/native-presentation
+          if-no-files-found: error
+
+  campaign:
+    name: Nine-room campaign (${{ matrix.backend }})
+    needs: presentation
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [webgpu, webgl2, auto]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - name: Walk the authored campaign and retain every room
+        run: python tools/run_native_gameplay_campaign.py --adapter software --backend ${{ matrix.backend }} --out artifacts/campaign-${{ matrix.backend }} --timeout 1800
+      - name: Print bounded campaign result
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          for p in pathlib.Path('artifacts').glob('campaign-*/*.json'):
+              d=json.loads(p.read_text())
+              print(p.name, json.dumps(d, default=str)[-35000:])
+          PY
+      - name: Retain campaign evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: native-campaign-${{ matrix.backend }}-${{ github.run_id }}
+          path: artifacts/campaign-${{ matrix.backend }}
+          if-no-files-found: error

@@ -54,7 +54,7 @@
     begin(...args){
       const result=this.originals.begin(...args);if(this.disabled)return result;
       this.active=true;this.pending=[];this.lastError='';this.builder=new Scene.RenderSceneBuilder({sequence:this.sequence++,roomId:this.game.room?.key||`room-${this.game.room?.index??'unknown'}`});
-      this.builder.captureStatic(this.renderer.staticMaterialSprites||[],this.renderer);return result;
+      try{this.builder.captureStatic(this.renderer.staticMaterialSprites||[],this.renderer)}catch(error){this.lastError=String(error?.stack||error)}return result;
     }
     capture(method,args){
       if(!this.active||this.disabled)return this.originals[method](...args);
@@ -62,7 +62,13 @@
       try{this.builder.captureSprite(method,args,this.renderer);return undefined}
       catch(error){this.lastError=String(error?.stack||error);return undefined}
     }
-    fallback(endArgs,error){this.failedFrames++;this.lastError=String(error?.stack||error);console.warn('Render Scene bridge disabled after capture failure; WebGL2 direct submission restored for this session.',error);for(const [method,args] of this.pending)this.originals[method](...args);this.disabled=true;this.active=false;this.builder=null;return this.originals.end(...endArgs)}
+    fallback(endArgs,error){
+      this.failedFrames++;this.lastError=String(error?.stack||error);this.disabled=true;this.active=false;this.builder=null;
+      const runtime=this.game?.backendRuntime||root?.steelMothBackendRuntime;
+      try{runtime?.sceneCaptureFailed?.(error,this)}catch(notifyError){console.warn('Render Scene fallback notification failed.',notifyError)}
+      console.warn('Render Scene bridge disabled after capture failure; WebGL2 direct submission restored for this session.',error);
+      for(const [method,args] of this.pending)this.originals[method](...args);this.pending=[];return this.originals.end(...endArgs);
+    }
     end(...args){
       if(!this.active||this.disabled)return this.originals.end(...args);if(this.lastError)return this.fallback(args,new Error(this.lastError));
       try{

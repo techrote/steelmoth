@@ -121,3 +121,31 @@ negative witnesses for ignoring the anchor and for subtracting half-height
 without rotating the pivot offset. Existing root/foot compatibility regressions
 continue to apply; native captures are still required to verify the integrated
 normal-game placement and exclusion of duplicate prop shapes.
+
+## Native rooted material coverage
+
+The native presenter consumes opaque HD `ground` sprites as well as static,
+dynamic and foreground material sprites. Rooted HD grass previously fell through
+both the material and forward classifiers, and foreground rooted grass used a
+centre-based rectangle at its root. `rootedRasterBands` now derives the four
+authored overlapping bend bands from the explicit shared root. All four bands
+retain one object ID and the canonical category depth lane. The source atlas
+crops preserve the full-sprite material-height factor; scaling the native scene
+also scales the authored horizontal bend. WebGL2 submissions remain unchanged.
+
+The hard 4,096 material-instance limit applies to the resulting bands as well as
+ordinary quads. No instances are silently truncated. The CPU regression compares
+36 combinations against the original `addHDRootedGrass` implementation, including
+ground/foreground, 1x/2x/3x sampling, signed bend and horizontal flip. Native GPU
+readback and normal-game captures remain separate qualification evidence.
+
+The forward path uses the same HD bands for low-alpha rooted sprites and the
+shared three-segment tapered geometry for legacy rooted sprites. Cropped forward
+sprites sample their declared subrect with half-texel insets. The source cap
+remains 640 sprites; each source can now emit up to four bounded quads, so buffer
+limits account for geometry expansion. Native HD world/top consumers request
+nearest filtering, while historical transparent controls and legacy glows retain
+their linear default. A second 36-case CPU suite checks the original draw-method
+vertices, crop coordinates and capacity boundaries. The original legacy rooted
+helper contains a blue-channel variable-shadowing bug; native vertices keep the
+numeric authored colour, and the WebGL2 source remains unchanged.
