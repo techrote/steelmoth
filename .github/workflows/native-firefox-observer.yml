@@ -47,9 +47,51 @@ jobs:
       - name: Restore exact committed LF bytes in both disposable checkouts
         shell: python
         run: |
-          import subprocess
-          for root in ('observer','runtime'):
-              subprocess.run(['git','-C',root,'-c','core.autocrlf=false','checkout-index','--force','--all'],check=True)
+          import hashlib, json, pathlib, subprocess
+          for folder in ('observer','runtime'):
+              root=pathlib.Path(folder).resolve()
+              listing=subprocess.check_output(['git','-C',str(root),'ls-tree','-r','-z','HEAD'])
+              entries=[]
+              for record in listing.split(b'\0'):
+                  if not record:
+                      continue
+                  metadata,name=record.split(b'\t',1)
+                  mode,kind,object_id=metadata.decode('ascii').split()
+                  relative=pathlib.PurePosixPath(name.decode('utf-8'))
+                  if relative.is_absolute() or '..' in relative.parts:
+                      raise ValueError('unsafe tracked path')
+                  path=root.joinpath(*relative.parts)
+                  if not path.exists():
+                      continue
+                  if mode not in ('100644','100755') or kind!='blob' or path.is_symlink() or not path.is_file():
+                      raise ValueError('non-regular tracked checkout member: '+str(relative))
+                  entries.append((path,object_id))
+              query=b''.join(object_id.encode('ascii')+b'\n' for _,object_id in entries)
+              payload=subprocess.run(['git','-C',str(root),'cat-file','--batch'],input=query,
+                                     stdout=subprocess.PIPE,check=True).stdout
+              offset=changed=total=0
+              for path,object_id in entries:
+                  end=payload.index(b'\n',offset)
+                  actual_id,kind,size=payload[offset:end].decode('ascii').split()
+                  size=int(size)
+                  if actual_id!=object_id or kind!='blob':
+                      raise ValueError('unexpected committed blob response')
+                  data=payload[end+1:end+1+size]
+                  offset=end+1+size
+                  if len(data)!=size or payload[offset:offset+1]!=b'\n':
+                      raise ValueError('truncated committed blob response')
+                  offset+=1
+                  actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+                  if actual!=object_id:
+                      raise ValueError('committed blob digest mismatch')
+                  if path.read_bytes()!=data:
+                      path.write_bytes(data)
+                      changed+=1
+                  total+=size
+              if offset!=len(payload):
+                  raise ValueError('unexpected trailing committed blob data')
+              print('EXACT_GIT_CHECKOUT '+json.dumps({'root':folder,'files':len(entries),
+                                                   'bytes':total,'restoredFiles':changed}))
       - run: python -m pip install -r observer/tools/requirements-ci.txt "selenium>=4.25,<5"
       - name: Qualify page realm persistence and negative controls
         run: python observer/tools/validate_native_gameplay_firefox.py
