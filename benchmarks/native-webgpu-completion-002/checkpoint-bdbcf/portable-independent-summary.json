@@ -1,0 +1,50 @@
+{
+  "schema": "steelmoth-independent-checkpoint-portable-audit/v1",
+  "source": "bdbcf656b20bb23c513b297e4d17bc36cb89e0f0",
+  "tree": "f90344d47c2e46f5b26d9c2b034b80beefdce51f",
+  "workflowRun": 48407103542,
+  "windowsJob": 148672249868,
+  "linuxJob": 148672249677,
+  "linuxArtifact": 16336188774,
+  "windowsArtifact": 16336443628,
+  "windowsVerificationArtifact": 16335003977,
+  "windowsCIExecution": {
+    "nativeTarget": "windows-amd64",
+    "status": "PASS",
+    "verifyExitCode": 0
+  },
+  "windowsCIHost": "Windows-10-10.0.26100-SP0",
+  "windowsCIVerifiedServedFiles": 87,
+  "windowsRawArtifactChecksumFiles": 91,
+  "linuxLocalExecution": {
+    "nativeTarget": "linux-amd64",
+    "status": "PASS",
+    "verifyExitCode": 0
+  },
+  "windowsLocalExecution": "NOT RUN (host is Linux)",
+  "localBrowserGameplay": "NOT RUN (no functional browser installed)",
+  "physicalAcceptance": false,
+  "ownerAcceptance": false,
+  "archives": {
+    "linux-evaluator-artifact.zip": {
+      "sha256": "6ae84f40ebbdf6643150969e02e436c56efe32980bb6364eda5aa33460d7cf57",
+      "bytes": 34635526
+    },
+    "windows-evaluator-artifact.zip": {
+      "sha256": "7c497d1755b6c95959620b16647c73c8a977f59b4fefe93ac2fddb85e7e23813",
+      "bytes": 34693649
+    },
+    "windows-verification-artifact.zip": {
+      "sha256": "35c651f729569f708fb38cb8a695a104e77c06c588feb7019b261981dd93b5c6",
+      "bytes": 34823921
+    },
+    "steelmoth-native-evaluator-linux-amd64.zip": {
+      "sha256": "81be5ae7ba7624ca9fc0357266f5e9e9137b5bef3f34873d5f7226bc0a577979",
+      "bytes": 34640369
+    },
+    "steelmoth-native-evaluator-windows-amd64.zip": {
+      "sha256": "afd09718e9247c3b0e2d1d8cb6656f6a99613e659199f7d9f13f6ef64491df3c",
+      "bytes": 34699793
+    }
+  }
+}

@@ -23,15 +23,20 @@ class IndependentArchiveTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory(prefix='native-portable-audit-tests-'); self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name); self.source = self.root / 'source'; self.source.mkdir()
-        (self.source / 'index.html').write_bytes(b'<!doctype html><title>ordinary fixture</title>')
+        source_names = verifier.SOURCE_ENTRIES | {'engine/game.js', 'game_data/rooms.json', 'assets/generated/atlas.json', 'icons/icon.png'}
+        for name in source_names:
+            path = self.source / name; path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(('independent source fixture: ' + name).encode())
         self.git('init', '-q'); self.git('add', '.')
         self.git('-c', 'user.name=Source Audit Test', '-c', 'user.email=audit@example.invalid', 'commit', '-q', '-m', 'independent source fixture')
         self.commit = self.git('rev-parse', 'HEAD'); self.tree = self.git('rev-parse', 'HEAD^{tree}')
-        content = (self.source / 'index.html').read_bytes(); source = {'index.html': sha(content)}
-        self.members = {'index.html': content, 'steelmoth-evaluator.exe': b'MZ TEST FIXTURE - NEVER EXECUTED'}
+        self.members = {name: (self.source / name).read_bytes() for name in source_names}
+        source = {name: sha(content) for name, content in self.members.items()}
+        blobs = {name: hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest() for name, content in self.members.items()}
+        self.members['steelmoth-evaluator.exe'] = b'MZ TEST FIXTURE - NEVER EXECUTED'
         self.manifest = {'schema': 'steelmoth-native-evaluator/v1',
             'source': {'commit': self.commit, 'tree': self.tree, 'fileSha256': source,
-                       'gitBlobSha1': {'index.html': hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest()}},
+                       'gitBlobSha1': blobs},
             'files': {k: sha(v) for k, v in self.members.items()},
             'launcher': {'executable': 'steelmoth-evaluator.exe', 'target': 'windows-amd64', 'sha256': sha(self.members['steelmoth-evaluator.exe'])},
             'disposition': {'draft': True, 'hold': True, 'autoWebGPUPromoted': False, 'physicalGPUAccepted': False, 'ownerAccepted': False}}
@@ -54,7 +59,8 @@ class IndependentArchiveTests(unittest.TestCase):
 
     def test_archive_agrees_with_exact_independent_git_blobs(self):
         _, _, manifest, result = self.verify(self.archive())
-        self.assertEqual(result['verifiedGitBlobFiles'], 1); self.assertEqual(result['sourceTree'], self.tree)
+        self.assertEqual(result['verifiedGitBlobFiles'], len(verifier.SOURCE_ENTRIES) + 4); self.assertEqual(result['sourceTree'], self.tree)
+        self.assertEqual(result['independentGitSourcePopulation'], result['verifiedGitBlobFiles'])
         self.assertEqual(manifest['source']['commit'], self.commit)
 
     def test_correctly_rehashed_forged_source_still_fails_git_comparison(self):
@@ -77,6 +83,16 @@ class IndependentArchiveTests(unittest.TestCase):
 
     def test_source_map_population_cannot_omit_claimed_blob(self):
         with self.assertRaisesRegex(ValueError, 'source identity maps'): self.verify(self.archive(lambda f, m: m['source']['gitBlobSha1'].clear()))
+
+    def test_consistent_archive_cannot_omit_tracked_runtime_source(self):
+        def omit(files, m):
+            name = 'engine/game.js'; del files[name]; del m['files'][name]
+            del m['source']['fileSha256'][name]; del m['source']['gitBlobSha1'][name]
+        with self.assertRaisesRegex(ValueError, 'independent Git tree'): self.verify(self.archive(omit))
+
+    def test_unknown_launcher_target_fails(self):
+        with self.assertRaisesRegex(ValueError, 'unknown launcher target'):
+            self.verify(self.archive(lambda files, m: m['launcher'].update(target='invented-amd64')))
 
     def test_wrong_launcher_signature_fails(self):
         def change(files, m):
@@ -103,7 +119,7 @@ class IndependentArchiveTests(unittest.TestCase):
         thread = threading.Thread(target=server.serve_forever, daemon=True); thread.start()
         try:
             origin = 'http://127.0.0.1:' + str(server.server_address[1]); result = verify_origin(root, origin, source)
-            self.assertEqual(len(result['verifiedFiles']), 2)
+            self.assertEqual(len(result['verifiedFiles']), len(m['source']['fileSha256']) + 1)
             state['tamper'] = True
             with self.assertRaisesRegex(ValueError, 'different bytes'): verify_origin(root, origin, source)
             state['tamper'] = False; state['redirect'] = True

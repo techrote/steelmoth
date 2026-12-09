@@ -130,7 +130,17 @@
         if(runtime.presenter!==p||p.completedFrames!==before+1||p.droppedFrames!==initialDrops||campaign.now!==frozenNow||JSON.stringify(campaign.progress())!==initialProgress)throw new Error('frame/gameplay integrity changed during timing');
         campaign.healthy('timing frame');return ordinary;
       }
-      function assertOrdinaryScene(){if(options.frameBoundary==='ordinary'&&JSON.stringify(Accounting.normalizedScene(game.renderScene))!==expectedScene)throw new Error('ordinary Game.render changed the captured workload; only frame.sequence may differ');}
+      function assertOrdinaryScene(){
+        if(options.frameBoundary!=='ordinary')return;
+        const actual=Accounting.normalizedScene(game.renderScene);
+        if(JSON.stringify(actual)!==expectedScene){
+          // Preserve the causal witness only on failure, outside timed work.
+          // The equality contract remains exact; no changed field is ignored.
+          result.workloadMismatch={expected:JSON.parse(expectedScene),actual:clone(actual),
+            deliverySequences:{expected:capture.frozenScene.frame.sequence,actual:game.renderScene.frame.sequence}};
+          throw new Error('ordinary Game.render changed the captured workload; only frame.sequence may differ');
+        }
+      }
       for(let i=0;i<options.warmup;i++){await frame();assertOrdinaryScene();}
       result.sceneFingerprintBefore=await fingerprint();
       result.configuration.renderSettings=clone(capture.frozenScene.settings);

@@ -59,8 +59,20 @@ def verify(path, source_root, commit):
     source = report['source']; require(source['commit'] == commit, 'source commit mismatch')
     tree = git(source_root, 'rev-parse', commit + '^{tree}').decode().strip()
     require(source['tree'] == tree, 'source tree mismatch')
+    tree_files = {}
+    for row in git(source_root, 'ls-tree', '-r', '-z', '--full-tree', commit).split(b'\0'):
+        if row:
+            metadata, name = row.split(b'\t', 1); tree_files[name.decode('utf-8')] = metadata.split()
+    entry_files = {'index.html', 'style.css', 'webapp.js', 'sw.js', 'manifest.webmanifest',
+                   'DEPLOYMENT_MANIFEST.json', 'game_manifest.json', 'WEBAPP_VERSION.txt'}
+    expected_runtime = {name for name in tree_files if name in entry_files or
+        (len(PurePosixPath(name).parts) == 2 and ((name.startswith('engine/') and name.endswith('.js')) or
+                                               (name.startswith('game_data/') and name.endswith('.json')))) or
+        name.startswith(('assets/generated/', 'icons/'))}
     hashes = source['runtimeFileSha256']
+    require(entry_files <= expected_runtime and set(hashes) == expected_runtime, 'runtime population differs from the independent Git tree')
     for name, expected in hashes.items():
+        require(tree_files[name][:2] in ([b'100644', b'blob'], [b'100755', b'blob']), 'runtime source is not a regular Git blob: ' + name)
         require(digest(git(source_root, 'show', commit + ':' + name)) == expected, 'runtime Git blob mismatch: ' + name)
     for key in ('runtimeFileSha256', 'observerSha256', 'commit', 'tree'):
         require(source[key] == report['sourceAfter'][key], 'source drift: ' + key)
@@ -73,6 +85,7 @@ def verify(path, source_root, commit):
         checksums[name] = expected
     require(set(checksums) == set(files) - {'SHA256SUMS.txt'}, 'checksum inventory does not cover the whole artifact')
     for name, expected in source['observerSha256'].items():
+        require(digest(git(source_root, 'show', commit + ':tools/' + name)) == expected, 'observer Git blob mismatch: ' + name)
         injected = 'injected-' + name
         if injected in files:
             require(digest(files[injected]) == expected, 'injected observer mismatch: ' + name)

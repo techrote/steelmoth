@@ -109,3 +109,38 @@ indirect-light policy remain unchanged. CPU and actual GPU fixture controls turn
 the same cone toward and away from an unchanged receiver with ambient and wind
 zero; the away case must be exactly unlit. These named regression controls are
 separate from the authored-light ordinary-game gallery.
+
+## Single authored foliage albedo
+
+The a95 ordinary raster multiplied the actual sRGB-decoded atlas by the
+SM-401 compute colour. That compute colour already contained a complete category
+palette material response (`palette * illumination + palette * incident`).
+The result was a product of two albedos. The original WebGL2 material instead
+uses the authored atlas once, with a 4.5% tint mix. This is a consumer/material
+mismatch, separate from whether the SSGI field contains supported incident light.
+
+The native ordinary raster now divides the staged compute colour by its own
+known nonzero palette to recover the direct/indirect illumination factor, then
+applies the actual sampled atlas albedo exactly once. The palette values,
+staged producer output and SM-702 root support/energy policy are unchanged. The
+same root-derived factor is used; no new light, ambient floor, ownership or GI
+support is introduced. Dark input remains exactly dark.
+
+`benchmarks/native-webgpu-completion-002/foliage-albedo-audit.json` records exact
+PNG and a95 frozen-scene hashes and the real authored texel statistics. It reports
+how much the redundant palette reduced each material at equal unit illumination;
+that is a numerical material audit, not an invented ordinary-game scene or a
+measured GPU image delta. The actual textured response has separate source tests
+and must be witnessed by cumulative native captures.
+
+## Original grade finding
+
+The a95 ordinary Wet Relay capture confirms that Original is nearly black while
+Night is readable. The source's authored `shadowLift=-0.1` and `contrast=1.12`
+operate on linear radiance under the canonical SM-502 contract. This deliberately
+clips most low-energy materials before the single display transfer. The proposed
+material correction above addresses a real redundant albedo factor but does not
+justify changing the accepted transfer or the authored grading parameters.
+Original remains available and exact; its requested visual legibility remains
+an open acceptance item unless current cumulative captures demonstrate otherwise.
+No artificial illumination or compensating gamma is added to make that gate pass.

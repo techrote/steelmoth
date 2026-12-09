@@ -49,6 +49,30 @@ error text is never interpreted as HTML. A structured
 to observers. Existing devices close, and later asynchronous backend installation
 does not request a new device for a failed game.
 
+## Hosted correction checkpoint
+
+[Run 48407103542](https://github.com/techrote/steelmoth/actions/runs/48407103542)
+executes source `bdbcf656b20bb23c513b297e4d17bc36cb89e0f0`, tree
+`f90344d47c2e46f5b26d9c2b034b80beefdce51f`. The
+[retained emitted records](../benchmarks/native-webgpu-completion-002/firefox-checkpoint-bdbcf656-log-extraction.json)
+show the corrected distinction in actual ordinary browser execution:
+
+| Completed job | Mandatory application behavior | Requested renderer | Observed gameplay |
+| --- | --- | --- | --- |
+| [Injected capability boundaries, 148672249200](https://github.com/techrote/steelmoth/actions/runs/48407103542/job/148672249200) | All five cases PASS: WebGL2 disabled with Auto/native selection, absent WebGPU API, null adapters and rejected device request. | Deliberate faults; no native capability qualification. | Original controls/movement and WebGL2/Auto fallback selection where startup remains supported. |
+| [Stock Firefox WebGL2, 148672249859](https://github.com/techrote/steelmoth/actions/runs/48407103542/job/148672249859) | PASS, visible unsupported startup with no native resource or unhandled application error. | UNSUPPORTED, exit 2 retained. | No game; zero rooms/objectives, one error-screen capture. |
+| [Stock Firefox WebGPU, 148672249999](https://github.com/techrote/steelmoth/actions/runs/48407103542/job/148672249999) | PASS, the same supported rejection contract. | UNSUPPORTED; native capability NOT_OBSERVED, exit 2 retained. | No game; zero rooms/objectives, one error-screen capture. |
+| [Configured Firefox WebGL2, 148672249584](https://github.com/techrote/steelmoth/actions/runs/48407103542/job/148672249584) | PASS, nine-room campaign. | PASS with explicit `webgl.force-enabled=true`. | Nine rooms, 27 objectives, 12 captures, unchanged source. |
+| [Configured Firefox WebGPU, 148672250019](https://github.com/techrote/steelmoth/actions/runs/48407103542/job/148672250019) | PASS, original fallback controls and movement. | UNSUPPORTED, typed `WEBGPU_ADAPTER_UNAVAILABLE`; exit 2 retained. | Limited fallback checks, zero campaign rooms/objectives, two captures. |
+
+The stock jobs used Firefox 161.0 / build 20261118180411; the configured jobs
+used Firefox 161.0.1 / build 20261130185826. The host still refused stock WebGL2,
+and both configured native adapter requests still returned null. The observable
+correction is truthful, usable application behavior and an unmasked capability
+non-pass. These results do not qualify native Firefox presentation or later
+source changes. The intermediate queued-source correction has its own preserved
+reproduction in the water-state record and still requires cumulative execution.
+
 ## Asynchronous lifecycle correction
 
 The predecessor could continue after closure while awaiting adapter acquisition,

@@ -25,7 +25,7 @@ require('resize(width,height)' in src and 'device-reset' in src and 'editor-dele
 require('historyAcceptedPercent' in src and 'historyRejectedPercent' in src,'accepted/rejected history percentages missing')
 require("webgpu_dark_bloom_temporal.js?v=sm306-1" in web,'webapp does not stage SM-306 temporal module')
 # Runtime cache identity evolves; SM-505's deployment contract owns its exact revision.
-require(web.index("webgpu_dark_bloom.js?v=definitive-002-1") < web.index("webgpu_dark_bloom_temporal.js?v=sm306-1") < web.index("backend_runtime.js?v="),'SM-306 staging order is not Dark Bloom -> temporal -> runtime')
+require(web.index("webgpu_dark_bloom.js?v=definitive-002-2") < web.index("webgpu_dark_bloom_temporal.js?v=sm306-1") < web.index("backend_runtime.js?v="),'SM-306 staging order is not Dark Bloom -> temporal -> runtime')
 require(re.search(r"small-machine-web-v1\.2\.3-r[1-9][0-9]*",sw) is not None and "webgpu_dark_bloom_temporal.js?v=sm306-1" in sw,'service-worker revision/cache entry missing')
 for term in ('low-frequency','never temporally smoothed','object ID','cluster','light','3x3','accepted/rejected percentages','Hosted CI'):
     require(term.lower() in doc.lower(),f'documentation missing contract term: {term}')

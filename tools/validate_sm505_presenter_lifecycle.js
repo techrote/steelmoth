@@ -5,6 +5,7 @@ const NightGrade=require('../engine/webgpu_night_grade.js');
 
 function deferred(){let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject}}
 async function until(predicate){for(let i=0;i<100;i++){if(predicate())return;await Promise.resolve()}throw new Error('deferred lifecycle stage was not reached')}
+function acceptedFrame(p,scene){return{scene,presentationInputs:p._capturePresentationInputs(scene)}}
 
 function environment(blockedStage=null){
   const events=[],owned=[],gate=deferred(),state={blockedStage,entered:false,failures:0,canvasRemoved:0,unconfigured:0};
@@ -96,15 +97,15 @@ function prepareRender(e){
 async function testRenderCancellation(){
   for(const name of renderStages){
     const e=environment('render:'+name),scene=prepareRender(e);e.p.rendering=true;
-    const drain=e.p._drain(scene);await until(()=>e.state.entered);const count=e.events.length;
-    e.p.pending=scene;e.p.close();e.gate.resolve();await drain;
+    const drain=e.p._drain(acceptedFrame(e.p,scene));await until(()=>e.state.entered);const count=e.events.length;
+    e.p.pending=acceptedFrame(e.p,scene);e.p.close();e.gate.resolve();await drain;
     assert.equal(e.p.rendering,false);assert.equal(e.p.ready,false);assert.equal(e.p.pending,null);assert.equal(e.p.presentedFrames,0);
     assert.equal(e.state.failures,0,'retired render must not trigger fallback against its replacement');assert.equal(e.p.lastError,null);
     assert(e.owned.every(r=>!r.live),'late render allocations must be retired: '+name);
     assert.deepEqual(e.events.slice(count),[],'no later render stage/submission after cancellation: '+name);
     await assert.rejects(e.p._render(scene),/presenter is closed/);
   }
-  const e=environment(),scene=prepareRender(e),originalSettings=JSON.stringify(scene.settings);await e.p._drain(scene);
+  const e=environment(),scene=prepareRender(e),originalSettings=JSON.stringify(scene.settings);await e.p._drain(acceptedFrame(e.p,scene));
   assert.equal(e.p.presentedFrames,1,'live render still presents');assert.equal(e.state.failures,0);assert(e.events.includes('post'));assert(e.events.includes('submit'));
   assert.deepEqual(e.events.filter(x=>['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:lighting','render:indirect','render:atmosphere','opaque-composite'].includes(x)),['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:shadows','render:lighting','render:indirect','render:atmosphere','opaque-composite'],'ambient follows canonical depth; SSGI follows direct-only light; atmosphere follows resolved opaque light and precedes world composition');
   assert.equal(JSON.stringify(scene.settings),originalSettings,'native grade cannot mutate shared game graphics');
@@ -115,7 +116,7 @@ async function testAtmosphereOffBypassesProducer(){
   const e=environment(),scene=prepareRender(e);
   e.p.effects.beginFrame=()=>({waterLighting:false,foliageLighting:false,presentationGrade:'Original',atmosphere:'Off'});
   e.p.effects.updateAtmosphere=()=>{throw new Error('Off atmosphere must not allocate or update a producer')};
-  await e.p._drain(scene);
+  await e.p._drain(acceptedFrame(e.p,scene));
   assert.equal(e.p.presentedFrames,1);assert.equal(e.state.failures,0);
   assert(!e.events.includes('render:atmosphere'),'Off atmosphere skips its awaited stage');
   e.p.close();assert(e.owned.every(r=>!r.live));
@@ -132,7 +133,7 @@ async function testRebuildCancellation(){
 
 async function testUnexpectedFailuresStillReport(){
   for(const name of ['gb','ambient','indirect','atmosphere']){
-    const e=environment('render:'+name),scene=prepareRender(e),drain=e.p._drain(scene);await until(()=>e.state.entered);
+    const e=environment('render:'+name),scene=prepareRender(e),drain=e.p._drain(acceptedFrame(e.p,scene));await until(()=>e.state.entered);
     e.gate.reject(new Error('actual live '+name+' producer failure'));await drain;
     assert.equal(e.state.failures,1);assert.match(e.p.lastError,/actual live .* producer failure/);assert.equal(e.p.ready,false);assert.equal(e.p.closed,false);e.p.close();
   }

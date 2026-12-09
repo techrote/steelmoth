@@ -14,7 +14,7 @@ async function main(){
   assert(p.consume({id:1}));assert(p.consume({id:2}));assert(p.consume({id:3}));
   assert.deepEqual(encoded,[1],'only one GPU frame can be in flight');
   assert.equal(p.submittedFrames,1);assert.equal(p.completedFrames,0);assert.equal(p.presentedFrames,0,'CPU submission cannot count as completed presentation');
-  assert(p.waitingForGPU);assert.equal(p.pending.id,3,'pending capacity is one latest scene');
+  assert(p.waitingForGPU);assert.equal(p.pending.scene.id,3,'pending capacity is one latest scene and its captured inputs');
   gates[0].resolve();await until(()=>gates.length===2);
   assert.deepEqual(encoded,[1,3],'obsolete cosmetic scene is replaced without GPU work');
   assert.equal(p.completedFrames,1);assert.equal(p.presentedFrames,1);

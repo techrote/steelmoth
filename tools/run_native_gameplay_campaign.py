@@ -455,9 +455,9 @@ def effect_image_differences(payload, out):
     return result
 
 
-def run_effect_captures(cdp, out, args, report):
+def run_effect_captures(cdp, out, args, report, skip_journey=False):
     journey = []
-    for index in range(args.effect_room):
+    for index in range(0 if skip_journey else args.effect_room):
         checkpoint = cdp.evaluate(f'nativeCampaign.room({index})')
         journey.append(checkpoint)
         write_json(out / f'effects-journey-{index:02d}.json', checkpoint)
@@ -523,7 +523,7 @@ def main():
     parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
     parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default=None, help='Software profile; defaults to the pixel-qualified swiftshader-vulkan profile. baseline preserves the original failing environment for diagnosis')
-    parser.add_argument('--mode', choices=('presentation', 'campaign', 'effects'), default='campaign')
+    parser.add_argument('--mode', choices=('presentation', 'campaign', 'effects', 'motion'), default='campaign')
     parser.add_argument('--native-effect-profile', choices=('default', 'all'), default='default', help='Explicit normal-game effect URL controls; all allocates all effects for room, resize, backend and device-loss qualification')
     parser.add_argument('--effect-room', type=int, default=1, help='Authored room index reached through real campaign controls for --mode effects')
     parser.add_argument('--diagnostic-stages', action='store_true', help='Read-only scalar heartbeat and CDP phase journal; diagnostic observer only, not a performance run')
@@ -543,8 +543,8 @@ def main():
         parser.error('--effect-room must be between 0 and 8')
     if args.native_effect_profile == 'all' and args.backend != 'webgpu':
         parser.error('--native-effect-profile all requires --backend webgpu')
-    if args.mode == 'effects' and args.backend != 'webgpu':
-        parser.error('--mode effects requires --backend webgpu')
+    if args.mode in ('effects', 'motion') and args.backend != 'webgpu':
+        parser.error('--mode effects/motion requires --backend webgpu')
     root, out = args.root.resolve(), args.out.resolve()
     if out.exists():
         parser.error('--out must be new; preserve original attempts')
@@ -559,13 +559,13 @@ def main():
                                 'stageCompletionProbe': args.stage_probe,
                                 'observerStageDiagnostics': args.diagnostic_stages,
                                 'nativeEffectProfile': args.native_effect_profile,
-                                'effectRoom': args.effect_room if args.mode == 'effects' else None},
+                                'effectRoom': args.effect_room if args.mode in ('effects', 'motion') else None},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
               'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
     cdp = proc = server = None
     stop_stage_diagnostics = None
-    extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode == 'effects' else ()) + (('native_evaluator_origin.py',) if args.external_origin else ())
+    extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode in ('effects', 'motion') else ()) + (('native_motion_capture.js', 'native_motion_gallery.py') if args.mode == 'motion' else ()) + (('native_evaluator_origin.py',) if args.external_origin else ())
     started = time.monotonic()
     try:
         report['source'] = source_identity(root, extra_observers)
@@ -640,6 +640,9 @@ def main():
                     cdp.evaluate('nativeCampaign.closeGraphicsControls()')
                     if args.mode == 'effects':
                         run_effect_captures(cdp, out, args, report)
+                    if args.mode == 'motion':
+                        from native_motion_gallery import run_motion_captures
+                        run_motion_captures(cdp, out, args, report, root, capture, write_json)
                     if args.mode == 'campaign':
                         for room_index in range(9):
                             checkpoint = cdp.evaluate(f'nativeCampaign.room({room_index})')

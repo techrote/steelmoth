@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const A=require('./native_frame_accounting.js');
 let checks=0;
 async function check(name,fn){await fn();checks++;console.log('PASS '+name);}
@@ -19,6 +20,44 @@ function fakeFrame(mode='normal'){
   return{game,presenter:p,runtime,timeMs:100,timeoutMs:100};
 }
 (async()=>{
+  await check('actual game light and player producers retain a frozen frame clock',()=>{
+    const source=fs.readFileSync(path.join(__dirname,'../engine/game.js'),'utf8');
+    const lightSource=source.slice(source.indexOf('  collectLights('),source.indexOf('  collectCasters('));
+    const playerSource=source.slice(source.indexOf('  renderPlayer('),source.indexOf('  renderMothPickups('));
+    let wall=0;const context={performance:{now:()=>wall},clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),PLAYER_OMNI_LIGHT_RADIUS:72,PLAYER_OMNI_LIGHT_INTENSITY:.2};
+    const methods=vm.runInNewContext('({'+lightSource+','+playerSource+'})',context),draws=[];
+    const game={graphics:{},playerLightOrigin:()=>({x:24,y:32}),luts:{rgb:(_group,value)=>[value/255,.3,.2]},
+      x:24,y:32,vx:0,vy:0,pulseLight:0,currentObjective:null,followers:{units:[]},room:{mothPickups:[]},state:{hasMoth:()=>false},
+      flock:{m:[]},creatures:{units:[]},fireflies:{f:[{x:40,y:90,idx:1},{x:120,y:150,idx:2},{x:300,y:210,idx:3}]},
+      playerActionUntil:1800,playerActionKind:'interact',playerFacing:1,hdTint:()=>[1,1,1],
+      art:{roles:{player:{idle:['idle'],interact:['action']}},regions:{idle:{},action:{}},worldSize:()=>[10,20]},
+      renderer:{addHD(...args){draws.push(args);}}};
+    const snapshot=JSON.stringify(game),at1200=[];
+    for(wall of [0,900,1800,99000]){
+      at1200.push(JSON.stringify(methods.collectLights.call(game,1200)));
+      methods.renderPlayer.call(game,1200);assert.equal(draws.at(-1)[0],'action');
+    }
+    assert(at1200.every(value=>value===at1200[0]));assert.equal(JSON.parse(at1200[0]).at(-1).x,120);
+    assert.equal(new Set([0,900,1800].map(time=>{wall=time;return JSON.stringify(methods.collectLights.call(game));})).size,3,
+      'negative witness: legacy/default wall-clock selection changes despite a stationary scene');
+    wall=1200;assert.equal(JSON.stringify(methods.collectLights.call(game)),at1200[0],'same ordinary clock retains the original light selection');
+    methods.renderPlayer.call(game,1800);assert.equal(draws.at(-1)[0],'idle','action expires at the authoritative frame boundary');
+    assert.equal(JSON.stringify(game),snapshot,'render-only producers do not mutate gameplay or advance simulation');
+  });
+  await check('actual Game.render forwards its supplied clock without changing CPU timing hooks',()=>{
+    const source=fs.readFileSync(path.join(__dirname,'../engine/game.js'),'utf8');
+    const renderSource=source.slice(source.indexOf('  render(now){const benchmarkStart'),source.indexOf('  renderObjectives(now){'));
+    let wall=100;const render=vm.runInNewContext('({'+renderSource+'}).render',{performance:{now:()=>++wall}}),observed=[];
+    const noop=()=>{},game={graphics:{},ambientLevel:.68,x:3,y:5,__smBenchmarkHooks:{onFrame(value){observed.push(['hook',value]);}},
+      ensureBackground:noop,renderFloaterFX:noop,renderHeroGrass:noop,renderTreesBack:noop,renderObjectives:noop,renderMothPickups:noop,
+      renderMiniRobots:noop,renderPlayer(time){observed.push(['player',time]);},renderForegroundScenery:noop,
+      fireflies:{render:noop},creatures:{render:noop},followers:{render:noop,units:[]},flock:{render:noop},particles:{render:noop},
+      luts:{rgb:()=>[1,1,1]},playerLightCone:()=>({}),playerLightVisibilityProfile:()=>({}),fx:{list:()=>[]},
+      collectLights(time){observed.push(['lights',time]);return[];},collectCasters:()=>[],
+      renderer:{resizeToDisplaySize:()=>false,begin:noop,end:noop,foliageFX:{ready:true}}};
+    render.call(game,1200);assert.equal(observed[0][1],1200);assert.equal(observed[1][1],1200);
+    const hook=observed[2][1];assert.equal(hook.cpuScenePrepMs,1);assert.equal(hook.cpuSubmitMs,1);assert.equal(hook.cpuTotalMs,2);
+  });
   await check('workload normalization removes only delivery sequence',()=>{
     const scene={frame:{sequence:1,timeMs:10,foliage:{timeSeconds:1,instances:[{bend:.1}]}},sprites:[{x:4}],lights:[{intensity:2}]};
     const normalized=A.normalizedScene(scene);assert(!('sequence'in normalized.frame));assert.equal(scene.frame.sequence,1);

@@ -60,9 +60,9 @@ same(subject.lastSourceRevision,{background:4,water:6},'recorded GPU revisions d
 rejects(()=>subject._updateWaterField('pump_choir',inputs),/room changed/);
 rejects(()=>subject._capturePresentationInputs({frame:{roomId:'wet_relay'}}),/different room/);
 store.waterSignature='wet_relay|bridge:0';store.backgroundRevision=4;store.waterRevision=6;
-same(subject._capturePresentationInputs({frame:{roomId:'wet_relay'}}),{roomId:'wet_relay',background:null,water:null},'unchanged frame performs no pixel copy or upload');
+same(subject._capturePresentationInputs({frame:{roomId:'wet_relay'}}),inputs,'unchanged frame reuses complete captured revision without pixel copy');
 same(reads,2,'ordinary unchanged frames do not scan canvas pixels');
 const source=fs.readFileSync(path.join(__dirname,'../engine/webgpu_scene_presenter.js'),'utf8');
 ok(!source.includes('ripples:this.game.renderer.surfaceFX'),'native renderer never borrows live ripple events after awaits');
-ok(source.indexOf('presentationInputs=this._capturePresentationInputs(scene,resize)')<source.indexOf('if(resize){await this._rebuild'),'revised backdrop and coverage capture precede the first rendering await');
+ok(source.indexOf('presentationInputs=retainedInputs||this._capturePresentationInputs(scene)')<source.indexOf('if(resize){await this._rebuild'),'accepted backdrop and coverage snapshot is selected before the first rendering await');
 console.log(JSON.stringify({schema:'steelmoth-native-water-snapshot/v1',ok:true,checks,boundary:'Original bounded source events, real scene bridge and production packing; native upload methods mocked to expose await/room mutation. Actual browser presentation remains a separate gate.'}));

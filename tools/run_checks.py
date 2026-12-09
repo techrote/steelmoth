@@ -80,6 +80,7 @@ CHECKS = [
     ("native-forward-geometry", "regression", ["node", "tools/validate_native_forward_geometry.js"]),
     ("native-water-coverage", "regression", ["node", "tools/validate_sm505_water_coverage.js"]),
     ("native-water-snapshot", "regression", ["node", "tools/validate_native_water_snapshot.js"]),
+    ("native-presentation-queue", "regression", ["node", "tools/validate_native_presentation_queue.js"]),
     ("native-foliage-snapshot", "regression", ["node", "tools/validate_sm505_foliage_snapshot.js"]),
     ("native-water-capture", "regression", ["node", "tools/validate_native_water_capture.js"]),
     ("native-foliage-receiver-capture", "regression", ["node", "tools/validate_native_foliage_receiver_capture.js"]),

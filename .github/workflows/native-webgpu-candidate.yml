@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   environment-kernels:
-    name: Native atmosphere and foliage GPU correctness
+    name: Native atmosphere GPU correctness
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -147,6 +147,35 @@ jobs:
         with:
           name: native-effects-${{ github.run_id }}
           path: artifacts/native-effects
+          if-no-files-found: error
+
+  motion-gallery:
+    name: Matched moving and stationary ordinary game (room ${{ matrix.room }})
+    needs: [interop, presentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        room: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - name: Reach authored materials through controls, record movement, compare exact historical renderer inputs
+        run: |
+          python tools/validate_native_motion_reference.py
+          python tools/run_native_gameplay_campaign.py --mode motion --native-effect-profile all --effect-room ${{ matrix.room }} --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-motion-room-${{ matrix.room }} --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-motion-room-${{ matrix.room }}-${{ github.run_id }}
+          path: artifacts/native-motion-room-${{ matrix.room }}
           if-no-files-found: error
 
   matched-timing:

@@ -41,6 +41,18 @@
   const usage=(...names)=>names.reduce((v,n)=>v|Number(root?.GPUBufferUsage?.[n]??FALLBACK_BUFFER_USAGE[n]??0),0);
   const colorFor=i=>(PALETTE[i?.category]||PALETTE.BROAD_LEAF).slice();
 
+  // The staged producer uses a uniform category palette as its diffuse material.
+  // An ordinary atlas consumer already has the authored albedo: recover only
+  // the illumination/incident response, then apply that albedo exactly once.
+  function texturedColorReference(instance,shadedColor,linearAlbedo){
+    const palette=colorFor(instance);
+    return palette.map((p,i)=>Math.max(0,finite(linearAlbedo?.[i]))*Math.max(0,finite(shadedColor?.[i]))/p);
+  }
+  function materialPaletteWGSL(){
+    const names=Foliage.CATEGORY_NAMES||Object.keys(PALETTE);
+    return 'fn smFoliageMaterialPalette(category:u32)->vec3f {switch category {'+names.map((name,i)=>'case '+i+'u:{return vec3f('+colorFor({category:name}).map(v=>String(v)).join(',')+');}').join('')+'default:{return vec3f('+PALETTE.BROAD_LEAF.join(',')+');}}}';
+  }
+
   function normalizeSettings(raw={}){
     const o={...DEFAULTS,...raw};
     return{foliageQuality:clamp(Math.round(finite(o.foliageQuality,3)),0,3),foliageWindStrength:clamp(finite(o.foliageWindStrength,.78),0,4),foliageWindSpeed:clamp(finite(o.foliageWindSpeed,.82),0,4.5),foliageInteractionStrength:clamp(finite(o.foliageInteractionStrength,1),0,4),foliageShadingStrength:clamp(finite(o.foliageShadingStrength,.9),0,2),foliageBendAmount:clamp(finite(o.foliageBendAmount,1),0,3),ambient:clamp(finite(o.ambient,.3),0,2),lighting:o.lighting!==false,advancedLighting:o.advancedLighting===true,indirectWeight:clamp(finite(o.indirectWeight,1),0,1),worldScale:Lighting.worldScale(o)};
@@ -164,5 +176,5 @@ fn main(@builtin(global_invocation_id) gid:vec3u){let idx=gid.x;if(idx>=params.s
     close(){if(this.closed)return;this.closed=true;this._deviceEpoch++;this.invalidate('close');this.forward?.close();this._baseGroups=[];this.instanceBuffer.destroy?.();this.outputBuffer.destroy?.();this.paramBuffer.destroy?.();}
   }
 
-  return{SCHEMA,SNAPSHOT_SCHEMA,MAX_INSTANCES,INSTANCE_STRIDE,OUTPUT_STRIDE,PARAM_BYTES,CLASS_FLAGS,DEBUG_MODES,PALETTE,DEFAULTS,WGSL,advancedFoliageWGSL,normalizeSettings,renderSettings,classificationFor,canonicalLightVector,rootedWeight,aggregateInteraction,interactionBend,referenceBend,shadeFoliageReference,copyActorSources,packInstances,packParams,FoliageFrameAuthority,WebGPUFoliagePass};
+  return{SCHEMA,SNAPSHOT_SCHEMA,MAX_INSTANCES,INSTANCE_STRIDE,OUTPUT_STRIDE,PARAM_BYTES,CLASS_FLAGS,DEBUG_MODES,PALETTE,DEFAULTS,texturedColorReference,materialPaletteWGSL,WGSL,advancedFoliageWGSL,normalizeSettings,renderSettings,classificationFor,canonicalLightVector,rootedWeight,aggregateInteraction,interactionBend,referenceBend,shadeFoliageReference,copyActorSources,packInstances,packParams,FoliageFrameAuthority,WebGPUFoliagePass};
 });

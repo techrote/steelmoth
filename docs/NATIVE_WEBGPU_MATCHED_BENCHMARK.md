@@ -85,6 +85,15 @@ must be cited by exact run, source commit and retained raw report.
 
 ## Complete ordinary-frame boundary
 
+The original render path now supplies its existing frame timestamp to firefly
+light selection and player action-frame selection. These render-only decisions
+previously read the advancing wall clock even when the rest of the scene was
+frozen. The 900ms firefly selection period, authored lights, action deadline and
+simulation remain unchanged. Calls to `collectLights()` without a timestamp
+retain their existing current-clock behavior. CPU timing hooks still use the
+real wall clock. Source-executed tests retain the moving-wall-clock negative
+witness and require identical lights/sprites at one frozen frame timestamp.
+
 `--frame-boundary ordinary` invokes the original `Game.render` on every retained
 frame. It includes the normal RenderScene bridge and observes the original native
 presenter drain until actual GPU command completion. The simulation time and

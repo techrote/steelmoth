@@ -13,6 +13,7 @@
   const usage=(kind,...names)=>names.reduce((v,n)=>v|Number(root?.[kind]?.[n]||0),0);
   const Transform=root?.SteelMothRenderTransform||((typeof module==='object'&&module.exports)?require('./render_transform.js'):null);
   const PseudoDepth=root?.SteelMothPseudoDepth||((typeof module==='object'&&module.exports)?require('./pseudo_depth.js'):null);
+  const FoliageMaterial=root?.SteelMothWebGPUFoliage||((typeof module==='object'&&module.exports)?require('./webgpu_foliage.js'):null);
   const required=()=>({
     Scene:root?.SteelMothRenderScene,Pseudo:root?.SteelMothPseudoDepth,Ownership:root?.SteelMothWebGPUOwnership,
     Depth:root?.SteelMothWebGPUDepthHierarchy,Lighting:root?.SteelMothWebGPULighting,Shadows:root?.SteelMothWebGPULocalShadows,
@@ -188,6 +189,7 @@ struct Material{@location(0) g0:vec4f,@location(1) g1:vec4f,@location(2) g2:vec4
 }`;
 
   const FOLIAGE_RASTER_WGSL=`
+${FoliageMaterial.materialPaletteWGSL()}
 struct Raster{rootSize:vec4f,uv:vec4f,profile:vec4f};
 struct Lit{color:vec4f,state:vec4f,ids:vec4u};
 struct Params{extentMode:vec4f};
@@ -202,7 +204,7 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
  let rows=array<f32,6>(0.0,.25,.40,.60,.80,1.0);let corner=corners[vi%6u];let band=vi/6u;let q=vec2f(corner.x,mix(rows[band],rows[band+1u],corner.y));let r=raster[ii];let s=lit[ii];let bend=bitcast<f32>(s.ids.z);let root=r.rootSize.xy;let size=r.rootSize.zw;
  let t=clamp((q.y-r.profile.x)/max(.0001,1.0-r.profile.x),0.0,1.0);var weight=pow(t*t*(3.0-2.0*t),r.profile.y);let quality=u32(r.profile.z);if(quality==0u||q.y<=r.profile.x){weight=0.0;}else if(quality==1u){weight=select(select(1.0,.52,weight<.72),.16,weight<.32);}else if(quality==2u){weight=select(select(select(1.0,.76,weight<.82),.48,weight<.52),.12,weight<.20);}
  let x=root.x+q.x*size.x+bend*weight;let y=root.y-q.y*size.y;let mode=u32(params.extentMode.z+.5);let layerOffset=select(0.0,-${Number(PseudoDepth.LAYER_STRIDE).toFixed(1)},mode==0u);let worldScale=max(params.extentMode.w,.0001);let depth=clamp((${Number(PseudoDepth.DEPTH_KEY_MAX).toFixed(1)}-(layerOffset+root.y/worldScale))/${Number(PseudoDepth.DEPTH_KEY_MAX-PseudoDepth.DEPTH_KEY_MIN).toFixed(1)},0.0,1.0);var o:O;o.p=vec4f(x/params.extentMode.x*2.0-1.0,1.0-y/params.extentMode.y*2.0,depth,1);
- o.uv=mix(r.uv.xy,r.uv.zw,vec2f(select(q.x+.5,.5-q.x,r.profile.w>.5),1.0-q.y));o.color=s.color;o.front=bitcast<f32>(s.ids.w);o.category=s.ids.y;return o;
+ o.uv=mix(r.uv.xy,r.uv.zw,vec2f(select(q.x+.5,.5-q.x,r.profile.w>.5),1.0-q.y));o.color=vec4f(s.color.rgb/smFoliageMaterialPalette(s.ids.y),s.color.a);o.front=bitcast<f32>(s.ids.w);o.category=s.ids.y;return o;
 }
 @fragment fn fs(in:O)->@location(0) vec4f{
  let mode=u32(params.extentMode.z+.5);let fine=in.category==1u;if((mode==0u&&!fine)||(mode==1u&&(fine||in.front>=.5))||(mode==2u&&(fine||in.front<.5))){discard;}
@@ -213,7 +215,7 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
     constructor(options={}){
       this.root=options.root||root;this.game=options.game;this.manager=options.manager;this.onFailure=options.onFailure||(()=>{});
       if(!this.game?.renderer||!this.manager?.device)throw new Error('SM-505 presenter requires game renderer and initialized WebGPU manager');
-      this.api=options.api||required();this.device=this.manager.device;this.queue=this.device.queue;this.canvas=null;this.context=null;this.width=0;this.height=0;this.ready=false;this.closed=false;this.pending=null;this.rendering=false;this.submittedFrames=0;this.completedFrames=0;this.waitingForGPU=false;this.presentedFrames=0;this.droppedFrames=0;this.lastRoomId=null;this.lastError=null;this.lastPlan=null;this.lastSourceRevision={background:null,water:null};this.resources=[];
+      this.api=options.api||required();this.device=this.manager.device;this.queue=this.device.queue;this.canvas=null;this.context=null;this.width=0;this.height=0;this.ready=false;this.closed=false;this.pending=null;this.rendering=false;this.submittedFrames=0;this.completedFrames=0;this.waitingForGPU=false;this.presentedFrames=0;this.droppedFrames=0;this.lastRoomId=null;this.lastError=null;this.lastPlan=null;this.lastSourceRevision={background:null,water:null};this.presentationInputCache=null;this.resources=[];
     }
     _assertOpen(){if(this.closed){const error=new Error('SM-505 presenter is closed');error.name='SM505PresenterClosedError';throw error}}
     async _completeFrame(){
@@ -302,26 +304,31 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
     _uploadLegacyAtlas(){
       const src=this.game.atlas?.canvas;if(!src)throw new Error('SM-505 legacy atlas unavailable');this.legacyMeta=atlasMetaFromLegacy(this.game.atlas);this.legacyTexture=this.device.createTexture({label:'SM505:legacy-atlas',size:{width:src.width,height:src.height},format:'rgba8unorm-srgb',usage:usage('GPUTextureUsage','TEXTURE_BINDING','COPY_DST','RENDER_ATTACHMENT')});this.resources.push(this.legacyTexture);this.queue.copyExternalImageToTexture({source:src},{texture:this.legacyTexture,colorSpace:'srgb'},{width:src.width,height:src.height});
     }
-    _capturePresentationInputs(scene,force=false){
+    _capturePresentationInputs(scene){
       const sources=this.game.renderer.webgpuPresentationSources||{},roomId=String(scene.frame?.roomId||'unknown-room');
       if(sources.waterSignature&&!String(sources.waterSignature).startsWith(roomId+'|'))throw new Error('SM-505 presentation source belongs to a different room');
-      const captured={roomId,background:null,water:null};
-      if(force||(sources.backgroundRevision??0)!==this.lastSourceRevision.background){
+      // Cache captured bytes separately from GPU-resident revisions. A pending
+      // scene can outlive its original canvases before _render even starts.
+      // Only the current frame and latest pending frame retain older snapshots.
+      const cache=this.presentationInputCache,backgroundRevision=sources.backgroundRevision??0,waterRevision=sources.waterRevision??0;
+      const captured={roomId,background:cache?.roomId===roomId?cache.background:null,water:cache?.roomId===roomId?cache.water:null};
+      if(!captured.background||captured.background.revision!==backgroundRevision){
         const canvas=sources.background,width=canvas?.width||1,height=canvas?.height||1;
         const image=canvas?.getContext?.('2d')?.getImageData?.(0,0,width,height);
         if(canvas&&(!image?.data||image.data.length!==width*height*4))throw new Error('SM-505 backdrop snapshot is incomplete');
-        captured.background={width,height,revision:sources.backgroundRevision??0,pixels:image?new Uint8Array(image.data):new Uint8Array([0,0,0,255])};
+        captured.background=Object.freeze({width,height,revision:backgroundRevision,pixels:image?new Uint8Array(image.data):new Uint8Array([0,0,0,255])});
       }
-      if(force||roomId!==this.lastRoomId||(sources.waterRevision??0)!==this.lastSourceRevision.water){
+      if(!captured.water||captured.water.revision!==waterRevision){
         const canvas=sources.waterMask;
         if(canvas){const width=canvas.width,height=canvas.height,image=canvas.getContext?.('2d')?.getImageData?.(0,0,width,height);
-          captured.water={width,height,revision:sources.waterRevision??0,coverage:waterCoverageFromRGBA(image?.data,width,height)};}
+          captured.water=Object.freeze({width,height,revision:waterRevision,coverage:waterCoverageFromRGBA(image?.data,width,height)});}
+        else captured.water=null;
       }
-      return captured;
+      this.presentationInputCache=Object.freeze(captured);return this.presentationInputCache;
     }
     _uploadBackdrop(force=false,captured=null){
       if(captured){
-        const value=captured.background;if(!value)return;
+        const value=captured.background;if(!value||(!force&&value.revision===this.lastSourceRevision.background))return;
         try{this.backdrop?.destroy?.()}catch(_e){}
         this.backdrop=this.device.createTexture({label:'SM505:backdrop',size:{width:value.width,height:value.height},format:'rgba8unorm-srgb',usage:usage('GPUTextureUsage','TEXTURE_BINDING','COPY_DST','RENDER_ATTACHMENT')});
         this.queue.writeTexture({texture:this.backdrop},value.pixels,{bytesPerRow:value.width*4,rowsPerImage:value.height},{width:value.width,height:value.height});this.lastSourceRevision.background=value.revision;return;
@@ -330,7 +337,7 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       try{this.backdrop?.destroy?.()}catch(_e){};const sw=source?.width||1,sh=source?.height||1;this.backdrop=this.device.createTexture({label:'SM505:backdrop',size:{width:sw,height:sh},format:'rgba8unorm-srgb',usage:usage('GPUTextureUsage','TEXTURE_BINDING','COPY_DST','RENDER_ATTACHMENT')});if(source)this.queue.copyExternalImageToTexture({source},{texture:this.backdrop,colorSpace:'srgb'},{width:sw,height:sh});else this.queue.writeTexture({texture:this.backdrop},new Uint8Array([0,0,0,255]),{bytesPerRow:4},{width:1,height:1});this.lastSourceRevision.background=revision;
     }
     _updateWaterField(roomId,captured=null){
-      if(captured){const value=captured.water;if(!value)return;if(captured.roomId!==roomId)throw new Error('SM-505 water snapshot room changed');this.water.setMask(value.coverage,value.width,value.height,{roomId,revision:String(value.revision)});this.lastSourceRevision.water=value.revision;return;}
+      if(captured){const value=captured.water;if(!value)return;if(captured.roomId!==roomId)throw new Error('SM-505 water snapshot room changed');if(value.revision===this.lastSourceRevision.water)return;this.water.setMask(value.coverage,value.width,value.height,{roomId,revision:String(value.revision)});this.lastSourceRevision.water=value.revision;return;}
       const s=this.game.renderer.webgpuPresentationSources||{},mask=s.waterMask,revision=s.waterRevision??0;if(!mask||revision===this.lastSourceRevision.water)return;
       const ctx=mask.getContext?.('2d'),img=ctx?.getImageData?.(0,0,mask.width,mask.height);if(img)this.water.setMask(waterCoverageFromRGBA(img.data,mask.width,mask.height),mask.width,mask.height,{roomId,revision:String(revision)});this.lastSourceRevision.water=revision;
     }
@@ -386,8 +393,8 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       await this.lighting.resolveDirect(this.gb,scene,settings,{ambientVisibilityView:this.visibility.bindings().visibility,wait:false});this._assertOpen();
       this.lastOpaqueVisibilityPlan=plan;
     }
-    async _render(scene){
-      this._assertOpen();this.api.Scene.validateRenderScene(scene);const foliageFrame=this._foliageFrame(scene),waterFrame=capturedWaterFrame(scene),e=this._extent(),resize=e.width!==this.width||e.height!==this.height,presentationInputs=this._capturePresentationInputs(scene,resize);if(resize){await this._rebuild(e.width,e.height);this._assertOpen()}
+    async _render(scene,retainedInputs=null){
+      this._assertOpen();this.api.Scene.validateRenderScene(scene);const foliageFrame=this._foliageFrame(scene),waterFrame=capturedWaterFrame(scene),e=this._extent(),resize=e.width!==this.width||e.height!==this.height,presentationInputs=retainedInputs||this._capturePresentationInputs(scene);if(resize){await this._rebuild(e.width,e.height);this._assertOpen()}
       this._uploadBackdrop(false,presentationInputs);const scaled=scaleScene(scene,this.width,this.height,this.api.Pseudo,this.api.Lighting),s=scaled.scene,quality=this.root?.steelMothWebGPUQualityRuntime?.preset||this.game.graphics?.webgpuQualityPreset||'Medium',Q=this.api.Quality;
       this.nativeUnits={scale:scaled.scale,worldScale:s.settings.worldScale,materialHeightScaleY:s.settings.materialHeightScaleY,depth:'canonical authored units; native raster Y converted before shared kernel',material:'logical compatibility factor before clamp; native height decoded once'};this._invalidateForRoom(String(s.frame?.roomId||'unknown-room'));const effectOptions=this.effects.beginFrame(s,this.root?.steelMothWebGPUEffectsRuntime?.settings?.()||{}, {deviceGeneration:this.manager._generation||1,backendGeneration:this.root?.steelMothBackendRuntime?._generation||1,quality});const shadowSettings=this.api.Effects.shadowSettings({...Q.localShadowSettings(quality,s.settings||{}),selfShadowing:s.settings?.lighting!==false&&s.settings?.selfShadowing!==false,contactShadows:s.settings?.lighting!==false&&s.settings?.contactShadows!==false},effectOptions);
       const baseAtlas=this.game.art.manifest,heightScale=s.settings.materialHeightScaleY;
@@ -441,18 +448,18 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       }catch(error){this.ready=false;this._closeResources();throw error}
     }
     consume(scene){
-      if(!this.ready||this.closed)return false;if(this.rendering){this.pending=scene;this.droppedFrames++;return true}this.rendering=true;this._drain(scene);return true;
+      if(!this.ready||this.closed)return false;const frame={scene,presentationInputs:this._capturePresentationInputs(scene)};if(this.rendering){this.pending=frame;this.droppedFrames++;return true}this.rendering=true;this._drain(frame);return true;
     }
-    async _drain(scene){
-      try{let next=scene;while(next&&!this.closed){this.pending=null;await this._render(next);next=this.pending}}
+    async _drain(frame){
+      try{while(frame&&!this.closed){this.pending=null;await this._render(frame.scene,frame.presentationInputs);frame=this.pending}}
       catch(error){if(this.closed){this._closeResources();return}this.lastError=String(error?.stack||error);this.ready=false;try{this.onFailure(error,this)}catch(_e){}}
-      finally{this.rendering=false}
+      finally{this.rendering=false;if(this.closed||!this.ready){this.pending=null;this.presentationInputCache=null}}
     }
     diagnostics(){return{schema:SCHEMA,ready:this.ready,closed:this.closed,extent:{width:this.width,height:this.height},presentedFrames:this.presentedFrames,submittedFrames:this.submittedFrames,completedFrames:this.completedFrames,waitingForGPU:this.waitingForGPU,lastHostCompletionWaitMs:this.lastHostCompletionWaitMs??null,frameCountMeaning:'GPU-completed presentation commands; compositor/display delivery requires a capture',backpressure:'one GPU frame plus at most one latest pending scene; gameplay continues independently',droppedFrames:this.droppedFrames,pending:!!this.pending,lastRoomId:this.lastRoomId,lastError:this.lastError,ordering:this.lastPlan?this.api.Ordering.diagnostics(this.lastPlan):null,quality:this.root?.steelMothWebGPUQualityRuntime?.preset||'Medium',gtaoEnabled:!!this.effects?.ambientProducer(),effects:this.effects?.diagnostics?.()||null,presentationGrade:clone(this.presentationGrade||null),nativeUnits:clone(this.nativeUnits||null),foliageFrame:this.lastFoliageFrame?{source:this.lastFoliageFrame.source,roomId:this.lastFoliageFrame.roomId,descriptorKey:this.lastFoliageFrame.descriptorKey,quality:this.lastFoliageFrame.quality,timeSeconds:this.lastFoliageFrame.timeSeconds,instanceCount:this.lastFoliageFrame.instances.length,foregroundCount:this.lastFoliageFrame.instances.filter(p=>p.flags>.015).length}:null,opaqueVisibility:{policy:'light-identified streamed direct; one compression; ambient AO once; emissive unmasked',plan:clone(this.lastOpaqueVisibilityPlan||null)},backgroundReceiver:{policy:'unowned material receiver; object ID and depth unchanged',renderCount:this.receiverRenders||0,compilation:clone(this.receiverCompilation||[])},presentationCanvas:this.canvas?.id||null,sourceOwnership:'backend-neutral RenderScene + renderer-derived presentation resources',resourceDeltaPolicy:'SM-505 adds rgba16float world and raw-direct accumulation targets, backdrop/legacy atlas copies and bounded foliage raster buffers; M1-M5 producer resources are reused.'}}
     _closeResources(){
       for(const x of Object.values(this.fx||{}))try{x.close?.()}catch(_e){};for(const x of [this.effects,this.post,this.water,this.foliage,this.visibility,this.bloomTemporal,this.bloom,this.dsoHierarchy,this.dso,this.dominance,this.clusters,this.occ,this.depth,this.shadows,this.lighting,this.gb])try{x?.close?.()}catch(_e){};for(const x of this.resources||[])try{x?.destroy?.()}catch(_e){};try{this.backdrop?.destroy?.()}catch(_e){};this.effects=null;this.fx=null;this.receiverBindings=null;this.nativeAtlas=null;this.lastFoliageFrame=null;this.syntheticFoliageKey=null;this.syntheticFoliageTimeMs=null;this.resources=[];
     }
-    close(){if(this.closed)return;this.closed=true;this.ready=false;this.pending=null;this._closeResources();try{this.context?.unconfigure?.()}catch(_e){};try{this.canvas?.remove?.()}catch(_e){};this.canvas=null;this.context=null}
+    close(){if(this.closed)return;this.closed=true;this.ready=false;this.pending=null;this.presentationInputCache=null;this._closeResources();try{this.context?.unconfigure?.()}catch(_e){};try{this.canvas?.remove?.()}catch(_e){};this.canvas=null;this.context=null}
   }
 
   function create(options){return new WebGPUScenePresenter(options)}

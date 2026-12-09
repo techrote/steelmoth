@@ -1,0 +1,115 @@
+{
+  "schema": "steelmoth-native-foliage-albedo-audit/v1",
+  "baselineCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+  "atlasFile": "assets/generated/sprite_runtime_atlas.png",
+  "atlasSHA256": "8abdecb45e251a181ad0bf080366e64fb5b0d0cfc6571f170463061a32c6d812",
+  "sceneSourceSHA256": "e6a0da94198d06d8b95a6516bdc3fa1ce964b86601e3337bddcaa51b06e04960",
+  "room": "wet_relay",
+  "actualCapturedInstances": 20,
+  "rows": [
+    {
+      "sprite": "foliage_cable_weed",
+      "category": "SHORT_GRASS",
+      "atlasPixelBounds": [
+        3963,
+        3,
+        4091,
+        163
+      ],
+      "opaqueTexelCount": 3811,
+      "meanAuthoredSRGB": [
+        0.34448783449353587,
+        0.3525974861211802,
+        0.2796363467979654
+      ],
+      "meanAuthoredLinearAlbedo": [
+        0.10608895795782203,
+        0.1034508979505973,
+        0.0644201327013631
+      ],
+      "stagedPalette": [
+        0.065,
+        0.255,
+        0.225
+      ],
+      "meanPriorDoubleMaterial": [
+        0.006895782267258324,
+        0.02637997897740248,
+        0.014494529857807243
+      ],
+      "priorLuminanceFractionOfSingleAlbedo": 0.21127306700336546,
+      "illuminationUsed": 1,
+      "interpretation": "Numerical material factor only. Actual frame illumination is not modified or asserted."
+    },
+    {
+      "sprite": "foliage_service_reed",
+      "category": "FERN",
+      "atlasPixelBounds": [
+        3666,
+        1087,
+        3794,
+        1247
+      ],
+      "opaqueTexelCount": 3200,
+      "meanAuthoredSRGB": [
+        0.30415686274509235,
+        0.33252941176471995,
+        0.28386274509803766
+      ],
+      "meanAuthoredLinearAlbedo": [
+        0.07721226191728281,
+        0.0905548580412701,
+        0.06688647828210714
+      ],
+      "stagedPalette": [
+        0.09,
+        0.31,
+        0.255
+      ],
+      "meanPriorDoubleMaterial": [
+        0.006949103572555409,
+        0.028072005992793404,
+        0.01705605196193805
+      ],
+      "priorLuminanceFractionOfSingleAlbedo": 0.2649237677112787,
+      "illuminationUsed": 1,
+      "interpretation": "Numerical material factor only. Actual frame illumination is not modified or asserted."
+    },
+    {
+      "sprite": "foliage_metal_succulent",
+      "category": "BROAD_LEAF",
+      "atlasPixelBounds": [
+        2711,
+        1628,
+        2839,
+        1788
+      ],
+      "opaqueTexelCount": 8845,
+      "meanAuthoredSRGB": [
+        0.20529511521965946,
+        0.3448453208304081,
+        0.29844578193063703
+      ],
+      "meanAuthoredLinearAlbedo": [
+        0.037766235387536935,
+        0.10150869887320654,
+        0.07442630080315177
+      ],
+      "stagedPalette": [
+        0.105,
+        0.34,
+        0.275
+      ],
+      "meanPriorDoubleMaterial": [
+        0.003965454715691934,
+        0.034512957616897766,
+        0.020467232720863326
+      ],
+      "priorLuminanceFractionOfSingleAlbedo": 0.31399910159937555,
+      "illuminationUsed": 1,
+      "interpretation": "Numerical material factor only. Actual frame illumination is not modified or asserted."
+    }
+  ],
+  "sourceFinding": "SM401 output already equals stagedPalette times illumination/incident. Ordinary raster multiplied actual atlas albedo by that material output. The original WebGL2 FoliageMaterial uses sampled albedo once plus only a 4.5 percent authored tint mix. The candidate keeps staged output unchanged and recovers the lighting response before applying actual atlas albedo.",
+  "boundary": "Real atlas texel statistics and exact-source source analysis; no manufactured lighting, ordinary-frame delta, GPU timing or human visual acceptance."
+}

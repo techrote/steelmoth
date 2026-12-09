@@ -135,7 +135,8 @@ Successful interactive play alone cannot certify those numeric results.
 `tools/verify_native_evaluator.py` reads a ZIP without importing the builder.
 It checks unique portable paths, exact package membership, every checksum,
 embedded Git blob SHA-1/SHA-256, the commit/tree against a separate Git checkout,
-and launcher format/disposition. With `--execute` on the matching host it extracts
+the complete required source population from that Git tree, and launcher
+format/disposition. With `--execute` on the matching host it extracts
 the archive, runs the actual executable's integrity mode, starts that executable
 on a fresh loopback port, and independently hashes all served source bytes.
 A Windows archive must execute on Windows; cross-compilation is never reported
@@ -154,8 +155,9 @@ retains separate actual Windows/Linux launcher execution evidence.
 python tools/verify_native_evaluator.py --archive candidate.zip --commit <exact-40-character-sha> --execute --campaign webgpu --out artifacts/extracted-native-check
 ```
 
-The nine adversarial independent-verifier tests exercise correctly rehashed but
+The eleven adversarial independent-verifier tests exercise correctly rehashed but
 forged source, tree/acceptance changes, altered contents, unsafe/unlisted paths,
-source-map omissions, launcher signature, restricted origin parsing and actual
+source-map omissions, complete tracked-runtime omissions, unknown launcher targets,
+launcher signature, restricted origin parsing and actual
 loopback tamper/redirect responses. These tooling tests establish neither a
 browser pass nor hardware performance.

@@ -27,6 +27,20 @@ from native_evaluator_origin import verify_origin
 
 ROOT = Path(__file__).resolve().parents[1]
 PREFIX = 'steelmoth-native-evaluator/'
+# This is the portable distribution contract, resolved from the independent Git
+# tree rather than the builder or the untrusted archive's own inventory.
+SOURCE_ENTRIES = {
+    'index.html', 'style.css', 'webapp.js', 'sw.js', 'manifest.webmanifest',
+    'DEPLOYMENT_MANIFEST.json', 'WEBAPP_VERSION.txt', 'game_manifest.json',
+    'evaluator.html', '000PLAY.bat', '000WEBGL2.bat', '000PLAY.sh', '000WEBGL2.sh',
+    'docs/NATIVE_WEBGPU_EVALUATOR.md', 'tools/build_native_evaluator.py',
+    'tools/validate_native_evaluator.py', 'tools/native_evaluator/main.go',
+    'tools/native_evaluator/main_test.go',
+}
+SOURCE_TREES = ('engine/', 'game_data/', 'assets/generated/', 'icons/')
+LAUNCHERS = {'windows-amd64': ('steelmoth-evaluator.exe', b'MZ', 'Windows PE'),
+             'linux-amd64': ('steelmoth-evaluator', b'\x7fELF', 'Linux ELF'),
+             'darwin-arm64': ('steelmoth-evaluator', b'\xcf\xfa\xed\xfe', 'Darwin Mach-O')}
 
 
 def sha(data): return hashlib.sha256(data).hexdigest()
@@ -49,6 +63,20 @@ def safe_name(name):
                 *(f'{prefix}{digit}' for prefix in ('COM', 'LPT') for digit in '¹²³')}
     require(all(part.split('.')[0].rstrip(' .').upper() not in reserved for part in path.parts), 'reserved portable package member')
     return unicodedata.normalize('NFC', name).casefold()
+
+
+def source_population(source_root, commit):
+    names = set()
+    for row in git(source_root, 'ls-tree', '-r', '-z', '--full-tree', commit).split(b'\0'):
+        if not row: continue
+        metadata, raw_name = row.split(b'\t', 1); name = raw_name.decode('utf-8')
+        if name not in SOURCE_ENTRIES and not name.startswith(SOURCE_TREES): continue
+        mode, kind, _ = metadata.split()
+        require(kind == b'blob' and mode in (b'100644', b'100755'), 'independent Git source is not a regular blob: ' + name)
+        safe_name(name); names.add(name)
+    require(SOURCE_ENTRIES <= names and all(any(name.startswith(prefix) for name in names) for prefix in SOURCE_TREES),
+            'independent Git tree is missing the portable source contract')
+    return names
 
 
 def inspect_archive(archive_path, source_root, commit):
@@ -77,6 +105,8 @@ def inspect_archive(archive_path, source_root, commit):
     for name, expected in files.items():
         require(sha(members[name]) == expected, 'manifest content hash differs: ' + name)
     source = manifest['source']; require(set(source['fileSha256']) == set(source['gitBlobSha1']), 'source identity maps differ')
+    expected_sources = source_population(source_root, commit)
+    require(set(source['fileSha256']) == expected_sources, 'archive source population differs from the independent Git tree')
     for name, expected in source['fileSha256'].items():
         require(name in files and files[name] == expected, 'source file does not agree with package: ' + name)
         payload = members[name]
@@ -89,14 +119,16 @@ def inspect_archive(archive_path, source_root, commit):
         require(name not in checksum_names and name in members and sha(members[name]) == expected, 'checksum mismatch or duplicate: ' + name)
         checksum_names.add(name)
     require(checksum_names == set(members) - {'SHA256SUMS.txt'}, 'checksum list does not cover the complete archive')
-    launcher = manifest['launcher']; require(files[launcher['executable']] == launcher['sha256'], 'launcher hash differs')
+    launcher = manifest['launcher']; require(launcher['target'] in LAUNCHERS, 'unknown launcher target')
+    executable_name, signature, format_name = LAUNCHERS[launcher['target']]
+    require(launcher['executable'] == executable_name, 'launcher name does not match target')
+    require(files[launcher['executable']] == launcher['sha256'], 'launcher hash differs')
     require(set(files) - set(source['fileSha256']) == {launcher['executable']}, 'unexpected non-source payload')
     executable = members[launcher['executable']]
-    if launcher['target'] == 'windows-amd64': require(executable.startswith(b'MZ'), 'missing Windows PE executable')
-    if launcher['target'] == 'linux-amd64': require(executable.startswith(b'\x7fELF'), 'missing Linux ELF executable')
+    require(executable.startswith(signature), 'missing ' + format_name + ' executable')
     require(manifest['disposition'] == {'draft': True, 'hold': True, 'autoWebGPUPromoted': False, 'physicalGPUAccepted': False, 'ownerAccepted': False}, 'portable disposition cannot grant acceptance')
     return members, modes, manifest, {'archiveSha256': sha(raw), 'archiveBytes': len(raw), 'sourceCommit': commit, 'sourceTree': tree,
-        'verifiedGitBlobFiles': len(source['fileSha256']), 'verifiedManifestFiles': len(files),
+        'verifiedGitBlobFiles': len(source['fileSha256']), 'independentGitSourcePopulation': len(expected_sources), 'verifiedManifestFiles': len(files),
         'verifiedChecksumEntries': len(checksum_names), 'target': launcher['target'], 'launcherSha256': launcher['sha256']}
 
 

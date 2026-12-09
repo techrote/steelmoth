@@ -36,4 +36,12 @@ const lightSettings={...cfg,ambient:0,lighting:true};
 const toward=F.shadeFoliageReference(plant,[cone],{},lightSettings),away=F.shadeFoliageReference(plant,[{...cone,direction:[-1,0]}],{},lightSettings);
 check(toward.illumination>0&&away.illumination===0,'canonical cone turns off outside its actual angle');
 near(F.shadeFoliageReference({...plant,x:100},[cone],{},lightSettings).illumination,0,'canonical cone range is bounded');
+for(const category of Object.keys(F.PALETTE)){
+ const instance={...plant,category},palette=F.PALETTE[category],albedo=[.08,.22,.12];
+ const response=F.texturedColorReference(instance,palette.map(v=>v*.4),albedo);
+ response.forEach((v,k)=>near(v,albedo[k]*.4,'atlas diffuse enters once for '+category));
+ const withGI=F.texturedColorReference(instance,palette.map((v,k)=>v*(.4+[.03,.02,.01][k])),albedo);
+ withGI.forEach((v,k)=>near(v-response[k],albedo[k]*[.03,.02,.01][k],'actual atlas albedo modulates bounded incident for '+category));
+ const black=F.texturedColorReference(instance,[0,0,0],albedo);check(black.every(v=>v===0),'no synthetic illumination for '+category);
+}
 console.log(JSON.stringify({ok:true,checks,boundary:'Original wake and recovery semantics, real immutable pack/raster descriptors; actual WGSL/readback and moving-game captures are separate gates.'}));
