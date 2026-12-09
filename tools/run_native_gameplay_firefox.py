@@ -155,14 +155,88 @@ canvas:g?[g.canvas.width,g.canvas.height]:null,viewport:[innerWidth,innerHeight]
 
 
 def capability_status(navigator_gpu, runtime):
-    if navigator_gpu and runtime.get('activeBackend') == 'webgpu' and runtime.get('presentationBackend') == 'webgpu':
-        return {'status': 'presented', 'reason': 'ordinary production presenter owns presentation'}
-    if not navigator_gpu:
-        return {'status': 'unavailable', 'reason': 'stock-profile navigator.gpu is unavailable'}
-    message = str(runtime.get('fallbackReason') or '') + ' ' + str(runtime.get('lastError') or '')
-    if re.search(r'WebGPU unavailable|requestAdapter(?:\(\))?\s+returned\s+null|(no|unavailable|failed to (?:get|request))\s+(?:compatible\s+)?(?:WebGPU\s+)?adapter|adapter\s+(?:is\s+)?(?:unavailable|not found)', message, re.IGNORECASE):
-        return {'status': 'unavailable', 'reason': 'native adapter unavailable: ' + message[:1000]}
+    presenter = runtime.get('webgpuPresenter') or {}
+    completed = presenter.get('completedFrames')
+    if (navigator_gpu and runtime.get('activeBackend') == 'webgpu' and
+            runtime.get('presentationBackend') == 'webgpu' and presenter.get('ready') is True and
+            presenter.get('closed') is False and type(completed) is int and completed > 0):
+        return {'status': 'presented', 'reason': 'ordinary production presenter completed a presentation frame',
+                'completedFrames': completed}
+    raw_error = runtime.get('lastError') or {}
+    error = raw_error if isinstance(raw_error, dict) else {'message': str(raw_error)}
+    code = error.get('code')
+    fallback = (runtime.get('activeBackend') == 'webgl2' and runtime.get('presentationBackend') == 'webgl2'
+                and str(runtime.get('status', '')).startswith('fallback') and not presenter)
+    if (fallback and error.get('name') == 'WebGPUCapabilityError' and error.get('capabilityUnavailable') is True and
+            code in ('WEBGPU_API_UNAVAILABLE', 'WEBGPU_ADAPTER_UNAVAILABLE') and
+            (code != 'WEBGPU_API_UNAVAILABLE' or not navigator_gpu)):
+        return {'status': 'unavailable', 'code': code, 'reason': str(error.get('message', ''))[:1000]}
+    message = str(runtime.get('fallbackReason') or '') + ' ' + str(error)
     return {'status': 'failed', 'reason': 'native presentation not established: ' + message[:1000]}
+
+
+def validate_unsupported_startup(observation):
+    """Only a typed null WebGL2 context plus a complete safe error UI qualifies."""
+    failure = observation.get('failure') or {}
+    runtime = observation.get('runtime') or {}
+    checks = {
+        'typedNullWebGL2Context': failure.get('schema') == 'steelmoth-startup-failure/v1' and
+            failure.get('kind') == 'capability-unavailable' and failure.get('name') == 'RendererCapabilityError' and
+            failure.get('code') == 'WEBGL2_CONTEXT_UNAVAILABLE',
+        'ordinaryHttpDocument': failure.get('protocol') in ('http:', 'https:'),
+        'visibleUnsupportedState': observation.get('startupState') == 'unsupported' and observation.get('ready') == '0',
+        'reasonAndHelpVisible': bool(failure.get('message')) and bool(failure.get('help')) and
+            failure['message'] in str(observation.get('text', '')) and failure['help'] in str(observation.get('text', '')),
+        'noIncorrectFileAdvice': 'file://' not in str(failure.get('help', '')),
+        'noGameplayOrNativeClaim': observation.get('gamePresent') is False and
+            failure.get('nativePresentationObserved') is False and failure.get('gameplayStarted') is False,
+        'noNativeSurfaceOrDevice': type(observation.get('nativeCanvases')) is int and observation['nativeCanvases'] == 0 and
+            observation.get('nativeResourcesActive') is False and
+            (not runtime or runtime.get('status') == 'closed'),
+        'noUnhandledApplicationErrors': observation.get('errors') == [],
+        'noBackendModuleError': observation.get('backendModuleError') is None,
+    }
+    return {'ok': all(checks.values()), 'checks': checks, 'boundary':
+            'Safe ordinary startup rejection only; no gameplay, WebGL2 presentation or native WebGPU pass.'}
+
+
+def compatibility_matrix(report):
+    """Mandatory behavior and requested capability have independent outcomes."""
+    source_ok = report.get('sourceUnchanged') is True and not report.get('sourceError')
+    unsupported_startup = (report.get('unsupportedStartupBehavior') or {}).get('ok') is True
+    ordinary = report.get('ordinaryBehaviorCompleted') is True
+    behavior_ok = source_ok and (ordinary or unsupported_startup) and bool(report.get('captures'))
+    capability = report.get('nativeCapability') or {}
+    requested = report.get('configuration', {}).get('requestedBackend')
+    native_presented = (capability.get('status') == 'presented' and
+                        capability_status(report.get('navigatorGPU'), report.get('startupRuntime') or {}).get('status') == 'presented' and
+                        any(capture.get('presentationBackend') == 'webgpu' and type(capture.get('completedFrames')) is int and capture['completedFrames'] > 0
+                            for capture in report.get('captures') or []))
+    requested_pass = (report.get('ok') is True and behavior_ok and ordinary and not unsupported_startup and
+                      (requested != 'webgpu' or native_presented))
+    unsupported = behavior_ok and (unsupported_startup or capability.get('status') == 'unavailable')
+    return {
+        'schema': 'steelmoth-compatibility-matrix/v1',
+        'applicationBehavior': 'PASS' if behavior_ok else 'FAIL',
+        'applicationBehaviorScope': 'unsupported-startup-ui' if unsupported_startup else
+            ('nine-room-campaign' if report.get('configuration', {}).get('mode') == 'campaign' else 'controls-and-movement'),
+        'requestedBackend': 'PASS' if requested_pass else ('UNSUPPORTED' if unsupported else 'FAIL'),
+        'nativePresentation': 'NOT_REQUESTED' if requested != 'webgpu' else
+            ('NOT_OBSERVED' if unsupported_startup else 'PASS' if requested_pass and native_presented
+             else 'UNSUPPORTED' if unsupported and capability.get('status') == 'unavailable' else 'FAIL'),
+        'gameplay': 'PASS' if ordinary and behavior_ok else 'NOT_OBSERVED',
+        'sourceUnchanged': source_ok,
+        'physicalAcceptance': False, 'visualAcceptance': False, 'performanceAcceptance': False,
+        'boundary': 'UNSUPPORTED and NOT_OBSERVED are non-passes. Application error handling cannot establish renderer capability.'}
+
+
+def finalize_compatibility(report):
+    matrix = compatibility_matrix(report)
+    report['compatibilityMatrix'] = matrix
+    if report.get('ok') is True and matrix['requestedBackend'] != 'PASS':
+        report['error'] = report.get('error') or 'Requested renderer evidence did not satisfy the compatibility matrix'
+    report['ok'] = matrix['requestedBackend'] == 'PASS'
+    return 0 if report['ok'] else 2 if matrix['requestedBackend'] == 'UNSUPPORTED' else 1
 
 
 def run(args, out, report):
@@ -221,10 +295,28 @@ def run(args, out, report):
         report['localUrl'] = f'http://127.0.0.1:{server.server_port}/index.html?{query}'
         session.call(driver.set_page_load_timeout, min(60, session.remaining()))
         session.call(driver.get, report['localUrl'])
-        session.wait("(()=>{const body=document.body;if(!globalThis.game && body?.querySelector('pre') && body.innerText.includes('could not start'))throw new Error('Ordinary game startup: '+body.innerText.slice(0,3000));return body?.dataset.ready==='1' && !!globalThis.game?.renderSceneBridge && !!globalThis.steelMothBackendRuntime})()",
+        startup = session.wait("(()=>{const body=document.body;if(globalThis.steelMothStartupFailure)return{failure:globalThis.steelMothStartupFailure};if(!globalThis.game && body?.querySelector('pre') && body.innerText.includes('could not start'))throw new Error('Ordinary game startup: '+body.innerText.slice(0,3000));return body?.dataset.ready==='1' && !!globalThis.game?.renderSceneBridge && !!globalThis.steelMothBackendRuntime?{ready:true}:false})()",
                      'ordinary Firefox game/bootstrap')
+        if startup.get('failure'):
+            report['startupFailure'] = startup['failure']
+            # Observe eventual backend installation too: a late module must not
+            # acquire an orphan device after the game rejected its context.
+            observation = session.evaluate("""Promise.resolve(globalThis.steelMothBackendReady).then(()=>({
+failure:globalThis.steelMothStartupFailure,ready:document.body?.dataset.ready||null,startupState:document.body?.dataset.startupState||null,
+text:document.body?.innerText||'',gamePresent:!!globalThis.game,nativeCanvases:document.querySelectorAll('#webgpuPresentation').length,
+nativeResourcesActive:!!(globalThis.steelMothBackendRuntime?.manager||globalThis.steelMothBackendRuntime?.presenter||globalThis.steelMothBackendRuntime?.infrastructure),
+runtime:globalThis.steelMothBackendRuntime?.diagnostics?.()||null,errors:globalThis.__smNativeCampaignErrors||[],backendModuleError:globalThis.steelMothBackendRuntimeError||null}))""")
+            report['startupObservation'] = observation
+            report['unsupportedStartupBehavior'] = validate_unsupported_startup(observation)
+            report['captures'].append(capture(session, out, '00-ordinary-startup-unavailable'))
+            if not report['unsupportedStartupBehavior']['ok']:
+                raise RuntimeError('ordinary startup failure did not satisfy the mandatory unsupported-environment contract')
+            report['nativeCapability'] = {'status': 'not-observed', 'reason': 'WebGL2 bootstrap unavailable before native selection'} if args.backend == 'webgpu' else {'status': 'not-requested', 'reason': 'independent compatibility campaign'}
+            report['requestedBackendPassed'] = False
+            report['error'] = startup['failure']['message']
+            return
         if args.backend == 'webgpu':
-            session.wait("""(()=>{const r=steelMothBackendRuntime;return r.presentationBackend==='webgpu'||String(r.status).startsWith('fallback')})()""",
+            session.wait("""(()=>{const r=steelMothBackendRuntime;return (r.presentationBackend==='webgpu'&&r.presenter?.completedFrames>0)||String(r.status).startsWith('fallback')})()""",
                          'ordinary Firefox native presentation or explicit fallback')
         report['startupRuntime'] = session.evaluate('steelMothBackendRuntime.diagnostics()')
         report['navigatorGPU'] = session.evaluate('!!navigator.gpu')
@@ -286,6 +378,8 @@ webgl2:e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()""")
         if report['javascriptErrors']:
             raise RuntimeError('unexpected Firefox JavaScript errors')
         report['fallbackGameplayPassed'] = expected == 'webgl2'
+        report['fallbackGameplayScope'] = ('nine-room-campaign' if args.mode == 'campaign' else 'controls-and-movement') if expected == 'webgl2' else None
+        report['ordinaryBehaviorCompleted'] = True
         report['requestedBackendPassed'] = args.backend != 'webgpu' or status == 'presented'
         report['ok'] = report['requestedBackendPassed']
         if not report['ok']:
@@ -341,7 +435,7 @@ def main():
     if out.exists():
         parser.error('--out must be new; preserve earlier attempts')
     out.mkdir(parents=True)
-    report = {'schema': 'steelmoth-native-gameplay-firefox/v1', 'ok': False, 'captures': [],
+    report = {'schema': 'steelmoth-native-gameplay-firefox/v2', 'ok': False, 'captures': [],
               'configuration': {'requestedBackend': args.backend, 'mode': args.mode,
                                 'width': args.width, 'height': args.height, 'dpr': 1,
                                 'webgpuPreferenceOverride': args.webgpu_preference_override,
@@ -349,7 +443,7 @@ def main():
                                 'stockGraphicsPreferences': not (args.webgpu_preference_override or args.webgl_force_enabled)},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'physicalAcceptance': False, 'visualAcceptance': False, 'performanceAcceptance': False,
-              'boundary': 'Actual installed Firefox, ordinary index and authored campaign. No forced physical claims. Native unavailability is a non-pass even if the complete fallback campaign succeeds. Guarded physical Firefox tools remain separate and unchanged.'}
+              'boundary': 'Actual installed Firefox, ordinary index and authored campaign. No forced physical claims. Requested renderer unavailability is a non-pass; its mandatory error/fallback behavior is separate. Guarded physical Firefox tools remain separate and unchanged.'}
     started = time.monotonic()
     extras = ('run_native_gameplay_firefox.py',)
     try:
@@ -370,6 +464,8 @@ def main():
         report['durationSeconds'] = time.monotonic() - started
         log = out / 'geckodriver.log'
         report['browserLogTail'] = log.read_text(errors='replace')[-6000:] if log.is_file() else ''
+        finalize_compatibility(report)
+        write_json(out / 'compatibility-matrix.json', report['compatibilityMatrix'])
         write_json(out / 'report.json', report)
         files = sorted(p for p in out.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt')
         (out / 'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(out).as_posix()}\n' for p in files), encoding='utf-8')
@@ -380,15 +476,14 @@ def main():
         'sourceUnchanged': report.get('sourceUnchanged'), 'browser': report.get('browser'),
         'configuration': report['configuration'], 'adapter': report.get('adapter'),
         'nativeCapability': report.get('nativeCapability'), 'fallbackGameplayPassed': report.get('fallbackGameplayPassed', False),
+        'compatibilityMatrix': report['compatibilityMatrix'], 'fallbackGameplayScope': report.get('fallbackGameplayScope'),
         'rooms': len(campaign.get('rooms') or []), 'objectives': len(campaign.get('objectives') or []),
         'captures': len(report['captures']), 'error': str(report.get('error', report.get('sourceError', '')))[:4000],
         'bootstrapDocument': failure.get('document'),
         'pageConsoleErrors': (failure.get('consoleErrors') or [])[-8:],
         'browserLogTail': report['browserLogTail'],
         'recentChecks': [{'name': item.get('name'), 'ok': item.get('ok')} for item in (campaign.get('checks') or [])[-12:]]}), flush=True)
-    if report['ok']:
-        return 0
-    return 2 if (report.get('nativeCapability') or {}).get('status') == 'unavailable' and report.get('fallbackGameplayPassed') and report.get('sourceUnchanged') else 1
+    return 0 if report['ok'] else 2 if report['compatibilityMatrix']['requestedBackend'] == 'UNSUPPORTED' else 1
 
 
 if __name__ == '__main__':

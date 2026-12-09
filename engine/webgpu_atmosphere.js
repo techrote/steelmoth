@@ -10,7 +10,7 @@
   if(root)root.SteelMothWebGPUAtmosphere=api;
 })(typeof globalThis!=='undefined'?globalThis:this,function(root,Resources,Ownership,Lighting){
   const SCHEMA='steelmoth-webgpu-atmosphere/v1';
-  const FORMAT='rgba16float',PARAM_BYTES=96;
+  const FORMAT='rgba16float',PARAM_BYTES=96,MAX_VISIBILITY_VISITS=256,MAX_HIERARCHY_LEVEL=8;
   const QUALITY=Object.freeze({Medium:12,High:16,Ultra:20});
   const DEFAULTS=Object.freeze({enabled:false,quality:'Medium',strength:.06,density:.12,worldScale:1});
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
@@ -20,7 +20,7 @@
   const bufferUsage=(...names)=>names.reduce((v,n)=>v|Number(root?.GPUBufferUsage?.[n]??({MAP_READ:1,COPY_DST:8,UNIFORM:64})[n]),0);
   function normalizeOptions(raw={}){
     const quality=Object.keys(QUALITY).find(n=>n.toLowerCase()===String(raw.quality??'Medium').toLowerCase())||'Medium';
-    return{enabled:raw.enabled===true,quality,steps:QUALITY[quality],strength:clamp(finite(raw.strength,DEFAULTS.strength),0,.12),density:clamp(finite(raw.density,DEFAULTS.density),0,.3),worldScale:Ownership.ownershipWorldScale(raw.worldScale)};
+    return{enabled:raw.enabled===true,quality,steps:QUALITY[quality],strength:clamp(finite(raw.strength,DEFAULTS.strength),0,.12),density:clamp(finite(raw.density,DEFAULTS.density),0,.3),worldScale:Ownership.ownershipWorldScale(raw.worldScale),visibilityBudget:clamp(Math.round(finite(raw.visibilityBudget,MAX_VISIBILITY_VISITS)),1,MAX_VISIBILITY_VISITS)};
   }
   function selectCone(scene,settings={}){
     const lights=Lighting.buildCanonicalLights(scene,settings);return lights.find(l=>l.type==='cone'&&l.id===String(scene.playerCone?.id||'light:player-cone:0'))||lights.find(l=>l.type==='cone')||null;
@@ -41,7 +41,7 @@
     f.set([finite(p[0]),finite(p[1]),finite(p[2]),Math.max(1,finite(light.radius,1))],4);
     f.set([finite(d[0],1),finite(d[1]),finite(light.innerCos,1),finite(light.outerCos,-1)],8);
     f.set([finite(c[0]),finite(c[1]),finite(c[2]),Math.max(0,finite(light.intensity))],12);
-    f.set([o.strength,o.density,o.worldScale,1/4096],16);u.set([status.active?1:0,o.steps,0,0],20);
+    f.set([o.strength,o.density,o.worldScale,1/4096],16);u.set([status.active?1:0,o.steps,Math.min(MAX_HIERARCHY_LEVEL,Math.max(0,(source.depthLevelViews?.length||1)-1)),o.visibilityBudget],20);
     return new Uint8Array(bytes);
   }
   function smooth(a,b,v){const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);}
@@ -51,12 +51,41 @@
     const a=hashCell(ix,iy)*(1-u)+hashCell(ix+1,iy)*u,b=hashCell(ix,iy+1)*(1-u)+hashCell(ix+1,iy+1)*u;
     return .75+(a*(1-v)+b*v)*.5;
   }
+  // Independent closed-cell reference for fixtures. The production GPU path
+  // below traverses the shared hierarchy instead of scanning this bounding box.
+  function segmentCellInterval(a,b,x,y){
+    let lo=0,hi=1;
+    for(let axis=0;axis<2;axis++){
+      const d=b[axis]-a[axis],min=axis===0?x:y,max=min+1;
+      if(d===0){if(a[axis]<min||a[axis]>max)return null;continue;}
+      const ta=(min-a[axis])/d,tb=(max-a[axis])/d;
+      lo=Math.max(lo,Math.min(ta,tb));hi=Math.min(hi,Math.max(ta,tb));
+      if(lo>hi)return null;
+    }
+    return[lo,hi];
+  }
+  function rayVisibilityReference(source,point,options={},sample=()=>({objectId:0,depth:[1,0]})){
+    const o=normalizeOptions(options),a=source.light?.position;
+    if(!a||!point?.every(Number.isFinite)||a[0]<0||a[1]<0||point[0]<0||point[1]<0||a[0]>=source.width||a[1]>=source.height||point[0]>=source.width||point[1]>=source.height)return false;
+    const emitter=sample(a[0],a[1]).objectId||0;
+    const x0=Math.max(0,Math.ceil(Math.min(a[0],point[0]))-1),x1=Math.min(source.width-1,Math.floor(Math.max(a[0],point[0])));
+    const y0=Math.max(0,Math.ceil(Math.min(a[1],point[1]))-1),y1=Math.min(source.height-1,Math.floor(Math.max(a[1],point[1])));
+    const projected=y=>Ownership.referenceDepthForPixel(y,source.light.position[2]/(64*o.worldScale),'dynamic',0,0,o.worldScale).depth01;
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+      const interval=segmentCellInterval(a,point,x,y);if(!interval)continue;
+      const q=sample(x+.5,y+.5);if(!q.objectId||q.objectId===emitter||!q.depth||q.depth[0]>q.depth[1])continue;
+      const ya=a[1]+(point[1]-a[1])*interval[0],yb=a[1]+(point[1]-a[1])*interval[1];
+      if(q.depth[0]<=Math.max(projected(ya),projected(yb))+1/4096)return false;
+    }
+    return true;
+  }
   function referenceSample(source,point,options={},sample=()=>({objectId:0,depth:[1,0],macro:0})){
     const o=normalizeOptions(options),status=sourceStatus(source,o);
     if(!status.active||!point?.every(Number.isFinite)||point[0]<0||point[1]<0||point[0]>=source.width||point[1]>=source.height)return[0,0,0];
     const l=source.light,dx=point[0]-l.position[0],dy=point[1]-l.position[1],distance=Math.hypot(dx,dy);
     if(distance<.5||distance>=l.radius)return[0,0,0];
     const edge=smooth(l.outerCos,l.innerCos,(dx*l.direction[0]+dy*l.direction[1])/distance);if(edge<=0)return[0,0,0];
+    if(!rayVisibilityReference(source,point,o,sample))return[0,0,0];
     const emitter=sample(l.position[0],l.position[1]).objectId||0;let density=0;
     for(let i=0;i<o.steps;i++){
       const t=(i+1)/o.steps,x=l.position[0]+dx*t,y=l.position[1]+dy*t,q=sample(x,y);
@@ -77,12 +106,53 @@ fn dust(p:vec2f)->f32{
  return .75+.5*mix(mix(cell_hash(cell),cell_hash(cell+vec2u(1,0)),t.x),mix(cell_hash(cell+vec2u(0,1)),cell_hash(cell+vec2u(1,1)),t.x),t.y);
 }
 `;
+  const HIERARCHY_BINDINGS=Array.from({length:MAX_HIERARCHY_LEVEL},(_,i)=>`@group(0) @binding(${i+5}) var hierarchy${i+1}:texture_2d<f32>;`).join('\n');
+  const HIERARCHY_LOAD=`fn hierarchy_range(level:u32,p:vec2i)->vec2f {switch level {`+Array.from({length:MAX_HIERARCHY_LEVEL},(_,i)=>`case ${i+1}u:{return textureLoad(hierarchy${i+1},p,0).rg;}`).join('')+`default:{return textureLoad(depthRange,p,0).rg;}}}`;
   const TRACE_WGSL=COMMON_WGSL+`
 @group(0) @binding(0) var depthRange:texture_2d<f32>;
 @group(0) @binding(1) var objects:texture_2d<u32>;
 @group(0) @binding(2) var macroMask:texture_2d<f32>;
 @group(0) @binding(3) var<uniform> params:Params;
 @group(0) @binding(4) var output:texture_storage_2d<rgba16float,write>;
+${HIERARCHY_BINDINGS}
+${HIERARCHY_LOAD}
+fn segment_cell_interval(a:vec2f,b:vec2f,cell:vec2i)->vec2f {
+ var interval=vec2f(0,1);let delta=b-a;let lower=vec2f(cell);let upper=lower+vec2f(1);
+ for(var axis=0u;axis<2u;axis++){
+  if(delta[axis]==0.0){if(a[axis]<lower[axis]||a[axis]>upper[axis]){return vec2f(1,0);}}
+  else {let p=(lower[axis]-a[axis])/delta[axis];let q=(upper[axis]-a[axis])/delta[axis];interval=vec2f(max(interval.x,min(p,q)),min(interval.y,max(p,q)));if(interval.x>interval.y){return vec2f(1,0);}}
+ }
+ return interval;
+}
+// Closed-cell adaptive visibility. Coarse ranges only skip provably empty or
+// deeper portions; a blocker requires a real SM202 owner at an intersected L0
+// cell. The fixed work/stack caps fail closed instead of turning missing work
+// into a clear beam. Dust integration remains the independent 12–20 samples.
+fn ownership_blocked(endpoint:vec2f,emitter:u32)->bool {
+ var stack:array<vec2f,20>;var top=1u;stack[0]=vec2f(0,1);
+ let origin=params.light.xy;let delta=endpoint-origin;
+ for(var visit=0u;visit<${MAX_VISIBILITY_VISITS}u;visit++){
+  if(top==0u){return false;}if(visit>=params.flags.w){return true;}
+  top-=1u;let interval=stack[top];let a=origin+delta*interval.x;let b=origin+delta*interval.y;
+  let span=max(abs(b.x-a.x),abs(b.y-a.y));let level=min(params.flags.z,u32(ceil(log2(max(span,1.0)))));let cellSize=f32(1u<<level);
+  let lower=vec2i(ceil(min(a,b)/cellSize))-vec2i(1);let upper=vec2i(floor(max(a,b)/cellSize));
+  let dims=(params.extent.xy+vec2u((1u<<level)-1u))>>vec2u(level);let maxDepth=max(beam_depth(a,params),beam_depth(b,params))+params.controls.w;
+  var possible=false;
+  // A segment wider than the largest borrowed level must split first.
+  if(any(upper-lower>vec2i(2))){possible=true;}
+  else {for(var iy=0;iy<3;iy++){for(var ix=0;ix<3;ix++){
+   let q=lower+vec2i(ix,iy);if(any(q>upper)||any(q<vec2i(0))||any(q>=vec2i(dims))){continue;}
+   let range=hierarchy_range(level,q);if(range.x>range.y||range.x>maxDepth){continue;}
+   if(level!=0u){possible=true;continue;}
+   let hit=segment_cell_interval(a,b,q);if(hit.x>hit.y){continue;}
+   let owner=textureLoad(objects,q,0).x;if(owner==0u||owner==emitter){continue;}
+   let hitA=mix(a,b,hit.x);let hitB=mix(a,b,hit.y);
+   if(range.x<=max(beam_depth(hitA,params),beam_depth(hitB,params))+params.controls.w){return true;}
+  }}}
+  if(possible){if(top+2u>20u){return true;}let middle=(interval.x+interval.y)*.5;if(middle<=interval.x||middle>=interval.y){return true;}stack[top]=vec2f(middle,interval.y);stack[top+1u]=vec2f(interval.x,middle);top+=2u;}
+ }
+ return top!=0u;
+}
 @compute @workgroup_size(8,8) fn cs_main(@builtin(global_invocation_id) id:vec3u){
  if(any(id.xy>=params.extent.zw)){return;}
  let cell=vec2i(id.xy);let p=min(vec2f(id.xy*4u+vec2u(2))+.5,vec2f(params.extent.xy)-.5);
@@ -91,7 +161,7 @@ fn dust(p:vec2f)->f32{
  if(distance<.5||distance>=params.light.w){textureStore(output,cell,vec4f(0));return;}
  let edge=smoothstep(params.direction.w,params.direction.z,dot(delta/distance,params.direction.xy));
  if(edge<=0.0){textureStore(output,cell,vec4f(0));return;}
- let emitter=textureLoad(objects,vec2i(params.light.xy),0).x;var density=0.0;var blocked=false;
+ let emitter=textureLoad(objects,vec2i(params.light.xy),0).x;if(ownership_blocked(p,emitter)){textureStore(output,cell,vec4f(0));return;}var density=0.0;var blocked=false;
  for(var step=0u;step<20u;step++){
   if(step>=params.flags.y){break;}
   let t=f32(step+1u)/f32(params.flags.y);let position=params.light.xy+delta*t;let q=clamp(vec2i(position),vec2i(0),vec2i(params.extent.xy)-vec2i(1));
@@ -150,7 +220,8 @@ fn dust(p:vec2f)->f32{
       this._assertOpen();if(hierarchy.valid===false||dso.valid===false)throw new Error('Atmosphere requires current canonical depth and DSO');
       const g=gbuffer._views(),macro=dso.bindings(),light=selectCone(scene,settings);
       if(!g.objectId||!macro.mask)throw new Error('Atmosphere canonical object/DSO views missing');
-      const source={width:hierarchy.width,height:hierarchy.height,depthRangeView:hierarchy.levelView(0),objectView:g.objectId,macroMaskView:macro.mask,light,shadowLightId:macro.lightId,_stamps:[gbuffer,hierarchy,dso].map(producerStamp)};
+      const depthLevelViews=Array.from({length:Math.min(MAX_HIERARCHY_LEVEL+1,hierarchy.levels?.length||1)},(_,i)=>hierarchy.levelView(i));
+      const source={width:hierarchy.width,height:hierarchy.height,depthRangeView:depthLevelViews[0],depthLevelViews,objectView:g.objectId,macroMaskView:macro.mask,light,shadowLightId:macro.lightId,_stamps:[gbuffer,hierarchy,dso].map(producerStamp)};
       assertSource(source,this.device,this.width,this.height);return source;
     }
     async _prepare(){
@@ -167,10 +238,10 @@ fn dust(p:vec2f)->f32{
         assertSource(source,this.device,this.width,this.height);await this._prepare();this._assertOpen();if(epoch!==this.invalidationCount)throw new Error('Atmosphere invalidated during preparation');assertSource(source,this.device,this.width,this.height);
         const cfg=normalizeOptions(options),status=sourceStatus(source,cfg),params=this.registry.require('atmosphere:params').handle;
         this.queue.writeBuffer(params,0,parameterBytes(source,cfg));
-        const bind=this.device.createBindGroup({layout:this.tracePipeline.getBindGroupLayout(0),entries:[{binding:0,resource:source.depthRangeView},{binding:1,resource:source.objectView},{binding:2,resource:source.macroMaskView},{binding:3,resource:{buffer:params}},{binding:4,resource:this.view}]});
+        const bind=this.device.createBindGroup({layout:this.tracePipeline.getBindGroupLayout(0),entries:[{binding:0,resource:source.depthRangeView},{binding:1,resource:source.objectView},{binding:2,resource:source.macroMaskView},{binding:3,resource:{buffer:params}},{binding:4,resource:this.view},...Array.from({length:MAX_HIERARCHY_LEVEL},(_,i)=>({binding:i+5,resource:source.depthLevelViews?.[Math.min(i+1,source.depthLevelViews.length-1)]||source.depthRangeView}))]});
         const encoder=this.device.createCommandEncoder({label:'NativeAtmosphere:trace'}),pass=encoder.beginComputePass({label:'NativeAtmosphere:bounded-scattering',...(options.timestampWrites?{timestampWrites:options.timestampWrites}:{})});pass.setPipeline(this.tracePipeline);pass.setBindGroup(0,bind);pass.dispatchWorkgroups(Math.ceil(Math.ceil(this.width/4)/8),Math.ceil(Math.ceil(this.height/4)/8));pass.end();this.queue.submit([encoder.finish()]);
         if(options.wait===true)await this.queue.onSubmittedWorkDone();this._assertOpen();if(epoch!==this.invalidationCount)throw new Error('Atmosphere invalidated during update');assertSource(source,this.device,this.width,this.height);
-        this.source=source;this.valid=true;this.updateCount++;this.lastInvalidationReason='';this.snapshot={options:cfg,...status,lightId:source.light?.id||null,shadowLightId:source.shadowLightId,temporalHistory:false,depthAuthority:'shared SM-203 L0 + SM-202 object IDs',shadowAuthority:'same-light SM-303 hard DSO mask'};
+        this.source=source;this.valid=true;this.updateCount++;this.lastInvalidationReason='';this.snapshot={options:cfg,...status,lightId:source.light?.id||null,shadowLightId:source.shadowLightId,temporalHistory:false,depthAuthority:'shared SM-203 hierarchy + exact intersected SM-202 object IDs',visibility:{maxVisits:cfg.visibilityBudget,maxHierarchyLevel:Math.min(MAX_HIERARCHY_LEVEL,(source.depthLevelViews?.length||1)-1),budgetExhaustion:'blocked',privateDepth:false},shadowAuthority:'same-light SM-303 hard DSO mask'};
         return this.diagnostics();
       }catch(error){if(!this.closed)this.invalidate('update-failed');throw error;}
       finally{this._busy=false;if(this.closed)this.close();}
@@ -186,5 +257,5 @@ fn dust(p:vec2f)->f32{
     diagnostics(){return{schema:SCHEMA,valid:this.valid,closed:this.closed,deviceLost:this.deviceLost,extent:{width:this.width,height:this.height,quarterWidth:Math.ceil(this.width/4),quarterHeight:Math.ceil(this.height/4)},updateCount:this.updateCount,renderCount:this.renderCount,generation:this.generation,invalidationCount:this.invalidationCount,lastInvalidationReason:this.lastInvalidationReason,snapshot:clone(this.snapshot),resourceDiagnostics:this.registry?.diagnostics?.()||null,policy:'Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.',qualification:'Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.',targetHardwareEvidence:false};}
     close(){this.closed=true;this.valid=false;this.source=null;this.registry?.close();this.pipelines?.clear();this.registry=null;this.tracePipeline=null;this.composePipeline=null;this.view=null;}
   }
-  return{SCHEMA,FORMAT,PARAM_BYTES,QUALITY,DEFAULTS,normalizeOptions,selectCone,sourceStatus,parameterBytes,densityAt,referenceSample,TRACE_WGSL,COMPOSE_WGSL,WebGPUAtmosphere};
+  return{SCHEMA,FORMAT,PARAM_BYTES,MAX_VISIBILITY_VISITS,MAX_HIERARCHY_LEVEL,QUALITY,DEFAULTS,normalizeOptions,selectCone,sourceStatus,parameterBytes,densityAt,segmentCellInterval,rayVisibilityReference,referenceSample,TRACE_WGSL,COMPOSE_WGSL,WebGPUAtmosphere};
 });

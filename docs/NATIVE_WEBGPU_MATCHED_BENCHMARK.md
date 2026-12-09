@@ -10,9 +10,9 @@ effect settings for one side, or a serial producer completion probe.
 
 ## What the experiment changes
 
-Only the Dark Bloom shader's loop bound changes. The reference visits all
+The optional Dark Bloom kernel prunes work without changing the accepted output. The reference visits all
 289 candidate offsets and rejects offsets outside the quality radius. The
-bounded alternative visits exactly that radius. Quality, radii, strengths,
+bounded alternative visits exactly that radius and rejects each tier's out-of-radius candidates before fetching the four full-resolution core texels. Quality, radii, strengths,
 targets, canonical ownership/depth, temporal policy, reconstruction and final
 presentation remain identical. The reference kernel remains the shipped
 default until independent measurements and exact output comparisons justify
@@ -41,7 +41,7 @@ Dark Bloom residual. Any different output byte fails the comparison.
 - **Uploads:** writeBuffer, writeTexture and external-copy calls plus available
   source byte counts are retained separately. Their GPU cost is not claimed
   inside command GPU time.
-- **Callback wall time excludes** CPU construction of the original RenderScene,
+- **Replay callback wall time excludes** CPU construction of the original RenderScene,
   browser compositor and display scanout. The final native post-processing
   command is included. Untimed texture readbacks verify exact output;
   readback latency is not GPU execution time.
@@ -76,8 +76,68 @@ guarded entrypoint: its 300 warmup / 600 samples, three repeats, eight scenes,
 
 ## Evidence status
 
-The instrumentation has 12 command identity/order/lifetime checks; its
-independent report validator has 16 adversarial evidence checks. These are
+The timestamp instrumentation has 12 command identity/order/lifetime checks;
+the complete-frame observer adds 14 original-method/deadline/restoration checks,
+and the report validator has 24 adversarial evidence checks. These are
 source tests and do not establish GPU performance. Actual numerical results
 must be cited by exact run, source commit and retained raw report.
 
+
+## Complete ordinary-frame boundary
+
+`--frame-boundary ordinary` invokes the original `Game.render` on every retained
+frame. It includes the normal RenderScene bridge and observes the original native
+presenter drain until actual GPU command completion. The simulation time and
+state remain frozen. Every scene field except the monotonically increasing
+`frame.sequence` must match the captured ordinary workload, including geometry,
+foliage state, authored lights, quality, animation clock and materials. No
+simulation step or presenter replacement is introduced by the observer.
+
+The report retains `completeFrameWallMs`, original Game CPU preparation and
+synchronous scene-submit hooks, original drain wall time and the presenter's
+host completion notification wait. These host intervals overlap; they must not
+be summed into a synthetic frame time. Complete host frame time excludes the
+simulation update, animation-frame scheduling, browser compositor and scanout.
+The existing command GPU sum and broader queue span remain separate timestamp
+measurements. GPUDevice creation calls and their synchronous host durations are
+retained with per-label counts; driver allocations and pure encoding cost are
+not inferred from those calls. Timestamp instrumentation encoders are excluded
+from production creation counts by their label prefix.
+
+```text
+python tools/run_native_frame_benchmark.py --frame-boundary ordinary --room 1 --effect-profile all --warmup 10 --samples 30 --repeats 3 --out artifacts/native-complete-frame --timeout 1800
+```
+
+The default `replay` mode preserves the earlier experiment boundary. Its CPU
+scene-construction cost remains unavailable. The complete-frame mode cannot
+claim replay coverage or compare a pair using different boundaries.
+
+## Source a95 independent baseline audit
+
+The completion-002 intake independently recalculated the three original
+artifacts from workflow `48216291486`, all at source
+`a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a` and tree
+`f463d8f7641166b88cae8b08be10b2379ad53e1d`.
+
+| Ordinary scene | Artifact | Original bounded command-mean reduction across three repeats |
+| --- | --- | --- |
+| Signal Orchard, effects Off | 16242978815 | 20.41–20.83% |
+| Wet Relay, effects Off | 16244261945 | 16.12–16.24% |
+| Wet Relay, all effects | 16243113947 | 14.00–15.33% |
+
+These observations comprise 540 retained frames and 15,840 actual production
+submissions. All 57 checksum entries, every profile's 76 runtime files, exact
+paired HDR/residual bytes and final compositor PNGs were independently checked.
+The retained command means are approximately 1.37–2.65 seconds on hosted
+SwiftShader at 960×540. They establish no physical frame budget.
+
+`tools/verify_native_frame_artifact.py` independently reads the artifact ZIPs,
+compares runtime bytes with the exact Git commit, and recomputes distributions
+and command sums. It does not execute archived code.
+
+The completion-002 candidate also reuses identical Dark Bloom uniform uploads
+and tier bind groups by exact buffer/pipeline identity. Quality changes,
+resizes and replaced resource handles require fresh uploads/bindings; failed
+queue writes cannot publish cache state. No whole-frame or target-hardware
+speedup is inferred from CPU invariants. New candidate effects, image identity
+and timing require source-matched executed evidence.

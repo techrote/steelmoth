@@ -44,6 +44,30 @@ async function main(){
     const bytes=A.parameterBytes(source(scale),{...options,worldScale:scale}),u=new Uint32Array(bytes.buffer),f=new Float32Array(bytes.buffer);
     check(bytes.byteLength===96&&u[20]===1&&u[21]===12&&f[18]===scale,'uniform carries exact bounded native contract');
   }
+  const raySource={...s,light:{...s.light,position:[8.5,8.5,22]}};
+  const single=(bx,by)=>(x,y)=>({objectId:Math.floor(x)===bx&&Math.floor(y)===by?7:0,depth:[.1,.1],macro:0});
+  check(!A.rayVisibilityReference(raySource,[82.5,34.5],options,single(26,15)),'closed corner tangent blocks');
+  check(A.rayVisibilityReference(raySource,[82.5,34.5],options,single(26,16)),'untouched corner neighbour is not overblocked');
+  const horizontal={...s,light:{...s.light,position:[8.5,18,22]}};
+  check(!A.rayVisibilityReference(horizontal,[80.5,18],options,single(21,17)),'grid-edge ray checks upper adjoining row');
+  check(A.rayVisibilityReference({...horizontal,light:{...horizontal.light,position:[8.5,18.5,22]}},[80.5,18.5],options,single(21,17)),'non-edge horizontal ray keeps neighbouring row clear');
+  check(!A.rayVisibilityReference(s,[80,32],options,single(31,31)),'integer edge thin pixel cannot fall between density taps');
+  check(A.normalizeOptions({visibilityBudget:99999}).visibilityBudget===256,'fixed maximum adaptive visit budget');
+  check(A.normalizeOptions({visibilityBudget:0}).visibilityBudget===1,'budget cannot disable visibility');
+  const hierarchyBytes=A.parameterBytes({...s,depthLevelViews:Array(12).fill({})},{enabled:true});
+  check(new Uint32Array(hierarchyBytes.buffer)[22]===8&&new Uint32Array(hierarchyBytes.buffer)[23]===256,'uniform caps shared hierarchy level and visits');
+  // Independent integer-orientation closed-box intersection sweep. These fixtures
+  // do not reuse the production/reference slab interval routine.
+  const orient=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const within=(p,a,b)=>p[0]>=Math.min(a[0],b[0])&&p[0]<=Math.max(a[0],b[0])&&p[1]>=Math.min(a[1],b[1])&&p[1]<=Math.max(a[1],b[1]);
+  const crosses=(a,b,c,d)=>{const p=orient(a,b,c),q=orient(a,b,d),r=orient(c,d,a),t=orient(c,d,b);return(p===0&&within(c,a,b))||(q===0&&within(d,a,b))||(r===0&&within(a,c,d))||(t===0&&within(b,c,d))||(p*q<0&&r*t<0);};
+  let seed=702;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+  for(let i=0;i<120;i++){
+    const a=[Math.floor(rand()*48),Math.floor(rand()*48)],b=[Math.floor(rand()*48),Math.floor(rand()*48)],x=Math.floor(rand()*24)*2,y=Math.floor(rand()*24)*2;
+    const inside=p=>p[0]>=x&&p[0]<=x+2&&p[1]>=y&&p[1]<=y+2;
+    const expected=inside(a)||inside(b)||crosses(a,b,[x,y],[x+2,y])||crosses(a,b,[x+2,y],[x+2,y+2])||crosses(a,b,[x+2,y+2],[x,y+2])||crosses(a,b,[x,y+2],[x,y]);
+    check(!!A.segmentCellInterval(a.map(v=>v/2),b.map(v=>v/2),x/2,y/2)===expected,'independent closed-cell ray sweep '+i);
+  }
   const {device,state}=mockDevice(),producer=new A.WebGPUAtmosphere({device,width:128,height:64});
   await producer.update(s,{enabled:true});producer.encode(device.createCommandEncoder(),{});
   const allocated=[state.buffers.length,state.textures.length,state.pipelines.length];

@@ -39,7 +39,7 @@ function testExclusiveCanonicalParticipation(){
 async function testOneCanonicalArrayFeedsRenderAndPartition(){
   const stop=new Error('test stops before GPU encoding'),p=Object.create(Presenter.WebGPUScenePresenter.prototype);
   let builds=0,built=null,submitted=null,partitionIds=null;
-  p.closed=false;p.width=640;p.height=360;p.root={};p.manager={_generation:1};p.game={renderer:{},art:{manifest:atlas}};
+  p.closed=false;p.width=640;p.height=360;p.root={};p.manager={_generation:1};p.game={renderer:{},art:{manifest:atlas}};p.lastSourceRevision={background:-1,water:-1};
   p.api={Scene:{validateRenderScene(){}},Ownership:{buildOwnershipSceneInstances(s,a){builds++;built=Ownership.buildOwnershipSceneInstances(s,a);return built}},Quality:{localShadowSettings:()=>({})},Pseudo:{},Lighting,Shadows,Effects};
   p._extent=()=>({width:640,height:360});p._uploadBackdrop=()=>{};p._renderBackgroundReceivers=()=>{};p._invalidateForRoom=()=>{};p._opaqueComposite=()=>{};p._updateWaterField=()=>{};
   p.gb={async renderInstances(instances){submitted=instances},async renderScene(){throw new Error('scene must not be scanned a second time')}};

@@ -18,12 +18,35 @@
     return null;
   }
 
+  const WATER_FRAME_SCHEMA='steelmoth-gameplay-water-frame/v1';
+  const WATER_FRAME_CAP=12;
+  function captureWaterFrame(renderer,roomId,timeMs){
+    const authority=renderer?.surfaceFX?.water;
+    if(!authority?.ready)return null;
+    roomId=String(roomId);const signature=String(renderer?.webgpuPresentationSources?.waterSignature||'');
+    if(!signature.startsWith(roomId+'|')||!Number.isFinite(timeMs))throw new Error('Water gameplay snapshot has inconsistent room or clock');
+    const items=authority.sources?.items;
+    if(!Array.isArray(items)||items.length>WATER_FRAME_CAP)throw new Error('Water gameplay ripple snapshot is not bounded');
+    const ripples=items.map(item=>{
+      const result={};
+      for(const key of ['x','y','age','life','radius','amplitude','foam']){
+        if(!Number.isFinite(item[key]))throw new Error('Non-finite water ripple '+key);
+        result[key]=item[key];
+      }
+      return result;
+    });
+    // SurfaceFX.update is the sole age/retirement authority. A native frame
+    // takes values here, before any adapter/device/pipeline await can advance it.
+    return{schema:WATER_FRAME_SCHEMA,source:'original-gameplay-water',roomId,
+      sourceSignature:signature,timeSeconds:timeMs/1000,ripples};
+  }
+
   const FOLIAGE_FRAME_SCHEMA='steelmoth-gameplay-foliage-frame/v1';
   const FOLIAGE_FRAME_CAP=208;
   // Only values consumed by the native packer/raster are copied. Interaction
   // classification is already baked into flags by the original Game.update;
   // no live classifier, GL buffer or nested UV array crosses the scene boundary.
-  const FOLIAGE_INSTANCE_FIELDS=Object.freeze(['index','name','category','x','rootY','w','h','bendScale','rootCutoff','bendExponent','interactionScale','variation','flags','depthBias','depthLayer','tintStrength','authoredHeight']);
+  const FOLIAGE_INSTANCE_FIELDS=Object.freeze(['index','name','category','x','rootY','w','h','bendScale','rootCutoff','bendExponent','interactionScale','variation','flags','depthBias','depthLayer','tintStrength','authoredHeight','stiffness','damping']);
   function captureFoliageFrame(renderer,roomId){
     const authority=renderer?.foliageFX,descriptor=renderer?.webgpuPresentationSources?.foliageDescriptor;
     if(!authority?.ready||!descriptor)return null;
@@ -40,11 +63,26 @@
         if(typeof value!=='number'&&typeof value!=='string')throw new Error('Invalid foliage instance '+key);out[key]=value;
       }
       if(!Array.isArray(p.uv)||p.uv.length!==4||!p.uv.every(Number.isFinite))throw new Error('Invalid foliage UV snapshot');
-      out.uv=p.uv.slice();return out;
+      out.uv=p.uv.slice();out.flip=p.flip===true;return out;
+    });
+    // The gameplay InteractionField has already advanced exactly once. Copy its
+    // bounded wake/recovery state; rendering must never update or retain it.
+    const sourceInput=authority.interactionField?.bounded?.()||[];
+    if(!Array.isArray(sourceInput)||sourceInput.length>8)throw new Error('Invalid bounded foliage interaction snapshot');
+    const sources=sourceInput.map(p=>{
+      const out={id:String(p.id||''),type:String(p.type||'actor')};
+      for(const key of ['x','y','vx','vy','radius','strength','halfW','halfH']){
+        if(!Number.isFinite(p[key]))throw new Error('Non-finite foliage interaction '+key);out[key]=p[key];
+      }
+      for(const key of ['recoveryA','recoveryB']){
+        const event=p[key]||{x:p.x,y:p.y,age:99,strength:0};out[key]={};
+        for(const field of ['x','y','age','strength']){if(!Number.isFinite(event[field]))throw new Error('Non-finite foliage recovery '+field);out[key][field]=event[field];}
+      }
+      return out;
     });
     return{schema:FOLIAGE_FRAME_SCHEMA,source:'original-gameplay-foliage',roomId,descriptorSignature:signature,
       descriptorKey:authority.descriptorKey,quality,timeSeconds:authority.time,
-      instanceGeneration:Number(authority.instanceBuffer.rebuilds)||0,instances};
+      instanceGeneration:Number(authority.instanceBuffer.rebuilds)||0,instances,sources};
   }
 
   class WebGL2SceneAdapter{
@@ -111,6 +149,7 @@
         const [grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone]=args;
         const scene=this.builder.finalize({logicalSize:[640,360],timeMs:renderTimeMs(guide,water,grass,foliage),grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone});
         scene.frame.foliage=captureFoliageFrame(this.renderer,scene.frame.roomId);
+        scene.frame.water=water?captureWaterFrame(this.renderer,scene.frame.roomId,scene.frame.timeMs):null;
         this.lastScene=scene;this.game.renderScene=scene;this.renderer.lastRenderScene=scene;if(root)root.steelMothLastRenderScene=scene;
         const runtime=this.game?.backendRuntime||root?.steelMothBackendRuntime;const consumed=runtime?.consumeScene?.(scene)===true;const result=consumed?scene:this.adapter.consume(scene);this.active=false;this.builder=null;this.pending=[];return result;
       }catch(error){return this.fallback(args,error)}
@@ -139,7 +178,7 @@
     return install;
   }
 
-  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable,renderTimeMs,FOLIAGE_FRAME_SCHEMA,FOLIAGE_FRAME_CAP,FOLIAGE_INSTANCE_FIELDS,captureFoliageFrame};
+  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable,renderTimeMs,WATER_FRAME_SCHEMA,WATER_FRAME_CAP,captureWaterFrame,FOLIAGE_FRAME_SCHEMA,FOLIAGE_FRAME_CAP,FOLIAGE_INSTANCE_FIELDS,captureFoliageFrame};
   if(root&&root.window===root){root.SteelMothWebGL2SceneAdapter=api;installWhenGameAvailable(root)}
   return api;
 });

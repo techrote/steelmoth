@@ -40,6 +40,8 @@ ok(front.instances[0].flags>.5,'real actor overlap completes debounce and foregr
 const previousNativeAuthority=new GPU.FoliageFrameAuthority(manifest);previousNativeAuthority.setDescriptor(descriptor,settings);
 for(let i=1;i<=4;i++)previousNativeAuthority.update(0,game.foliageInteractionSources(),settings,i*.05);
 same(previousNativeAuthority.instances[0].flags,0,'the former native zero-dt call cannot complete this same real overlap');
+same(front.sources.length,1,'captured original actor field is bounded and present');
+ok(front.sources[0]!==authority.interactionField.bounded()[0]&&front.sources[0].recoveryA!==authority.interactionField.bounded()[0].recoveryA,'source/recovery state does not alias gameplay');
 same(front.timeSeconds,.2,'snapshot preserves original gameplay wind time, distinct from render time');
 settings.foliageFX=false;for(let i=1;i<=12;i++)update.call(game,.05,200+i*50);
 ok(authority.instanceBuffer.instances[0].flags<.5,'disabled interaction fades canonical foreground state back');
@@ -65,7 +67,7 @@ const roomFrame=capture(13000);ok(roomFrame.frame.foliage.instances.every(p=>p.f
 same(front.instances[0].flags,consumed.instances[0].flags,'room reset cannot mutate a captured earlier scene');
 const freshPresenter=Object.assign(Object.create(P.WebGPUScenePresenter.prototype),{api:{Foliage:GPU},game});
 same(freshPresenter._foliageFrame(roomFrame),roomFrame.frame.foliage,'backend reselection consumes current gameplay authority without carried private state');
-for(const change of [v=>v.roomId='wrong',v=>v.descriptorKey+='wrong',v=>v.descriptorSignature='wet_relay|wrong',v=>v.timeSeconds=NaN,v=>v.instances.push(...Array(209).fill(v.instances[0]))]){
+for(const change of [v=>v.roomId='wrong',v=>v.descriptorKey+='wrong',v=>v.descriptorSignature='wet_relay|wrong',v=>v.timeSeconds=NaN,v=>v.instances.push(...Array(209).fill(v.instances[0])),v=>v.sources.push(...Array(9).fill(v.sources[0])),v=>v.sources[0].recoveryA.age=NaN]){
   const bad=structuredClone(roomFrame);change(bad.frame.foliage);assert.throws(()=>freshPresenter._foliageFrame(bad),/invalid captured/);checks++;
 }
 renderer.webgpuPresentationSources.foliageDescriptor={...nextDescriptor,signature:'wrong_room|stale'};
@@ -93,12 +95,13 @@ const {environment,prepareRender,until}=new Function('require',harness+'\nreturn
 (async()=>{
   const e=environment('render:gb'),s=prepareRender(e);s.frame={...s.frame,roomId:frozen.frame.roomId,timeMs:12000,foliage:structuredClone(frozen.frame.foliage)};
   e.p.game.renderer.webgpuPresentationSources={foliageDescriptor:null};let uploaded,encoded,plan;
-  e.p.foliage={upload(instances){uploaded=instances;this.count=instances.length;},sourceFromPaths:()=>({}),encode(enc,src,cfg,time){encoded={cfg,time};},close(){}};
-  e.p.foliageRaster={};e.p._renderFoliageStage=()=>{};
+  e.p.foliage={upload(instances,motion){uploaded=instances;this.motion=motion;this.count=instances.length;},sourceFromPaths:()=>({}),encode(enc,src,cfg,time){encoded={cfg,time};},close(){}};
+  e.p.foliageRaster={};e.p._renderFoliageStage=()=>{};e.p.api.Foliage.renderSettings=GPU.renderSettings;
   e.p.api.Ordering.buildFramePlan=value=>(plan=value);e.p.foliageAuthority=privateAuthority;
   const pending=e.p._render(s);await until(()=>e.state.entered);
-  s.frame.foliage.timeSeconds=999;s.frame.foliage.instances[0].flags=.999;s.frame.foliage.instances[0].uv[0]=.875;
+  s.frame.foliage.timeSeconds=999;s.frame.foliage.instances[0].flags=.999;s.frame.foliage.instances[0].uv[0]=.875;s.frame.foliage.sources[0].recoveryA.age=999;
   e.gate.resolve();await pending;
+  same(e.p.foliage.motion.sources,frozen.frame.foliage.sources,'actual render preserves nested recovery state across its GPU await');
   same(encoded.time,0,'actual async native render encodes authoritative frozen zero wind');
   same(encoded.cfg.foliageQuality,frozen.frame.foliage.quality,'actual upload quality matches the captured authority');
   same(uploaded.map(p=>p.flags),frozen.frame.foliage.instances.map(p=>p.flags),'actual GPU upload path retains canonical front blends');

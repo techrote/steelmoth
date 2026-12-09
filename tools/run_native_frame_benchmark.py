@@ -22,7 +22,7 @@ import urllib.parse
 
 
 ROOT=Path(__file__).resolve().parents[1]
-OBSERVERS=('native_frame_timing.js','native_effect_capture.js','run_native_frame_benchmark.py')
+OBSERVERS=('native_frame_timing.js','native_frame_accounting.js','native_effect_capture.js','run_native_frame_benchmark.py')
 
 
 def validate_timing_case(result, mode):
@@ -67,6 +67,46 @@ def validate_timing_case(result, mode):
             'p95Ms':ordered[math.ceil(count*.95)-1],'minMs':ordered[0],'maxMs':ordered[-1]}
         if any(not finite(summary.get(k)) or not math.isclose(summary[k],v,rel_tol=1e-10,abs_tol=1e-9) for k,v in expected.items()):
             raise ValueError('retained summary differs from raw GPU/callback measurements: '+key)
+    boundary=config.get('frameBoundary','replay')
+    if boundary not in ('replay','ordinary'):
+        raise ValueError('explicit recognized frame boundary required')
+    if 'frameBoundary' in config:
+        for row in coverage:
+            resources=row.get('resources') or {}
+            calls=resources.get('calls') or {}
+            if resources.get('restored') is not True or not calls:
+                raise ValueError('complete resource-creation accounting and restoration required')
+            if any(type(value) is not int or value<0 for value in calls.values()):
+                raise ValueError('resource call counts must be nonnegative integers')
+            wall=resources.get('synchronousCallWallMs') or {}
+            if set(wall)!=set(calls) or any(not finite(value) for value in wall.values()):
+                raise ValueError('synchronous resource-call wall timings required')
+    if boundary=='ordinary':
+        ordinary=result.get('ordinaryFrames') or []
+        if len(ordinary)!=count:
+            raise ValueError('every retained frame requires complete ordinary boundaries')
+        fields=('completeFrameWallMs','renderCallWallMs','nativeDrainWallMs','cpuScenePrepMs',
+                'cpuSceneSubmitMs','cpuSynchronousTotalMs','lastHostCompletionWaitMs')
+        for row in ordinary:
+            if row.get('schema')!='steelmoth-ordinary-frame-boundary/v1' or row.get('restored') is not True:
+                raise ValueError('original ordinary frame observer and restoration required')
+            if row.get('completedDelta')!=1 or row.get('submittedDelta')!=1 or row.get('droppedDelta')!=0:
+                raise ValueError('exact ordinary-frame completion required')
+            if any(not finite(row.get(key)) for key in fields):
+                raise ValueError('finite actual ordinary-frame boundaries required')
+            if not math.isclose(row['cpuScenePrepMs']+row['cpuSceneSubmitMs'],row['cpuSynchronousTotalMs'],rel_tol=1e-8,abs_tol=1e-6):
+                raise ValueError('ordinary CPU phase sum mismatch')
+            if row['renderCallWallMs']>row['completeFrameWallMs']+1e-6 or row['lastHostCompletionWaitMs']>row['nativeDrainWallMs']+1e-6:
+                raise ValueError('ordinary frame boundary intervals are inconsistent')
+        for key in fields:
+            rows=sorted(row[key] for row in ordinary)
+            summary=result.get('ordinaryStatistics',{}).get(key,{})
+            expected={'count':count,'meanMs':sum(rows)/count,'medianMs':rows[math.ceil(count*.5)-1],
+                'p95Ms':rows[math.ceil(count*.95)-1],'minMs':rows[0],'maxMs':rows[-1]}
+            if any(not finite(summary.get(k)) or not math.isclose(summary[k],v,rel_tol=1e-10,abs_tol=1e-9) for k,v in expected.items()):
+                raise ValueError('ordinary-frame summary differs from retained boundaries: '+key)
+    elif result.get('ordinaryFrames'):
+        raise ValueError('replayed frames cannot claim original scene-construction observations')
     before=result.get('sceneFingerprintBefore')
     if not isinstance(before,str) or not re.fullmatch('[0-9a-f]{64}',before) or before!=result.get('sceneFingerprintAfter'):
         raise ValueError('scene changed within a timing case')
@@ -93,7 +133,7 @@ def compare_pairs(cases, repeats):
               and ref.get('darkBloom',{}).get('sha256')==candidate.get('darkBloom',{}).get('sha256'))
         if not same or not ref.get('world',{}).get('sha256') or not ref.get('darkBloom',{}).get('sha256'):
             raise ValueError('kernel comparison changed actual HDR/residual pixels or scene quality')
-        for key in ('samples','warmup','renderSettings','effects','extent','room','inputIdentity'):
+        for key in ('samples','warmup','renderSettings','effects','extent','room','inputIdentity','frameBoundary'):
             if ref['configuration'].get(key)!=candidate['configuration'].get(key):
                 raise ValueError('matched-quality configuration differs: '+key)
         old=ref['statistics']['commandGpu'];new=candidate['statistics']['commandGpu']
@@ -122,6 +162,7 @@ def main():
     parser.add_argument('--browser')
     parser.add_argument('--software-profile',choices=tuple(SOFTWARE_PROFILES),default='swiftshader-vulkan')
     parser.add_argument('--room',type=int,default=1,help='Authored room reached through actual campaign controls, 0..8')
+    parser.add_argument('--frame-boundary',choices=('replay','ordinary'),default='replay',help='replay retains the historical presenter-only experiment; ordinary includes original Game.render scene construction and native completion')
     parser.add_argument('--effect-profile',choices=('off','all'),default='off',help='Identical independent effect settings for both kernels; all uses Medium GTAO/SSGI/atmosphere plus water/foliage lighting')
     parser.add_argument('--warmup',type=int,default=10)
     parser.add_argument('--samples',type=int,default=30)
@@ -139,10 +180,10 @@ def main():
         'startedAt':dt.datetime.now(dt.timezone.utc).isoformat(),
         'configuration':{'room':args.room,'warmup':args.warmup,'samples':args.samples,'repeats':args.repeats,
             'width':args.width,'height':args.height,'dpr':1,'quality':'Medium',
-            'softwareProfile':args.software_profile,'adapterRequest':'software','effectProfile':args.effect_profile},
+            'softwareProfile':args.software_profile,'adapterRequest':'software','effectProfile':args.effect_profile,'frameBoundary':args.frame_boundary},
         'host':{'platform':platform.platform(),'processor':platform.processor()},
         'cases':[],'captures':[],'physicalAcceptance':False,'performanceAcceptance':False,
-        'boundary':'Exact ordinary authored scene, captured after real campaign movement and replayed through the unchanged production presenter. CPU scene preparation is excluded. Genuine command-submission GPU timestamps and broader queue spans are separate. Software timing is descriptive and never physical admission.'}
+        'boundary':'Exact ordinary authored scene, captured after real campaign movement and replayed through the unchanged production presenter. Frame-boundary mode explicitly records whether CPU scene preparation is included. Genuine command-submission GPU timestamps and broader queue spans are separate. Software timing is descriptive and never physical admission.'}
     server=proc=cdp=None
     started=time.monotonic()
     try:
@@ -174,7 +215,7 @@ def main():
                     cdp.call('Page.navigate',{'url':url})
                     wait(cdp,"document.body?.dataset.ready==='1' && !!globalThis.steelMothBackendRuntime && !!game?.renderSceneBridge",min(deadline,time.monotonic()+180),'ordinary game startup')
                     wait(cdp,"steelMothBackendRuntime.presentationBackend==='webgpu' && steelMothBackendRuntime.status==='ready'",min(deadline,time.monotonic()+180),'ordinary native presentation',True)
-                    for name in ('native_gameplay_campaign.js','native_effect_capture.js','native_frame_timing.js'):
+                    for name in ('native_gameplay_campaign.js','native_effect_capture.js','native_frame_accounting.js','native_frame_timing.js'):
                         source=(ROOT/'tools'/name).read_text(encoding='utf-8')
                         (out/('injected-'+name)).write_text(source,encoding='utf-8');cdp.evaluate(source)
                     cdp.evaluate("import('./engine/webgpu_performance.js')")
@@ -197,7 +238,7 @@ def main():
                         order=('reference','bounded') if repeat%2==0 else ('bounded','reference')
                         for mode in order:
                             name=f'r{repeat+1}-{mode}'
-                            options={'warmup':args.warmup,'samples':args.samples,'label':name,'kernelMode':mode}
+                            options={'warmup':args.warmup,'samples':args.samples,'label':name,'kernelMode':mode,'frameBoundary':args.frame_boundary}
                             result=cdp.evaluate('nativeMeasureFrames('+json.dumps(options)+')')
                             row={'repeat':repeat,'mode':mode,'result':result}
                             report['cases'].append(row);write_json(out/(name+'.json'),row)

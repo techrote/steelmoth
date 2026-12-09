@@ -13,11 +13,11 @@ def main():
     sw=read('sw.js'); manifest=json.loads(read('DEPLOYMENT_MANIFEST.json'))
     deploy=read('DEPLOY.md'); readme=read('README_WEBAPP.md')
     index=read('index.html'); webapp=read('webapp.js'); device=read('engine/webgpu_device.js')
-    revision='small-machine-web-v1.2.3-r34'; assets='renaissance-001-4'
-    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r34 cache',errors)
-    need(manifest.get('distribution_revision')==34,'distribution_revision must be 34',errors)
+    revision='small-machine-web-v1.2.3-r35'; assets='definitive-002-1'
+    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r35 cache',errors)
+    need(manifest.get('distribution_revision')==35,'distribution_revision must be 35',errors)
     need(manifest.get('service_worker_cache')==revision,'manifest/cache disagreement',errors)
-    need(manifest.get('renderer_candidate')=='native-webgpu-renaissance-001','native candidate identity missing',errors)
+    need(manifest.get('renderer_candidate')=='native-webgpu-definitive-completion-002','native candidate identity missing',errors)
     need(manifest.get('renderer_presentation_asset_revision')==assets,'native presentation revision missing',errors)
     need(manifest.get('webgpu_presentation_grade_default')=='Night','manifest/native Night default disagreement',errors)
     need(f'style.css?v={assets}' in sw and f'style.css?v={assets}' in index,'native graphics UI cache revision disagreement',errors)
@@ -27,7 +27,7 @@ def main():
     need("const AUTO_WEBGPU_ENABLED=false" in device,'source Auto admission gate changed',errors)
     for path in [f'engine/game.js?v={assets}',f'webapp.js?v={assets}']:
         need(path in sw and path in index,f'entry asset revision disagrees: {path}',errors)
-    for name in ['webgl2_scene_adapter','webgpu_scene_presenter','backend_runtime','webgpu_gtao_native','webgpu_night_grade','webgpu_scene_effects','webgpu_atmosphere','webgpu_gbuffer','webgpu_foliage']:
+    for name in ['webgl2_scene_adapter','webgpu_scene_presenter','backend_runtime','webgpu_gtao_native','webgpu_night_grade','webgpu_scene_effects','webgpu_atmosphere','webgpu_gbuffer','webgpu_foliage','webgpu_device','webgpu_water','webgpu_dark_bloom']:
         path=f'engine/{name}.js?v={assets}'
         need(path in sw and path in webapp,f'presentation import/cache disagrees: {path}',errors)
     for name in ['webgpu_gtao','webgpu_gtao_readback','webgpu_ssgi']:
@@ -45,7 +45,7 @@ def main():
         print('NATIVE DEPLOYMENT CONTRACT FAIL',file=sys.stderr)
         for error in errors: print(' -',error,file=sys.stderr)
         return 1
-    print('NATIVE DEPLOYMENT CONTRACT PASS: r34 import/cache/manifest coherence, opt-in native effects, recorded native presentation defaults, Draft/HOLD and unchanged Auto gate')
+    print('NATIVE DEPLOYMENT CONTRACT PASS: r35 import/cache/manifest coherence, opt-in native effects, recorded native presentation defaults, Draft/HOLD and unchanged Auto gate')
     return 0
 if __name__=='__main__': raise SystemExit(main())
 

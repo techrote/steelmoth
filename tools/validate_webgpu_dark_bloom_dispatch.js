@@ -68,7 +68,7 @@ async function main(){
     const source=bloom.sourceFromPaths(hierarchy,depth);
     if(options.cpu)delete source.hierarchyBindings;
     const before=device.events.length;
-    await bloom.update(source,{wait:false});
+    await bloom.update(source,{wait:false,quality:options.quality});
     const actual=Array.from(new Uint32Array(bloom.registry.require(bloom._name('tiers')).handle.bytes.buffer));
     const expected=Array.from(B.buildTierMap(device.plan).data);
     assert.deepStrictEqual(actual,expected,name+': every tier must equal the independent CPU spatial oracle');
@@ -95,12 +95,33 @@ async function main(){
   await frame('room reset restores cold full-list contract',hardPlan(74,68,false,'next-room'));
   bloom.invalidate('explicit');hierarchy.invalidate('explicit');
   await frame('explicit invalidation restores tier coverage',hardPlan(42,38,false,'next-room'));
+  // A steady scene keeps buffer identities and small parameter bytes. Queue
+  // uploads and bind-group construction are unnecessary when those inputs match.
+  await frame('steady warm tier list',hardPlan(42,38,false,'next-room'));
+  const reusedBefore=bloom.diagnostics();
+  await frame('steady identical parameters',hardPlan(42,38,false,'next-room'));
+  const reusedAfter=bloom.diagnostics();
+  assert.strictEqual(reusedAfter.uploadCount,reusedBefore.uploadCount,'identical uniforms and GPU tiers need no queue upload');
+  assert.strictEqual(reusedAfter.tierBindCreates,reusedBefore.tierBindCreates,'unchanged tier buffer identities reuse one bind group');
+  assert.strictEqual(reusedAfter.tierBindReuses,reusedBefore.tierBindReuses+1);
+  assert.strictEqual(reusedAfter.uniformUploadReuses,reusedBefore.uniformUploadReuses+2);
+  await frame('quality change uploads changed radius parameters',hardPlan(42,38,false,'next-room'),{quality:'Low'});
+  assert.strictEqual(bloom.uploadCount,reusedAfter.uploadCount+1,'quality changes update the actual packed parameter buffer');
+  const param=bloom.registry.require(bloom._name('params')).handle;
+  const bytes=new Float32Array(param.bytes.buffer);assert.strictEqual(bytes[6],B.qualitySettings('Low').farRadius);
+  const oldWrite=device.queue.writeBuffer,previous=bloom.uniformUploads.get('params'),different=param.bytes.slice();different[0]^=1;
+  device.queue.writeBuffer=()=>{throw new Error('upload failed');};
+  assert.throws(()=>bloom._writeUniform('params',different),/upload failed/);
+  assert.strictEqual(bloom.uniformUploads.get('params'),previous,'failed queue writes cannot publish cache state');device.queue.writeBuffer=oldWrite;
+  const oldTierBind=bloom.tierBindCache.bind;bloom.resize(160,120);
+  await frame('surface recreation retires cached bindings',hardPlan(42,38,false,'next-room'));
+  assert.notStrictEqual(bloom.tierBindCache.bind,oldTierBind,'replacement buffers need replacement bind groups');
   const binds=hierarchy.bindings();
   assert.strictEqual(binds.activeTileCount,hierarchy.snapshot.activeTiles.length);
   assert.strictEqual(binds.dispatchTileCount,hierarchy.lastDispatchTileCount);
   bloom.close();hierarchy.close();
   assert(device.buffers.every(b=>b.destroyed),'all tier/hierarchy buffers are released');
-  console.log(JSON.stringify({ok:true,checks:cases.length+4,cases,evidenceBoundary:'CPU/mock command execution of the canonical producer tile-buffer contract; not WGSL or physical GPU qualification.'}));
+  console.log(JSON.stringify({ok:true,checks:cases.length+14,cases,evidenceBoundary:'CPU/mock command execution of the canonical producer tile-buffer contract; not WGSL or physical GPU qualification.'}));
 }
 main().catch(error=>{console.error(error.stack);process.exitCode=1;});
 

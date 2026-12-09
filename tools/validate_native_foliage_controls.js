@@ -4,8 +4,10 @@ const assert=require('node:assert/strict'),crypto=require('node:crypto');
 const F=require('../engine/webgpu_foliage.js'),Legacy=require('../engine/foliagefx.js');
 let checks=0;const same=(a,b,label)=>{assert.deepEqual(a,b,label);checks++;};
 const gitBlob=text=>{const bytes=Buffer.from(text,'utf8');return crypto.createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex');};
-// Byte references are from published668 foliage blob47db71c3, before this control fix.
-const BASE_WGSL="2b6db8c1c2eae265be5ca911f35bbb3a500fca52",ADVANCED_WGSL="d7ffae7e3afdfe42b82bd5566f2e545b841b889d";
+// Historical no-actor shader blobs: base 2b6db8c1c2eae265be5ca911f35bbb3a500fca52,
+// advanced d7ffae7e3afdfe42b82bd5566f2e545b841b889d. Completion002 adds
+// the captured actor bend to both normal and displacement; uniform ABI is exact.
+const BASE_WGSL="2ee0101dd5f97035d8169ad98ed82765e31f3154",ADVANCED_WGSL="01ffd3b66c5e8c4869dab1364aaea3c34435b8ba";
 const ACCEPTED_PARAMS=[
   {
     "width": 960,
@@ -107,8 +109,8 @@ const ACCEPTED_PARAMS=[
   }
 ];
 
-same(gitBlob(F.WGSL),BASE_WGSL,'accepted native-unit base WGSL is unchanged');
-same(gitBlob(F.advancedFoliageWGSL()),ADVANCED_WGSL,'accepted SM702 advanced WGSL is unchanged');
+same(gitBlob(F.WGSL),BASE_WGSL,'qualified native-unit base WGSL includes captured actor motion');
+same(gitBlob(F.advancedFoliageWGSL()),ADVANCED_WGSL,'qualified SM702 shader shares captured actor motion');
 for(const c of ACCEPTED_PARAMS){
   const actual=F.packParams(c.width,c.height,c.time,c.settings,c.count,c.lightCount,c.debugMode);
   same(Buffer.from(actual).toString('hex'),c.expectedHex,'accepted enabled/default parameter bytes remain exact');
@@ -148,4 +150,4 @@ const encoded=new Float32Array(writes[0].buffer),encodedWords=new Uint32Array(wr
 same([encoded[5],encoded[8],encodedWords[11]],[0,0,0],'production encode does not lose the Off flag before packing');
 same(encodedWords[2],instances.length,'production encode preserves actual instance count');
 same(encoded[13],1.5,'production encode preserves native world scale');
-console.log(JSON.stringify({ok:true,checks,boundary:'Original WebGL2 uniform behavior, actual authored foliage generation and production native encode/packing with mocked GPU. Enabled/default WGSL and uniform bytes match published668; no shader/ABI or actor-bend expansion. Physical GPU output remains a separate gate.'}));
+console.log(JSON.stringify({ok:true,checks,boundary:'Original WebGL2 uniform behavior, actual authored foliage generation and production native encode/packing with mocked GPU. Existing uniform bytes match published668; actor motion is validated separately and does not expand the compute ABI. Physical GPU output remains a separate gate.'}));

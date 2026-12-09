@@ -24,7 +24,7 @@ DIRECTORIES = ('engine', 'game_data', 'assets/generated', 'icons')
 FIXED_FILES = (
     'index.html', 'style.css', 'webapp.js', 'sw.js', 'manifest.webmanifest',
     'DEPLOYMENT_MANIFEST.json', 'WEBAPP_VERSION.txt', 'game_manifest.json',
-    'evaluator.html', '000PLAY.bat', '000WEBGL2.bat',
+    'evaluator.html', '000PLAY.bat', '000WEBGL2.bat', '000PLAY.sh', '000WEBGL2.sh',
     'docs/NATIVE_WEBGPU_EVALUATOR.md', 'tools/build_native_evaluator.py',
     'tools/validate_native_evaluator.py',
     'tools/native_evaluator/main.go', 'tools/native_evaluator/main_test.go',
@@ -245,7 +245,7 @@ def write_zip(stage, target, epoch):
             portable_name(name)
             info = zipfile.ZipInfo('steelmoth-native-evaluator/' + name, date_time=date)
             info.create_system = 3
-            mode = 0o100755 if name.startswith('steelmoth-evaluator') else 0o100644
+            mode = 0o100755 if name.startswith('steelmoth-evaluator') or name in ('000PLAY.sh', '000WEBGL2.sh') else 0o100644
             info.external_attr = mode << 16
             info.compress_type = zipfile.ZIP_DEFLATED
             archive.writestr(info, file.read_bytes(), compresslevel=9)

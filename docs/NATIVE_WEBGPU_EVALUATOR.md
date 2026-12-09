@@ -6,7 +6,10 @@ Extract the entire ZIP into a folder, then double-click `000PLAY.bat` on Windows
 The bundled `steelmoth-evaluator.exe` verifies the extracted files, starts a server
 bound to `127.0.0.1`, and opens the normal game with explicit WebGPU selected.
 Python, Node, Go, PowerShell scripts, installation and administrator rights are
-not needed to play. Keep the server window open while playing; close it or press
+not needed to play. On Linux run `./000PLAY.sh` from the extracted folder;
+`./000WEBGL2.sh` selects the compatibility path. Extract with executable
+permissions preserved, or run `chmod +x steelmoth-evaluator 000PLAY.sh 000WEBGL2.sh`
+once if the archive tool omitted those permission bits. Keep the server window open while playing; close it or press
 Ctrl+C when finished.
 
 `000WEBGL2.bat` opens the preserved WebGL2 compatibility game. The launcher uses
@@ -105,3 +108,54 @@ standalone host when requested. Run `./steelmoth-evaluator` on those systems.
 Cross-compilation proves a target binary was built; it does not claim that the
 binary was executed on that operating system. The ordinary-game browser campaign
 is documented in `docs/NATIVE_WEBGPU_GAMEPLAY_CAMPAIGN.md` in the source repository.
+
+## Quick owner evaluation
+
+Start `000PLAY.bat`, dismiss the opening card with Enter, and use WASD/arrows to
+move. Aim the flashlight with the mouse and pulse with Space/E at each marked
+objective. Keep **G** available throughout the route: its renderer selection and
+independent lighting, water, foliage, atmosphere, shadow and grading controls
+are part of the candidate being evaluated. Try Night and Original on the same
+view; compare the effect controls independently before enabling them together.
+
+Reach Wet Relay through the ordinary first-room exit to inspect authored water
+and shore response. Walk through vegetation and stop to inspect recovery.
+Resize the browser, revisit graphics controls, and switch to WebGL2 and back to
+check that progression and control continue. The `000WEBGL2.bat` launcher remains
+a direct route to compatibility rendering. No command line or compilation is
+needed for those Windows gameplay checks.
+
+The physical acceptance campaign remains a separate guarded engineering run:
+GTX 1650 SUPER 4GB, 1920×1080, eight canonical scenes, 300 warm-up and 600 retained
+samples, three repeats, mean ≤12ms and p95 ≤14.5ms, with owner graphical acceptance.
+Successful interactive play alone cannot certify those numeric results.
+
+## Independent archive and extracted gameplay verification
+
+`tools/verify_native_evaluator.py` reads a ZIP without importing the builder.
+It checks unique portable paths, exact package membership, every checksum,
+embedded Git blob SHA-1/SHA-256, the commit/tree against a separate Git checkout,
+and launcher format/disposition. With `--execute` on the matching host it extracts
+the archive, runs the actual executable's integrity mode, starts that executable
+on a fresh loopback port, and independently hashes all served source bytes.
+A Windows archive must execute on Windows; cross-compilation is never reported
+as a Windows execution pass.
+
+Optional `--campaign webgpu`, `--campaign webgl2` and `--campaign auto` run the
+ordinary nine-room campaign against that same standalone host. The browser runner
+accepts only a verified `http://127.0.0.1:<port>` origin, refuses redirects, checks
+all runtime files before startup, and preserves every report/capture. Native
+unavailability or fallback cannot pass a requested native campaign. The native
+`--native-effect-profile all` row is independent of its default-effects row.
+The normal candidate workflow runs all four extracted Linux populations and
+retains separate actual Windows/Linux launcher execution evidence.
+
+```text
+python tools/verify_native_evaluator.py --archive candidate.zip --commit <exact-40-character-sha> --execute --campaign webgpu --out artifacts/extracted-native-check
+```
+
+The nine adversarial independent-verifier tests exercise correctly rehashed but
+forged source, tree/acceptance changes, altered contents, unsafe/unlisted paths,
+source-map omissions, launcher signature, restricted origin parsing and actual
+loopback tamper/redirect responses. These tooling tests establish neither a
+browser pass nor hardware performance.

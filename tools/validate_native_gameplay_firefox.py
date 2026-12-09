@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import copy
 import json
 import shutil
 import subprocess
@@ -11,7 +12,8 @@ import tempfile
 import unittest
 from unittest import mock
 
-from run_native_gameplay_firefox import capability_status, firefox_preferences, observer_payload, FirefoxSession, PAGE_EVALUATE_SCRIPT
+from run_native_gameplay_firefox import (capability_status, firefox_preferences, observer_payload, FirefoxSession,
+                                         PAGE_EVALUATE_SCRIPT, validate_unsupported_startup, compatibility_matrix, finalize_compatibility)
 
 
 class FirefoxEvidenceTests(unittest.TestCase):
@@ -45,22 +47,37 @@ class FirefoxEvidenceTests(unittest.TestCase):
 
     def test_fallback_cannot_be_native_presentation(self):
         runtime = {'activeBackend': 'webgl2', 'presentationBackend': 'webgl2'}
-        self.assertEqual(capability_status(False, runtime)['status'], 'unavailable')
+        self.assertEqual(capability_status(False, runtime)['status'], 'failed')
         self.assertEqual(capability_status(True, runtime)['status'], 'failed')
         runtime['activeBackend'] = 'webgpu'
         self.assertEqual(capability_status(True, runtime)['status'], 'failed')
         runtime['presentationBackend'] = 'webgpu'
+        self.assertEqual(capability_status(True, runtime)['status'], 'failed')
+        runtime['webgpuPresenter'] = {'ready': True, 'closed': False, 'completedFrames': 1}
         self.assertEqual(capability_status(True, runtime)['status'], 'presented')
+        for key, value in (('ready', False), ('closed', True), ('completedFrames', 0), ('completedFrames', True), ('completedFrames', None)):
+            bad = copy.deepcopy(runtime); bad['webgpuPresenter'][key] = value
+            with self.subTest(key=key, value=value):
+                self.assertEqual(capability_status(True, bad)['status'], 'failed')
 
     def test_missing_adapter_is_unavailable_but_shader_error_is_failure(self):
-        for message in ('WebGPU unavailable: requestAdapter returned null (preferred and fallback)',
-                        'No WebGPU adapter', 'adapter is unavailable'):
-            with self.subTest(message=message):
-                runtime = {'activeBackend': 'webgl2', 'presentationBackend': 'webgl2', 'fallbackReason': message}
-                self.assertEqual(capability_status(True, runtime)['status'], 'unavailable')
+        for navigator_gpu, code in ((False, 'WEBGPU_API_UNAVAILABLE'), (True, 'WEBGPU_ADAPTER_UNAVAILABLE')):
+            runtime = {'activeBackend': 'webgl2', 'presentationBackend': 'webgl2', 'status': 'fallback',
+                       'lastError': {'name': 'WebGPUCapabilityError', 'code': code,
+                                     'capabilityUnavailable': True, 'message': 'typed capability evidence'}}
+            with self.subTest(code=code):
+                self.assertEqual(capability_status(navigator_gpu, runtime)['status'], 'unavailable')
+                for key, value in (('name', 'Error'), ('code', 'WGSL_FAILED'), ('capabilityUnavailable', False)):
+                    bad = copy.deepcopy(runtime); bad['lastError'][key] = value
+                    self.assertEqual(capability_status(navigator_gpu, bad)['status'], 'failed')
+                bad = copy.deepcopy(runtime); bad['webgpuPresenter'] = {'ready': False}
+                self.assertEqual(capability_status(navigator_gpu, bad)['status'], 'failed')
         runtime = {'activeBackend': 'webgl2', 'presentationBackend': 'webgl2',
                    'lastError': {'message': 'WGSL pipeline validation failed'}}
         self.assertEqual(capability_status(True, runtime)['status'], 'failed')
+        for message in ('No WebGPU adapter', 'WebGPU unavailable', 'adapter is unavailable', 'pipeline failed with source "requestAdapter returned null"'):
+            runtime['lastError'] = message
+            self.assertEqual(capability_status(True, runtime)['status'], 'failed', 'prose cannot change failure classification')
 
 
     def test_context_override_is_independent_and_explicit(self):
@@ -136,6 +153,93 @@ async function scenario(code){
         self.assertEqual(json.loads(result.stdout), {
             'pageRealmPersists': True, 'disposableRealmRejected': True,
             'promisesAndExceptionsPreserved': True})
+
+
+class UnsupportedStartupTests(unittest.TestCase):
+    def observation(self):
+        return {'failure': {'schema': 'steelmoth-startup-failure/v1', 'kind': 'capability-unavailable',
+                           'code': 'WEBGL2_CONTEXT_UNAVAILABLE', 'name': 'RendererCapabilityError',
+                           'protocol': 'http:', 'message': 'WebGL2 unavailable.', 'help': 'Check browser graphics support.',
+                           'nativePresentationObserved': False, 'gameplayStarted': False},
+                'startupState': 'unsupported', 'ready': '0', 'text': 'WebGL2 unavailable. Check browser graphics support.',
+                'gamePresent': False, 'nativeCanvases': 0, 'nativeResourcesActive': False,
+                'runtime': None, 'errors': [], 'backendModuleError': None}
+
+    def report(self):
+        return {'ok': False, 'configuration': {'requestedBackend': 'webgpu', 'mode': 'presentation'},
+                'sourceUnchanged': True, 'captures': [{'sha256': 'real-capture-fixture'}],
+                'unsupportedStartupBehavior': validate_unsupported_startup(self.observation()),
+                'nativeCapability': {'status': 'not-observed'}}
+
+    def test_safe_rejection_is_separate_from_capability_or_gameplay(self):
+        value = self.report(); matrix = compatibility_matrix(value)
+        self.assertEqual(matrix['applicationBehavior'], 'PASS')
+        self.assertEqual(matrix['requestedBackend'], 'UNSUPPORTED')
+        self.assertEqual(matrix['nativePresentation'], 'NOT_OBSERVED')
+        self.assertEqual(matrix['gameplay'], 'NOT_OBSERVED')
+        self.assertFalse(value['ok'])
+        self.assertFalse(matrix['physicalAcceptance'])
+
+    def test_bad_error_ui_or_orphan_resources_are_application_failures(self):
+        for key, replacement in (('ready', '1'), ('text', 'blank'), ('startupState', 'failed'), ('gamePresent', True),
+                                 ('nativeCanvases', 1), ('nativeCanvases', False), ('nativeResourcesActive', True),
+                                 ('errors', ['unexpected exception']), ('backendModuleError', 'import failed'),
+                                 ('runtime', {'status': 'ready-platform'})):
+            with self.subTest(key=key):
+                observation = self.observation(); observation[key] = replacement
+                result = validate_unsupported_startup(observation)
+                self.assertFalse(result['ok'])
+                report = self.report(); report['unsupportedStartupBehavior'] = result
+                matrix = compatibility_matrix(report)
+                self.assertEqual(matrix['applicationBehavior'], 'FAIL')
+                self.assertEqual(matrix['requestedBackend'], 'FAIL')
+
+    def test_shader_asset_protocol_and_unknown_failures_cannot_be_unsupported(self):
+        for key, replacement in (('kind', 'application-error'), ('code', 'WGSL_VALIDATION_FAILED'), ('name', 'Error'),
+                                 ('protocol', 'file:'), ('help', 'serve file:// over HTTP'),
+                                 ('nativePresentationObserved', True), ('gameplayStarted', True)):
+            with self.subTest(key=key):
+                observation = self.observation(); observation['failure'][key] = replacement
+                self.assertFalse(validate_unsupported_startup(observation)['ok'])
+
+    def test_source_drift_and_missing_capture_cannot_qualify_safe_error_behavior(self):
+        for key, value in (('sourceUnchanged', False), ('sourceError', 'hash mismatch'), ('captures', [])):
+            report = self.report(); report[key] = value
+            with self.subTest(key=key):
+                self.assertEqual(compatibility_matrix(report)['applicationBehavior'], 'FAIL')
+
+    def test_final_exit_status_cannot_hide_incomplete_evidence_behind_ok(self):
+        unsupported = self.report(); unsupported['ok'] = True
+        self.assertEqual(finalize_compatibility(unsupported), 2)
+        self.assertFalse(unsupported['ok'])
+        failure = self.report(); failure['captures'] = []; failure['ok'] = True
+        self.assertEqual(finalize_compatibility(failure), 1)
+        self.assertFalse(failure['ok'])
+        success = self.report(); success.pop('unsupportedStartupBehavior')
+        success.update(ok=True, ordinaryBehaviorCompleted=True)
+        success['configuration']['requestedBackend'] = 'webgl2'
+        self.assertEqual(finalize_compatibility(success), 0)
+        self.assertTrue(success['ok'])
+
+    def test_playable_fallback_remains_a_native_nonpass(self):
+        report = self.report(); report.pop('unsupportedStartupBehavior')
+        report.update(ordinaryBehaviorCompleted=True, fallbackGameplayPassed=True,
+                      nativeCapability={'status': 'unavailable'})
+        matrix = compatibility_matrix(report)
+        self.assertEqual(matrix['applicationBehavior'], 'PASS')
+        self.assertEqual(matrix['gameplay'], 'PASS')
+        self.assertEqual(matrix['nativePresentation'], 'UNSUPPORTED')
+        self.assertEqual(matrix['requestedBackend'], 'UNSUPPORTED')
+        self.assertFalse(report['ok'])
+        report['ok'] = True
+        self.assertEqual(compatibility_matrix(report)['requestedBackend'], 'UNSUPPORTED', 'top-level ok cannot promote null adapter')
+        report['ok'] = True; report['nativeCapability']['status'] = 'presented'
+        self.assertEqual(compatibility_matrix(report)['nativePresentation'], 'FAIL', 'presented word cannot replace completed commands and capture')
+        report['navigatorGPU'] = True
+        report['startupRuntime'] = {'activeBackend': 'webgpu', 'presentationBackend': 'webgpu',
+                                    'webgpuPresenter': {'ready': True, 'closed': False, 'completedFrames': 1}}
+        report['captures'][0].update(presentationBackend='webgpu', completedFrames=1)
+        self.assertEqual(compatibility_matrix(report)['nativePresentation'], 'PASS')
 
 
 if __name__ == '__main__':

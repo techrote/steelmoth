@@ -1,0 +1,22 @@
+{
+  "artifacts": {
+    "a95-room0-off.zip": 16242978815,
+    "a95-room1-all.zip": 16243113947,
+    "a95-room1-off.zip": 16244261945
+  },
+  "boundary": "Preserved original Actions ZIPs and independently recomputed raw timestamp, source, checksum and image identities. No new renderer execution.",
+  "files": {
+    "a95-room0-off-audit.json": "82bccd82a557f853166f9e2dbfdfed847f0c94e2162b9a65bcd50863990b90e3",
+    "a95-room0-off.zip": "0a2925674b1646e260c62255d2ae8391fb6f50fcbcad14a8ac59c10b8104219c",
+    "a95-room1-all-audit.json": "4ada398717fa73b48cff4957e99262cf4a830e40dfcfe1ad1e49a2e3d63038b2",
+    "a95-room1-all.zip": "45e4aeff635db33caeff520ae7e30e52bc4a6693949bcc6943abc4986dad71f1",
+    "a95-room1-off-audit.json": "54dcf7356438fdf02aabbc3b992eacb7dbdf8b36d7af8f7475dc7164cc94fae0",
+    "a95-room1-off.zip": "6710a74d6c77e39ff56faa3967dea31d353290fb7c4337a19e8e4d8967102145"
+  },
+  "physicalAcceptance": false,
+  "schema": "steelmoth-completion-002-baseline-timing/v1",
+  "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+  "sourceTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+  "verifier": "tools/verify_native_frame_artifact.py",
+  "workflowRun": 48216291486
+}

@@ -79,7 +79,7 @@
     _setStatus(status){this.status=status;this.lastTransitionAt=Date.now();this.updateControls()}
     _closePresenter(){const owned=new Set([this.presenter,this._pendingPresenter]);this.presenter=null;this._pendingPresenter=null;for(const p of owned)try{p?.close?.()}catch(_error){}if(this.presentationBackend===Device.BACKENDS.WEBGPU)this.presentationBackend=Device.BACKENDS.WEBGL2}
     _closeInfrastructure(){try{this.infrastructure?.close?.()}catch(_error){}this.infrastructure=null}
-    _recordError(error){this.lastError={name:String(error?.name||'Error'),message:String(error?.message||error)};this.fallbackReason=this.lastError.message}
+    _recordError(error){this.lastError={name:String(error?.name||'Error'),message:String(error?.message||error),...(typeof error?.code==='string'?{code:error.code}:{}),...(Device.CAPABILITY_CODES.includes(error?.code)?{capabilityUnavailable:true}:{})};this.fallbackReason=this.lastError.message}
     _captureFailure(error,trigger,details=null){
       // Read-only, synchronous evidence before runtime teardown; never submit,
       // map, wait, or retain a producer/GPU handle in diagnostic history.
@@ -146,12 +146,13 @@
     }
     async select(mode,options={}){
       const persist=options.persist!==false;mode=Device.normalizeBackend(mode);const generation=++this._generation;
-      this._closePresenter();this._closeInfrastructure();try{this.manager?.close?.()}catch(_error){}this.manager=null;this.probeCanvas=null;this.requestedBackend=mode;this.policy=Device.resolveBackendPolicy(mode);this.fallbackReason='';this.lastError=null;if(persist)this._persist(mode);
+      this._closePresenter();this._closeInfrastructure();try{this.manager?.close?.()}catch(_error){}this.manager=null;this.probeCanvas=null;this.activeBackend=Device.BACKENDS.WEBGL2;this.presentationBackend=Device.BACKENDS.WEBGL2;this.requestedBackend=mode;this.policy=Device.resolveBackendPolicy(mode);this.fallbackReason='';this.lastError=null;if(persist)this._persist(mode);
       if(this.policy.selected===Device.BACKENDS.WEBGL2){this.activeBackend=Device.BACKENDS.WEBGL2;this.presentationBackend=Device.BACKENDS.WEBGL2;this._setStatus('ready');return this.diagnostics()}
       this._setStatus('initializing');
-      const manager=this.managerFactory({navigatorRef:this.navigatorRef,failureStage:this._failureStage(),onDeviceLost:info=>this._deviceLost(manager,info),onUncapturedError:record=>this._uncaptured(record,manager)});this.manager=manager;
-      const canvas=this.canvasFactory();this.probeCanvas=canvas;if(canvas){canvas.width=2;canvas.height=2;if(canvas.style)canvas.style.display='none'}
+      let manager=null;
       try{
+        manager=this.managerFactory({navigatorRef:this.navigatorRef,failureStage:this._failureStage(),onDeviceLost:info=>this._deviceLost(manager,info),onUncapturedError:record=>this._uncaptured(record,manager)});this.manager=manager;
+        const canvas=this.canvasFactory();this.probeCanvas=canvas;if(canvas){canvas.width=2;canvas.height=2;if(canvas.style)canvas.style.display='none'}
         await manager.initialize({canvas,width:2,height:2,dpr:1});if(generation!==this._generation){manager.close?.();return this.diagnostics()}
         const cfg=manager.configuration||{width:2,height:2};this.infrastructure=this.infrastructureFactory({device:manager.device,queue:manager.device?.queue,width:cfg.width||2,height:cfg.height||2,dynamicUploadBytes:1024*1024,labelPrefix:'SteelMoth'});
         this.activeBackend=Device.BACKENDS.WEBGPU;this.presentationBackend=Device.BACKENDS.WEBGL2;this._setStatus('ready-platform');
@@ -202,10 +203,14 @@
   }
 
   function install(target=root,options={}){
-    if(!target)return null;if(target.steelMothBackendRuntime instanceof BackendRuntime)return target.steelMothBackendRuntime;
+    if(!target)return null;
+    // An ordinary bootstrap failure has no playable fallback. Do not acquire a
+    // late device or call that missing game WebGPU/WebGL2 presentation.
+    if(target.steelMothStartupFailure){target.steelMothBackendRuntime?.close?.();return null}
+    if(target.steelMothBackendRuntime instanceof BackendRuntime)return target.steelMothBackendRuntime;
     const runtime=new BackendRuntime({...options,root:target});target.steelMothBackendRuntime=runtime;target.steelMothBackendReady=runtime.start();
-    const attach=()=>{if(target.game)runtime.attachGame(target.game);runtime.installControls()};attach();
-    if(!target.game&&typeof target.setInterval==='function'){let n=0;const timer=target.setInterval(()=>{attach();if(target.game||++n>600)target.clearInterval(timer)},16)}
+    const attach=()=>{if(target.steelMothStartupFailure){runtime.close();return}if(target.game)runtime.attachGame(target.game);runtime.installControls()};attach();
+    if(!target.game&&typeof target.setInterval==='function'){let n=0;const timer=target.setInterval(()=>{attach();if(target.game||target.steelMothStartupFailure||++n>600)target.clearInterval(timer)},16)}
     return runtime;
   }
 

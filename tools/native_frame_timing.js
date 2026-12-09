@@ -95,11 +95,14 @@
     if(!Number.isSafeInteger(value)||value<min||value>max)throw new Error(name+' must be '+min+'..'+max);
   }
   async function measureFrames(raw={}){
-    const options={warmup:10,samples:30,label:'ordinary-scene',kernelMode:'reference',...raw};
+    const options={warmup:10,samples:30,label:'ordinary-scene',kernelMode:'reference',frameBoundary:'replay',...raw};
     requireInteger(options.warmup,1,1000,'warmup');requireInteger(options.samples,2,2000,'samples');
     if(!['reference','bounded'].includes(options.kernelMode))throw new Error('unknown kernel mode');
+    if(!['replay','ordinary'].includes(options.frameBoundary))throw new Error('unknown frame boundary');
+    const Accounting=root.SteelMothNativeFrameAccounting;
+    if(!Accounting)throw new Error('load native_frame_accounting.js before frame measurement');
     const campaign=root.nativeCampaign,game=root.game,runtime=root.steelMothBackendRuntime,p=runtime?.presenter,capture=root.nativeEffectCapture;
-    const result={schema:SCHEMA,ok:false,physicalAcceptance:false,performanceAcceptance:false,configuration:options,rawFrames:[],coverage:[],errors:[]};
+    const result={schema:SCHEMA,ok:false,physicalAcceptance:false,performanceAcceptance:false,configuration:options,rawFrames:[],coverage:[],ordinaryFrames:[],errors:[]};
     let perf=null,encoders=null;
     const started=performance.now();
     try{
@@ -116,38 +119,48 @@
       if(!perf.timestampSupported)throw new Error('timestamp-query unavailable; CPU/FPS cannot substitute');
       encoders=observeEncoders(p.device);
       const initialFrames=p.completedFrames,initialDrops=p.droppedFrames,initialProgress=JSON.stringify(campaign.progress()),frozenNow=campaign.now;
+      const expectedScene=JSON.stringify(Accounting.normalizedScene(capture.frozenScene));
+      const identityScene=()=>options.frameBoundary==='ordinary'?Accounting.normalizedScene(game.renderScene):capture.frozenScene;
+      const fingerprint=()=>sha(JSON.stringify({scene:identityScene(),extent:[p.width,p.height],quality:root.steelMothWebGPUQualityRuntime?.preset,effects:root.steelMothWebGPUEffectsRuntime?.settings?.()}));
       async function frame(){
         await campaign.idle('timing frame start');
-        const before=p.completedFrames;if(!p.consume(capture.frozenScene))throw new Error('native presenter refused the exact ordinary scene');await campaign.idle('timing frame completion');
+        const before=p.completedFrames;let ordinary=null;
+        if(options.frameBoundary==='ordinary')ordinary=await Accounting.ordinaryFrame({game,presenter:p,runtime,timeMs:frozenNow,timeoutMs:campaign.options.frameTimeoutMs});
+        else{if(!p.consume(capture.frozenScene))throw new Error('native presenter refused the exact ordinary scene');await campaign.idle('timing frame completion');}
         if(runtime.presenter!==p||p.completedFrames!==before+1||p.droppedFrames!==initialDrops||campaign.now!==frozenNow||JSON.stringify(campaign.progress())!==initialProgress)throw new Error('frame/gameplay integrity changed during timing');
-        campaign.healthy('timing frame');
+        campaign.healthy('timing frame');return ordinary;
       }
-      for(let i=0;i<options.warmup;i++)await frame();
-      result.sceneFingerprintBefore=await sha(JSON.stringify({scene:capture.frozenScene,extent:[p.width,p.height],quality:root.steelMothWebGPUQualityRuntime?.preset,effects:root.steelMothWebGPUEffectsRuntime?.settings?.()}));
+      function assertOrdinaryScene(){if(options.frameBoundary==='ordinary'&&JSON.stringify(Accounting.normalizedScene(game.renderScene))!==expectedScene)throw new Error('ordinary Game.render changed the captured workload; only frame.sequence may differ');}
+      for(let i=0;i<options.warmup;i++){await frame();assertOrdinaryScene();}
+      result.sceneFingerprintBefore=await fingerprint();
       result.configuration.renderSettings=clone(capture.frozenScene.settings);
-      result.configuration.replay='Exact RenderScene captured by ordinary Game.render, replayed through unchanged production presenter.consume; CPU scene preparation excluded';
+      result.configuration.replay=options.frameBoundary==='ordinary'?'Original Game.render at frozen simulation time through normal RenderScene bridge and original presenter drain; CPU scene preparation included, only delivery sequence excluded from workload fingerprint':'Exact RenderScene captured by ordinary Game.render, replayed through unchanged production presenter.consume; CPU scene preparation excluded';
       result.configuration.inputIdentity=clone(capture.report.identity);
       result.configuration.effects=root.steelMothWebGPUEffectsRuntime?.settings?.()||null;
       result.configuration.extent=[p.width,p.height];result.configuration.room=game.room.key;
       for(let i=0;i<options.samples;i++){
         await perf.beginFrame(options.label+'-'+i,{kernelMode:options.kernelMode});
         await perf.measureGpuPass('ordinary-renderer',async scope=>{
-          const observer=observeQueue(p.queue,scope,encoders.labels,32);
-          try{await frame();}
-          finally{observer.restore();result.coverage.push(observer.report);}
+          const observer=observeQueue(p.queue,scope,encoders.labels,32),resources=Accounting.observeResources(p.device);
+          try{const ordinary=await frame();if(ordinary)result.ordinaryFrames.push(ordinary);}
+          finally{resources.restore();observer.restore();observer.report.resources=resources.report;result.coverage.push(observer.report);}
         },{coverage:'every production GPUQueue.submit from actual ordinary frozen RenderScene through completed production presenter frame'});
-        await perf.endFrame();
+        await perf.endFrame();assertOrdinaryScene();
       }
       await perf.flush();
       const diagnostics=perf.diagnostics();result.rawFrames=diagnostics.frames;result.timestampDiagnostics=diagnostics.gpuTiming;result.metricSemantics=diagnostics.gpuTiming.metricSemantics;
-      if(result.rawFrames.length!==options.samples||result.coverage.some(r=>!r.restored||r.unmeasuredSubmissions||!r.submissions))throw new Error('complete bounded submission coverage required');
+      if(result.rawFrames.length!==options.samples||result.coverage.some(r=>!r.restored||!r.resources?.restored||r.unmeasuredSubmissions||!r.submissions))throw new Error('complete bounded submission coverage required');
       const passes=result.rawFrames.map(f=>f.passes[0]);
       if(passes.some((p,i)=>!p||!Number.isFinite(p.commandGpuMs)||p.commandGpuMs<=0||!Number.isFinite(p.queueSpanGpuMs)||p.queueSpanGpuMs<=0||p.commandSpans.length!==result.coverage[i].submissions))throw new Error('missing or invalid GPU timestamp readback');
       result.commandGpuMs=passes.map(p=>p.commandGpuMs);result.queueSpanGpuMs=passes.map(p=>p.queueSpanGpuMs);
       result.statistics={commandGpu:stats(result.commandGpuMs),queueSpanGpu:stats(result.queueSpanGpuMs),callbackWall:stats(passes.map(p=>p.cpuCallbackMs))};
+      if(options.frameBoundary==='ordinary'){
+        if(result.ordinaryFrames.length!==options.samples)throw new Error('every retained frame requires original Game.render boundaries');
+        result.ordinaryStatistics=Object.fromEntries(['completeFrameWallMs','renderCallWallMs','nativeDrainWallMs','cpuScenePrepMs','cpuSceneSubmitMs','cpuSynchronousTotalMs','lastHostCompletionWaitMs'].map(key=>[key,stats(result.ordinaryFrames.map(row=>row[key]))]));
+      }
       const byLabel={};for(const pass of passes)for(const span of pass.commandSpans){const key=span.metadata.labels.join(' + ');(byLabel[key]||(byLabel[key]=[])).push(span.gpuMs);}
       result.commandBreakdown=Object.fromEntries(Object.entries(byLabel).map(([label,values])=>[label,stats(values)]));
-      result.sceneFingerprintAfter=await sha(JSON.stringify({scene:capture.frozenScene,extent:[p.width,p.height],quality:root.steelMothWebGPUQualityRuntime?.preset,effects:root.steelMothWebGPUEffectsRuntime?.settings?.()}));
+      result.sceneFingerprintAfter=await fingerprint();
       if(result.sceneFingerprintBefore!==result.sceneFingerprintAfter)throw new Error('fixed ordinary RenderScene changed while measuring');
       capture.assertHeld('timing completed');
       result.world=await worldHash(p);
@@ -161,7 +174,7 @@
       if(perf)try{await perf.close();}catch(error){result.errors.push('timestamp cleanup: '+String(error));result.ok=false;}
       result.durationWallMs=performance.now()-started;
     }
-    result.boundary='Genuine GPU timestamps on all production renderer commands for an exact scene captured from ordinary gameplay, replayed through presenter.consume. CPU scene preparation is excluded. commandGpuMs sums atomic start/work/end submissions and excludes host gaps and separate queue uploads; upload call/source-byte counts are retained. queueSpanGpuMs includes all queued renderer work plus possible host-induced idle time between boundary markers. Callback wall time and readback latency are separate. Untimed HDR/residual copies validate matched output. Hosted software measurements cannot satisfy physical target admission.';
+    result.boundary=(options.frameBoundary==='ordinary'?'Original Game.render and normal RenderScene bridge included; complete host frame through original native drain and CPU scene preparation retained separately. Simulation update, requestAnimationFrame pacing and display scanout excluded. ':'Exact scene captured from ordinary gameplay, replayed through presenter.consume; CPU scene preparation excluded. ')+'Genuine GPU timestamps on all production renderer commands. commandGpuMs sums atomic start/work/end submissions and excludes host gaps and separate queue uploads; upload call/source-byte counts are retained. queueSpanGpuMs includes all queued renderer work plus possible host-induced idle time between boundary markers. Callback wall time and readback latency are separate. Untimed HDR/residual copies validate matched output. Hosted software measurements cannot satisfy physical target admission.';
     return result;
   }
   return{SCHEMA,stats,replaceMethod,observeEncoders,observeQueue,sceneValue,worldHash,measureFrames};

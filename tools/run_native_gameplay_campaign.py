@@ -518,6 +518,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--out', type=Path, required=True, help='New directory; original evidence is never overwritten')
     parser.add_argument('--root', type=Path, default=ROOT)
+    parser.add_argument('--external-origin', help='Existing standalone evaluator http://127.0.0.1:<port>; requires extracted EVALUATOR_SOURCE.json and verifies all served runtime bytes')
     parser.add_argument('--browser', help='Installed Chrome/Chromium/Edge executable')
     parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
@@ -564,7 +565,7 @@ def main():
               'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
     cdp = proc = server = None
     stop_stage_diagnostics = None
-    extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode == 'effects' else ())
+    extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode == 'effects' else ()) + (('native_evaluator_origin.py',) if args.external_origin else ())
     started = time.monotonic()
     try:
         report['source'] = source_identity(root, extra_observers)
@@ -572,15 +573,21 @@ def main():
         if not executable:
             raise RuntimeError('Installed Chrome/Chromium/Edge executable unavailable')
         report['browserExecutable'] = executable
-        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+        if args.external_origin:
+            from native_evaluator_origin import verify_origin
+            report['externalEvaluatorOrigin'] = verify_origin(root, args.external_origin, report['source'])
+            origin = report['externalEvaluatorOrigin']['origin']
+        else:
+            server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
+            threading.Thread(target=server.serve_forever, daemon=True).start()
+            origin = f'http://127.0.0.1:{server.server_address[1]}'
         query_options = {'rendererBackend': args.backend, 'webgpuQuality': 'Medium'}
         if args.native_effect_profile == 'all':
             query_options.update({NATIVE_EFFECT_QUERY[key]: ('1' if value else '0') if isinstance(value, bool) else value
                                   for key, value in NATIVE_EFFECT_ALL.items()})
         report['configuration']['gameQuery'] = query_options
         query = urllib.parse.urlencode(query_options)
-        url = f'http://127.0.0.1:{server.server_address[1]}/index.html?{query}'
+        url = f'{origin}/index.html?{query}'
         with tempfile.TemporaryDirectory(prefix='steelmoth-native-campaign-', ignore_cleanup_errors=True) as profile:
             command = [executable, '--headless=new', '--no-first-run', '--no-default-browser-check',
                        '--disable-background-networking', '--disable-component-update', '--disable-sync',

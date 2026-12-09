@@ -60,4 +60,33 @@ class Evidence(unittest.TestCase):
     def test_scene_drift(self):
         self.reject(lambda r:r[1]['result'].update(sceneFingerprintAfter='d'*64))
 
+    def make_ordinary(self):
+        for case in self.cases:
+            result=case['result'];result['configuration']['frameBoundary']='ordinary'
+            for row in result['coverage']:
+                row['resources']={'restored':True,'calls':{'createBindGroup':2},'synchronousCallWallMs':{'createBindGroup':.1}}
+            frame={'schema':'steelmoth-ordinary-frame-boundary/v1','restored':True,
+                'completedDelta':1,'submittedDelta':1,'droppedDelta':0,'completeFrameWallMs':20.,
+                'renderCallWallMs':5.,'nativeDrainWallMs':16.,'cpuScenePrepMs':2.,'cpuSceneSubmitMs':3.,
+                'cpuSynchronousTotalMs':5.,'lastHostCompletionWaitMs':12.}
+            result['ordinaryFrames']=[dict(frame),dict(frame)]
+            result['ordinaryStatistics']={key:{'count':2,'meanMs':value,'medianMs':value,'p95Ms':value,'minMs':value,'maxMs':value}
+                for key,value in frame.items() if key.endswith('Ms')}
+    def test_complete_ordinary_boundary(self):
+        self.make_ordinary();self.assertTrue(compare_pairs(self.cases,1)[0]['matchedQuality'])
+    def test_missing_original_frame(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['ordinaryFrames'].pop())
+    def test_false_original_frame_summary(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['ordinaryStatistics']['completeFrameWallMs'].update(meanMs=1.))
+    def test_false_cpu_phase_sum(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['ordinaryFrames'][0].update(cpuScenePrepMs=10.))
+    def test_mismatched_ordinary_frame_accounting(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['ordinaryFrames'][0].update(droppedDelta=1))
+    def test_invalid_completion_interval(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['ordinaryFrames'][0].update(lastHostCompletionWaitMs=100.))
+    def test_missing_resource_restoration(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['coverage'][0]['resources'].update(restored=False))
+    def test_mismatched_measurement_boundaries(self):
+        self.make_ordinary();self.reject(lambda r:r[1]['result']['configuration'].update(frameBoundary='replay'))
+
 if __name__=='__main__': unittest.main()

@@ -9,6 +9,48 @@ concurrency:
   group: native-playable-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  environment-kernels:
+    name: Native atmosphere and foliage GPU correctness
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - name: Compile production WGSL and read back bounded canonical fixtures
+        run: python tools/run_native_environment_probe.py --out artifacts/native-environment --timeout 300
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-environment-${{ github.run_id }}
+          path: artifacts/native-environment
+          if-no-files-found: error
+  compatibility-behavior:
+    name: Mandatory ordinary startup and fallback behavior
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: node tools/validate_native_capability_lifecycle.js
+      - run: python tools/validate_native_gameplay_firefox.py
+      - name: Exercise ordinary entry under explicit graphics faults
+        run: python tools/run_native_compatibility_behavior.py --out artifacts/compatibility-behavior --timeout 240
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-compatibility-behavior-${{ github.run_id }}
+          path: artifacts/compatibility-behavior
+          if-no-files-found: error
   interop:
     name: Qualify hosted canvas interoperability
     runs-on: ubuntu-latest
@@ -108,7 +150,7 @@ jobs:
           if-no-files-found: error
 
   matched-timing:
-    name: Matched GPU command timing (room ${{ matrix.room }}, effects ${{ matrix.effects }})
+    name: Complete ordinary frame and GPU commands (room ${{ matrix.room }}, effects ${{ matrix.effects }})
     needs: [interop, presentation]
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -130,7 +172,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - run: python tools/run_native_frame_benchmark.py --room ${{ matrix.room }} --effect-profile ${{ matrix.effects }} --software-profile ${{ needs.interop.outputs.software_profile }} --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-${{ matrix.room }}-${{ matrix.effects }} --timeout 1800
+      - run: python tools/run_native_frame_benchmark.py --frame-boundary ordinary --room ${{ matrix.room }} --effect-profile ${{ matrix.effects }} --software-profile ${{ needs.interop.outputs.software_profile }} --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-${{ matrix.room }}-${{ matrix.effects }} --timeout 1800
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -215,22 +257,57 @@ jobs:
       - run: go test ./tools/native_evaluator
       - name: Build the exact checked-out candidate
         run: python tools/build_native_evaluator.py --target ${{ matrix.target }} --out artifacts/steelmoth-native-evaluator-${{ matrix.target }}.zip
-      - name: Verify the compiled launcher against extracted source
-        shell: python
-        run: |
-          import pathlib, platform, subprocess, zipfile
-          archive=next(pathlib.Path('artifacts').glob('*.zip'))
-          with zipfile.ZipFile(archive) as z:
-              z.extractall('artifacts/extracted')
-          root=pathlib.Path('artifacts/extracted/steelmoth-native-evaluator').resolve()
-          exe=root/('steelmoth-evaluator.exe' if platform.system()=='Windows' else 'steelmoth-evaluator')
-          exe.chmod(0o755)
-          subprocess.run([str(exe),'--verify-only'],check=True,timeout=30)
+      - name: Independently verify archive, exact Git blobs, extracted launcher and its HTTP bytes
+        run: python tools/verify_native_evaluator.py --archive artifacts/steelmoth-native-evaluator-${{ matrix.target }}.zip --commit ${{ github.event.pull_request.head.sha || github.sha }} --out artifacts/portable-verification --execute
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: steelmoth-native-evaluator-${{ matrix.target }}-${{ github.run_id }}
           path: artifacts/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-evaluator-verification-${{ matrix.target }}-${{ github.run_id }}
+          path: artifacts/portable-verification
+          if-no-files-found: error
+
+  extracted-gameplay:
+    name: Extracted Linux evaluator (${{ matrix.backend }}, ${{ matrix.effects }})
+    needs: [portable, interop, presentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: webgpu
+            effects: default
+          - backend: webgpu
+            effects: all
+          - backend: webgl2
+            effects: default
+          - backend: auto
+            effects: default
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: steelmoth-native-evaluator-linux-amd64-${{ github.run_id }}
+          path: artifacts/download
+      - name: Play the extracted game through its actual standalone host
+        run: python tools/verify_native_evaluator.py --archive artifacts/download/steelmoth-native-evaluator-linux-amd64.zip --commit ${{ github.event.pull_request.head.sha || github.sha }} --execute --campaign ${{ matrix.backend }} --native-effect-profile ${{ matrix.effects }} --software-profile ${{ needs.interop.outputs.software_profile }} --out artifacts/extracted-gameplay --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: extracted-gameplay-${{ matrix.backend }}-${{ matrix.effects }}-${{ github.run_id }}
+          path: artifacts/extracted-gameplay
           if-no-files-found: error
 
   firefox:
@@ -315,7 +392,7 @@ jobs:
       - name: Exercise the ordinary game with explicit Firefox capability evidence
         shell: python
         run: |
-          import os, pathlib, subprocess, sys
+          import json, os, pathlib, subprocess, sys
           from selenium.webdriver.common.selenium_manager import SeleniumManager
           installed=[pathlib.Path(os.environ[key])/'Mozilla Firefox/firefox.exe' for key in ('ProgramFiles','ProgramFiles(x86)') if key in os.environ]
           browser=next((p for p in installed if p.is_file()),None)
@@ -327,10 +404,21 @@ jobs:
           if '${{ matrix.context }}' == 'software':
               command.append('--webgl-force-enabled')
           result=subprocess.run(command,check=False)
+          report_path=pathlib.Path('artifacts/firefox-${{ matrix.context }}-${{ matrix.backend }}/report.json')
+          report=json.loads(report_path.read_text(encoding='utf-8')) if report_path.is_file() else {}
+          matrix=report.get('compatibilityMatrix',{})
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as summary:
+              summary.write('## Firefox ${{ matrix.context }} / ${{ matrix.backend }}\n\n')
+              summary.write('| Obligation | Outcome |\n| --- | --- |\n')
+              for key in ('applicationBehavior','applicationBehaviorScope','requestedBackend','nativePresentation','gameplay','sourceUnchanged'):
+                  summary.write('| '+key+' | '+str(matrix.get(key,'NOT_OBSERVED'))+' |\n')
+              summary.write('\nUNSUPPORTED and NOT_OBSERVED are non-passes. Safe error handling and playable fallback do not establish native capability.\n')
           if result.returncode==2:
-              print('FIREFOX NATIVE UNSUPPORTED: fallback evidence retained; this is not native WebGPU qualification.')
-          elif result.returncode:
-              raise SystemExit(result.returncode)
+              print('::warning title=Firefox graphics capability unsupported::Requested renderer did not qualify; mandatory application behavior is recorded independently in compatibility-matrix.json.')
+          # Do not translate unsupported renderer execution into a successful
+          # capability job. The independent application-behavior job above owns
+          # the mandatory rejection/fallback contract.
+          raise SystemExit(result.returncode)
       - uses: actions/upload-artifact@v4
         if: always()
         with:

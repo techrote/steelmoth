@@ -364,10 +364,46 @@ class SpriteAtlas{
 }
 
 
+// Bootstrap capability evidence is separate from shader/asset/application
+// failures. Only an actual null context is classified as unavailable.
+function acquireWebGL2Context(canvas){
+  const messages=[],record=event=>{if(messages.length<8)messages.push(String(event?.statusMessage||'').slice(0,2000))};
+  canvas.addEventListener?.('webglcontextcreationerror',record);
+  let context;
+  try{context=canvas.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'high-performance'})}
+  finally{canvas.removeEventListener?.('webglcontextcreationerror',record)}
+  if(context)return context;
+  const error=new Error('WebGL2 is unavailable in this browser session.');error.name='RendererCapabilityError';error.code='WEBGL2_CONTEXT_UNAVAILABLE';
+  error.contextCreationMessages=messages;throw error;
+}
+function startupFailureRecord(error,locationRef){
+  const unavailable=error?.name==='RendererCapabilityError'&&error?.code==='WEBGL2_CONTEXT_UNAVAILABLE';
+  const protocol=String(locationRef?.protocol||'');
+  return{schema:'steelmoth-startup-failure/v1',kind:unavailable?'capability-unavailable':'application-error',
+    code:unavailable?'WEBGL2_CONTEXT_UNAVAILABLE':'STARTUP_FAILED',name:String(error?.name||'Error'),message:String(error?.message||error||'Unknown startup error'),
+    contextCreationMessages:unavailable?Array.from(error.contextCreationMessages||[]).slice(0,8).map(x=>String(x).slice(0,2000)):[],
+    protocol,help:protocol==='file:'?'Open the game using its ordinary launcher or an HTTP(S) server. Opening index.html directly with file:// is not supported.':unavailable?'The browser did not provide the graphics context needed to start the game. Check browser graphics support and hardware acceleration, or try another supported browser or device. Both renderer choices currently require WebGL2 at startup.':'Reload the game. If the error persists, retain the technical details below with the evaluator source identity.',
+    details:String(error?.stack||error||''),nativePresentationObserved:unavailable?false:null,gameplayStarted:unavailable?false:null};
+}
+function showStartupFailure(error,target=globalThis){
+  const failure=startupFailureRecord(error,target.location);target.steelMothStartupFailure=failure;
+  // Async module loading may still be completing. Retire any existing device;
+  // backend installation also observes this record before requesting another.
+  try{target.steelMothBackendRuntime?.close?.()}catch(cleanupError){failure.cleanupError=String(cleanupError?.message||cleanupError)}
+  const doc=target.document;if(!doc?.body)return failure;
+  const panel=doc.createElement('section');panel.id='startupFailure';panel.setAttribute('role','alert');panel.style.cssText='color:#fff;padding:30px;max-width:900px;margin:auto;overflow-wrap:anywhere';
+  const heading=doc.createElement('h1');heading.textContent='The Small Machine at the Edge of Night could not start.';
+  const reason=doc.createElement('p');reason.textContent=failure.message;
+  const help=doc.createElement('p');help.textContent=failure.help;
+  const details=doc.createElement('details'),summary=doc.createElement('summary'),pre=doc.createElement('pre');summary.textContent='Technical details';pre.style.whiteSpace='pre-wrap';
+  pre.textContent=[failure.name+': '+failure.message,...failure.contextCreationMessages,failure.details].filter(Boolean).join('\n\n');
+  details.append(summary,pre);panel.append(heading,reason,help,details);doc.body.replaceChildren(panel);doc.body.dataset.ready='0';doc.body.dataset.startupState=failure.kind==='capability-unavailable'?'unsupported':'failed';return failure;
+}
+
 class GLRenderer{
   constructor(canvas,atlas,hdArt,bumpImg=null,specImg=null,materialNRImg=null,materialHMImg=null){
-    this.c=canvas;this.materialNRImg=materialNRImg;this.materialHMImg=materialHMImg;this.gl=canvas.getContext('webgl2',{alpha:false,antialias:false,premultipliedAlpha:false,powerPreference:'high-performance'});
-    if(!this.gl)throw new Error('WebGL2 is required for Relay Moth Engine v1.44dev');this.atlas=atlas;this.hdArt=hdArt;this.bumpImg=bumpImg;this.specImg=specImg;this.webgpuPresentationSources={background:null,backgroundRevision:0,waterMask:null,waterRevision:0,grassDescriptor:null,foliageDescriptor:null};this.nativeW=W;this.nativeH=H;this.requestedNativeW=W;this.requestedNativeH=H;this.renderScale=1;this.maxTextureSize=this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE)||8192;this.mainLightPos=[W*.5,H*.5];this.bumpStrength=1.80;this.specularStrength=.55;this.fxIntensity=1;this.init();
+    this.c=canvas;this.materialNRImg=materialNRImg;this.materialHMImg=materialHMImg;this.gl=acquireWebGL2Context(canvas);
+    this.atlas=atlas;this.hdArt=hdArt;this.bumpImg=bumpImg;this.specImg=specImg;this.webgpuPresentationSources={background:null,backgroundRevision:0,waterMask:null,waterRevision:0,grassDescriptor:null,foliageDescriptor:null};this.nativeW=W;this.nativeH=H;this.requestedNativeW=W;this.requestedNativeH=H;this.renderScale=1;this.maxTextureSize=this.gl.getParameter(this.gl.MAX_TEXTURE_SIZE)||8192;this.mainLightPos=[W*.5,H*.5];this.bumpStrength=1.80;this.specularStrength=.55;this.fxIntensity=1;this.init();
     this.surfaceFX=null;try{if(globalThis.RelaySurfaceFX?.SurfaceFX)this.surfaceFX=new globalThis.RelaySurfaceFX.SurfaceFX(this.gl,{logicalWidth:W,logicalHeight:H,playHeight:PLAY_H})}catch(e){console.error('SurfaceFX unavailable; 3.99 fallback retained',e)}
     this.foliageFX=null;try{if(globalThis.RelayFoliageFX?.FoliageFX)this.foliageFX=new globalThis.RelayFoliageFX.FoliageFX(this.gl,{logicalWidth:W,logicalHeight:H,manifest:this.hdArt.manifest})}catch(e){console.error('FoliageFX unavailable; subsystem disabled without gameplay impact',e)}
   }
@@ -1039,9 +1075,5 @@ function setupEditors(){document.addEventListener('keydown',e=>{if(e.key==='Esca
 }
 
 const BUILD_VERSION='1.2.3';function buildURL(url){const sep=url.includes('?')?'&':'?';return `${url}${sep}v=${BUILD_VERSION}`}async function loadImage(url){return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=buildURL(url)})}
-async function main(){try{const [maps,story,sprites,luts,hdAtlas,effects]=await Promise.all([loadJSON('game_data/maps.json'),loadJSON('game_data/story.json'),loadJSON('game_data/sprites.json'),loadJSON('game_data/luts.json'),loadJSON('assets/generated/atlas.json'),loadJSON('game_data/effects.json')]);const [ref,bump,spec,materialNR,materialHM]=await Promise.all([loadImage(hdAtlas.image),loadImage(hdAtlas.bump_image),loadImage(hdAtlas.specular_image),loadImage(hdAtlas.material_normal_roughness_image),loadImage(hdAtlas.material_height_image)]);DATA={maps,story,sprites,luts,hdAtlas,effects};game=new Game($('#game'),DATA,ref,bump,spec,materialNR,materialHM);setupEditors();setupGraphicsMenu();buildMixer();refreshColourLab();refreshAdvanced();setupWysiwygEditor(game);window.game=game;document.body.dataset.ready='1'}catch(e){console.error(e);document.body.innerHTML=`<pre style="color:#fff;padding:30px">The Small Machine at the Edge of Night could not start.
-
-${e.stack||e}
-
-This webapp must be served over HTTP(S). Upload the folder to a static host, or use any local static server. Opening index.html directly with file:// is not supported.</pre>`}}
+async function main(){try{const [maps,story,sprites,luts,hdAtlas,effects]=await Promise.all([loadJSON('game_data/maps.json'),loadJSON('game_data/story.json'),loadJSON('game_data/sprites.json'),loadJSON('game_data/luts.json'),loadJSON('assets/generated/atlas.json'),loadJSON('game_data/effects.json')]);const [ref,bump,spec,materialNR,materialHM]=await Promise.all([loadImage(hdAtlas.image),loadImage(hdAtlas.bump_image),loadImage(hdAtlas.specular_image),loadImage(hdAtlas.material_normal_roughness_image),loadImage(hdAtlas.material_height_image)]);DATA={maps,story,sprites,luts,hdAtlas,effects};game=new Game($('#game'),DATA,ref,bump,spec,materialNR,materialHM);setupEditors();setupGraphicsMenu();buildMixer();refreshColourLab();refreshAdvanced();setupWysiwygEditor(game);window.game=game;document.body.dataset.ready='1'}catch(e){console.error(e);showStartupFailure(e)}}
 main();

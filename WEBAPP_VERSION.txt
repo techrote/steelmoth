@@ -1,3 +1,3 @@
 The Small Machine at the Edge of Night Webapp v1.2.3
-Native WebGPU Renaissance 001 — cumulative Draft/HOLD candidate
+Native WebGPU Definitive Completion 002 — cumulative Draft/HOLD candidate
 Explicit native presentation; qualified WebGL2 fallback; Auto admission unchanged
