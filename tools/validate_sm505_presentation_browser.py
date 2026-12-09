@@ -48,6 +48,64 @@ def wait(cdp,expr,deadline,label):
         time.sleep(.2)
     raise RuntimeError(f'timed out waiting for {label}')
 
+
+# Starting selection returns only a primitive to CDP.  Device/presenter work
+# remains in the ordinary page and is observed under the original global
+# workload deadline; no GPU completion or presentation condition is inferred
+# from manager readiness.
+WEBGPU_RESELECT_BEGIN = """(()=>{
+  if(globalThis.__sm505Reselection)throw new Error('SM-505 reselection already started');
+  const state={status:'pending',startedAtMs:performance.now(),invokedAtMs:null,finishedAtMs:null,error:null};
+  globalThis.__sm505Reselection=state;
+  setTimeout(()=>{state.invokedAtMs=performance.now();Promise.resolve().then(()=>steelMothBackendRuntime.select('webgpu',{persist:false})).then(
+    ()=>{state.status='fulfilled';state.finishedAtMs=performance.now()},
+    error=>{state.error={name:String(error?.name||'Error').slice(0,160),message:String(error?.message??error).slice(0,2048)};state.status='rejected';state.finishedAtMs=performance.now()}
+  )},0);
+  return true;
+})()"""
+WEBGPU_RESELECT_STATE = """(()=>{
+  const state=globalThis.__sm505Reselection,r=globalThis.steelMothBackendRuntime,p=r?.presenter;
+  return {selection:state?.status||'missing',selectionInvokeDelayMs:state?.invokedAtMs==null?null:state.invokedAtMs-state.startedAtMs,selectionElapsedMs:state?.finishedAtMs==null?null:state.finishedAtMs-state.startedAtMs,
+    error:state?.error||null,requestedBackend:r?.requestedBackend||null,activeBackend:r?.activeBackend||null,
+    presentationBackend:r?.presentationBackend||null,status:r?.status||null,
+    presenterReady:p?.ready===true,presenterClosed:p?.closed??null,
+    completedFrames:p?.completedFrames??0,presentationCanvasCount:document.querySelectorAll('#webgpuPresentation').length,
+    runtimeError:r?.lastError?String(r.lastError?.message??r.lastError).slice(0,2048):null};
+})()"""
+
+def reselect_webgpu(cdp,deadline,report):
+    """Observe exactly one ordinary selection; retain its real failure/timeout."""
+    started=time.monotonic()
+    phase={'name':'ordinary WebGPU reselection','globalDeadlineRemainingSeconds':max(0,deadline-started),
+           'requestReturnedSeconds':None,'pollCount':0,'elapsedSeconds':None,'lastState':None,'completed':False}
+    report['reselectionWait']=phase
+    try:
+        if started>=deadline:raise TimeoutError('SM-505 browser workload deadline expired before WebGPU reselection')
+        if cdp.eval(WEBGPU_RESELECT_BEGIN) is not True:raise RuntimeError('WebGPU reselection observer did not return its primitive acknowledgement')
+        phase['requestReturnedSeconds']=time.monotonic()-started
+        while time.monotonic()<deadline:
+            state=cdp.eval(WEBGPU_RESELECT_STATE)
+            phase['pollCount']+=1;phase['lastState']=state
+            if time.monotonic()>=deadline:raise TimeoutError('WebGPU reselection response arrived after the original workload deadline')
+            if not isinstance(state,dict):raise RuntimeError('WebGPU reselection observer state is missing')
+            if state.get('selection')=='rejected':
+                error=state.get('error') or {}
+                raise RuntimeError('WebGPU reselection rejected: '+str(error.get('name','Error'))+': '+str(error.get('message','unknown')))
+            if state.get('selection')=='fulfilled' and str(state.get('status','')).startswith('fallback'):
+                raise RuntimeError('WebGPU reselection entered '+str(state.get('status'))+': '+str(state.get('runtimeError') or 'unknown runtime error'))
+            completed=state.get('completedFrames')
+            if (state.get('selection')=='fulfilled' and state.get('requestedBackend')=='webgpu'
+                and state.get('activeBackend')=='webgpu' and state.get('presentationBackend')=='webgpu'
+                and state.get('presenterReady') is True and state.get('presenterClosed') is False
+                and type(completed) is int and completed>=1 and state.get('presentationCanvasCount')==1):
+                phase['completed']=True
+                return state
+            time.sleep(min(.2,max(0,deadline-time.monotonic())))
+        raise TimeoutError('timed out waiting for WebGPU re-selection after fallback within the original workload deadline')
+    finally:
+        phase['elapsedSeconds']=time.monotonic()-started
+
+
 def main():
     ap=argparse.ArgumentParser(description='SM-505 normal-game WebGPU presentation validation on hosted/software WebGPU.')
     ap.add_argument('--report',type=Path,default=Path('artifacts/sm505-presentation-browser.json'))
@@ -96,8 +154,7 @@ def main():
         if fallback.get('activeBackend')!='webgl2' or fallback.get('presentationBackend')!='webgl2' or fallback.get('status')!='fallback-runtime':raise RuntimeError(f'runtime fallback left mixed backend state: {fallback}')
         if cdp.eval("document.querySelectorAll('#webgpuPresentation').length")!=0:raise RuntimeError('fallback retained stale WebGPU presentation canvas')
         wait(cdp,f"(game.renderScene?.frame?.sequence??-1)>{int(seq or -1)}",deadline,'WebGL2 frame after fallback')
-        cdp.eval("steelMothBackendRuntime.select('webgpu',{persist:false})")
-        wait(cdp,"steelMothBackendRuntime.presentationBackend==='webgpu' && (steelMothBackendRuntime.presenter?.presentedFrames||0)>=1",deadline,'WebGPU re-selection after fallback')
+        reselect_webgpu(cdp,deadline,report)
         reselected=cdp.eval("steelMothBackendRuntime.diagnostics()")
         report['reselected']=reselected
         if reselected.get('presentationBackend')!='webgpu' or cdp.eval("document.querySelectorAll('#webgpuPresentation').length")!=1:raise RuntimeError('backend re-selection did not build one fresh presenter')

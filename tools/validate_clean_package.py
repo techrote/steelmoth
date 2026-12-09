@@ -343,7 +343,7 @@ def main() -> int:
             'webgpu-smoke.html','webgpu-resources-smoke.html','webgpu-validation-smoke.html','webgpu-gbuffer-smoke.html','webgpu-ownership-smoke.html','webgpu-depth-hierarchy-smoke.html','webgpu-lighting-smoke.html','webgpu-local-shadows-smoke.html','webgpu-transparent-fx-smoke.html','webgpu-occluders-smoke.html','webgpu-clusters-smoke.html','webgpu-dominance-smoke.html',
             'assets/generated/atlas.json','game_data/maps.json','tools/test_clean_package_sources.py','tools/validate_webapp_v123.py',
             'tools/validate_render_scene_contract.py','tools/validate_render_transform_contract.py','tools/validate_pseudo_depth_contract.py',
-            'tools/validate_webgpu_contract.py','tools/validate_sm505_presentation.js','tools/validate_sm505_deployment_contract.py','tools/validate_webgpu_resources_contract.py','tools/validate_webgpu_validation_contract.py','tools/validate_webgpu_gbuffer_contract.py','tools/validate_webgpu_ownership_contract.py','tools/validate_webgpu_depth_hierarchy_contract.py','tools/validate_webgpu_lighting_contract.py','tools/validate_webgpu_local_shadows_contract.py','tools/validate_webgpu_transparent_fx_contract.py','tools/validate_webgpu_occluders_contract.py','tools/validate_webgpu_clusters_contract.py','tools/validate_webgpu_dominance_contract.py',
+            'tools/validate_webgpu_contract.py','tools/validate_sm505_presentation.js','tools/validate_sm505_presentation_browser.py','tools/validate_sm505_reselection_observer.py','tools/validate_sm505_deployment_contract.py','tools/validate_webgpu_resources_contract.py','tools/validate_webgpu_validation_contract.py','tools/validate_webgpu_gbuffer_contract.py','tools/validate_webgpu_ownership_contract.py','tools/validate_webgpu_depth_hierarchy_contract.py','tools/validate_webgpu_lighting_contract.py','tools/validate_webgpu_local_shadows_contract.py','tools/validate_webgpu_transparent_fx_contract.py','tools/validate_webgpu_occluders_contract.py','tools/validate_webgpu_clusters_contract.py','tools/validate_webgpu_dominance_contract.py',
             'render-tests/webgpu-validation-report.sample.json',
             'docs/ROOT_FOOT_CONVENTION.md','docs/PSEUDO_DEPTH_MODEL.md','docs/WEBGPU_DEVICE_LIFECYCLE.md','docs/WEBGPU_RESOURCE_INFRASTRUCTURE.md','docs/WEBGPU_API_VALIDATION.md','docs/WEBGPU_GBUFFER_SM200.md','docs/WEBGPU_OWNERSHIP_SM202.md','docs/WEBGPU_DEPTH_HIERARCHY_SM203.md','docs/WEBGPU_LIGHTING_SM204.md','docs/WEBGPU_LOCAL_SHADOWS_SM205.md','docs/WEBGPU_TRANSPARENT_FX_SM206.md','docs/WEBGPU_OCCLUDERS_SM300.md','docs/WEBGPU_CLUSTERS_SM301.md','docs/WEBGPU_DOMINANCE_SM302.md'
         ]
@@ -412,6 +412,7 @@ def main() -> int:
                 [sys.executable,'tools/validate_pseudo_depth_contract.py'],
                 [sys.executable,'tools/validate_webgpu_contract.py'],
                 ['node','tools/validate_sm505_presentation.js'],
+                [sys.executable,'tools/validate_sm505_reselection_observer.py'],
                 ['node','tools/validate_sm505_scene_scale.js'],
                 ['node','tools/validate_sm505_native_units.js'],
                 ['node','tools/validate_sm505_raster_anchor.js'],

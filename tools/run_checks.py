@@ -71,6 +71,7 @@ CHECKS = [
     ("webgpu-lifecycle", "regression", ["node", "tools/validate_webgpu_lifecycle.js"]),
     ("webgpu-contract", "regression", [PY, "tools/validate_webgpu_contract.py"]),
     ("sm505-presentation", "regression", ["node", "tools/validate_sm505_presentation.js"]),
+    ("sm505-reselection-observer", "regression", [PY, "tools/validate_sm505_reselection_observer.py"]),
     ("native-scene-fallback", "regression", ["node", "tools/validate_native_scene_fallback.js"]),
     ("native-material-coverage", "regression", ["node", "tools/validate_native_material_coverage.js"]),
     ("native-forward-geometry", "regression", ["node", "tools/validate_native_forward_geometry.js"]),
