@@ -1,0 +1,36 @@
+{
+  "schema": "steelmoth-a95-package-verification-checkpoint/v1",
+  "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+  "sourceTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+  "candidateRun": 48216291486,
+  "exactGitSourceFiles": 84,
+  "crossPlatformSourceBytesEqual": true,
+  "linux": {
+    "artifactId": 16243546709,
+    "outerSha256": "056bcad0f55f8f482f3e3d0be117f9c12c4b9839905f7c6527560b55d439a601",
+    "playableZipSha256": "84377eb0b0b6486609f8244c2f817b32d40de7babee32d1a783e13d540fb132c",
+    "playableZipBytes": 34631158,
+    "actualCompiledVerifyOnlyPassed": true,
+    "actualLiveHTTPChecksPassed": 11,
+    "actualHostExitCode": 0,
+    "postHTTPSourceVerification": true
+  },
+  "windows": {
+    "artifactId": 16242129360,
+    "outerSha256": "481fb6c14c7f7df0f17f06f1d9dd05ab8d64cfa4ade54e2a0ea207bb26fe515f",
+    "playableZipSha256": "9a3ee96cd175c24448dcff45cc4687baf69f735eec0db286333b876e49e5caf3",
+    "playableZipBytes": 34690486,
+    "actualCompiledVerifyOnlyInCIPassed": true
+  },
+  "ciBuild": {
+    "goToolchain": "go1.24.13",
+    "bothGoSuitesPassed": true,
+    "pythonPackagingTestsEach": 15,
+    "windowsJob": 148004860553,
+    "linuxJob": 148004860515
+  },
+  "boundary": "Actual completed tool/CI results retained before local executor disconnection. Detailed full delivery audit and durable archive part handoff remain pending recovery; not claimed completed by this checkpoint.",
+  "physicalAcceptance": false,
+  "ownerAcceptance": false,
+  "autoWebGPUPromoted": false
+}

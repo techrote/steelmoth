@@ -1,0 +1,105 @@
+{
+  "schema": "steelmoth-a95-source-package-gate-audit/v1",
+  "workflow": {
+    "runId": 48216291535,
+    "coreJobId": 148004860776,
+    "packageJobId": 148004860810
+  },
+  "source": {
+    "candidate": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+    "candidateTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+    "actualMergeCheckout": "5402c8d7016a1530ce55112564161cf1393d66fb",
+    "actualMergeParents": [
+      "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a"
+    ],
+    "actualMergeTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+    "fullTreeEquality": true,
+    "checkoutProof": "Both actual job logs print git log -1 --format=%H =5402c8d7016a1530ce55112564161cf1393d66fb. Both Git commit objects independently fetched; entire tree matches exact a95. This retains the actual merge checkout identity."
+  },
+  "rawArtifacts": [
+    {
+      "kind": "core verification report archive",
+      "artifactId": 16243257896,
+      "gitBlob": "79f3ea4b347304e2f08c2394ce01c1a299122e62",
+      "bytes": 21754,
+      "sha256": "8c0cc80d06e7e3055bd808d7111146af64c28d971c81a2b4989c3d858d52efde"
+    },
+    {
+      "kind": "clean package validation report archive",
+      "artifactId": 16243142029,
+      "gitBlob": "da0e24695ec42863c77c7247d73d646654ce445a",
+      "bytes": 12339,
+      "sha256": "008a00990cf3244b8b1d02f6d9536210031213124523de7c06d39292fca1cd69"
+    }
+  ],
+  "core": {
+    "ok": true,
+    "failed": [],
+    "checks": 167,
+    "observer": {
+      "name": "sm505-reselection-observer",
+      "group": "regression",
+      "command": [
+        "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "tools/validate_sm505_reselection_observer.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.109,
+      "stdout": "",
+      "stderr": "test_acknowledgement_must_be_primitive_true (__main__.ReselectionTests.test_acknowledgement_must_be_primitive_true) ... ok\ntest_closed_presenter_or_duplicate_surface_never_pass (__main__.ReselectionTests.test_closed_presenter_or_duplicate_surface_never_pass) ... ok\ntest_exact_page_javascript_next_task_success_rejection_and_stale_callbacks (__main__.ReselectionTests.test_exact_page_javascript_next_task_success_rejection_and_stale_callbacks) ... ok\ntest_existing_deadline_is_not_restarted (__main__.ReselectionTests.test_existing_deadline_is_not_restarted) ... ok\ntest_fulfilled_runtime_fallback_is_not_a_success (__main__.ReselectionTests.test_fulfilled_runtime_fallback_is_not_a_success) ... ok\ntest_initialization_longer_than_scalar_timeout_uses_same_global_deadline (__main__.ReselectionTests.test_initialization_longer_than_scalar_timeout_uses_same_global_deadline) ... ok\ntest_manager_ready_and_pending_presenter_never_pass (__main__.ReselectionTests.test_manager_ready_and_pending_presenter_never_pass) ... ok\ntest_presentation_is_not_inferred_from_active_device (__main__.ReselectionTests.test_presentation_is_not_inferred_from_active_device) ... ok\ntest_ready_response_arriving_after_global_deadline_is_rejected (__main__.ReselectionTests.test_ready_response_arriving_after_global_deadline_is_rejected) ... ok\ntest_ready_state_without_selection_fulfillment_never_pass (__main__.ReselectionTests.test_ready_state_without_selection_fulfillment_never_pass) ... ok\ntest_real_ready_completed_frame_and_one_select (__main__.ReselectionTests.test_real_ready_completed_frame_and_one_select) ... ok\ntest_rejected_selection_is_immediate_and_error_is_preserved (__main__.ReselectionTests.test_rejected_selection_is_immediate_and_error_is_preserved) ... ok\ntest_submitted_or_legacy_presented_without_completed_frame_never_pass (__main__.ReselectionTests.test_submitted_or_legacy_presented_without_completed_frame_never_pass) ... ok\ntest_transport_failure_survives_phase_recording (__main__.ReselectionTests.test_transport_failure_survives_phase_recording) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.045s\n\nOK\n"
+    }
+  },
+  "package": {
+    "ok": true,
+    "checks": 86,
+    "fileCount": 1464,
+    "archiveBytes": 458153970,
+    "archiveSha256": "86c1505e3eec3981dd269e872dfd02ff3f5e2b408145e5a804b91035738a827d",
+    "observer": {
+      "command": [
+        "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+        "tools/validate_sm505_reselection_observer.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_acknowledgement_must_be_primitive_true (__main__.ReselectionTests.test_acknowledgement_must_be_primitive_true) ... ok\ntest_closed_presenter_or_duplicate_surface_never_pass (__main__.ReselectionTests.test_closed_presenter_or_duplicate_surface_never_pass) ... ok\ntest_exact_page_javascript_next_task_success_rejection_and_stale_callbacks (__main__.ReselectionTests.test_exact_page_javascript_next_task_success_rejection_and_stale_callbacks) ... ok\ntest_existing_deadline_is_not_restarted (__main__.ReselectionTests.test_existing_deadline_is_not_restarted) ... ok\ntest_fulfilled_runtime_fallback_is_not_a_success (__main__.ReselectionTests.test_fulfilled_runtime_fallback_is_not_a_success) ... ok\ntest_initialization_longer_than_scalar_timeout_uses_same_global_deadline (__main__.ReselectionTests.test_initialization_longer_than_scalar_timeout_uses_same_global_deadline) ... ok\ntest_manager_ready_and_pending_presenter_never_pass (__main__.ReselectionTests.test_manager_ready_and_pending_presenter_never_pass) ... ok\ntest_presentation_is_not_inferred_from_active_device (__main__.ReselectionTests.test_presentation_is_not_inferred_from_active_device) ... ok\ntest_ready_response_arriving_after_global_deadline_is_rejected (__main__.ReselectionTests.test_ready_response_arriving_after_global_deadline_is_rejected) ... ok\ntest_ready_state_without_selection_fulfillment_never_pass (__main__.ReselectionTests.test_ready_state_without_selection_fulfillment_never_pass) ... ok\ntest_real_ready_completed_frame_and_one_select (__main__.ReselectionTests.test_real_ready_completed_frame_and_one_select) ... ok\ntest_rejected_selection_is_immediate_and_error_is_preserved (__main__.ReselectionTests.test_rejected_selection_is_immediate_and_error_is_preserved) ... ok\ntest_submitted_or_legacy_presented_without_completed_frame_never_pass (__main__.ReselectionTests.test_submitted_or_legacy_presented_without_completed_frame_never_pass) ... ok\ntest_transport_failure_survives_phase_recording (__main__.ReselectionTests.test_transport_failure_survives_phase_recording) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.029s\n\nOK\n"
+    }
+  },
+  "failureReportingProbe": {
+    "schema": "steelmoth-ci-report/v1",
+    "mode": "failure-probe",
+    "ok": true,
+    "checks": [
+      {
+        "name": "deliberate-failure-probe",
+        "group": "self-test",
+        "command": [
+          "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+          "-c",
+          "import sys; print('probe stdout'); print('probe stderr', file=sys.stderr); sys.exit(17)"
+        ],
+        "returncode": 17,
+        "duration_s": 0.011,
+        "stdout": "probe stdout\n",
+        "stderr": "probe stderr\n"
+      }
+    ]
+  },
+  "observer": {
+    "runnerGitBlob": "b9366418e61b100d6c45f5f230ebab6c09a24eda",
+    "testGitBlob": "266c25407140c9ff6c0a9df35554150502d5e8da",
+    "actualTestsExecutedInEachGate": 14,
+    "sourceRegistrationGitBlob": "21e12318ea1255e1a468d810ff154c07f6bfcd9f",
+    "packageRegistrationGitBlob": "e0e5f004af081492d7af6c2f710e525ea604df53",
+    "peerReviewGitBlob": "9a06c78ea9a6ad4af92fd7830732be874d65da41"
+  },
+  "interpretation": "167 source/regression commands and86 checks after clean archive extraction passed. The newly registered observer validator actually ran in both contexts; it was not merely listed or statically checked. The extracted archive contains1464 files. These are source/package gates, not physical graphics acceptance or a count of all individual assertions.",
+  "acceptance": {
+    "sourceAndPackage": true,
+    "physicalGpu": false,
+    "ownerArt": false,
+    "autoPromotion": false,
+    "status": "Draft/HOLD"
+  }
+}

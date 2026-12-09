@@ -1,0 +1,493 @@
+﻿2026-12-09T02:51:35.9721958Z Current runner version: '2.338.2'
+2026-12-09T02:51:35.9750367Z ##[group]Runner Image Provisioner
+2026-12-09T02:51:35.9751339Z Hosted Compute Agent
+2026-12-09T02:51:35.9751997Z Version: 20261111.635
+2026-12-09T02:51:35.9752617Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T02:51:35.9753359Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T02:51:35.9754022Z Worker ID: {c9f8fd6b-7bfe-4f8d-ad00-79b4b624a321}
+2026-12-09T02:51:35.9754721Z Region: eastus2
+2026-12-09T02:51:35.9755251Z Cloud: Azure
+2026-12-09T02:51:35.9755752Z ##[endgroup]
+2026-12-09T02:51:35.9757396Z ##[group]Operating System
+2026-12-09T02:51:35.9758087Z Ubuntu
+2026-12-09T02:51:35.9758619Z 26.04.1
+2026-12-09T02:51:35.9759147Z LTS
+2026-12-09T02:51:35.9759654Z ##[endgroup]
+2026-12-09T02:51:35.9760187Z ##[group]Runner Image
+2026-12-09T02:51:35.9760797Z Image: ubuntu-26.04
+2026-12-09T02:51:35.9761374Z Version: 20261129.15.1
+2026-12-09T02:51:35.9762669Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T02:51:35.9764630Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T02:51:35.9765824Z ##[endgroup]
+2026-12-09T02:51:35.9767329Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T02:51:35.9769984Z Contents: read
+2026-12-09T02:51:35.9770583Z Metadata: read
+2026-12-09T02:51:35.9771186Z ##[endgroup]
+2026-12-09T02:51:35.9773706Z Secret source: Actions
+2026-12-09T02:51:35.9774630Z Cache mode: write
+2026-12-09T02:51:35.9775634Z Prepare workflow directory
+2026-12-09T02:51:36.0099070Z Prepare all required actions
+2026-12-09T02:51:36.0150221Z Getting action download info
+2026-12-09T02:51:36.2962134Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T02:51:36.3748177Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T02:51:36.4484440Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T02:51:36.6977408Z Complete job name: WebGPU lifecycle + resources + WGSL + G-buffer + ownership + depth hierarchy + lighting + local s...
+2026-12-09T02:51:36.7999656Z ##[group]Run actions/checkout@v4
+2026-12-09T02:51:36.8000599Z with:
+2026-12-09T02:51:36.8001122Z   repository: techrote/steelmoth
+2026-12-09T02:51:36.8005241Z   token: ***
+2026-12-09T02:51:36.8005789Z   ssh-strict: true
+2026-12-09T02:51:36.8006305Z   ssh-user: git
+2026-12-09T02:51:36.8007069Z   persist-credentials: true
+2026-12-09T02:51:36.8007652Z   clean: true
+2026-12-09T02:51:36.8008196Z   sparse-checkout-cone-mode: true
+2026-12-09T02:51:36.8008827Z   fetch-depth: 1
+2026-12-09T02:51:36.8009328Z   fetch-tags: false
+2026-12-09T02:51:36.8009852Z   show-progress: true
+2026-12-09T02:51:36.8010379Z   lfs: false
+2026-12-09T02:51:36.8010888Z   submodules: false
+2026-12-09T02:51:36.8011424Z   set-safe-directory: true
+2026-12-09T02:51:36.8011999Z   allow-unsafe-pr-checkout: false
+2026-12-09T02:51:36.8012804Z ##[endgroup]
+2026-12-09T02:51:37.0712691Z Syncing repository: techrote/steelmoth
+2026-12-09T02:51:37.0716068Z ##[group]Getting Git version info
+2026-12-09T02:51:37.0717794Z Working directory is '/home/runner/work/steelmoth/steelmoth'
+2026-12-09T02:51:37.0719895Z [command]/usr/bin/git version
+2026-12-09T02:51:37.0720871Z git version 2.56.1
+2026-12-09T02:51:37.0740735Z ##[endgroup]
+2026-12-09T02:51:37.0749157Z Temporarily overriding HOME='/home/runner/work/_temp/3146a24e-292c-4651-be2c-10563e35ee8a' before making global git config changes
+2026-12-09T02:51:37.0755160Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:51:37.0757320Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:51:37.0809574Z Deleting the contents of '/home/runner/work/steelmoth/steelmoth'
+2026-12-09T02:51:37.0813259Z ##[group]Initializing the repository
+2026-12-09T02:51:37.0818858Z [command]/usr/bin/git init /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:51:37.0907723Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T02:51:37.0909031Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T02:51:37.0910320Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T02:51:37.0911399Z hint: call:
+2026-12-09T02:51:37.0912167Z hint:
+2026-12-09T02:51:37.0912892Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T02:51:37.0913812Z hint:
+2026-12-09T02:51:37.0914779Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T02:51:37.0916341Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T02:51:37.0917716Z hint:
+2026-12-09T02:51:37.0918359Z hint: 	git branch -m <name>
+2026-12-09T02:51:37.0919174Z hint:
+2026-12-09T02:51:37.0920171Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T02:51:37.0921960Z Initialized empty Git repository in /home/runner/work/steelmoth/steelmoth/.git/
+2026-12-09T02:51:37.0942288Z [command]/usr/bin/git remote add origin https://github.com/techrote/steelmoth
+2026-12-09T02:51:37.0992722Z ##[endgroup]
+2026-12-09T02:51:37.0993757Z ##[group]Disabling automatic garbage collection
+2026-12-09T02:51:37.0997777Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T02:51:37.1036128Z ##[endgroup]
+2026-12-09T02:51:37.1037930Z ##[group]Setting up auth
+2026-12-09T02:51:37.1043797Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:51:37.1093965Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:51:37.1565533Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:51:37.1599170Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:51:37.1849021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:51:37.1882192Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:51:37.2110356Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T02:51:37.2319268Z ##[endgroup]
+2026-12-09T02:51:37.2321040Z ##[group]Fetching the repository
+2026-12-09T02:51:37.2330967Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +5402c8d7016a1530ce55112564161cf1393d66fb:refs/remotes/pull/126/merge
+2026-12-09T02:51:44.7556058Z From https://github.com/techrote/steelmoth
+2026-12-09T02:51:44.7559122Z  * [new ref]         5402c8d7016a1530ce55112564161cf1393d66fb -> pull/126/merge
+2026-12-09T02:51:44.7564547Z ##[endgroup]
+2026-12-09T02:51:44.7566639Z ##[group]Determining the checkout info
+2026-12-09T02:51:44.7569007Z ##[endgroup]
+2026-12-09T02:51:44.7577735Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T02:51:44.7635347Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T02:51:44.7668193Z ##[group]Checking out the ref
+2026-12-09T02:51:44.7670693Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/126/merge
+2026-12-09T02:51:46.0166422Z Updating files:  45% (682/1491)
+2026-12-09T02:51:46.3342570Z Updating files:  46% (686/1491)
+2026-12-09T02:51:46.4200104Z Updating files:  47% (701/1491)
+2026-12-09T02:51:46.4274158Z Updating files:  48% (716/1491)
+2026-12-09T02:51:46.6537479Z Updating files:  49% (731/1491)
+2026-12-09T02:51:46.6641706Z Updating files:  50% (746/1491)
+2026-12-09T02:51:46.6812284Z Updating files:  51% (761/1491)
+2026-12-09T02:51:46.6942210Z Updating files:  52% (776/1491)
+2026-12-09T02:51:46.7049756Z Updating files:  53% (791/1491)
+2026-12-09T02:51:46.7136500Z Updating files:  54% (806/1491)
+2026-12-09T02:51:46.7214695Z Updating files:  55% (821/1491)
+2026-12-09T02:51:46.7299036Z Updating files:  56% (835/1491)
+2026-12-09T02:51:46.7354275Z Updating files:  57% (850/1491)
+2026-12-09T02:51:46.7405993Z Updating files:  58% (865/1491)
+2026-12-09T02:51:46.7603697Z Updating files:  59% (880/1491)
+2026-12-09T02:51:46.7723952Z Updating files:  60% (895/1491)
+2026-12-09T02:51:46.7776598Z Updating files:  60% (906/1491)
+2026-12-09T02:51:46.7913740Z Updating files:  61% (910/1491)
+2026-12-09T02:51:46.7958050Z Updating files:  62% (925/1491)
+2026-12-09T02:51:46.8121728Z Updating files:  63% (940/1491)
+2026-12-09T02:51:46.8248825Z Updating files:  64% (955/1491)
+2026-12-09T02:51:46.8402679Z Updating files:  65% (970/1491)
+2026-12-09T02:51:46.8425878Z Updating files:  66% (985/1491)
+2026-12-09T02:51:46.8438196Z Updating files:  67% (999/1491)
+2026-12-09T02:51:46.8447821Z Updating files:  68% (1014/1491)
+2026-12-09T02:51:46.8489417Z Updating files:  69% (1029/1491)
+2026-12-09T02:51:46.8498951Z Updating files:  70% (1044/1491)
+2026-12-09T02:51:46.8508958Z Updating files:  71% (1059/1491)
+2026-12-09T02:51:46.8623720Z Updating files:  72% (1074/1491)
+2026-12-09T02:51:46.8686247Z Updating files:  73% (1089/1491)
+2026-12-09T02:51:46.8701200Z Updating files:  74% (1104/1491)
+2026-12-09T02:51:46.8718047Z Updating files:  75% (1119/1491)
+2026-12-09T02:51:46.8734373Z Updating files:  76% (1134/1491)
+2026-12-09T02:51:46.8775470Z Updating files:  77% (1149/1491)
+2026-12-09T02:51:46.8783094Z Updating files:  78% (1163/1491)
+2026-12-09T02:51:46.8800016Z Updating files:  79% (1178/1491)
+2026-12-09T02:51:46.8829280Z Updating files:  80% (1193/1491)
+2026-12-09T02:51:46.8845390Z Updating files:  81% (1208/1491)
+2026-12-09T02:51:46.8858818Z Updating files:  82% (1223/1491)
+2026-12-09T02:51:46.8871217Z Updating files:  83% (1238/1491)
+2026-12-09T02:51:46.8879658Z Updating files:  84% (1253/1491)
+2026-12-09T02:51:46.8887087Z Updating files:  85% (1268/1491)
+2026-12-09T02:51:46.8895675Z Updating files:  86% (1283/1491)
+2026-12-09T02:51:46.8906673Z Updating files:  87% (1298/1491)
+2026-12-09T02:51:46.8915467Z Updating files:  88% (1313/1491)
+2026-12-09T02:51:46.8928043Z Updating files:  89% (1327/1491)
+2026-12-09T02:51:46.8936517Z Updating files:  90% (1342/1491)
+2026-12-09T02:51:46.8943306Z Updating files:  91% (1357/1491)
+2026-12-09T02:51:46.8950159Z Updating files:  92% (1372/1491)
+2026-12-09T02:51:46.8957064Z Updating files:  93% (1387/1491)
+2026-12-09T02:51:46.8963336Z Updating files:  94% (1402/1491)
+2026-12-09T02:51:46.8971659Z Updating files:  95% (1417/1491)
+2026-12-09T02:51:46.8979008Z Updating files:  96% (1432/1491)
+2026-12-09T02:51:46.8990013Z Updating files:  97% (1447/1491)
+2026-12-09T02:51:46.9002521Z Updating files:  98% (1462/1491)
+2026-12-09T02:51:46.9014133Z Updating files:  99% (1477/1491)
+2026-12-09T02:51:46.9014701Z Updating files: 100% (1491/1491)
+2026-12-09T02:51:46.9015201Z Updating files: 100% (1491/1491), done.
+2026-12-09T02:51:46.9034833Z Note: switching to 'refs/remotes/pull/126/merge'.
+2026-12-09T02:51:46.9035289Z 
+2026-12-09T02:51:46.9035589Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T02:51:46.9036138Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T02:51:46.9036972Z state without impacting any branches by switching back to a branch.
+2026-12-09T02:51:46.9037335Z 
+2026-12-09T02:51:46.9037607Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T02:51:46.9038185Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T02:51:46.9038463Z 
+2026-12-09T02:51:46.9038648Z   git switch -c <new-branch-name>
+2026-12-09T02:51:46.9038891Z 
+2026-12-09T02:51:46.9039018Z Or undo this operation with:
+2026-12-09T02:51:46.9039288Z 
+2026-12-09T02:51:46.9039412Z   git switch -
+2026-12-09T02:51:46.9039601Z 
+2026-12-09T02:51:46.9039840Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T02:51:46.9041059Z 
+2026-12-09T02:51:46.9041518Z HEAD is now at 5402c8d Merge a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a into 19701149dfbfa7378b853f0d365ca24b8402b399
+2026-12-09T02:51:46.9120349Z ##[endgroup]
+2026-12-09T02:51:46.9169230Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T02:51:46.9192727Z 5402c8d7016a1530ce55112564161cf1393d66fb
+2026-12-09T02:51:46.9475009Z ##[group]Run actions/setup-python@v5
+2026-12-09T02:51:46.9475480Z with:
+2026-12-09T02:51:46.9475810Z   python-version: 3.11
+2026-12-09T02:51:46.9476143Z   cache: pip
+2026-12-09T02:51:46.9476536Z   cache-dependency-path: tools/requirements-ci.txt
+2026-12-09T02:51:46.9477170Z   check-latest: false
+2026-12-09T02:51:46.9479847Z   token: ***
+2026-12-09T02:51:46.9480181Z   update-environment: true
+2026-12-09T02:51:46.9480536Z   allow-prereleases: false
+2026-12-09T02:51:46.9480907Z   freethreaded: false
+2026-12-09T02:51:46.9481229Z ##[endgroup]
+2026-12-09T02:51:47.0860335Z ##[group]Installed versions
+2026-12-09T02:51:47.0977544Z (node:2412) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:51:47.0978755Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:51:47.0979609Z Successfully set up CPython (3.11.18)
+2026-12-09T02:51:47.0980592Z ##[endgroup]
+2026-12-09T02:51:47.1363256Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-09T02:51:47.4028752Z /home/runner/.cache/pip
+2026-12-09T02:51:47.5287683Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-a3c116bd0bc158ced566492df449e28caff8c4ee65e84731a0dd9867d148c46e
+2026-12-09T02:51:47.5394434Z (node:2412) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T02:51:47.9927315Z Received 60196489 of 60196489 (100.0%), 133.5 MBs/sec
+2026-12-09T02:51:47.9927839Z Cache Size: ~57 MB (60196489 B)
+2026-12-09T02:51:47.9960498Z [command]/usr/bin/tar -xf /home/runner/work/_temp/bb26c653-215c-4788-9342-a0f35b15f1bd/cache.tzst -P -C /home/runner/work/steelmoth/steelmoth --use-compress-program unzstd
+2026-12-09T02:51:48.0653694Z Cache restored successfully
+2026-12-09T02:51:48.0678883Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-a3c116bd0bc158ced566492df449e28caff8c4ee65e84731a0dd9867d148c46e
+2026-12-09T02:51:48.0882948Z ##[group]Run python -m pip install --disable-pip-version-check -r tools/requirements-ci.txt
+2026-12-09T02:51:48.0883783Z [36;1mpython -m pip install --disable-pip-version-check -r tools/requirements-ci.txt[0m
+2026-12-09T02:51:48.0914066Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:48.0914458Z env:
+2026-12-09T02:51:48.0914912Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:48.0915498Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:48.0916054Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:48.0916566Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:48.0917241Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:48.0917787Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:48.0918230Z ##[endgroup]
+2026-12-09T02:51:48.8519611Z Collecting Pillow>=10.0 (from -r tools/requirements-ci.txt (line 1))
+2026-12-09T02:51:48.8535851Z   Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-09T02:51:49.0355857Z Collecting numpy>=1.26 (from -r tools/requirements-ci.txt (line 2))
+2026-12-09T02:51:49.0370218Z   Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T02:51:49.1720560Z Collecting scipy>=1.11 (from -r tools/requirements-ci.txt (line 3))
+2026-12-09T02:51:49.1735685Z   Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T02:51:49.2232445Z Collecting websocket-client>=1.8 (from -r tools/requirements-ci.txt (line 4))
+2026-12-09T02:51:49.2247435Z   Using cached websocket_client-1.9.2-py3-none-any.whl.metadata (8.3 kB)
+2026-12-09T02:51:49.2308543Z Using cached pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-09T02:51:49.2345630Z Using cached numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T02:51:49.2417424Z Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T02:51:49.2558131Z Using cached websocket_client-1.9.2-py3-none-any.whl (95 kB)
+2026-12-09T02:51:49.4014811Z Installing collected packages: websocket-client, Pillow, numpy, scipy
+2026-12-09T02:51:54.6751976Z 
+2026-12-09T02:51:54.6762849Z Successfully installed Pillow-13.0.0 numpy-2.4.6 scipy-1.17.1 websocket-client-1.9.2
+2026-12-09T02:51:54.7544618Z ##[group]Run if command -v google-chrome >/dev/null 2>&1; then google-chrome --version; \
+2026-12-09T02:51:54.7545397Z [36;1mif command -v google-chrome >/dev/null 2>&1; then google-chrome --version; \[0m
+2026-12-09T02:51:54.7546104Z [36;1melif command -v google-chrome-stable >/dev/null 2>&1; then google-chrome-stable --version; \[0m
+2026-12-09T02:51:54.7547030Z [36;1melif command -v chromium >/dev/null 2>&1; then chromium --version; \[0m
+2026-12-09T02:51:54.7547791Z [36;1melse echo 'Chrome/Chromium required for WebGPU browser validation' >&2; exit 1; fi[0m
+2026-12-09T02:51:54.7572157Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:54.7572694Z env:
+2026-12-09T02:51:54.7573081Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.7573637Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:54.7574153Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.7574790Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.7575300Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.7575788Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:54.7576214Z ##[endgroup]
+2026-12-09T02:51:54.9072830Z Google Chrome 158.0.8127.88 
+2026-12-09T02:51:54.9234278Z ##[group]Run python tools/validate_webgpu_browser.py --report artifacts/webgpu-browser-smoke.json
+2026-12-09T02:51:54.9235091Z [36;1mpython tools/validate_webgpu_browser.py --report artifacts/webgpu-browser-smoke.json[0m
+2026-12-09T02:51:54.9259672Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:54.9260044Z env:
+2026-12-09T02:51:54.9260529Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.9261054Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:54.9261581Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.9262068Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.9262567Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:54.9263099Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:54.9263533Z ##[endgroup]
+2026-12-09T02:51:56.4677342Z SM-102 BROWSER SMOKE PASS: browser=/usr/bin/google-chrome navigator.gpu=True initialized=False status=initialization-timeout
+2026-12-09T02:51:56.4818581Z ##[group]Run python tools/validate_webgpu_resources_browser.py --report artifacts/webgpu-resource-browser-smoke.json
+2026-12-09T02:51:56.4819504Z [36;1mpython tools/validate_webgpu_resources_browser.py --report artifacts/webgpu-resource-browser-smoke.json[0m
+2026-12-09T02:51:56.4841906Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:56.4842263Z env:
+2026-12-09T02:51:56.4842761Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:56.4843290Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:56.4843847Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:56.4844316Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:56.4844980Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:56.4845468Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:56.4845912Z ##[endgroup]
+2026-12-09T02:51:57.4839826Z SM-103 WEBGPU RESOURCE BROWSER SMOKE PASS: browser=/usr/bin/google-chrome navigator.gpu=True initialized=True status=ready
+2026-12-09T02:51:57.5023520Z ##[group]Run python tools/validate_webgpu_validation_browser.py --require-webgpu --report artifacts/webgpu-validation-browser.json
+2026-12-09T02:51:57.5024599Z [36;1mpython tools/validate_webgpu_validation_browser.py --require-webgpu --report artifacts/webgpu-validation-browser.json[0m
+2026-12-09T02:51:57.5048266Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:57.5048758Z env:
+2026-12-09T02:51:57.5049152Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:57.5049702Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:57.5050269Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:57.5050784Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:57.5051295Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:57.5051772Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:57.5052200Z ##[endgroup]
+2026-12-09T02:51:58.9146129Z SM-104 WEBGPU VALIDATION PASS: browser=/usr/bin/google-chrome initialized=True shaders=2 pipelines=2
+2026-12-09T02:51:58.9330631Z ##[group]Run python tools/validate_webgpu_gbuffer_browser.py --require-webgpu --report artifacts/webgpu-gbuffer-browser.json
+2026-12-09T02:51:58.9331562Z [36;1mpython tools/validate_webgpu_gbuffer_browser.py --require-webgpu --report artifacts/webgpu-gbuffer-browser.json[0m
+2026-12-09T02:51:58.9354165Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:58.9354553Z env:
+2026-12-09T02:51:58.9354952Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:58.9355509Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:58.9356026Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:58.9356634Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:58.9357405Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:58.9357899Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:58.9358349Z ##[endgroup]
+2026-12-09T02:52:05.4951624Z SM-200 WEBGPU GBUFFER PASS: browser=/usr/bin/google-chrome checks=41 fixtures=9
+2026-12-09T02:52:05.5161547Z ##[group]Run python tools/validate_webgpu_ownership_browser.py --require-webgpu --report artifacts/webgpu-ownership-browser.json
+2026-12-09T02:52:05.5162480Z [36;1mpython tools/validate_webgpu_ownership_browser.py --require-webgpu --report artifacts/webgpu-ownership-browser.json[0m
+2026-12-09T02:52:05.5185015Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:05.5185403Z env:
+2026-12-09T02:52:05.5185775Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:05.5186403Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:05.5187114Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:05.5187606Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:05.5188095Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:05.5188588Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:05.5189045Z ##[endgroup]
+2026-12-09T02:52:06.9720177Z SM-202 WEBGPU OWNERSHIP PASS: browser=/usr/bin/google-chrome checks=45 fixtures=9
+2026-12-09T02:52:06.9915805Z ##[group]Run python tools/validate_webgpu_depth_hierarchy_browser.py --require-webgpu --report artifacts/webgpu-depth-hierarchy-browser.json
+2026-12-09T02:52:06.9917489Z [36;1mpython tools/validate_webgpu_depth_hierarchy_browser.py --require-webgpu --report artifacts/webgpu-depth-hierarchy-browser.json[0m
+2026-12-09T02:52:06.9948686Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:06.9949608Z env:
+2026-12-09T02:52:06.9950156Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:06.9950992Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:06.9951821Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:06.9952562Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:06.9953295Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:06.9953957Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:06.9954631Z ##[endgroup]
+2026-12-09T02:52:07.9209443Z SM-203 WEBGPU DEPTH HIERARCHY PASS: browser=/usr/bin/google-chrome checks=42 levels=4
+2026-12-09T02:52:07.9423187Z ##[group]Run python tools/validate_webgpu_lighting_browser.py --require-webgpu --report artifacts/webgpu-lighting-browser.json
+2026-12-09T02:52:07.9424652Z [36;1mpython tools/validate_webgpu_lighting_browser.py --require-webgpu --report artifacts/webgpu-lighting-browser.json[0m
+2026-12-09T02:52:07.9454916Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:07.9455566Z env:
+2026-12-09T02:52:07.9456116Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:07.9457146Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:07.9458049Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:07.9458807Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:07.9459546Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:07.9460260Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:07.9460860Z ##[endgroup]
+2026-12-09T02:52:15.4779240Z SM-204 WEBGPU LIGHTING PASS: browser=/usr/bin/google-chrome checks=56 controls=5 max_error=2.8380885291542923e-05
+2026-12-09T02:52:15.4960132Z ##[group]Run python tools/validate_webgpu_local_shadows_browser.py --require-webgpu --report artifacts/webgpu-local-shadows-browser.json
+2026-12-09T02:52:15.4961159Z [36;1mpython tools/validate_webgpu_local_shadows_browser.py --require-webgpu --report artifacts/webgpu-local-shadows-browser.json[0m
+2026-12-09T02:52:15.4983469Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:15.4983869Z env:
+2026-12-09T02:52:15.4984271Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:15.4984837Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:15.4985339Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:15.4985874Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:15.4986335Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:15.4986907Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:15.4987349Z ##[endgroup]
+2026-12-09T02:52:21.9647820Z SM-205 WEBGPU LOCAL SHADOWS PASS: browser=/usr/bin/google-chrome checks=52 controls=4
+2026-12-09T02:52:21.9853635Z ##[group]Run python tools/validate_webgpu_transparent_fx_browser.py --require-webgpu --report artifacts/webgpu-transparent-fx-browser.json
+2026-12-09T02:52:21.9854696Z [36;1mpython tools/validate_webgpu_transparent_fx_browser.py --require-webgpu --report artifacts/webgpu-transparent-fx-browser.json[0m
+2026-12-09T02:52:21.9877552Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:21.9878034Z env:
+2026-12-09T02:52:21.9878421Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:21.9878961Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:21.9879522Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:21.9880020Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:21.9880525Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:21.9881005Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:21.9881424Z ##[endgroup]
+2026-12-09T02:52:22.9222702Z SM-206 WEBGPU TRANSPARENT FX PASS: browser=/usr/bin/google-chrome checks=24
+2026-12-09T02:52:22.9423715Z ##[group]Run python tools/validate_webgpu_ssgi_browser.py --report artifacts/webgpu-ssgi-browser.json --out artifacts/webgpu-ssgi
+2026-12-09T02:52:22.9424638Z [36;1mpython tools/validate_webgpu_ssgi_browser.py --report artifacts/webgpu-ssgi-browser.json --out artifacts/webgpu-ssgi[0m
+2026-12-09T02:52:22.9446350Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:22.9446704Z env:
+2026-12-09T02:52:22.9447392Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:22.9447937Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:22.9448491Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:22.9448965Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:22.9449423Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:22.9449903Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:22.9450363Z ##[endgroup]
+2026-12-09T02:52:24.3552004Z SM-602: requesting WebGPU adapter
+2026-12-09T02:52:24.8130920Z SM-602: odd-extent colour-bounce fixture
+2026-12-09T02:52:28.3786311Z SM-602: empty fixture
+2026-12-09T02:52:28.8145761Z SM-602: dense bounded fixture
+2026-12-09T02:52:29.6069661Z SM-602: smooth moving/ramped donor radiance
+2026-12-09T02:52:30.7602657Z SM-602: translated donor coverage and disocclusion
+2026-12-09T02:52:31.5258257Z SM-602: complete — human visual judgment pending
+2026-12-09T02:52:32.3346974Z {"ok": true, "report": "/home/runner/work/steelmoth/steelmoth/artifacts/webgpu-ssgi-browser.json", "acceptance": "/home/runner/work/steelmoth/steelmoth/artifacts/webgpu-ssgi/acceptance.html", "error": null}
+2026-12-09T02:52:32.3533512Z ##[group]Run python tools/validate_sm603_ssgi_browser.py --report artifacts/sm603-ssgi-browser.json --out artifacts/sm603-ssgi
+2026-12-09T02:52:32.3534399Z [36;1mpython tools/validate_sm603_ssgi_browser.py --report artifacts/sm603-ssgi-browser.json --out artifacts/sm603-ssgi[0m
+2026-12-09T02:52:32.3556119Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:32.3556594Z env:
+2026-12-09T02:52:32.3557110Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:32.3557735Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:32.3558240Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:32.3559158Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:32.3559709Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:32.3560173Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:32.3560631Z ##[endgroup]
+2026-12-09T02:52:33.5299385Z SM-603: partial donor deletion baseline witness
+2026-12-09T02:52:35.0943234Z SM-603: translated coverage disocclusion
+2026-12-09T02:52:35.5710892Z SM-603: scene and lifecycle resets
+2026-12-09T02:52:36.3939236Z SM-603: pathological HDR and feedback boundary
+2026-12-09T02:52:37.6543043Z SM-603: actual SM-307 ambient integration
+2026-12-09T02:52:38.5300903Z SM-603: complete
+2026-12-09T02:52:39.3866487Z {"ok": true, "report": "/home/runner/work/steelmoth/steelmoth/artifacts/sm603-ssgi-browser.json", "acceptance": "/home/runner/work/steelmoth/steelmoth/artifacts/sm603-ssgi/acceptance.html", "error": null}
+2026-12-09T02:52:39.4063728Z ##[group]Run python tools/validate_sm702_forward_browser.py --report artifacts/sm702-forward-browser.json --out artifacts/sm702-forward
+2026-12-09T02:52:39.4064688Z [36;1mpython tools/validate_sm702_forward_browser.py --report artifacts/sm702-forward-browser.json --out artifacts/sm702-forward[0m
+2026-12-09T02:52:39.4087614Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:39.4087956Z env:
+2026-12-09T02:52:39.4088398Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:39.4089033Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:39.4089578Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:39.4090048Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:39.4090734Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:39.4091210Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:39.4091648Z ##[endgroup]
+2026-12-09T02:52:39.9769955Z SM-702: loading
+2026-12-09T02:52:40.5507608Z SM-702: compile frozen/candidate forward shaders
+2026-12-09T02:52:40.7006040Z SM-702: real canonical mixed inputs
+2026-12-09T02:52:43.2724779Z SM-702: actual HDR/energy and resize witnesses
+2026-12-09T02:52:44.2523535Z SM-702: complete
+2026-12-09T02:52:45.1495866Z {"ok": true, "report": "/home/runner/work/steelmoth/steelmoth/artifacts/sm702-forward-browser.json", "acceptance": "/home/runner/work/steelmoth/steelmoth/artifacts/sm702-forward/acceptance.html", "error": null}
+2026-12-09T02:52:45.1751898Z ##[group]Run python tools/validate_sm505_presentation_browser.py --require-webgpu --report artifacts/sm505-presentation-browser.json
+2026-12-09T02:52:45.1752902Z [36;1mpython tools/validate_sm505_presentation_browser.py --require-webgpu --report artifacts/sm505-presentation-browser.json[0m
+2026-12-09T02:52:45.1775148Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:45.1775577Z env:
+2026-12-09T02:52:45.1775987Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:45.1776541Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:45.1777295Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:45.1777836Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:45.1778316Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:45.1778807Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:45.1779303Z ##[endgroup]
+2026-12-09T02:54:41.3221768Z SM-505 PRESENTATION BROWSER PASS: browser=/usr/bin/google-chrome
+2026-12-09T02:54:41.3608828Z ##[group]Run actions/upload-artifact@v4
+2026-12-09T02:54:41.3609126Z with:
+2026-12-09T02:54:41.3609365Z   name: webgpu-browser-smoke-48216291535
+2026-12-09T02:54:41.3612055Z   path: artifacts/webgpu-browser-smoke.json
+artifacts/webgpu-resource-browser-smoke.json
+artifacts/webgpu-validation-browser.json
+artifacts/webgpu-gbuffer-browser.json
+artifacts/webgpu-ownership-browser.json
+artifacts/webgpu-depth-hierarchy-browser.json
+artifacts/webgpu-lighting-browser.json
+artifacts/webgpu-local-shadows-browser.json
+artifacts/webgpu-transparent-fx-browser.json
+artifacts/webgpu-ssgi-browser.json
+artifacts/webgpu-ssgi/**
+artifacts/sm603-ssgi-browser.json
+artifacts/sm603-ssgi/**
+artifacts/sm702-forward-browser.json
+artifacts/sm702-forward/**
+artifacts/sm505-presentation-browser.json
+artifacts/sm505-presentation-browser.png
+artifacts/sm505-presentation-browser.webgpu.png
+artifacts/sm505-presentation-browser.failure.png
+artifacts/sm505-presentation-browser.browser.log
+
+2026-12-09T02:54:41.3614739Z   if-no-files-found: warn
+2026-12-09T02:54:41.3614990Z   compression-level: 6
+2026-12-09T02:54:41.3615224Z   overwrite: false
+2026-12-09T02:54:41.3615463Z   include-hidden-files: false
+2026-12-09T02:54:41.3615708Z env:
+2026-12-09T02:54:41.3615971Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:41.3616396Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:54:41.3617012Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:41.3617439Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:41.3617808Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:41.3618182Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:54:41.3618504Z ##[endgroup]
+2026-12-09T02:54:41.5324653Z (node:5376) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:54:41.5325393Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:54:41.5473792Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-09T02:54:41.5489030Z The least common ancestor is /home/runner/work/steelmoth/steelmoth/artifacts. This will be the root directory of the artifact
+2026-12-09T02:54:41.5500223Z With the provided path, there will be 25 files uploaded
+2026-12-09T02:54:41.5502290Z Artifact name is valid!
+2026-12-09T02:54:41.5502769Z Root directory input is valid!
+2026-12-09T02:54:41.7643121Z Beginning upload of artifact content to blob storage
+2026-12-09T02:54:41.9433183Z (node:5376) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T02:54:42.0413353Z Uploaded bytes 1714315
+2026-12-09T02:54:42.0559954Z Finished uploading artifact content to blob storage!
+2026-12-09T02:54:42.0560841Z SHA256 digest of uploaded artifact zip is 8c7760b787160c7a348a07c28f99a979fc2084f9fd05648d295d80657a774e38
+2026-12-09T02:54:42.0562641Z Finalizing artifact upload
+2026-12-09T02:54:42.4113568Z Artifact webgpu-browser-smoke-48216291535.zip successfully finalized. Artifact ID 16242229368
+2026-12-09T02:54:42.4114737Z Artifact webgpu-browser-smoke-48216291535 has been successfully uploaded! Final size is 1714315 bytes. Artifact ID is 16242229368
+2026-12-09T02:54:42.4120137Z Artifact download URL: https://github.com/techrote/steelmoth/actions/runs/48216291535/artifacts/16242229368
+2026-12-09T02:54:42.4299502Z Post job cleanup.
+2026-12-09T02:54:42.5504585Z Cache hit occurred on the primary key setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-a3c116bd0bc158ced566492df449e28caff8c4ee65e84731a0dd9867d148c46e, not saving cache.
+2026-12-09T02:54:42.5506069Z (node:5392) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:54:42.5506962Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:54:42.5631140Z Post job cleanup.
+2026-12-09T02:54:42.6573038Z [command]/usr/bin/git version
+2026-12-09T02:54:42.6611885Z git version 2.56.1
+2026-12-09T02:54:42.6651696Z Temporarily overriding HOME='/home/runner/work/_temp/12e9732a-647d-4bc2-ac6f-95ad54be7e35' before making global git config changes
+2026-12-09T02:54:42.6653064Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:54:42.6658313Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:54:42.6703671Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:54:42.6741104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:54:42.7067088Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:54:42.7100724Z http.https://github.com/.extraheader
+2026-12-09T02:54:42.7112311Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T02:54:42.7152601Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:54:42.7419360Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:54:42.7450180Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:54:42.7825661Z Cleaning up orphan processes
+2026-12-09T02:54:42.8095983Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
