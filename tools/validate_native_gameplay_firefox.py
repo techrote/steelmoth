@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import shutil
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
 from unittest import mock
 
-from run_native_gameplay_firefox import capability_status, firefox_preferences, observer_payload, FirefoxSession
+from run_native_gameplay_firefox import capability_status, firefox_preferences, observer_payload, FirefoxSession, PAGE_EVALUATE_SCRIPT
 
 
 class FirefoxEvidenceTests(unittest.TestCase):
@@ -90,6 +93,49 @@ class FirefoxEvidenceTests(unittest.TestCase):
                             self.assertTrue(session.wait('ordinary ready', 'startup', seconds=180))
                     self.assertEqual(session.observed, [effective])
                     self.assertEqual(session.deadline, outer)
+
+
+    @unittest.skipUnless(shutil.which('node'), 'Node required for independent JavaScript realm regression')
+    def test_observer_persists_in_page_across_fresh_driver_realms(self):
+        # Actual JavaScript contexts reproduce the lost-global failure. This is a
+        # bridge regression check, not a simulated browser/campaign acceptance.
+        script = r"""
+const vm=require('node:vm'),fs=require('node:fs');
+const {bridge,controller}=JSON.parse(fs.readFileSync(0,'utf8'));
+async function scenario(code){
+  const page=vm.createContext({});
+  vm.runInContext('globalThis.window=globalThis',page);
+  const pageWindow=vm.runInContext('globalThis',page);
+  function execute(source){
+    return new Promise((resolve,reject)=>{
+      const freshDriver=vm.createContext({window:pageWindow,arguments:[source,resolve]});
+      try{vm.runInContext(code,freshDriver);}catch(error){reject(error);}
+    });
+  }
+  const first=await execute(controller+';globalThis.nativeCampaign={steps:3};true');
+  const second=await execute('({controller:typeof NativeGameplayCampaign,steps:++nativeCampaign.steps,pageIdentity:globalThis===window})');
+  const third=await execute('Promise.resolve(nativeCampaign.steps)');
+  const rejected=await execute('Promise.reject(new TypeError("realm rejection"))');
+  const thrown=await execute('(()=>{throw new RangeError("realm throw")})()');
+  return{first,second,third,rejected,thrown};
+}
+(async()=>{
+  const fixed=await scenario(bridge);
+  if(!fixed.first.ok||!fixed.second.ok||fixed.second.value.controller!=='function'||fixed.second.value.steps!==4||!fixed.second.value.pageIdentity||!fixed.third.ok||fixed.third.value!==4)throw new Error('page observer did not persist');
+  if(fixed.rejected.ok||!fixed.rejected.error.includes('TypeError: realm rejection')||!fixed.rejected.stack||fixed.thrown.ok||!fixed.thrown.error.includes('RangeError: realm throw')||!fixed.thrown.stack)throw new Error('page exceptions were not preserved');
+  const broken=await scenario(bridge.replace('window.eval(source)','eval(source)'));
+  if(broken.second.ok||broken.third.ok)throw new Error('negative direct-eval control failed to detect disposable globals');
+  process.stdout.write(JSON.stringify({pageRealmPersists:true,disposableRealmRejected:true,promisesAndExceptionsPreserved:true}));
+})().catch(error=>{console.error(error);process.exitCode=1;});
+"""
+        controller = Path(__file__).with_name('native_gameplay_campaign.js').read_text(encoding='utf-8')
+        result = subprocess.run(['node', '-e', script],
+                                input=json.dumps({'bridge': PAGE_EVALUATE_SCRIPT, 'controller': controller}),
+                                text=True, capture_output=True, timeout=15)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {
+            'pageRealmPersists': True, 'disposableRealmRejected': True,
+            'promisesAndExceptionsPreserved': True})
 
 
 if __name__ == '__main__':

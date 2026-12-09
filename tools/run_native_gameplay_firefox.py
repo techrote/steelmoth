@@ -28,6 +28,13 @@ from run_native_gameplay_campaign import (PRELOAD, sha, source_equal, source_ide
 ROOT = Path(__file__).resolve().parents[1]
 PRELOAD_URL = '/__native_gameplay_firefox_observer__/preload.js'
 
+PAGE_EVALUATE_SCRIPT = r"""
+const done=arguments[arguments.length-1],source=arguments[0];
+// Evaluate in the actual page realm: Marionette creates a fresh wrapper sandbox
+// for each WebDriver call, so that sandbox's globalThis must not own observers.
+Promise.resolve().then(()=>window.eval(source)).then(value=>done({ok:true,value}),error=>done({ok:false,error:String(error?.name||'Error')+': '+String(error?.message||error),stack:String(error?.stack||'')}));
+"""
+
 FIREFOX_CONSOLE_OBSERVER = r"""
 globalThis.__smNativeFirefoxConsole=[];
 (()=>{const original=console.error;console.error=function(...values){
@@ -104,10 +111,7 @@ class FirefoxSession:
     def evaluate(self, expression):
         script_timeout = min(235, self.remaining())
         self.call(self.driver.set_script_timeout, script_timeout)
-        result = self.call(self.driver.execute_async_script, """
-const done=arguments[arguments.length-1],source=arguments[0];
-Promise.resolve().then(()=>eval(source)).then(value=>done({ok:true,value}),error=>done({ok:false,error:String(error?.name||'Error')+': '+String(error?.message||error),stack:String(error?.stack||'')}));
-""", expression)
+        result = self.call(self.driver.execute_async_script, PAGE_EVALUATE_SCRIPT, expression)
         if not isinstance(result, dict) or result.get('ok') is not True:
             raise RuntimeError('Firefox evaluation failed: ' + str(result))
         return result.get('value')

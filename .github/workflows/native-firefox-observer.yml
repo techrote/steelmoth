@@ -1,0 +1,138 @@
+name: Firefox page realm observer diagnostic
+on:
+  push:
+    branches: ['renaissance/native-webgpu-001-firefox-observer']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: firefox-page-realm-diagnostic-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  firefox:
+    name: Software Firefox ${{ matrix.backend }} ${{ matrix.mode }} on exact 668 runtime
+    runs-on: windows-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - backend: webgl2
+            mode: campaign
+          - backend: webgpu
+            mode: presentation
+    steps:
+      - name: Check out diagnostic observers
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: observer
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/benchmarks/
+      - name: Check out the pinned candidate runtime
+        uses: actions/checkout@v4
+        with:
+          ref: 668d68189d0f0a38e676aff13ce9ef6d72c5f32d
+          path: runtime
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/benchmarks/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Restore exact committed LF bytes in both disposable checkouts
+        shell: python
+        run: |
+          import subprocess
+          for root in ('observer','runtime'):
+              subprocess.run(['git','-C',root,'-c','core.autocrlf=false','checkout-index','--force','--all'],check=True)
+      - run: python -m pip install -r observer/tools/requirements-ci.txt "selenium>=4.25,<5"
+      - name: Qualify page realm persistence and negative controls
+        run: python observer/tools/validate_native_gameplay_firefox.py
+      - name: Verify both source identities and exercise the ordinary game
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, subprocess, sys
+          from selenium.webdriver.common.selenium_manager import SeleniumManager
+          observer=pathlib.Path('observer').resolve()
+          runtime=pathlib.Path('runtime').resolve()
+          sys.path.insert(0,str(observer/'tools'))
+          from run_native_gameplay_campaign import source_identity
+          def git(root,*args):
+              return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()
+          commit='668d68189d0f0a38e676aff13ce9ef6d72c5f32d'
+          tree='8c7d2992febfb624f2490cedf84bba321fa5530d'
+          before=source_identity(runtime,('run_native_gameplay_firefox.py',))
+          assert before['commit']==commit and before['tree']==tree
+          assert len(before['runtimeFileSha256'])==76
+          verified={}
+          for name,expected_hash in before['runtimeFileSha256'].items():
+              data=(runtime/name).read_bytes()
+              actual_git=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+              runtime_git=git(runtime,'rev-parse','HEAD:'+name)
+              observer_git=git(observer,'rev-parse','HEAD:'+name)
+              assert actual_git==runtime_git==observer_git,name
+              assert hashlib.sha256(data).hexdigest()==expected_hash,name
+              assert (observer/name).read_bytes()==data,name
+              verified[name]={'sha256':expected_hash,'gitBlobSha1':actual_git}
+          artifacts=pathlib.Path('artifacts').resolve()
+          artifacts.mkdir()
+          identity={
+              'schema':'steelmoth-firefox-observer-source-binding/v1',
+              'runtimeCommit':commit,'runtimeTree':tree,
+              'observerCommit':git(observer,'rev-parse','HEAD'),
+              'observerTree':git(observer,'rev-parse','HEAD^{tree}'),
+              'runtimeAndObserverRuntimeBytesEqual':True,
+              'verifiedRuntimeFiles':verified,
+              'observerSha256':before['observerSha256'],
+              'webglForceEnabled':True,'stockGraphicsPreferences':False,
+              'physicalAcceptance':False,'performanceAcceptance':False,
+              'boundary':'Only the observer evaluation realm changes. The ordinary game is served from an independent exact-668 checkout, with every runtime Git blob and actual byte compared to the diagnostic checkout. Software-context opt-in is explicit and does not qualify stock Firefox or physical GPU admission.'}
+          binding=artifacts/'source-binding.json'
+          binding.write_text(json.dumps(identity,indent=2,sort_keys=True)+'\n')
+          installed=[pathlib.Path(os.environ[key])/'Mozilla Firefox/firefox.exe' for key in ('ProgramFiles','ProgramFiles(x86)') if key in os.environ]
+          browser=next((p for p in installed if p.is_file()),None)
+          if browser is None:
+              raise SystemExit('Installed Firefox unavailable')
+          assets=SeleniumManager().binary_paths(['--browser','firefox','--browser-path',str(browser)])
+          driver=pathlib.Path(assets['driver_path'])
+          output=artifacts/'firefox-${{ matrix.backend }}'
+          command=[sys.executable,str(observer/'tools/run_native_gameplay_firefox.py'),
+                   '--root',str(runtime),'--browser',str(browser),'--geckodriver',str(driver),
+                   '--window-mode','windowed','--webgl-force-enabled',
+                   '--backend','${{ matrix.backend }}','--mode','${{ matrix.mode }}',
+                   '--out',str(output),'--timeout','1800']
+          result=subprocess.run(command,check=False)
+          identity['runnerExitCode']=result.returncode
+          after=source_identity(runtime,('run_native_gameplay_firefox.py',))
+          assert after['runtimeFileSha256']==before['runtimeFileSha256']
+          assert after['observerSha256']==before['observerSha256']
+          identity['runtimeAndObserverUnchanged']=True
+          report_path=output/'report.json'
+          if report_path.exists():
+              report=json.loads(report_path.read_text())
+              assert report['source']['commit']==commit and report['source']['tree']==tree
+              assert report['source']['runtimeFileSha256']==before['runtimeFileSha256']
+              assert report['source']['observerSha256']==before['observerSha256']
+              identity['reportSha256']=hashlib.sha256(report_path.read_bytes()).hexdigest()
+              identity['nativeCapability']=report.get('nativeCapability')
+              identity['fallbackGameplayPassed']=report.get('fallbackGameplayPassed')
+          binding.write_text(json.dumps(identity,indent=2,sort_keys=True)+'\n')
+          print('FIREFOX_OBSERVER_SOURCE_BINDING '+json.dumps({
+              'runtimeCommit':identity['runtimeCommit'],'observerCommit':identity['observerCommit'],
+              'runtimeFiles':len(verified),'runtimeAndObserverUnchanged':True,
+              'runnerExitCode':result.returncode}))
+          if result.returncode==2:
+              print('FIREFOX NATIVE UNAVAILABLE: software-context fallback evidence retained; not native or stock Firefox qualification.')
+          elif result.returncode:
+              raise SystemExit(result.returncode)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: firefox-page-realm-${{ matrix.backend }}-${{ github.run_id }}
+          path: artifacts
+          if-no-files-found: error
