@@ -314,10 +314,44 @@ def validate_effect_capture(payload):
         if payload.get(name) is not False:
             errors.append('capture cannot assert ' + name)
     identity = payload.get('identity') or {}
-    for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256', 'frozenHDRSha256'):
+    for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256', 'frozenHDRSha256', 'foliageFrameSha256'):
         value = identity.get(key)
         if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
             errors.append('missing exact input hash ' + key)
+    def water_coverage(evidence, label):
+        evidence = evidence or {}
+        output = evidence.get('output') or {}
+        lifecycle = evidence.get('lifecycle') or {}
+        if evidence.get('schema') != 'steelmoth-native-water-coverage/v1':
+            errors.append('actual production water coverage evidence missing: ' + label)
+        if evidence.get('room') != identity.get('room') or evidence.get('fieldRoomId') != identity.get('room'):
+            errors.append('water room identity changed: ' + label)
+        if evidence.get('logicalExtent') != identity.get('logicalExtent') or output.get('nativeExtent') != identity.get('extent'):
+            errors.append('water logical/native extent changed: ' + label)
+        for key in ('sourceMaskSha256', 'fieldMaskSha256', 'sourceRGBASha256'):
+            value = evidence.get(key)
+            if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+                errors.append('water coverage input hash missing: ' + label + '/' + key)
+        value = output.get('sha256')
+        if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+            errors.append('actual water output hash missing: ' + label)
+        if evidence.get('sourceMaskSha256') != evidence.get('fieldMaskSha256') or evidence.get('mismatches') != 0 or evidence.get('nonBinaryPixels') != 0:
+            errors.append('authored mask and native water field disagree: ' + label)
+        if evidence.get('sourcePixels') != evidence.get('fieldPixels') or evidence.get('sourceBounds') != evidence.get('fieldBounds'):
+            errors.append('native water coverage is missing or misplaced: ' + label)
+        for key in ('sourcePixels', 'fieldPixels'):
+            if type(evidence.get(key)) is not int or evidence[key] < 0:
+                errors.append('invalid water pixel count: ' + label + '/' + key)
+        for key in ('visiblePixels', 'expectedPixels', 'boundaryRoundoffPixels'):
+            if type(output.get(key)) is not int or output[key] < 0:
+                errors.append('invalid actual water output count: ' + label + '/' + key)
+        if any(output.get(key) != 0 for key in ('outsideMaskPixels', 'nonfiniteComponents', 'negativeAlphaPixels')):
+            errors.append('actual water output leaks outside authored coverage or is invalid: ' + label)
+        if lifecycle.get('unchanged') is not True or type(lifecycle.get('completedFrames')) is not int or lifecycle.get('completedFrames', 0) < 1 or lifecycle.get('completedFrames') != lifecycle.get('submittedFrames'):
+            errors.append('water readback did not hold one completed production frame: ' + label)
+        if identity.get('room') == 'wet_relay' and not (type(evidence.get('sourcePixels')) is int and evidence['sourcePixels'] > 0 and type(output.get('visiblePixels')) is int and output['visiblePixels'] > 0):
+            errors.append('Wet Relay requires authored water and actual nonzero production alpha: ' + label)
+    water_coverage(identity.get('waterCoverage'), 'frozen source')
     cases = payload.get('cases') or []
     if [item.get('name') for item in cases] != list(expected):
         errors.append('all thirteen native option cases, including dependent receiver pairs, required in order')
@@ -327,6 +361,12 @@ def validate_effect_capture(payload):
             errors.append('incorrect option isolation or completed frames: ' + str(name))
         if item.get('extent') != identity.get('extent') or item.get('quality') != identity.get('quality'):
             errors.append('native extent or quality changed: ' + str(name))
+        if item.get('foliageFrameSha256') != identity.get('foliageFrameSha256'):
+            errors.append('native consumed foliage differs from frozen gameplay authority: ' + str(name))
+        water_coverage(item.get('waterCoverage'), str(name))
+        for key in ('sourceMaskSha256', 'fieldMaskSha256', 'sourceRGBASha256', 'fieldRevision', 'logicalExtent'):
+            if (item.get('waterCoverage') or {}).get(key) != (identity.get('waterCoverage') or {}).get(key):
+                errors.append('water source changed across matched cases: ' + str(name) + '/' + key)
         for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256'):
             if item.get(key) != identity.get(key):
                 errors.append('input changed across native cases: ' + str(name) + '/' + key)
@@ -348,6 +388,18 @@ def validate_effect_capture(payload):
             if not required and state.get('retiredWhenOff') is not True:
                 errors.append('Off optional producer retirement evidence missing: ' + str(name) + '/' + producer)
     by_name = {item.get('name'): item for item in cases}
+    receiver = (by_name.get('ssgi-foliage') or {}).get('foliageReceiverEvidence') or {}
+    rows = receiver.get('rows') or []
+    if receiver.get('schema') != 'steelmoth-native-foliage-receiver-evidence/v1' or receiver.get('inspectedCount') != len(rows) or len(rows) > 16:
+        errors.append('bounded actual foliage receiver readback missing')
+    if receiver.get('sourceBefore') != receiver.get('sourceAfter') or not receiver.get('sourceBefore'):
+        errors.append('foliage receiver source changed during readback')
+    consumed = receiver.get('consumedFrame') or {}
+    for key in ('timeSeconds', 'descriptorSignature', 'descriptorKey', 'quality', 'roomId', 'source'):
+        if consumed.get(key) != (identity.get('foliageFrame') or {}).get(key):
+            errors.append('foliage receiver consumed authority mismatch: ' + key)
+    if identity.get('room') == 'wet_relay' and not (type(receiver.get('count')) is int and receiver['count'] > 0 and type(receiver.get('eligibleCount')) is int and receiver['eligibleCount'] > 0 and rows):
+        errors.append('Wet Relay requires actual eligible foliage receiver evidence; a neutral contribution remains valid')
     for receiver in ('ssgi-water', 'ssgi-foliage'):
         source = (by_name.get(receiver) or {}).get('ssgiOpaqueInput') or {}
         reference = (by_name.get('ssgi-only') or {}).get('ssgiOpaqueInput') or {}
@@ -710,3 +762,4 @@ def main():
 
 if __name__ == '__main__':
     raise SystemExit(main())
+

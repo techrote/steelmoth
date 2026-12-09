@@ -23,6 +23,14 @@
     Ordering:root?.SteelMothWebGPUOrdering,Quality:root?.SteelMothWebGPUQuality,Effects:root?.SteelMothWebGPUSceneEffects,NightGrade:root?.SteelMothWebGPUNightGrade
   });
 
+  function waterCoverageFromRGBA(rgba,width,height){
+    if(!Number.isInteger(width)||width<1||!Number.isInteger(height)||height<1||!rgba||rgba.length!==width*height*4)throw new RangeError('SM-505 water coverage requires exact RGBA pixels and positive integer dimensions');
+    // Match the retained WebGL2 white-mask rule; RGB is not one pixel per byte.
+    const coverage=new Uint8Array(width*height);
+    for(let i=0;i<coverage.length;i++)coverage[i]=(rgba[i*4+3]>20&&rgba[i*4]>20)?1:0;
+    return coverage;
+  }
+
   function scaleScene(scene,width,height,pseudo=null,lighting=null,transform=Transform){
     const out=clone(scene),logical=scene?.frame?.logicalSize||[640,360],sx=width/Math.max(1,finite(logical[0],640)),sy=height/Math.max(1,finite(logical[1],360)),ss=Math.min(sx,sy);
     out.frame={...(out.frame||{}),logicalSize:[width,height]};
@@ -64,6 +72,22 @@
 
   function scaleFoliageInstances(instances,scale){
     return (instances||[]).map(q=>({...q,worldScale:scale.uniform,authoredHeight:finite(q.authoredHeight,finite(q.h)),x:finite(q.x)*scale.x,rootY:finite(q.rootY)*scale.y,w:finite(q.w)*scale.x,h:finite(q.h)*scale.y}));
+  }
+
+  function capturedFoliageFrame(scene,maxInstances=208){
+    const value=scene?.frame?.foliage;if(value==null)return null;
+    if(value.schema!=='steelmoth-gameplay-foliage-frame/v1'||value.source!=='original-gameplay-foliage'||
+       value.roomId!==String(scene.frame.roomId)||!Number.isInteger(value.quality)||value.quality<0||value.quality>3||
+       typeof value.descriptorSignature!=='string'||!value.descriptorSignature.startsWith(value.roomId+'|')||
+       value.descriptorKey!==value.descriptorSignature+'|q:'+value.quality||!Number.isFinite(value.timeSeconds)||
+       !Array.isArray(value.instances)||value.instances.length>maxInstances)
+      throw new Error('SM-505 invalid captured gameplay foliage identity');
+    for(const p of value.instances){
+      if(!['x','rootY','w','h','flags'].every(k=>Number.isFinite(p[k]))||
+         !Array.isArray(p.uv)||p.uv.length!==4||!p.uv.every(Number.isFinite))
+        throw new Error('SM-505 invalid captured gameplay foliage instance');
+    }
+    return clone(value);
   }
 
   function atlasMetaFromLegacy(atlas){
@@ -265,7 +289,7 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
     }
     _updateWaterField(roomId){
       const s=this.game.renderer.webgpuPresentationSources||{},mask=s.waterMask,revision=s.waterRevision??0;if(!mask||revision===this.lastSourceRevision.water)return;
-      const ctx=mask.getContext?.('2d'),img=ctx?.getImageData?.(0,0,mask.width,mask.height);if(img)this.water.setMask(img.data,mask.width,mask.height,{roomId,revision:String(revision)});this.lastSourceRevision.water=revision;
+      const ctx=mask.getContext?.('2d'),img=ctx?.getImageData?.(0,0,mask.width,mask.height);if(img)this.water.setMask(waterCoverageFromRGBA(img.data,mask.width,mask.height),mask.width,mask.height,{roomId,revision:String(revision)});this.lastSourceRevision.water=revision;
     }
     _opaqueComposite(resolvedView=null){
       const enc=this.device.createCommandEncoder({label:'SM505:opaque-resolve'}),target=this.world.createView(),bind=this.device.createBindGroup({layout:this.basePipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.backdrop.createView()},{binding:2,resource:resolvedView||this.lighting.outputTexture().createView()}]}),pass=enc.beginRenderPass({colorAttachments:[{view:target,clearValue:{r:0,g:0,b:0,a:1},loadOp:'clear',storeOp:'store'}]});pass.setPipeline(this.basePipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();this.effects?.encodeAtmosphere?.(enc,target);this.queue.submit([enc.finish()]);
@@ -315,7 +339,7 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       this.lastOpaqueVisibilityPlan=plan;
     }
     async _render(scene){
-      this._assertOpen();this.api.Scene.validateRenderScene(scene);const e=this._extent();if(e.width!==this.width||e.height!==this.height){await this._rebuild(e.width,e.height);this._assertOpen()}
+      this._assertOpen();this.api.Scene.validateRenderScene(scene);const foliageFrame=this._foliageFrame(scene),e=this._extent();if(e.width!==this.width||e.height!==this.height){await this._rebuild(e.width,e.height);this._assertOpen()}
       this._uploadBackdrop();const scaled=scaleScene(scene,this.width,this.height,this.api.Pseudo,this.api.Lighting),s=scaled.scene,quality=this.root?.steelMothWebGPUQualityRuntime?.preset||this.game.graphics?.webgpuQualityPreset||'Medium',Q=this.api.Quality;
       this.nativeUnits={scale:scaled.scale,worldScale:s.settings.worldScale,materialHeightScaleY:s.settings.materialHeightScaleY,depth:'canonical authored units; native raster Y converted before shared kernel',material:'logical compatibility factor before clamp; native height decoded once'};this._invalidateForRoom(String(s.frame?.roomId||'unknown-room'));const effectOptions=this.effects.beginFrame(s,this.root?.steelMothWebGPUEffectsRuntime?.settings?.()||{}, {deviceGeneration:this.manager._generation||1,backendGeneration:this.root?.steelMothBackendRuntime?._generation||1,quality});const shadowSettings=this.api.Effects.shadowSettings({...Q.localShadowSettings(quality,s.settings||{}),selfShadowing:s.settings?.lighting!==false&&s.settings?.selfShadowing!==false,contactShadows:s.settings?.lighting!==false&&s.settings?.contactShadows!==false},effectOptions);
       const baseAtlas=this.game.art.manifest,heightScale=s.settings.materialHeightScaleY;
@@ -328,14 +352,39 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       const frames=this._sourceFrames(s,opaqueIds),depthView=this.gb._views().depth,enc=this.device.createCommandEncoder({label:'SM505:forward-compose'}),worldView=this.world.createView();
       const forward=(effectOptions.waterLighting||effectOptions.foliageLighting)?this.effects.forwardSource(this.lighting,this.gb,this.depth,this.visibility,worldView):null;
       const waterDesc=(s.proceduralLayers||[]).find(p=>p.kind==='water')?.descriptor;if(waterDesc&&this.water.fieldTexture){const source=effectOptions.waterLighting?forward:this.water.sourceFromPaths(this.lighting,this.gb,this.visibility);source.sceneView=worldView;await this.water.render(source,s,{...(s.settings||{}),...waterDesc,worldScale:s.settings.worldScale,advancedLighting:effectOptions.waterLighting,surface:{worldZ:0,category:'ground'}},{wait:false,time:(s.frame.timeMs||0)/1000,ripples:this.game.renderer.surfaceFX?.water?.sources?.items||[]});this._assertOpen();this._blendTexture(enc,this.water.outputTexture().createView(),worldView)}
-      const foliageDesc=this.game.renderer.webgpuPresentationSources?.foliageDescriptor;if(foliageDesc){this.foliageAuthority.setDescriptor(foliageDesc,s.settings||{});const fa=this.foliageAuthority.update(0,this.game.foliageInteractionSources?.()||[],s.settings||{},(scene.frame?.timeMs||0)/1000),instances=scaleFoliageInstances(fa.instances,scaled.scale);this.foliage.upload(instances);this.queue.writeBuffer(this.foliageRaster,0,this._packFoliageRaster(instances));this.foliage.encode(enc,effectOptions.foliageLighting?forward:this.foliage.sourceFromPaths(this.lighting,this.gb,this.visibility),{...(s.settings||{}),advancedLighting:effectOptions.foliageLighting},(s.frame.timeMs||0)/1000,'final');this._renderFoliageStage(enc,0,instances.length,depthView);this._renderFoliageStage(enc,1,instances.length,depthView)}
+      if(foliageFrame){const instances=scaleFoliageInstances(foliageFrame.instances,scaled.scale);this.foliage.upload(instances);this.queue.writeBuffer(this.foliageRaster,0,this._packFoliageRaster(instances));this.foliage.encode(enc,effectOptions.foliageLighting?forward:this.foliage.sourceFromPaths(this.lighting,this.gb,this.visibility),{...(s.settings||{}),foliageQuality:foliageFrame.quality,advancedLighting:effectOptions.foliageLighting},foliageFrame.timeSeconds,'final');this._renderFoliageStage(enc,0,instances.length,depthView);this._renderFoliageStage(enc,1,instances.length,depthView)}
       this.fx.worldLegacy.uploadFrame(frames.legacy);this.fx.worldHd.uploadFrame(frames.hd);for(const stage of ['world-alpha','world-additive']){this.fx.worldLegacy.renderStage(stage,{encoder:enc,targetView:worldView,frame:frames.legacy,atlasView:this.legacyTexture.createView(),depthView});this.fx.worldHd.renderStage(stage,{encoder:enc,targetView:worldView,frame:frames.hd,atlasView:this.gb.atlas.albedo.createView(),depthView})}
-      if(foliageDesc)this._renderFoliageStage(enc,2,this.foliage.count,depthView);
+      if(foliageFrame)this._renderFoliageStage(enc,2,this.foliage.count,depthView);
       const output=this.context.getCurrentTexture().createView(),postSettings=this.api.NightGrade.apply(s.settings||{},effectOptions.presentationGrade);this.presentationGrade=this.api.NightGrade.diagnostics(s.settings||{},effectOptions.presentationGrade);this.post.render({encoder:enc,sceneView:worldView,outputView:output,settings:postSettings,grade:s.post?.grade||[1,1,1],raw:false});
       this.fx.overlay.uploadFrame(frames.overlay);this.fx.overlay.renderStage('post-effects',{encoder:enc,targetView:output,frame:frames.overlay});
       this.fx.topLegacy.uploadFrame(frames.legacy);this.fx.topHd.uploadFrame(frames.hd);for(const stage of ['top-additive','top-alpha']){this.fx.topLegacy.renderStage(stage,{encoder:enc,targetView:output,frame:frames.legacy,atlasView:this.legacyTexture.createView()});this.fx.topHd.renderStage(stage,{encoder:enc,targetView:output,frame:frames.hd,atlasView:this.gb.atlas.albedo.createView()})}
       for(const stage of ['objective','guide'])this.fx.overlay.renderStage(stage,{encoder:enc,targetView:output,frame:frames.overlay});
-      this.lastPlan=this.api.Ordering.buildFramePlan({water:!!waterDesc,foliage:{instances:this.foliageAuthority?.instances||[]},transparentFrame:frames.overlay});this.queue.submit([enc.finish()]);await this._completeFrame();
+      this.lastPlan=this.api.Ordering.buildFramePlan({water:!!waterDesc,foliage:{instances:foliageFrame?.instances||[]},transparentFrame:frames.overlay});this.queue.submit([enc.finish()]);await this._completeFrame();this.lastFoliageFrame=foliageFrame;
+    }
+    _foliageFrame(scene){
+      // Ordinary scenes carry the already-updated gameplay authority. Presence,
+      // geometry, foreground blend and wind time all come from that one snapshot.
+      if(Object.prototype.hasOwnProperty.call(scene.frame||{},'foliage')){
+        this.syntheticFoliageKey=null;this.syntheticFoliageTimeMs=null;
+        return capturedFoliageFrame(scene,this.api.Foliage.MAX_INSTANCES||208);
+      }
+      // Explicit synthetic fixtures may supply a descriptor and bounded actors.
+      // They have no live Game dependency and advance only with the scene clock.
+      const input=clone(scene.frame?.syntheticFoliage||null);if(!input?.descriptor){this.syntheticFoliageKey=null;this.syntheticFoliageTimeMs=null;return null;}
+      const roomId=String(scene.frame.roomId),clock=scene.frame.timeMs,settings=clone(scene.settings||{});
+      if(!Number.isFinite(clock)||!Array.isArray(input.actors||[])||(input.actors||[]).length>8)
+        throw new Error('SM-505 synthetic foliage requires a finite logical clock and bounded actors');
+      const quality=clamp(Math.round(finite(settings.foliageQuality,3)),0,3),key=roomId+'|'+String(input.descriptor.signature||'')+'|q:'+quality;
+      const reset=this.syntheticFoliageKey!==key||!Number.isFinite(this.syntheticFoliageTimeMs)||clock<this.syntheticFoliageTimeMs;
+      if(reset)this.foliageAuthority=new this.api.Foliage.FoliageFrameAuthority(this.game.art.manifest);
+      this.foliageAuthority.setDescriptor(input.descriptor,settings);
+      const dt=reset?0:Math.min(.1,Math.max(0,(clock-this.syntheticFoliageTimeMs)/1000));
+      const time=settings.foliageFreezeWind?this.foliageAuthority.time:clock/1000;
+      const frame=this.foliageAuthority.update(dt,input.actors||[],settings,time);
+      this.syntheticFoliageKey=key;this.syntheticFoliageTimeMs=clock;
+      return{schema:'steelmoth-synthetic-foliage-frame/v1',source:'synthetic-logical-clock',roomId,
+        descriptorSignature:String(input.descriptor.signature||''),descriptorKey:key,quality,
+        timeSeconds:frame.time,instances:clone(frame.instances)};
     }
     async _rebuild(width,height){
       this._assertOpen();
@@ -351,13 +400,14 @@ struct O{@builtin(position) p:vec4f,@location(0) uv:vec2f,@location(1) color:vec
       catch(error){if(this.closed){this._closeResources();return}this.lastError=String(error?.stack||error);this.ready=false;try{this.onFailure(error,this)}catch(_e){}}
       finally{this.rendering=false}
     }
-    diagnostics(){return{schema:SCHEMA,ready:this.ready,closed:this.closed,extent:{width:this.width,height:this.height},presentedFrames:this.presentedFrames,submittedFrames:this.submittedFrames,completedFrames:this.completedFrames,waitingForGPU:this.waitingForGPU,lastHostCompletionWaitMs:this.lastHostCompletionWaitMs??null,frameCountMeaning:'GPU-completed presentation commands; compositor/display delivery requires a capture',backpressure:'one GPU frame plus at most one latest pending scene; gameplay continues independently',droppedFrames:this.droppedFrames,pending:!!this.pending,lastRoomId:this.lastRoomId,lastError:this.lastError,ordering:this.lastPlan?this.api.Ordering.diagnostics(this.lastPlan):null,quality:this.root?.steelMothWebGPUQualityRuntime?.preset||'Medium',gtaoEnabled:!!this.effects?.ambientProducer(),effects:this.effects?.diagnostics?.()||null,presentationGrade:clone(this.presentationGrade||null),nativeUnits:clone(this.nativeUnits||null),opaqueVisibility:{policy:'light-identified streamed direct; one compression; ambient AO once; emissive unmasked',plan:clone(this.lastOpaqueVisibilityPlan||null)},backgroundReceiver:{policy:'unowned material receiver; object ID and depth unchanged',renderCount:this.receiverRenders||0,compilation:clone(this.receiverCompilation||[])},presentationCanvas:this.canvas?.id||null,sourceOwnership:'backend-neutral RenderScene + renderer-derived presentation resources',resourceDeltaPolicy:'SM-505 adds rgba16float world and raw-direct accumulation targets, backdrop/legacy atlas copies and bounded foliage raster buffers; M1-M5 producer resources are reused.'}}
+    diagnostics(){return{schema:SCHEMA,ready:this.ready,closed:this.closed,extent:{width:this.width,height:this.height},presentedFrames:this.presentedFrames,submittedFrames:this.submittedFrames,completedFrames:this.completedFrames,waitingForGPU:this.waitingForGPU,lastHostCompletionWaitMs:this.lastHostCompletionWaitMs??null,frameCountMeaning:'GPU-completed presentation commands; compositor/display delivery requires a capture',backpressure:'one GPU frame plus at most one latest pending scene; gameplay continues independently',droppedFrames:this.droppedFrames,pending:!!this.pending,lastRoomId:this.lastRoomId,lastError:this.lastError,ordering:this.lastPlan?this.api.Ordering.diagnostics(this.lastPlan):null,quality:this.root?.steelMothWebGPUQualityRuntime?.preset||'Medium',gtaoEnabled:!!this.effects?.ambientProducer(),effects:this.effects?.diagnostics?.()||null,presentationGrade:clone(this.presentationGrade||null),nativeUnits:clone(this.nativeUnits||null),foliageFrame:this.lastFoliageFrame?{source:this.lastFoliageFrame.source,roomId:this.lastFoliageFrame.roomId,descriptorKey:this.lastFoliageFrame.descriptorKey,quality:this.lastFoliageFrame.quality,timeSeconds:this.lastFoliageFrame.timeSeconds,instanceCount:this.lastFoliageFrame.instances.length,foregroundCount:this.lastFoliageFrame.instances.filter(p=>p.flags>.015).length}:null,opaqueVisibility:{policy:'light-identified streamed direct; one compression; ambient AO once; emissive unmasked',plan:clone(this.lastOpaqueVisibilityPlan||null)},backgroundReceiver:{policy:'unowned material receiver; object ID and depth unchanged',renderCount:this.receiverRenders||0,compilation:clone(this.receiverCompilation||[])},presentationCanvas:this.canvas?.id||null,sourceOwnership:'backend-neutral RenderScene + renderer-derived presentation resources',resourceDeltaPolicy:'SM-505 adds rgba16float world and raw-direct accumulation targets, backdrop/legacy atlas copies and bounded foliage raster buffers; M1-M5 producer resources are reused.'}}
     _closeResources(){
-      for(const x of Object.values(this.fx||{}))try{x.close?.()}catch(_e){};for(const x of [this.effects,this.post,this.water,this.foliage,this.visibility,this.bloomTemporal,this.bloom,this.dsoHierarchy,this.dso,this.dominance,this.clusters,this.occ,this.depth,this.shadows,this.lighting,this.gb])try{x?.close?.()}catch(_e){};for(const x of this.resources||[])try{x?.destroy?.()}catch(_e){};try{this.backdrop?.destroy?.()}catch(_e){};this.effects=null;this.fx=null;this.receiverBindings=null;this.nativeAtlas=null;this.resources=[];
+      for(const x of Object.values(this.fx||{}))try{x.close?.()}catch(_e){};for(const x of [this.effects,this.post,this.water,this.foliage,this.visibility,this.bloomTemporal,this.bloom,this.dsoHierarchy,this.dso,this.dominance,this.clusters,this.occ,this.depth,this.shadows,this.lighting,this.gb])try{x?.close?.()}catch(_e){};for(const x of this.resources||[])try{x?.destroy?.()}catch(_e){};try{this.backdrop?.destroy?.()}catch(_e){};this.effects=null;this.fx=null;this.receiverBindings=null;this.nativeAtlas=null;this.lastFoliageFrame=null;this.syntheticFoliageKey=null;this.syntheticFoliageTimeMs=null;this.resources=[];
     }
     close(){if(this.closed)return;this.closed=true;this.ready=false;this.pending=null;this._closeResources();try{this.context?.unconfigure?.()}catch(_e){};try{this.canvas?.remove?.()}catch(_e){};this.canvas=null;this.context=null}
   }
 
   function create(options){return new WebGPUScenePresenter(options)}
-  return{SCHEMA,WORLD_FORMAT,COMPOSITE_WGSL,BACKGROUND_RECEIVER_WGSL,FOLIAGE_RASTER_WGSL,scaleScene,scaleFoliageInstances,atlasMetaFromLegacy,nativeOwnershipAtlas,nativeClusterOptions,frameScene,visibilityLightPlan,lightSubset,macroLightDriver,WebGPUScenePresenter,create};
+  return{SCHEMA,WORLD_FORMAT,COMPOSITE_WGSL,BACKGROUND_RECEIVER_WGSL,FOLIAGE_RASTER_WGSL,waterCoverageFromRGBA,scaleScene,scaleFoliageInstances,capturedFoliageFrame,atlasMetaFromLegacy,nativeOwnershipAtlas,nativeClusterOptions,frameScene,visibilityLightPlan,lightSubset,macroLightDriver,WebGPUScenePresenter,create};
 });
+

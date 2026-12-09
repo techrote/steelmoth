@@ -330,3 +330,42 @@ history explicitly between independent cases and settle multiple complete
 frames. Post-only grade replay can isolate the same pre-post HDR, but its
 limited-stage timing must not be described as a whole-game frame measurement.
 
+
+## Authored water coverage correction
+
+The ordinary presenter now converts retained RGBA canvas pixels to the scalar
+coverage ABI expected by the existing water shore-field producer. It uses the
+same authored WebGL2 predicate, alpha greater than 20 and red greater than 20,
+without changing mask dimensions, the input canvas, water geometry or depth.
+
+The earlier RGBA-as-scalar call consumed only the first quarter of the canvas
+byte stream. Every authored wet room begins below that region: Wet Relay has
+3,328 wet logical pixels, while Greenhouse Below, Pump Choir and Edge of Night
+each have 3,584. They were incorrectly dry in the earlier native field. The new
+nine-room mask regression and below-first-quarter/channel adversarial cases
+reject the old callsite. Ordinary GPU qualification must also verify uploaded
+field alignment and nonzero water output; a neutral water-toggle screenshot alone
+cannot establish material coverage.
+
+
+## Foliage state and remaining deformation limit
+
+Ordinary native scenes copy the original gameplay foliage instances, UV arrays,
+interaction-driven foreground blend and wind clock at the scene boundary. This
+preserves the existing debounce and frozen-wind behavior without a second update
+or a live mutable instance array crossing GPU awaits. Captured room/descriptor
+identity is checked, and the ordering, raster and receiver diagnostics consume
+that same completed snapshot.
+
+The current native deformation path consumes wind but has no actor bend/recovery
+source input. The foreground-classification repair must not be described as full
+deformation parity with WebGL2. The 40-check regression uses the actual original
+Game.update and actor-source code; its GPU resources are mocked. The separately
+retained ordinary-game run remains necessary for visible output qualification.
+
+The shared foliage-animation Off control is also honored by render-only native
+parameters: quality, wind, interaction strength and bend are suppressed without
+rebuilding or removing the authored foliage instances. Default/enabled uniform
+bytes and both shader strings are unchanged. Temporary diagnostic readback
+buffers are retired on success and failure, including partial allocation; these
+observer cleanup checks do not substitute for a measured physical frame.

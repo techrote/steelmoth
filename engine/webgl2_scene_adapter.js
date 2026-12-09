@@ -18,6 +18,35 @@
     return null;
   }
 
+  const FOLIAGE_FRAME_SCHEMA='steelmoth-gameplay-foliage-frame/v1';
+  const FOLIAGE_FRAME_CAP=208;
+  // Only values consumed by the native packer/raster are copied. Interaction
+  // classification is already baked into flags by the original Game.update;
+  // no live classifier, GL buffer or nested UV array crosses the scene boundary.
+  const FOLIAGE_INSTANCE_FIELDS=Object.freeze(['index','name','category','x','rootY','w','h','bendScale','rootCutoff','bendExponent','interactionScale','variation','flags','depthBias','depthLayer','tintStrength','authoredHeight']);
+  function captureFoliageFrame(renderer,roomId){
+    const authority=renderer?.foliageFX,descriptor=renderer?.webgpuPresentationSources?.foliageDescriptor;
+    if(!authority?.ready||!descriptor)return null;
+    roomId=String(roomId);const signature=String(descriptor.signature||''),quality=authority.quality;
+    if(!signature.startsWith(roomId+'|')||authority.descriptor?.signature!==signature||
+       !Number.isInteger(quality)||quality<0||quality>3||authority.descriptorKey!==signature+'|q:'+quality)
+      throw new Error('Foliage gameplay descriptor/room identity is inconsistent');
+    const input=authority.instanceBuffer?.instances;
+    if(!Array.isArray(input)||input.length>FOLIAGE_FRAME_CAP||!Number.isFinite(authority.time))
+      throw new Error('Foliage gameplay snapshot is not bounded or has no authoritative clock');
+    const instances=input.map(p=>{
+      const out={};for(const key of FOLIAGE_INSTANCE_FIELDS)if(p[key]!==undefined){
+        const value=p[key];if(typeof value==='number'&&!Number.isFinite(value))throw new Error('Non-finite foliage instance '+key);
+        if(typeof value!=='number'&&typeof value!=='string')throw new Error('Invalid foliage instance '+key);out[key]=value;
+      }
+      if(!Array.isArray(p.uv)||p.uv.length!==4||!p.uv.every(Number.isFinite))throw new Error('Invalid foliage UV snapshot');
+      out.uv=p.uv.slice();return out;
+    });
+    return{schema:FOLIAGE_FRAME_SCHEMA,source:'original-gameplay-foliage',roomId,descriptorSignature:signature,
+      descriptorKey:authority.descriptorKey,quality,timeSeconds:authority.time,
+      instanceGeneration:Number(authority.instanceBuffer.rebuilds)||0,instances};
+  }
+
   class WebGL2SceneAdapter{
     constructor(renderer,originals){this.renderer=renderer;this.originals=originals}
     replaySprite(s){
@@ -81,6 +110,7 @@
       try{
         const [grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone]=args;
         const scene=this.builder.finalize({logicalSize:[640,360],timeMs:renderTimeMs(guide,water,grass,foliage),grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone});
+        scene.frame.foliage=captureFoliageFrame(this.renderer,scene.frame.roomId);
         this.lastScene=scene;this.game.renderScene=scene;this.renderer.lastRenderScene=scene;if(root)root.steelMothLastRenderScene=scene;
         const runtime=this.game?.backendRuntime||root?.steelMothBackendRuntime;const consumed=runtime?.consumeScene?.(scene)===true;const result=consumed?scene:this.adapter.consume(scene);this.active=false;this.builder=null;this.pending=[];return result;
       }catch(error){return this.fallback(args,error)}
@@ -109,7 +139,7 @@
     return install;
   }
 
-  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable,renderTimeMs};
+  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable,renderTimeMs,FOLIAGE_FRAME_SCHEMA,FOLIAGE_FRAME_CAP,FOLIAGE_INSTANCE_FIELDS,captureFoliageFrame};
   if(root&&root.window===root){root.SteelMothWebGL2SceneAdapter=api;installWhenGameAvailable(root)}
   return api;
 });

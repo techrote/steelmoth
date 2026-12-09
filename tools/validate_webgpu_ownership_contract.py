@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
-import re, sys
+import json, re, sys
 
 ROOT=Path(__file__).resolve().parents[1]
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
 errors=[]
 def text(path,required=True):
     p=ROOT/path
@@ -50,9 +52,9 @@ def main()->int:
     if workflow:
         for needle in ['validate_webgpu_ownership_browser.py','webgpu-ownership-browser.json']:
             need(workflow,needle,'workflow ownership gate')
-    for needle in ['pseudo_depth.js?v=sm201-1','webgpu_ownership.js?v=sm202-1']:
+    for needle in ['pseudo_depth.js?v=sm201-1',f'webgpu_ownership.js?v={ASSET_REVISION}']:
         need(webapp,needle,'runtime module load')
-    for needle in ['pseudo_depth.js?v=sm201-1','webgpu_ownership.js?v=sm202-1']:
+    for needle in ['pseudo_depth.js?v=sm201-1',f'webgpu_ownership.js?v={ASSET_REVISION}']:
         need(sw,needle,'offline core')
     for needle in ['engine/pseudo_depth.js','engine/webgpu_ownership.js','webgpu-ownership-smoke.html','validate_webgpu_ownership_contract.py','WEBGPU_OWNERSHIP_SM202.md']:
         need(package,needle,'clean-package inventory')

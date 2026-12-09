@@ -1,0 +1,65 @@
+{
+  "schema": "steelmoth-native-r34-review-handoff/v1",
+  "baseCommit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+  "status": "reviewed CPU/mocked GPU contracts; fresh ordinary GPU qualification pending",
+  "files": {
+    "engine/webgl2_scene_adapter.js": {
+      "gitBlobSha1": "7cf902277329cc55b4ead30548dc53c027b8676c",
+      "sha256": "9c70300bd4c18f0c0626dd71b02a102208a763612269ce5124a128ec7911718e",
+      "bytes": 13011
+    },
+    "engine/webgpu_scene_presenter.js": {
+      "gitBlobSha1": "116b72581c3bfb1499ee986d91cce1f02afaf5e3",
+      "sha256": "c368070b534ffc9e782c43bcb2baa7387460c3dcc77824316e1cd0c7b1e4a1fb",
+      "bytes": 48291
+    },
+    "tools/native_effect_capture.js": {
+      "gitBlobSha1": "03e1b5f4705d9384c55584e87e6b5f5c21cab4fb",
+      "sha256": "7d0e7166d792a1ff7d99d57dbc8fad79df4b16c8e3452bdd66a5de9867395972",
+      "bytes": 32903
+    },
+    "tools/validate_sm505_foliage_snapshot.js": {
+      "gitBlobSha1": "c2411c5621b76c5c11513e5a358263af6186107d",
+      "sha256": "2f3d85f59227f6321b97e1db864472d3d0f4b39bfed137e50a9951d2c28120d2",
+      "bytes": 11708
+    },
+    "tools/validate_native_water_capture.js": {
+      "gitBlobSha1": "e83137989584f835737340e53dcfd0133c118fc9",
+      "sha256": "a98e7f834782e0270be6efd9d67286c2dac8d2102dfc19da5e60dd116a80c393",
+      "bytes": 7332
+    },
+    "tools/validate_native_foliage_receiver_capture.js": {
+      "gitBlobSha1": "1ef1a4a981eb21bd843a83a199d9fffd22f0ce99",
+      "sha256": "6589c6b83c5d72bc849becf3039d512e86edb6426d480f715ca4a8eb0e93948f",
+      "bytes": 5217
+    },
+    "tools/run_native_gameplay_campaign.py": {
+      "gitBlobSha1": "e56ef927f314691f01589557211fae9040146061",
+      "sha256": "90e080c3f7eb7b0dd94300b552a1099af6a866cadda9288cbb4a8a5dc97063b4",
+      "bytes": 52887
+    },
+    "tools/validate_native_effect_capture.py": {
+      "gitBlobSha1": "02756cc1ed4cd27fec48ca9ea2edb5f9f38f573b",
+      "sha256": "69f0da2e462393fd9d14d23f3afdb42f586dba445af883c5ad5d25cc927f5ce4",
+      "bytes": 10278
+    }
+  },
+  "verification": {
+    "foliageSnapshotChecks": 40,
+    "waterReadbackChecks": 73,
+    "foliageReceiverChecks": 24,
+    "effectReportTestMethods": 13,
+    "authoredWaterChecks": 34,
+    "inheritedSceneClockChecks": 104,
+    "inheritedPresenterInitBoundaries": 12,
+    "inheritedPresenterRenderBoundaries": 18,
+    "inheritedPresentationRouting": "pass"
+  },
+  "contract": {
+    "foliageAuthority": "Deep copied original Game.update/FoliageFX snapshot at RenderSceneBridge.end; native reads captured presence, descriptor/room identity, bounded instances/UV/front blend, quality and authoritative wind time before awaits. No duplicate ordinary update. Completed snapshot is published only after GPU completion.",
+    "syntheticFoliage": "Explicit scene.frame.syntheticFoliage only; captured logical time, first/reset dt0, forward dt capped0.1, rewind/room/quality/backend reset; no live actors.",
+    "water": "Existing red>20 and alpha>20 predicate converts logical RGBA mask to scalar coverage. Untimed observer requires exact retained-canvas/production-field topology plus actual native output alpha within nearest-f32 mapped wet coverage. Wet Relay requires nonzero actual water.",
+    "readback": "Observer-owned water copy buffer is destroyed on success/failure and all production identities/counters must stay unchanged. Foliage/ownership production readback cleanup supplied independently by lighting.",
+    "admission": "Draft/HOLD; no Auto promotion, physical GPU or owner acceptance claim."
+  }
+}

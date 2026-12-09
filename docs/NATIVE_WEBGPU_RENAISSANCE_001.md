@@ -246,7 +246,7 @@ coordinator and stage-clock interfaces; their ownership and physical guard
 assertions remain intact. The graphics-menu labels now have sufficient width
 for the real option names shown in captured menu evidence.
 
-The current r33 cache and renaissance-001-3 entry/module URLs identify this
+The current r34 cache and renaissance-001-4 entry/module URLs identify this
 cumulative source; core cache installation explicitly reloads each URL so an old
 HTTP response cannot populate the new offline revision. Native Night is a
 provisional presentation default, not owner acceptance. Auto remains disabled,
@@ -258,3 +258,110 @@ Foliage indirect light is a separately controlled SSGI receiver on eligible larg
 foliage. Its contribution is compared with SSGI already enabled; a neutral
 foliage-only image is expected when SSGI is Off. The matched matrix retains both
 cases instead of claiming an image delta from a missing incident field.
+
+## Exact 668 graphics and compatibility checkpoint
+
+The complete source/deterministic, clean-package, GLSL/MRT, WebGPU and WebGL2
+pixel-parity Verification workflow passed for candidate tree
+`8c7d2992febfb624f2490cedf84bba321fa5530d`. Its actual PR merge checkout was
+`cf487dafee7bb38dde010da08f0208e745756970`; that entire tree is identical to
+candidate `668d68189d0f0a38e676aff13ce9ef6d72c5f32d`. Thirty-three served SM702
+closure files also independently match actual candidate bytes. All 86 material
+GPU checks pass without a relaxed tolerance.
+
+The exact-668 ordinary native presentation and allocated-effects lifecycle
+passed. The strict Wet Relay grade pair uses one copied HDR input with SHA-256
+`257286caa783f1721fda81a58617b953fcd1d5b7975cca24b6dd823cd41d5911`:
+Original crushes terrain detail to black while Night restores navigable geometry.
+All 13 frozen-scene cases retain scene/time/quality identity, explicit history
+resets and three completed frames. GTAO, shadows, SSGI and atmosphere change
+actual output; SSGI changes only 24 pixels in this particular scene and must not
+be presented as a large visual upgrade. Neutral water/foliage receiver images
+were investigated rather than counted as visible improvements.
+
+That investigation identified a real presenter water-mask connection error:
+RGBA ImageData had been passed to the shore-field API that consumes one byte per
+pixel. The corrected runtime must convert the authored channel explicitly and
+repeat ordinary Wet Relay coverage and graphics qualification. Earlier passing
+matrix evidence remains a pre-correction checkpoint, not final water acceptance.
+
+The exact-668 Windows/Linux evaluators have all 84 packaged source files matched
+to Git and to one another, with actual compiled-host verification and 11 live
+Linux HTTP/integrity/shutdown checks. Original Firefox attempts retained Windows
+checkout-filter differences and a fresh-Marionette-realm observer failure.
+The separate observer diagnostic serves a second checkout of exact 668, verifies
+all 76 runtime file bytes against both heads, and uses the real page realm.
+Firefox 161 / Microsoft Basic Render Driver completes the nine-room WebGL2
+campaign. Its native adapter request returns null; successful fallback is
+explicitly recorded as native-unavailable, never native Firefox acceptance.
+
+The final Firefox workflow restores committed Git blob bytes directly before
+serving, retains stock versus software preferences as separate rows, and records
+injected controller bytes without Windows newline translation. It does not
+change game source, WebGPU preferences, physical guards or Auto admission.
+
+## Corrected water coverage and captured foliage authority
+
+The water API consumes one coverage byte per logical pixel. The ordinary renderer
+supplies RGBA ImageData, so the presenter now converts the existing WebGL2
+predicate, red >20 and alpha >20, into a separate scalar mask. It preserves the
+logical resolution, shore-field construction, ownership and production submission
+sequence. The 34-check regression covers every authored room, late-row coverage,
+channel thresholds, revision refresh and input-array independence. Wet Relay has
+13 authored water tiles and 3,328 wet logical pixels; the former direct RGBA call
+incorrectly produced zero. A mutation restoring that call fails the unchanged
+full-bitmap assertion. The
+[causal audit](../benchmarks/native-webgpu-renaissance-001/water-coverage-causal-audit.json)
+separates these CPU connection checks from subsequent actual GPU output evidence.
+
+The original Game.update already advances foliage interaction and depth
+classification, and room/background changes refresh its descriptor. The captured
+native scene carries a copied snapshot of that authority: instances,
+interaction-driven foreground blend and wind time, bound to its room and
+descriptor. Native rendering consumes the captured state without a second
+simulation update. Frozen scene replay retains those exact consumed inputs
+across asynchronous GPU work.
+This also preserves the authored frozen-wind behavior and avoids zero-delta
+classification that could never finish its foreground debounce.
+
+Forty regression checks exercise the actual original Game.update, actor-source
+method, generated instances and classifier, including actor overlap, wind freeze,
+room/descriptor identity, no-alias snapshots, asynchronous capture and frozen
+replay. The same overlap leaves flags at zero under the former zero-delta native
+update. The native deformation shader still lacks actor bend/recovery input;
+this correction establishes interaction-driven foreground classification, not
+complete deformation parity with WebGL2. Seventy-three water observer checks and
+24 bounded foliage receiver checks validate their readback/identity contracts;
+mock readbacks are not ordinary-game GPU evidence.
+
+The candidate workflow repeats the complete native nine-room campaign with both
+default controls and all optional effects enabled. The latter holds Medium GTAO,
+SSGI and atmosphere, both forward receivers On, Detail shadows and Night grade
+through all room transitions before backend/resize/device-loss qualification.
+Both rows retain separate source-bound reports and captures.
+
+These corrections change the rendered source. Exact-668 graphics, campaign,
+portable and timing records remain valid for their identified checkpoint. They do
+not qualify the corrected water/foliage runtime, which requires new ordinary-game
+captures, campaign/lifecycle runs, matched-quality measurements and rebuilt
+source-matched evaluators. The default reference Dark Bloom kernel, optional
+effects Off, Soft shadows, provisional Night grade and WebGL2 Auto selection stay
+in place while those results and physical/owner gates are assessed.
+
+
+## Animation control and diagnostic cleanup
+
+The shared foliage-animation Off control now suppresses native render-only wind,
+interaction strength and bend parameters, while retaining the authored descriptor
+quality and instance geometry. Forty checks compare original WebGL2 uniform
+behavior, actual native encode, seven accepted default/enabled uniform records,
+and unchanged base/advanced WGSL hashes. Actor bend/recovery remains the separate
+inherited limitation described above.
+
+Foliage output, G-buffer pixel and canonical ownership-depth diagnostic readbacks
+now retire every allocated temporary buffer through failure-safe cleanup. The
+111-case fault suite covers partial allocation, encoder/copy/submit/map/decode
+failures, successful copied results and preservation of the original exception.
+The exact reconstructed source and tests passed real Node 24 after the local
+executor restarted. Production shaders, submission order and ownership/depth
+rules are unchanged; fresh hosted GPU execution remains required for this head.

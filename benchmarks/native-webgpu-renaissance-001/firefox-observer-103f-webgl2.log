@@ -1,0 +1,662 @@
+﻿2026-12-09T01:16:56.6145487Z Current runner version: '2.338.2'
+2026-12-09T01:16:56.6170567Z ##[group]Runner Image Provisioner
+2026-12-09T01:16:56.6171383Z Hosted Compute Agent
+2026-12-09T01:16:56.6172338Z Version: 20261111.635
+2026-12-09T01:16:56.6172989Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T01:16:56.6173667Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T01:16:56.6174291Z Worker ID: {24cca3a6-4ccc-4ccb-8d21-b3b32f1ae8c2}
+2026-12-09T01:16:56.6174973Z Region: westus3
+2026-12-09T01:16:56.6175497Z Cloud: Azure
+2026-12-09T01:16:56.6175982Z ##[endgroup]
+2026-12-09T01:16:56.6177383Z ##[group]Operating System
+2026-12-09T01:16:56.6177990Z Microsoft Windows Server 2025
+2026-12-09T01:16:56.6178510Z 10.0.26100
+2026-12-09T01:16:56.6178999Z Datacenter
+2026-12-09T01:16:56.6179457Z ##[endgroup]
+2026-12-09T01:16:56.6179952Z ##[group]Runner Image
+2026-12-09T01:16:56.6180516Z Image: windows-2025-vs2026
+2026-12-09T01:16:56.6181089Z Version: 20261129.326.1
+2026-12-09T01:16:56.6182597Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261129.326/images/windows/Windows2025-VS2026-Readme.md
+2026-12-09T01:16:56.6184095Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261129.326
+2026-12-09T01:16:56.6184973Z ##[endgroup]
+2026-12-09T01:16:56.6186023Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T01:16:56.6187927Z Actions: read
+2026-12-09T01:16:56.6188422Z Contents: read
+2026-12-09T01:16:56.6188921Z Metadata: read
+2026-12-09T01:16:56.6189380Z ##[endgroup]
+2026-12-09T01:16:56.6191306Z Secret source: Actions
+2026-12-09T01:16:56.6192130Z Cache mode: write
+2026-12-09T01:16:56.6193239Z Prepare workflow directory
+2026-12-09T01:16:56.6517921Z Prepare all required actions
+2026-12-09T01:16:56.6586121Z Getting action download info
+2026-12-09T01:16:56.9685048Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T01:16:57.0909511Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T01:16:57.2258783Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T01:16:57.5293789Z Complete job name: Software Firefox webgl2 campaign on exact 668 runtime
+2026-12-09T01:16:57.7013578Z ##[group]Run actions/checkout@v4
+2026-12-09T01:16:57.7014657Z with:
+2026-12-09T01:16:57.7015069Z   ref: 103f8e5b50a8daac9a58ec41a6c99ff2a9b51259
+2026-12-09T01:16:57.7015574Z   path: observer
+2026-12-09T01:16:57.7015950Z   sparse-checkout-cone-mode: false
+2026-12-09T01:16:57.7016421Z   sparse-checkout: /*
+!/benchmarks/
+
+2026-12-09T01:16:57.7016894Z   repository: techrote/steelmoth
+2026-12-09T01:16:57.7021197Z   token: ***
+2026-12-09T01:16:57.7021557Z   ssh-strict: true
+2026-12-09T01:16:57.7021904Z   ssh-user: git
+2026-12-09T01:16:57.7022269Z   persist-credentials: true
+2026-12-09T01:16:57.7022664Z   clean: true
+2026-12-09T01:16:57.7023009Z   fetch-depth: 1
+2026-12-09T01:16:57.7023351Z   fetch-tags: false
+2026-12-09T01:16:57.7023739Z   show-progress: true
+2026-12-09T01:16:57.7024088Z   lfs: false
+2026-12-09T01:16:57.7024413Z   submodules: false
+2026-12-09T01:16:57.7024779Z   set-safe-directory: true
+2026-12-09T01:16:57.7025197Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:16:57.7026005Z ##[endgroup]
+2026-12-09T01:16:57.8544129Z Syncing repository: techrote/steelmoth
+2026-12-09T01:16:57.8545672Z ##[group]Getting Git version info
+2026-12-09T01:16:57.8546289Z Working directory is 'D:\a\steelmoth\steelmoth\observer'
+2026-12-09T01:16:57.9422623Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:16:58.2673311Z git version 2.56.1.windows.1
+2026-12-09T01:16:58.2728776Z ##[endgroup]
+2026-12-09T01:16:58.2749949Z Temporarily overriding HOME='D:\a\_temp\7f8f4322-9036-4740-b0f2-5080af42dc67' before making global git config changes
+2026-12-09T01:16:58.2764473Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:16:58.2766977Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\steelmoth\steelmoth\observer
+2026-12-09T01:16:58.3466705Z ##[group]Initializing the repository
+2026-12-09T01:16:58.3476089Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\steelmoth\steelmoth\observer
+2026-12-09T01:16:58.4385529Z Initialized empty Git repository in D:/a/steelmoth/steelmoth/observer/.git/
+2026-12-09T01:16:58.4442920Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/steelmoth
+2026-12-09T01:16:58.5111809Z ##[endgroup]
+2026-12-09T01:16:58.5113284Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:16:58.5120004Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:16:58.5510613Z ##[endgroup]
+2026-12-09T01:16:58.5511997Z ##[group]Setting up auth
+2026-12-09T01:16:58.5522714Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:16:58.5919108Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:16:59.9360970Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:16:59.9771672Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:17:00.5377990Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:17:00.5765068Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:17:01.1564150Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:17:01.2017882Z ##[endgroup]
+2026-12-09T01:17:01.2019125Z ##[group]Fetching the repository
+2026-12-09T01:17:01.2039504Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 103f8e5b50a8daac9a58ec41a6c99ff2a9b51259
+2026-12-09T01:17:02.3310151Z From https://github.com/techrote/steelmoth
+2026-12-09T01:17:02.3310997Z  * branch            103f8e5b50a8daac9a58ec41a6c99ff2a9b51259 -> FETCH_HEAD
+2026-12-09T01:17:02.3360128Z ##[endgroup]
+2026-12-09T01:17:02.3360593Z ##[group]Determining the checkout info
+2026-12-09T01:17:02.3363145Z ##[endgroup]
+2026-12-09T01:17:02.3363622Z ##[group]Setting up sparse checkout
+2026-12-09T01:17:02.3378449Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T01:17:02.3793158Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T01:17:02.4197195Z .git/info/sparse-checkout
+2026-12-09T01:17:02.4245702Z ##[endgroup]
+2026-12-09T01:17:02.4246405Z ##[group]Checking out the ref
+2026-12-09T01:17:02.4254376Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 103f8e5b50a8daac9a58ec41a6c99ff2a9b51259
+2026-12-09T01:17:04.4382998Z Updating files:   0% (1/576)
+2026-12-09T01:17:04.4396235Z Updating files:   1% (6/576)
+2026-12-09T01:17:04.4407293Z Updating files:   2% (12/576)
+2026-12-09T01:17:04.4416725Z Updating files:   3% (18/576)
+2026-12-09T01:17:04.4426294Z Updating files:   4% (24/576)
+2026-12-09T01:17:04.4436092Z Updating files:   5% (29/576)
+2026-12-09T01:17:04.4454601Z Updating files:   6% (35/576)
+2026-12-09T01:17:04.4466785Z Updating files:   7% (41/576)
+2026-12-09T01:17:04.4476961Z Updating files:   8% (47/576)
+2026-12-09T01:17:04.4491796Z Updating files:   9% (52/576)
+2026-12-09T01:17:04.4508408Z Updating files:  10% (58/576)
+2026-12-09T01:17:04.4525852Z Updating files:  11% (64/576)
+2026-12-09T01:17:04.5124066Z Updating files:  12% (70/576)
+2026-12-09T01:17:04.5475634Z Updating files:  12% (74/576)
+2026-12-09T01:17:04.6949000Z Updating files:  13% (75/576)
+2026-12-09T01:17:04.6969567Z Updating files:  14% (81/576)
+2026-12-09T01:17:04.6986067Z Updating files:  15% (87/576)
+2026-12-09T01:17:04.7000083Z Updating files:  16% (93/576)
+2026-12-09T01:17:04.7014406Z Updating files:  17% (98/576)
+2026-12-09T01:17:04.7032662Z Updating files:  18% (104/576)
+2026-12-09T01:17:04.7048238Z Updating files:  19% (110/576)
+2026-12-09T01:17:04.7059525Z Updating files:  20% (116/576)
+2026-12-09T01:17:04.7076156Z Updating files:  21% (121/576)
+2026-12-09T01:17:04.7148715Z Updating files:  22% (127/576)
+2026-12-09T01:17:04.7162780Z Updating files:  23% (133/576)
+2026-12-09T01:17:04.7176834Z Updating files:  24% (139/576)
+2026-12-09T01:17:04.7189438Z Updating files:  25% (144/576)
+2026-12-09T01:17:04.7207834Z Updating files:  26% (150/576)
+2026-12-09T01:17:04.7222543Z Updating files:  27% (156/576)
+2026-12-09T01:17:04.7238135Z Updating files:  28% (162/576)
+2026-12-09T01:17:04.7284596Z Updating files:  29% (168/576)
+2026-12-09T01:17:04.7408048Z Updating files:  30% (173/576)
+2026-12-09T01:17:04.7475364Z Updating files:  31% (179/576)
+2026-12-09T01:17:04.7512901Z Updating files:  32% (185/576)
+2026-12-09T01:17:04.7546258Z Updating files:  33% (191/576)
+2026-12-09T01:17:04.7561611Z Updating files:  34% (196/576)
+2026-12-09T01:17:04.7579617Z Updating files:  35% (202/576)
+2026-12-09T01:17:04.7597928Z Updating files:  36% (208/576)
+2026-12-09T01:17:04.7614060Z Updating files:  37% (214/576)
+2026-12-09T01:17:04.7633900Z Updating files:  38% (219/576)
+2026-12-09T01:17:04.7651771Z Updating files:  39% (225/576)
+2026-12-09T01:17:04.7672500Z Updating files:  40% (231/576)
+2026-12-09T01:17:04.7698280Z Updating files:  41% (237/576)
+2026-12-09T01:17:04.7718943Z Updating files:  42% (242/576)
+2026-12-09T01:17:04.7778043Z Updating files:  43% (248/576)
+2026-12-09T01:17:04.7814535Z Updating files:  44% (254/576)
+2026-12-09T01:17:04.7825322Z Updating files:  45% (260/576)
+2026-12-09T01:17:04.7837839Z Updating files:  46% (265/576)
+2026-12-09T01:17:04.7848427Z Updating files:  47% (271/576)
+2026-12-09T01:17:04.7878914Z Updating files:  48% (277/576)
+2026-12-09T01:17:04.7929690Z Updating files:  49% (283/576)
+2026-12-09T01:17:04.7954139Z Updating files:  50% (288/576)
+2026-12-09T01:17:04.7975967Z Updating files:  51% (294/576)
+2026-12-09T01:17:04.8000436Z Updating files:  52% (300/576)
+2026-12-09T01:17:04.8018445Z Updating files:  53% (306/576)
+2026-12-09T01:17:04.8032143Z Updating files:  54% (312/576)
+2026-12-09T01:17:04.8050088Z Updating files:  55% (317/576)
+2026-12-09T01:17:04.8067269Z Updating files:  56% (323/576)
+2026-12-09T01:17:04.8084334Z Updating files:  57% (329/576)
+2026-12-09T01:17:04.8095887Z Updating files:  58% (335/576)
+2026-12-09T01:17:04.8114508Z Updating files:  59% (340/576)
+2026-12-09T01:17:04.8128245Z Updating files:  60% (346/576)
+2026-12-09T01:17:04.8149949Z Updating files:  61% (352/576)
+2026-12-09T01:17:04.8160586Z Updating files:  62% (358/576)
+2026-12-09T01:17:04.8173693Z Updating files:  63% (363/576)
+2026-12-09T01:17:04.8190017Z Updating files:  64% (369/576)
+2026-12-09T01:17:04.8202329Z Updating files:  65% (375/576)
+2026-12-09T01:17:04.8216598Z Updating files:  66% (381/576)
+2026-12-09T01:17:04.8231840Z Updating files:  67% (386/576)
+2026-12-09T01:17:04.8247239Z Updating files:  68% (392/576)
+2026-12-09T01:17:04.8264647Z Updating files:  69% (398/576)
+2026-12-09T01:17:04.8276748Z Updating files:  70% (404/576)
+2026-12-09T01:17:04.8298537Z Updating files:  71% (409/576)
+2026-12-09T01:17:04.8316267Z Updating files:  72% (415/576)
+2026-12-09T01:17:04.8328670Z Updating files:  73% (421/576)
+2026-12-09T01:17:04.8339874Z Updating files:  74% (427/576)
+2026-12-09T01:17:04.8353262Z Updating files:  75% (432/576)
+2026-12-09T01:17:04.8369557Z Updating files:  76% (438/576)
+2026-12-09T01:17:04.8381796Z Updating files:  77% (444/576)
+2026-12-09T01:17:04.8394941Z Updating files:  78% (450/576)
+2026-12-09T01:17:04.8406393Z Updating files:  79% (456/576)
+2026-12-09T01:17:04.8422645Z Updating files:  80% (461/576)
+2026-12-09T01:17:04.8435267Z Updating files:  81% (467/576)
+2026-12-09T01:17:04.8448242Z Updating files:  82% (473/576)
+2026-12-09T01:17:04.8459159Z Updating files:  83% (479/576)
+2026-12-09T01:17:04.8471122Z Updating files:  84% (484/576)
+2026-12-09T01:17:04.8484801Z Updating files:  85% (490/576)
+2026-12-09T01:17:04.8496657Z Updating files:  86% (496/576)
+2026-12-09T01:17:04.8508327Z Updating files:  87% (502/576)
+2026-12-09T01:17:04.8522663Z Updating files:  88% (507/576)
+2026-12-09T01:17:04.8535350Z Updating files:  89% (513/576)
+2026-12-09T01:17:04.8551925Z Updating files:  90% (519/576)
+2026-12-09T01:17:04.8564935Z Updating files:  91% (525/576)
+2026-12-09T01:17:04.8578630Z Updating files:  92% (530/576)
+2026-12-09T01:17:04.8592374Z Updating files:  93% (536/576)
+2026-12-09T01:17:04.8612516Z Updating files:  94% (542/576)
+2026-12-09T01:17:04.8628043Z Updating files:  95% (548/576)
+2026-12-09T01:17:04.8641444Z Updating files:  96% (553/576)
+2026-12-09T01:17:04.8659735Z Updating files:  97% (559/576)
+2026-12-09T01:17:04.8678130Z Updating files:  98% (565/576)
+2026-12-09T01:17:04.8691640Z Updating files:  99% (571/576)
+2026-12-09T01:17:04.8694789Z Updating files: 100% (576/576)
+2026-12-09T01:17:04.8695197Z Updating files: 100% (576/576), done.
+2026-12-09T01:17:04.8806739Z Note: switching to '103f8e5b50a8daac9a58ec41a6c99ff2a9b51259'.
+2026-12-09T01:17:04.8807213Z 
+2026-12-09T01:17:04.8807520Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:17:04.8808175Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:17:04.8808912Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:17:04.8809331Z 
+2026-12-09T01:17:04.8809590Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:17:04.8810187Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:17:04.8810615Z 
+2026-12-09T01:17:04.8810720Z   git switch -c <new-branch-name>
+2026-12-09T01:17:04.8810896Z 
+2026-12-09T01:17:04.8810994Z Or undo this operation with:
+2026-12-09T01:17:04.8811156Z 
+2026-12-09T01:17:04.8811553Z   git switch -
+2026-12-09T01:17:04.8811675Z 
+2026-12-09T01:17:04.8811873Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:17:04.8812162Z 
+2026-12-09T01:17:04.8812452Z HEAD is now at 103f8e5 Validate Firefox observer page realm against separately pinned native candidate
+2026-12-09T01:17:04.8929947Z ##[endgroup]
+2026-12-09T01:17:04.9394673Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:17:04.9754568Z 103f8e5b50a8daac9a58ec41a6c99ff2a9b51259
+2026-12-09T01:17:05.0256277Z ##[group]Run actions/checkout@v4
+2026-12-09T01:17:05.0256633Z with:
+2026-12-09T01:17:05.0256858Z   ref: 668d68189d0f0a38e676aff13ce9ef6d72c5f32d
+2026-12-09T01:17:05.0257130Z   path: runtime
+2026-12-09T01:17:05.0257378Z   sparse-checkout-cone-mode: false
+2026-12-09T01:17:05.0257648Z   sparse-checkout: /*
+!/benchmarks/
+
+2026-12-09T01:17:05.0257905Z   repository: techrote/steelmoth
+2026-12-09T01:17:05.0260652Z   token: ***
+2026-12-09T01:17:05.0260832Z   ssh-strict: true
+2026-12-09T01:17:05.0261020Z   ssh-user: git
+2026-12-09T01:17:05.0261209Z   persist-credentials: true
+2026-12-09T01:17:05.0261423Z   clean: true
+2026-12-09T01:17:05.0261600Z   fetch-depth: 1
+2026-12-09T01:17:05.0261784Z   fetch-tags: false
+2026-12-09T01:17:05.0261987Z   show-progress: true
+2026-12-09T01:17:05.0262174Z   lfs: false
+2026-12-09T01:17:05.0262347Z   submodules: false
+2026-12-09T01:17:05.0262541Z   set-safe-directory: true
+2026-12-09T01:17:05.0262768Z   allow-unsafe-pr-checkout: false
+2026-12-09T01:17:05.0263048Z ##[endgroup]
+2026-12-09T01:17:05.1577409Z Syncing repository: techrote/steelmoth
+2026-12-09T01:17:05.1585989Z ##[group]Getting Git version info
+2026-12-09T01:17:05.1586439Z Working directory is 'D:\a\steelmoth\steelmoth\runtime'
+2026-12-09T01:17:05.2280781Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:17:05.2642738Z git version 2.56.1.windows.1
+2026-12-09T01:17:05.2689524Z ##[endgroup]
+2026-12-09T01:17:05.2706716Z Temporarily overriding HOME='D:\a\_temp\982f01d5-fdb4-48b3-b372-21b153c4f715' before making global git config changes
+2026-12-09T01:17:05.2707403Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:17:05.2717227Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\steelmoth\steelmoth\runtime
+2026-12-09T01:17:05.3093501Z ##[group]Initializing the repository
+2026-12-09T01:17:05.3103529Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\steelmoth\steelmoth\runtime
+2026-12-09T01:17:05.3529040Z Initialized empty Git repository in D:/a/steelmoth/steelmoth/runtime/.git/
+2026-12-09T01:17:05.3580525Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/steelmoth
+2026-12-09T01:17:05.3986560Z ##[endgroup]
+2026-12-09T01:17:05.3987083Z ##[group]Disabling automatic garbage collection
+2026-12-09T01:17:05.4001949Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-09T01:17:05.4460109Z ##[endgroup]
+2026-12-09T01:17:05.4460662Z ##[group]Setting up auth
+2026-12-09T01:17:05.4473731Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:17:05.4899801Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:17:06.0509511Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:17:06.0963966Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:17:06.6832316Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:17:06.7223900Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:17:07.3138974Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-09T01:17:07.3536233Z ##[endgroup]
+2026-12-09T01:17:07.3536701Z ##[group]Fetching the repository
+2026-12-09T01:17:07.3551164Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 668d68189d0f0a38e676aff13ce9ef6d72c5f32d
+2026-12-09T01:17:07.8837750Z From https://github.com/techrote/steelmoth
+2026-12-09T01:17:07.8838324Z  * branch            668d68189d0f0a38e676aff13ce9ef6d72c5f32d -> FETCH_HEAD
+2026-12-09T01:17:07.8878871Z ##[endgroup]
+2026-12-09T01:17:07.8879339Z ##[group]Determining the checkout info
+2026-12-09T01:17:07.8881665Z ##[endgroup]
+2026-12-09T01:17:07.8882095Z ##[group]Setting up sparse checkout
+2026-12-09T01:17:07.8891451Z [command]"C:\Program Files\Git\bin\git.exe" config core.sparseCheckout true
+2026-12-09T01:17:07.9285864Z [command]"C:\Program Files\Git\bin\git.exe" rev-parse --git-path info/sparse-checkout
+2026-12-09T01:17:07.9625979Z .git/info/sparse-checkout
+2026-12-09T01:17:07.9671308Z ##[endgroup]
+2026-12-09T01:17:07.9671859Z ##[group]Checking out the ref
+2026-12-09T01:17:07.9680145Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 668d68189d0f0a38e676aff13ce9ef6d72c5f32d
+2026-12-09T01:17:09.9094742Z Updating files:   0% (1/575)
+2026-12-09T01:17:09.9108158Z Updating files:   1% (6/575)
+2026-12-09T01:17:09.9120122Z Updating files:   2% (12/575)
+2026-12-09T01:17:09.9129036Z Updating files:   3% (18/575)
+2026-12-09T01:17:09.9140708Z Updating files:   4% (23/575)
+2026-12-09T01:17:09.9149640Z Updating files:   5% (29/575)
+2026-12-09T01:17:09.9164370Z Updating files:   6% (35/575)
+2026-12-09T01:17:09.9174207Z Updating files:   7% (41/575)
+2026-12-09T01:17:09.9185424Z Updating files:   8% (46/575)
+2026-12-09T01:17:09.9199437Z Updating files:   9% (52/575)
+2026-12-09T01:17:09.9215013Z Updating files:  10% (58/575)
+2026-12-09T01:17:09.9224262Z Updating files:  11% (64/575)
+2026-12-09T01:17:10.0135350Z Updating files:  12% (69/575)
+2026-12-09T01:17:10.0257384Z Updating files:  12% (74/575)
+2026-12-09T01:17:10.1594464Z Updating files:  13% (75/575)
+2026-12-09T01:17:10.1610716Z Updating files:  14% (81/575)
+2026-12-09T01:17:10.1624359Z Updating files:  15% (87/575)
+2026-12-09T01:17:10.1638959Z Updating files:  16% (92/575)
+2026-12-09T01:17:10.1656135Z Updating files:  17% (98/575)
+2026-12-09T01:17:10.1674011Z Updating files:  18% (104/575)
+2026-12-09T01:17:10.1685666Z Updating files:  19% (110/575)
+2026-12-09T01:17:10.1698341Z Updating files:  20% (115/575)
+2026-12-09T01:17:10.1716273Z Updating files:  21% (121/575)
+2026-12-09T01:17:10.1783067Z Updating files:  22% (127/575)
+2026-12-09T01:17:10.1794723Z Updating files:  23% (133/575)
+2026-12-09T01:17:10.1810984Z Updating files:  24% (138/575)
+2026-12-09T01:17:10.1823640Z Updating files:  25% (144/575)
+2026-12-09T01:17:10.1840359Z Updating files:  26% (150/575)
+2026-12-09T01:17:10.1853763Z Updating files:  27% (156/575)
+2026-12-09T01:17:10.1866575Z Updating files:  28% (161/575)
+2026-12-09T01:17:10.1924483Z Updating files:  29% (167/575)
+2026-12-09T01:17:10.2035868Z Updating files:  30% (173/575)
+2026-12-09T01:17:10.2092931Z Updating files:  31% (179/575)
+2026-12-09T01:17:10.2131093Z Updating files:  32% (184/575)
+2026-12-09T01:17:10.2167954Z Updating files:  33% (190/575)
+2026-12-09T01:17:10.2181675Z Updating files:  34% (196/575)
+2026-12-09T01:17:10.2196621Z Updating files:  35% (202/575)
+2026-12-09T01:17:10.2215648Z Updating files:  36% (207/575)
+2026-12-09T01:17:10.2233947Z Updating files:  37% (213/575)
+2026-12-09T01:17:10.2254231Z Updating files:  38% (219/575)
+2026-12-09T01:17:10.2272356Z Updating files:  39% (225/575)
+2026-12-09T01:17:10.2297589Z Updating files:  40% (230/575)
+2026-12-09T01:17:10.2329736Z Updating files:  41% (236/575)
+2026-12-09T01:17:10.2356126Z Updating files:  42% (242/575)
+2026-12-09T01:17:10.2406821Z Updating files:  43% (248/575)
+2026-12-09T01:17:10.2442179Z Updating files:  44% (253/575)
+2026-12-09T01:17:10.2453543Z Updating files:  45% (259/575)
+2026-12-09T01:17:10.2467118Z Updating files:  46% (265/575)
+2026-12-09T01:17:10.2475073Z Updating files:  47% (271/575)
+2026-12-09T01:17:10.2505298Z Updating files:  48% (276/575)
+2026-12-09T01:17:10.2572654Z Updating files:  49% (282/575)
+2026-12-09T01:17:10.2587151Z Updating files:  50% (288/575)
+2026-12-09T01:17:10.2605011Z Updating files:  51% (294/575)
+2026-12-09T01:17:10.2627391Z Updating files:  52% (299/575)
+2026-12-09T01:17:10.2644628Z Updating files:  53% (305/575)
+2026-12-09T01:17:10.2658233Z Updating files:  54% (311/575)
+2026-12-09T01:17:10.2673863Z Updating files:  55% (317/575)
+2026-12-09T01:17:10.2691651Z Updating files:  56% (322/575)
+2026-12-09T01:17:10.2708157Z Updating files:  57% (328/575)
+2026-12-09T01:17:10.2721138Z Updating files:  58% (334/575)
+2026-12-09T01:17:10.2736234Z Updating files:  59% (340/575)
+2026-12-09T01:17:10.2749643Z Updating files:  60% (345/575)
+2026-12-09T01:17:10.2766137Z Updating files:  61% (351/575)
+2026-12-09T01:17:10.2778399Z Updating files:  62% (357/575)
+2026-12-09T01:17:10.2789259Z Updating files:  63% (363/575)
+2026-12-09T01:17:10.2806228Z Updating files:  64% (368/575)
+2026-12-09T01:17:10.2818256Z Updating files:  65% (374/575)
+2026-12-09T01:17:10.2835478Z Updating files:  66% (380/575)
+2026-12-09T01:17:10.2847701Z Updating files:  67% (386/575)
+2026-12-09T01:17:10.2861790Z Updating files:  68% (391/575)
+2026-12-09T01:17:10.2876599Z Updating files:  69% (397/575)
+2026-12-09T01:17:10.2892235Z Updating files:  70% (403/575)
+2026-12-09T01:17:10.2910374Z Updating files:  71% (409/575)
+2026-12-09T01:17:10.2928415Z Updating files:  72% (414/575)
+2026-12-09T01:17:10.2939460Z Updating files:  73% (420/575)
+2026-12-09T01:17:10.2952103Z Updating files:  74% (426/575)
+2026-12-09T01:17:10.2963506Z Updating files:  75% (432/575)
+2026-12-09T01:17:10.2978799Z Updating files:  76% (437/575)
+2026-12-09T01:17:10.2989843Z Updating files:  77% (443/575)
+2026-12-09T01:17:10.3002842Z Updating files:  78% (449/575)
+2026-12-09T01:17:10.3014607Z Updating files:  79% (455/575)
+2026-12-09T01:17:10.3030391Z Updating files:  80% (460/575)
+2026-12-09T01:17:10.3042748Z Updating files:  81% (466/575)
+2026-12-09T01:17:10.3065613Z Updating files:  82% (472/575)
+2026-12-09T01:17:10.3077287Z Updating files:  83% (478/575)
+2026-12-09T01:17:10.3089629Z Updating files:  84% (483/575)
+2026-12-09T01:17:10.3104623Z Updating files:  85% (489/575)
+2026-12-09T01:17:10.3114970Z Updating files:  86% (495/575)
+2026-12-09T01:17:10.3126022Z Updating files:  87% (501/575)
+2026-12-09T01:17:10.3139725Z Updating files:  88% (506/575)
+2026-12-09T01:17:10.3150368Z Updating files:  89% (512/575)
+2026-12-09T01:17:10.3165765Z Updating files:  90% (518/575)
+2026-12-09T01:17:10.3175627Z Updating files:  91% (524/575)
+2026-12-09T01:17:10.3187614Z Updating files:  92% (529/575)
+2026-12-09T01:17:10.3201398Z Updating files:  93% (535/575)
+2026-12-09T01:17:10.3220638Z Updating files:  94% (541/575)
+2026-12-09T01:17:10.3236760Z Updating files:  95% (547/575)
+2026-12-09T01:17:10.3249824Z Updating files:  96% (552/575)
+2026-12-09T01:17:10.3266258Z Updating files:  97% (558/575)
+2026-12-09T01:17:10.3282823Z Updating files:  98% (564/575)
+2026-12-09T01:17:10.3296984Z Updating files:  99% (570/575)
+2026-12-09T01:17:10.3297785Z Updating files: 100% (575/575)
+2026-12-09T01:17:10.3298077Z Updating files: 100% (575/575), done.
+2026-12-09T01:17:10.3405422Z Note: switching to '668d68189d0f0a38e676aff13ce9ef6d72c5f32d'.
+2026-12-09T01:17:10.3405741Z 
+2026-12-09T01:17:10.3405944Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T01:17:10.3406391Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T01:17:10.3406826Z state without impacting any branches by switching back to a branch.
+2026-12-09T01:17:10.3407086Z 
+2026-12-09T01:17:10.3407256Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T01:17:10.3407661Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T01:17:10.3407887Z 
+2026-12-09T01:17:10.3407986Z   git switch -c <new-branch-name>
+2026-12-09T01:17:10.3408139Z 
+2026-12-09T01:17:10.3408231Z Or undo this operation with:
+2026-12-09T01:17:10.3408374Z 
+2026-12-09T01:17:10.3408694Z   git switch -
+2026-12-09T01:17:10.3408815Z 
+2026-12-09T01:17:10.3409006Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T01:17:10.3409299Z 
+2026-12-09T01:17:10.3409600Z HEAD is now at 668d681 Complete native Night candidate, preserve exact foliage bytes and qualify matched effects
+2026-12-09T01:17:10.3516936Z ##[endgroup]
+2026-12-09T01:17:10.3921511Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-09T01:17:10.4267543Z 668d68189d0f0a38e676aff13ce9ef6d72c5f32d
+2026-12-09T01:17:10.4691637Z ##[group]Run actions/setup-python@v5
+2026-12-09T01:17:10.4691981Z with:
+2026-12-09T01:17:10.4692181Z   python-version: 3.11
+2026-12-09T01:17:10.4692396Z   check-latest: false
+2026-12-09T01:17:10.4695125Z   token: ***
+2026-12-09T01:17:10.4695326Z   update-environment: true
+2026-12-09T01:17:10.4695550Z   allow-prereleases: false
+2026-12-09T01:17:10.4695766Z   freethreaded: false
+2026-12-09T01:17:10.4695958Z ##[endgroup]
+2026-12-09T01:17:10.6474072Z ##[group]Installed versions
+2026-12-09T01:17:10.6663427Z (node:3592) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:17:10.6664859Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:17:10.6665438Z Successfully set up CPython (3.11.9)
+2026-12-09T01:17:10.6666452Z ##[endgroup]
+2026-12-09T01:17:10.6968133Z ##[group]Run import subprocess
+2026-12-09T01:17:10.6968563Z [36;1mimport subprocess[0m
+2026-12-09T01:17:10.6968831Z [36;1mfor root in ('observer','runtime'):[0m
+2026-12-09T01:17:10.6969345Z [36;1m    subprocess.run(['git','-C',root,'-c','core.autocrlf=false','checkout-index','--force','--all'],check=True)[0m
+2026-12-09T01:17:10.7067696Z shell: C:\hostedtoolcache\windows\Python\3.11.9\x64\python.EXE {0}
+2026-12-09T01:17:10.7068057Z env:
+2026-12-09T01:17:10.7068335Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:10.7068784Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-09T01:17:10.7069214Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:10.7069606Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:10.7070012Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:10.7070317Z ##[endgroup]
+2026-12-09T01:17:12.1539739Z ##[group]Run python -m pip install -r observer/tools/requirements-ci.txt "selenium>=4.25,<5"
+2026-12-09T01:17:12.1540414Z [36;1mpython -m pip install -r observer/tools/requirements-ci.txt "selenium>=4.25,<5"[0m
+2026-12-09T01:17:12.2138075Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T01:17:12.2138459Z env:
+2026-12-09T01:17:12.2138761Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:12.2139269Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-09T01:17:12.2139705Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:12.2140144Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:12.2140563Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:12.2140888Z ##[endgroup]
+2026-12-09T01:17:16.7095006Z Collecting selenium<5,>=4.25
+2026-12-09T01:17:16.9431470Z   Downloading selenium-4.54.0-py3-none-any.whl.metadata (7.5 kB)
+2026-12-09T01:17:17.1887695Z Collecting Pillow>=10.0 (from -r observer/tools/requirements-ci.txt (line 1))
+2026-12-09T01:17:17.1979207Z   Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl.metadata (9.3 kB)
+2026-12-09T01:17:17.4414540Z Collecting numpy>=1.26 (from -r observer/tools/requirements-ci.txt (line 2))
+2026-12-09T01:17:17.4471898Z   Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl.metadata (6.6 kB)
+2026-12-09T01:17:17.6174735Z Collecting scipy>=1.11 (from -r observer/tools/requirements-ci.txt (line 3))
+2026-12-09T01:17:17.6227825Z   Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl.metadata (60 kB)
+2026-12-09T01:17:17.7300935Z Collecting websocket-client>=1.8 (from -r observer/tools/requirements-ci.txt (line 4))
+2026-12-09T01:17:17.7360086Z   Downloading websocket_client-1.9.2-py3-none-any.whl.metadata (8.3 kB)
+2026-12-09T01:17:17.7811688Z Collecting certifi>=2026.10.23 (from selenium<5,>=4.25)
+2026-12-09T01:17:17.7864300Z   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-09T01:17:17.8333216Z Collecting trio<1.0,>=0.31.0 (from selenium<5,>=4.25)
+2026-12-09T01:17:17.8384096Z   Downloading trio-0.35.0-py3-none-any.whl.metadata (8.5 kB)
+2026-12-09T01:17:17.8821742Z Collecting trio-websocket<1.0,>=0.12.2 (from selenium<5,>=4.25)
+2026-12-09T01:17:17.8875387Z   Downloading trio_websocket-0.12.2-py3-none-any.whl.metadata (5.1 kB)
+2026-12-09T01:17:17.9331801Z Collecting typing_extensions<5.0,>=4.15.0 (from selenium<5,>=4.25)
+2026-12-09T01:17:17.9388232Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-09T01:17:18.0002393Z Collecting urllib3<3.0,>=2.6.3 (from urllib3[socks]<3.0,>=2.6.3->selenium<5,>=4.25)
+2026-12-09T01:17:18.0073420Z   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+2026-12-09T01:17:18.0582070Z Collecting attrs>=23.2.0 (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.0633185Z   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-12-09T01:17:18.1044826Z Collecting sortedcontainers (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.1098073Z   Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl.metadata (10 kB)
+2026-12-09T01:17:18.1506968Z Collecting idna (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.1565228Z   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+2026-12-09T01:17:18.1994375Z Collecting outcome (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.2058206Z   Downloading outcome-1.3.0.post0-py2.py3-none-any.whl.metadata (2.6 kB)
+2026-12-09T01:17:18.2416671Z Collecting sniffio>=1.3.0 (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.2466886Z   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-12-09T01:17:18.3751493Z Collecting cffi>=1.14 (from trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.3802880Z   Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl.metadata (2.6 kB)
+2026-12-09T01:17:18.4210112Z Collecting wsproto>=0.14 (from trio-websocket<1.0,>=0.12.2->selenium<5,>=4.25)
+2026-12-09T01:17:18.4265323Z   Downloading wsproto-1.3.2-py3-none-any.whl.metadata (5.2 kB)
+2026-12-09T01:17:18.4670068Z Collecting pysocks!=1.5.7,<2.0,>=1.5.6 (from urllib3[socks]<3.0,>=2.6.3->selenium<5,>=4.25)
+2026-12-09T01:17:18.4725857Z   Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+2026-12-09T01:17:18.5153173Z Collecting pycparser (from cffi>=1.14->trio<1.0,>=0.31.0->selenium<5,>=4.25)
+2026-12-09T01:17:18.5478122Z   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-09T01:17:18.5866430Z Collecting h11<1,>=0.16.0 (from wsproto>=0.14->trio-websocket<1.0,>=0.12.2->selenium<5,>=4.25)
+2026-12-09T01:17:18.5918802Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-09T01:17:18.6180967Z Downloading selenium-4.54.0-py3-none-any.whl (12.2 MB)
+2026-12-09T01:17:18.7307562Z    ---------------------------------------- 12.2/12.2 MB 127.5 MB/s  0:00:00
+2026-12-09T01:17:18.7360151Z Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+2026-12-09T01:17:18.7636158Z Downloading trio-0.35.0-py3-none-any.whl (513 kB)
+2026-12-09T01:17:18.7875133Z Downloading trio_websocket-0.12.2-py3-none-any.whl (21 kB)
+2026-12-09T01:17:18.8060277Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-09T01:17:18.8239533Z Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+2026-12-09T01:17:18.8430891Z Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+2026-12-09T01:17:18.8645083Z Downloading pillow-13.0.0-cp311-cp311-win_amd64.whl (7.3 MB)
+2026-12-09T01:17:18.9477263Z    ---------------------------------------- 7.3/7.3 MB 90.0 MB/s  0:00:00
+2026-12-09T01:17:18.9544580Z Downloading numpy-2.4.6-cp311-cp311-win_amd64.whl (12.6 MB)
+2026-12-09T01:17:19.0862346Z    ---------------------------------------- 12.6/12.6 MB 98.8 MB/s  0:00:00
+2026-12-09T01:17:19.0922609Z Downloading scipy-1.17.1-cp311-cp311-win_amd64.whl (36.6 MB)
+2026-12-09T01:17:19.5595123Z    ---------------------------------------- 36.6/36.6 MB 77.5 MB/s  0:00:00
+2026-12-09T01:17:19.5643157Z Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-12-09T01:17:19.5890207Z Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-09T01:17:19.6108119Z Downloading cffi-2.1.1-cp311-cp311-win_amd64.whl (185 kB)
+2026-12-09T01:17:19.6315797Z Downloading outcome-1.3.0.post0-py2.py3-none-any.whl (10 kB)
+2026-12-09T01:17:19.6502909Z Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-12-09T01:17:19.6701887Z Downloading wsproto-1.3.2-py3-none-any.whl (24 kB)
+2026-12-09T01:17:19.6865859Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-09T01:17:19.7065127Z Downloading idna-3.21-py3-none-any.whl (69 kB)
+2026-12-09T01:17:19.7248255Z Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-09T01:17:19.7455808Z Downloading sortedcontainers-2.4.0-py2.py3-none-any.whl (29 kB)
+2026-12-09T01:17:20.4912577Z Installing collected packages: sortedcontainers, websocket-client, urllib3, typing_extensions, sniffio, pysocks, pycparser, Pillow, numpy, idna, h11, certifi, attrs, wsproto, scipy, outcome, cffi, trio, trio-websocket, selenium
+2026-12-09T01:17:37.4589188Z 
+2026-12-09T01:17:37.4608747Z Successfully installed Pillow-13.0.0 attrs-26.1.0 certifi-2026.11.20 cffi-2.1.1 h11-0.16.0 idna-3.21 numpy-2.4.6 outcome-1.3.0.post0 pycparser-3.12 pysocks-1.7.1 scipy-1.17.1 selenium-4.54.0 sniffio-1.3.1 sortedcontainers-2.4.0 trio-0.35.0 trio-websocket-0.12.2 typing_extensions-4.16.0 urllib3-2.8.0 websocket-client-1.9.2 wsproto-1.3.2
+2026-12-09T01:17:37.6763706Z ##[group]Run python observer/tools/validate_native_gameplay_firefox.py
+2026-12-09T01:17:37.6764378Z [36;1mpython observer/tools/validate_native_gameplay_firefox.py[0m
+2026-12-09T01:17:37.6833577Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-09T01:17:37.6833930Z env:
+2026-12-09T01:17:37.6834190Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:37.6834639Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-09T01:17:37.6835067Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:37.6835444Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:37.6835819Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:37.6836116Z ##[endgroup]
+2026-12-09T01:17:40.6617915Z ........
+2026-12-09T01:17:40.6618467Z ----------------------------------------------------------------------
+2026-12-09T01:17:40.6619151Z Ran 8 tests in 2.336s
+2026-12-09T01:17:40.6619381Z 
+2026-12-09T01:17:40.6619505Z OK
+2026-12-09T01:17:40.8159650Z ##[group]Run import hashlib, json, os, pathlib, subprocess, sys
+2026-12-09T01:17:40.8160227Z [36;1mimport hashlib, json, os, pathlib, subprocess, sys[0m
+2026-12-09T01:17:40.8160680Z [36;1mfrom selenium.webdriver.common.selenium_manager import SeleniumManager[0m
+2026-12-09T01:17:40.8161146Z [36;1mobserver=pathlib.Path('observer').resolve()[0m
+2026-12-09T01:17:40.8161464Z [36;1mruntime=pathlib.Path('runtime').resolve()[0m
+2026-12-09T01:17:40.8161772Z [36;1msys.path.insert(0,str(observer/'tools'))[0m
+2026-12-09T01:17:40.8162245Z [36;1mfrom run_native_gameplay_campaign import source_identity[0m
+2026-12-09T01:17:40.8163059Z [36;1mdef git(root,*args):[0m
+2026-12-09T01:17:40.8163431Z [36;1m    return subprocess.check_output(['git','-C',str(root),*args],text=True).strip()[0m
+2026-12-09T01:17:40.8163886Z [36;1mcommit='668d68189d0f0a38e676aff13ce9ef6d72c5f32d'[0m
+2026-12-09T01:17:40.8164241Z [36;1mtree='8c7d2992febfb624f2490cedf84bba321fa5530d'[0m
+2026-12-09T01:17:40.8164700Z [36;1mbefore=source_identity(runtime,('run_native_gameplay_firefox.py',))[0m
+2026-12-09T01:17:40.8165126Z [36;1massert before['commit']==commit and before['tree']==tree[0m
+2026-12-09T01:17:40.8165471Z [36;1massert len(before['runtimeFileSha256'])==76[0m
+2026-12-09T01:17:40.8165744Z [36;1mverified={}[0m
+2026-12-09T01:17:40.8166028Z [36;1mfor name,expected_hash in before['runtimeFileSha256'].items():[0m
+2026-12-09T01:17:40.8166391Z [36;1m    data=(runtime/name).read_bytes()[0m
+2026-12-09T01:17:40.8166791Z [36;1m    actual_git=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()[0m
+2026-12-09T01:17:40.8167231Z [36;1m    runtime_git=git(runtime,'rev-parse','HEAD:'+name)[0m
+2026-12-09T01:17:40.8167584Z [36;1m    observer_git=git(observer,'rev-parse','HEAD:'+name)[0m
+2026-12-09T01:17:40.8167934Z [36;1m    assert actual_git==runtime_git==observer_git,name[0m
+2026-12-09T01:17:40.8168307Z [36;1m    assert hashlib.sha256(data).hexdigest()==expected_hash,name[0m
+2026-12-09T01:17:40.8168683Z [36;1m    assert (observer/name).read_bytes()==data,name[0m
+2026-12-09T01:17:40.8169058Z [36;1m    verified[name]={'sha256':expected_hash,'gitBlobSha1':actual_git}[0m
+2026-12-09T01:17:40.8169455Z [36;1martifacts=pathlib.Path('artifacts').resolve()[0m
+2026-12-09T01:17:40.8169941Z [36;1martifacts.mkdir()[0m
+2026-12-09T01:17:40.8170149Z [36;1midentity={[0m
+2026-12-09T01:17:40.8170441Z [36;1m    'schema':'steelmoth-firefox-observer-source-binding/v1',[0m
+2026-12-09T01:17:40.8170818Z [36;1m    'runtimeCommit':commit,'runtimeTree':tree,[0m
+2026-12-09T01:17:40.8171150Z [36;1m    'observerCommit':git(observer,'rev-parse','HEAD'),[0m
+2026-12-09T01:17:40.8171524Z [36;1m    'observerTree':git(observer,'rev-parse','HEAD^{tree}'),[0m
+2026-12-09T01:17:40.8171900Z [36;1m    'runtimeAndObserverRuntimeBytesEqual':True,[0m
+2026-12-09T01:17:40.8172238Z [36;1m    'verifiedRuntimeFiles':verified,[0m
+2026-12-09T01:17:40.8172542Z [36;1m    'observerSha256':before['observerSha256'],[0m
+2026-12-09T01:17:40.8172900Z [36;1m    'webglForceEnabled':True,'stockGraphicsPreferences':False,[0m
+2026-12-09T01:17:40.8173322Z [36;1m    'physicalAcceptance':False,'performanceAcceptance':False,[0m
+2026-12-09T01:17:40.8174501Z [36;1m    'boundary':'Only the observer evaluation realm changes. The ordinary game is served from an independent exact-668 checkout, with every runtime Git blob and actual byte compared to the diagnostic checkout. Software-context opt-in is explicit and does not qualify stock Firefox or physical GPU admission.'}[0m
+2026-12-09T01:17:40.8175630Z [36;1mbinding=artifacts/'source-binding.json'[0m
+2026-12-09T01:17:40.8176027Z [36;1mbinding.write_text(json.dumps(identity,indent=2,sort_keys=True)+'\n')[0m
+2026-12-09T01:17:40.8176710Z [36;1minstalled=[pathlib.Path(os.environ[key])/'Mozilla Firefox/firefox.exe' for key in ('ProgramFiles','ProgramFiles(x86)') if key in os.environ][0m
+2026-12-09T01:17:40.8178847Z [36;1mbrowser=next((p for p in installed if p.is_file()),None)[0m
+2026-12-09T01:17:40.8179212Z [36;1mif browser is None:[0m
+2026-12-09T01:17:40.8179487Z [36;1m    raise SystemExit('Installed Firefox unavailable')[0m
+2026-12-09T01:17:40.8179971Z [36;1massets=SeleniumManager().binary_paths(['--browser','firefox','--browser-path',str(browser)])[0m
+2026-12-09T01:17:40.8180451Z [36;1mdriver=pathlib.Path(assets['driver_path'])[0m
+2026-12-09T01:17:40.8180759Z [36;1moutput=artifacts/'firefox-webgl2'[0m
+2026-12-09T01:17:40.8181155Z [36;1mcommand=[sys.executable,str(observer/'tools/run_native_gameplay_firefox.py'),[0m
+2026-12-09T01:17:40.8181677Z [36;1m         '--root',str(runtime),'--browser',str(browser),'--geckodriver',str(driver),[0m
+2026-12-09T01:17:40.8182113Z [36;1m         '--window-mode','windowed','--webgl-force-enabled',[0m
+2026-12-09T01:17:40.8182622Z [36;1m         '--backend','webgl2','--mode','campaign',[0m
+2026-12-09T01:17:40.8183140Z [36;1m         '--out',str(output),'--timeout','1800'][0m
+2026-12-09T01:17:40.8183466Z [36;1mresult=subprocess.run(command,check=False)[0m
+2026-12-09T01:17:40.8183795Z [36;1midentity['runnerExitCode']=result.returncode[0m
+2026-12-09T01:17:40.8184179Z [36;1mafter=source_identity(runtime,('run_native_gameplay_firefox.py',))[0m
+2026-12-09T01:17:40.8184624Z [36;1massert after['runtimeFileSha256']==before['runtimeFileSha256'][0m
+2026-12-09T01:17:40.8185035Z [36;1massert after['observerSha256']==before['observerSha256'][0m
+2026-12-09T01:17:40.8185389Z [36;1midentity['runtimeAndObserverUnchanged']=True[0m
+2026-12-09T01:17:40.8185689Z [36;1mreport_path=output/'report.json'[0m
+2026-12-09T01:17:40.8185948Z [36;1mif report_path.exists():[0m
+2026-12-09T01:17:40.8186226Z [36;1m    report=json.loads(report_path.read_text())[0m
+2026-12-09T01:17:40.8186629Z [36;1m    assert report['source']['commit']==commit and report['source']['tree']==tree[0m
+2026-12-09T01:17:40.8187110Z [36;1m    assert report['source']['runtimeFileSha256']==before['runtimeFileSha256'][0m
+2026-12-09T01:17:40.8187579Z [36;1m    assert report['source']['observerSha256']==before['observerSha256'][0m
+2026-12-09T01:17:40.8188055Z [36;1m    identity['reportSha256']=hashlib.sha256(report_path.read_bytes()).hexdigest()[0m
+2026-12-09T01:17:40.8188537Z [36;1m    identity['nativeCapability']=report.get('nativeCapability')[0m
+2026-12-09T01:17:40.8189173Z [36;1m    identity['fallbackGameplayPassed']=report.get('fallbackGameplayPassed')[0m
+2026-12-09T01:17:40.8189662Z [36;1mbinding.write_text(json.dumps(identity,indent=2,sort_keys=True)+'\n')[0m
+2026-12-09T01:17:40.8190093Z [36;1mprint('FIREFOX_OBSERVER_SOURCE_BINDING '+json.dumps({[0m
+2026-12-09T01:17:40.8190580Z [36;1m    'runtimeCommit':identity['runtimeCommit'],'observerCommit':identity['observerCommit'],[0m
+2026-12-09T01:17:40.8191116Z [36;1m    'runtimeFiles':len(verified),'runtimeAndObserverUnchanged':True,[0m
+2026-12-09T01:17:40.8191503Z [36;1m    'runnerExitCode':result.returncode}))[0m
+2026-12-09T01:17:40.8191796Z [36;1mif result.returncode==2:[0m
+2026-12-09T01:17:40.8192326Z [36;1m    print('FIREFOX NATIVE UNAVAILABLE: software-context fallback evidence retained; not native or stock Firefox qualification.')[0m
+2026-12-09T01:17:40.8192876Z [36;1melif result.returncode:[0m
+2026-12-09T01:17:40.8193141Z [36;1m    raise SystemExit(result.returncode)[0m
+2026-12-09T01:17:40.8196828Z shell: C:\hostedtoolcache\windows\Python\3.11.9\x64\python.EXE {0}
+2026-12-09T01:17:40.8197167Z env:
+2026-12-09T01:17:40.8197416Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:40.8197828Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-09T01:17:40.8198245Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:40.8198615Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:40.8198990Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:40.8199282Z ##[endgroup]
+2026-12-09T01:17:41.4284942Z Traceback (most recent call last):
+2026-12-09T01:17:41.4294604Z   File "D:\a\_temp\9a2eeaa2-8289-4a43-bdb4-1d6225a74876.py", line 20, in <module>
+2026-12-09T01:17:41.4295409Z     assert actual_git==runtime_git==observer_git,name
+2026-12-09T01:17:41.4295972Z            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026-12-09T01:17:41.4296471Z AssertionError: assets/generated/atlas.json
+2026-12-09T01:17:41.4430083Z ##[error]Process completed with exit code 1.
+2026-12-09T01:17:41.4611105Z ##[group]Run actions/upload-artifact@v4
+2026-12-09T01:17:41.4611464Z with:
+2026-12-09T01:17:41.4611699Z   name: firefox-page-realm-webgl2-48203445318
+2026-12-09T01:17:41.4611970Z   path: artifacts
+2026-12-09T01:17:41.4612171Z   if-no-files-found: error
+2026-12-09T01:17:41.4612384Z   compression-level: 6
+2026-12-09T01:17:41.4612608Z   overwrite: false
+2026-12-09T01:17:41.4612808Z   include-hidden-files: false
+2026-12-09T01:17:41.4613010Z env:
+2026-12-09T01:17:41.4613251Z   pythonLocation: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:41.4613686Z   PKG_CONFIG_PATH: C:\hostedtoolcache\windows\Python\3.11.9\x64/lib/pkgconfig
+2026-12-09T01:17:41.4614110Z   Python_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:41.4614489Z   Python2_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:41.4614883Z   Python3_ROOT_DIR: C:\hostedtoolcache\windows\Python\3.11.9\x64
+2026-12-09T01:17:41.4615178Z ##[endgroup]
+2026-12-09T01:17:41.6669566Z (node:10096) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T01:17:41.6670750Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T01:17:41.6729488Z ##[error]No files were found with the provided path: artifacts. No artifacts will be uploaded.
+2026-12-09T01:17:41.7063638Z Post job cleanup.
+2026-12-09T01:17:41.8882696Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:17:41.9242809Z git version 2.56.1.windows.1
+2026-12-09T01:17:41.9320019Z Temporarily overriding HOME='D:\a\_temp\7669ba46-d057-42bd-bc3e-c36617ce62db' before making global git config changes
+2026-12-09T01:17:41.9321294Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:17:41.9332230Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\steelmoth\steelmoth\runtime
+2026-12-09T01:17:41.9771877Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:17:42.0164823Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:17:42.5680408Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:17:42.6009618Z http.https://github.com/.extraheader
+2026-12-09T01:17:42.6059610Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:17:42.6462967Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:17:43.2345442Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:17:43.2725409Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:17:43.8915586Z Post job cleanup.
+2026-12-09T01:17:44.0863387Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-09T01:17:44.1214028Z git version 2.56.1.windows.1
+2026-12-09T01:17:44.1288692Z Temporarily overriding HOME='D:\a\_temp\caf0d5a8-248a-47e6-88da-fb54daa365bf' before making global git config changes
+2026-12-09T01:17:44.1289837Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T01:17:44.1299913Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\steelmoth\steelmoth\observer
+2026-12-09T01:17:44.1694885Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T01:17:44.2084182Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-09T01:17:44.7494141Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T01:17:44.7829790Z http.https://github.com/.extraheader
+2026-12-09T01:17:44.7877979Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T01:17:44.8256424Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-09T01:17:45.3640368Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T01:17:45.4022125Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-09T01:17:45.9865095Z Cleaning up orphan processes
+2026-12-09T01:17:45.9957383Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

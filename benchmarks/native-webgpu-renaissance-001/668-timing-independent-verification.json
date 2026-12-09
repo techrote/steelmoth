@@ -1,0 +1,4382 @@
+{
+  "autoWebGPUPromoted": false,
+  "boundary": "Actual production WebGPU renderer replay of two fixed scenes reached through ordinary gameplay. All results use a hosted SwiftShader software Vulkan adapter at 960x540, Medium static quality, unchanged authored render settings and Night presentation grade, with explicit optional-Off and all-Medium/receiver-On profiles. Each reference/bounded pair keeps its own full quality settings identical; effects-Off versus effects-On is not a matched-quality optimization comparison. Reference versus bounded Dark Bloom preserves exact HDR/residual hashes and byte-identical compositor PNGs. The sum of atomic per-submit GPU timestamp spans excludes CPU scene preparation, inter-submit host gaps and separate queue uploads. Queue-span GPU timestamps, callback wall time and map latency are distinct. This is matched-quality software evidence and does not establish a physical GPU frame budget, physical vendor compatibility, real-time playability or owner acceptance.",
+  "commandLabelPolicy": "The original commandBreakdown is per-submission statistics. Shared labels occur multiple times per frame, so adding those means would undercount. This verification also supplies perFrameCommandLabelTotals by summing every matching span inside each frame before calculating statistics. Labels identify production command buffers and may encompass several passes.",
+  "coveredCommandSubmissions": 15840,
+  "coveredSamples": 540,
+  "knownMaterialLimitation": "This exact 668 checkpoint predates the RGBA-to-scalar water-mask correction: authored wet fields were incorrectly dry. Measurements are valid for this source and cannot substitute for remeasuring the corrected wet runtime.",
+  "ok": true,
+  "ownerAcceptance": false,
+  "performanceAcceptance": false,
+  "physicalAcceptance": false,
+  "portableVerificationGitBlob": "c23db224bc0c70991886094176ab7f5fc804731c",
+  "rooms": [
+    {
+      "adapter": {
+        "architecture": "swiftshader",
+        "subgroupMaxSize": 4,
+        "subgroupMinSize": 4,
+        "vendor": "google"
+      },
+      "artifactBytes": 4404894,
+      "artifactGitBlobSha1": "7beb1ac9ffb9c1d80b878d6fd40d21baa20898b1",
+      "artifactId": 16239030345,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48200935247/artifacts/16239030345",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "cases": [
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2066.592874,
+            "meanMs": 2042.4728220333334,
+            "medianMs": 2040.769921,
+            "minMs": 2008.2839060000001,
+            "p95Ms": 2061.455819
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.133472,
+              "meanMs": 10.333395,
+              "medianMs": 9.937353,
+              "minMs": 9.608073,
+              "p95Ms": 12.000509
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 125.804964,
+              "meanMs": 118.05636616666668,
+              "medianMs": 117.093832,
+              "minMs": 116.115549,
+              "p95Ms": 124.704133
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 21.01029,
+              "meanMs": 17.8466354,
+              "medianMs": 17.637843,
+              "minMs": 17.310057,
+              "p95Ms": 19.515672
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 18.159314,
+              "meanMs": 13.990265933333335,
+              "medianMs": 13.584891,
+              "minMs": 12.92405,
+              "p95Ms": 17.880654
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 31.990608,
+              "meanMs": 20.224037366666668,
+              "medianMs": 18.450711,
+              "minMs": 16.50136,
+              "p95Ms": 28.239955
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 22.84527,
+              "meanMs": 20.898512233333335,
+              "medianMs": 20.818338,
+              "minMs": 20.330331,
+              "p95Ms": 21.482284
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 246.68039199999998,
+              "meanMs": 229.89547063333333,
+              "medianMs": 227.99865,
+              "minMs": 225.715913,
+              "p95Ms": 242.64755100000002
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 207.227199,
+              "meanMs": 193.72937330000002,
+              "medianMs": 192.614349,
+              "minMs": 188.55985300000003,
+              "p95Ms": 201.93852099999998
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 404.373895,
+              "meanMs": 377.69327169999997,
+              "medianMs": 373.52122099999997,
+              "minMs": 363.532882,
+              "p95Ms": 394.48125200000004
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 137.486151,
+              "meanMs": 126.4415161,
+              "medianMs": 124.83638,
+              "minMs": 124.08515200000001,
+              "p95Ms": 135.376108
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 42.137793,
+              "meanMs": 36.8805022,
+              "medianMs": 36.132319,
+              "minMs": 35.949729,
+              "p95Ms": 41.472254
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 15.939108,
+              "meanMs": 12.7727603,
+              "medianMs": 12.530276,
+              "minMs": 12.421503,
+              "p95Ms": 14.41207
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 596.677336,
+              "meanMs": 572.0403533666666,
+              "medianMs": 567.227746,
+              "minMs": 563.728504,
+              "p95Ms": 587.920439
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 77.631738,
+              "meanMs": 67.9098462,
+              "medianMs": 67.936526,
+              "minMs": 62.046342,
+              "p95Ms": 72.015241
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 142.998944,
+              "meanMs": 132.6972744,
+              "medianMs": 132.32921199999998,
+              "minMs": 121.934308,
+              "p95Ms": 139.996147
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 101.104805,
+              "meanMs": 91.06324173333333,
+              "medianMs": 90.211655,
+              "minMs": 88.895602,
+              "p95Ms": 100.332207
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2082.191008,
+            "meanMs": 2059.2733909666667,
+            "medianMs": 2059.726223,
+            "minMs": 2035.252562,
+            "p95Ms": 2079.430078
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1734.321117,
+            "meanMs": 1668.0890846333334,
+            "medianMs": 1661.1992010000001,
+            "minMs": 1638.143471,
+            "p95Ms": 1711.729751
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.239389,
+              "meanMs": 10.2456841,
+              "medianMs": 9.770034,
+              "minMs": 9.606541,
+              "p95Ms": 11.824526
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 126.716201,
+              "meanMs": 118.43542943333334,
+              "medianMs": 117.248284,
+              "minMs": 116.111545,
+              "p95Ms": 124.841551
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 23.397371,
+              "meanMs": 18.100109766666666,
+              "medianMs": 17.575381,
+              "minMs": 17.275415,
+              "p95Ms": 22.948032
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 16.424551,
+              "meanMs": 13.639634333333333,
+              "medianMs": 13.558712,
+              "minMs": 13.052902,
+              "p95Ms": 14.008932
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 28.65463,
+              "meanMs": 19.503679700000003,
+              "medianMs": 17.871506,
+              "minMs": 16.375189,
+              "p95Ms": 26.10098
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 24.585945,
+              "meanMs": 21.30138486666667,
+              "medianMs": 20.973529,
+              "minMs": 20.347061,
+              "p95Ms": 23.764816
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 236.24230999999997,
+              "meanMs": 230.0076635,
+              "medianMs": 228.71367899999998,
+              "minMs": 226.55076,
+              "p95Ms": 236.115837
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 207.926986,
+              "meanMs": 193.56141383333335,
+              "medianMs": 192.07282800000002,
+              "minMs": 188.810141,
+              "p95Ms": 201.53582899999998
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 393.06653900000003,
+              "meanMs": 374.28214983333334,
+              "medianMs": 368.608165,
+              "minMs": 360.399498,
+              "p95Ms": 392.83259799999996
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 141.749275,
+              "meanMs": 126.56168103333333,
+              "medianMs": 124.737352,
+              "minMs": 124.01095699999999,
+              "p95Ms": 135.644205
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 41.668904,
+              "meanMs": 36.416229333333334,
+              "medianMs": 36.129199,
+              "minMs": 35.935035,
+              "p95Ms": 38.790017
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 14.245554,
+              "meanMs": 12.600762233333334,
+              "medianMs": 12.4992,
+              "minMs": 12.447412,
+              "p95Ms": 12.920134
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 222.619676,
+              "meanMs": 205.01842136666667,
+              "medianMs": 200.493571,
+              "minMs": 198.015309,
+              "p95Ms": 219.628268
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 81.295404,
+              "meanMs": 67.9058204,
+              "medianMs": 67.126874,
+              "minMs": 62.146325,
+              "p95Ms": 81.080093
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 137.987798,
+              "meanMs": 129.36417043333333,
+              "medianMs": 129.274662,
+              "minMs": 119.87894299999999,
+              "p95Ms": 137.30391600000002
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 103.088865,
+              "meanMs": 91.14485046666667,
+              "medianMs": 90.23908,
+              "minMs": 88.823681,
+              "p95Ms": 99.120013
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1750.630418,
+            "meanMs": 1685.217364,
+            "medianMs": 1678.13565,
+            "minMs": 1658.551153,
+            "p95Ms": 1735.125343
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1742.919514,
+            "meanMs": 1662.3940786333333,
+            "medianMs": 1658.343061,
+            "minMs": 1637.450249,
+            "p95Ms": 1684.416306
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 14.367308,
+              "meanMs": 10.223254800000001,
+              "medianMs": 9.732088,
+              "minMs": 9.59554,
+              "p95Ms": 12.369546
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 126.096382,
+              "meanMs": 118.38195633333333,
+              "medianMs": 117.184215,
+              "minMs": 116.25818,
+              "p95Ms": 125.095446
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 22.781383,
+              "meanMs": 18.042628533333335,
+              "medianMs": 17.652583,
+              "minMs": 17.235047,
+              "p95Ms": 21.587381
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 17.303335,
+              "meanMs": 13.592105733333334,
+              "medianMs": 13.323398,
+              "minMs": 12.980102,
+              "p95Ms": 15.753417
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 24.622009,
+              "meanMs": 19.400586066666666,
+              "medianMs": 18.715771,
+              "minMs": 16.64957,
+              "p95Ms": 24.312105
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 23.464395,
+              "meanMs": 21.069761266666667,
+              "medianMs": 20.775703,
+              "minMs": 20.412944,
+              "p95Ms": 23.131831
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 245.483562,
+              "meanMs": 230.44829046666666,
+              "medianMs": 229.427692,
+              "minMs": 226.179677,
+              "p95Ms": 236.843608
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 206.093105,
+              "meanMs": 194.08045906666666,
+              "medianMs": 192.70793600000002,
+              "minMs": 188.301356,
+              "p95Ms": 202.159563
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 411.377071,
+              "meanMs": 372.7585781,
+              "medianMs": 366.398379,
+              "minMs": 362.125143,
+              "p95Ms": 390.09359200000006
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 132.845562,
+              "meanMs": 126.6318765,
+              "medianMs": 125.223739,
+              "minMs": 124.014032,
+              "p95Ms": 132.612554
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 38.327733,
+              "meanMs": 36.26478813333333,
+              "medianMs": 36.092164,
+              "minMs": 35.900956,
+              "p95Ms": 37.800525
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 16.948147,
+              "meanMs": 12.740636033333335,
+              "medianMs": 12.506915,
+              "minMs": 12.392298,
+              "p95Ms": 14.747077
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 217.107721,
+              "meanMs": 202.3339869333333,
+              "medianMs": 199.734611,
+              "minMs": 197.392663,
+              "p95Ms": 215.202117
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 78.412858,
+              "meanMs": 66.74103099999999,
+              "medianMs": 66.706297,
+              "minMs": 61.886807,
+              "p95Ms": 69.989985
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 137.999473,
+              "meanMs": 129.79129716666665,
+              "medianMs": 129.841421,
+              "minMs": 120.592743,
+              "p95Ms": 136.15623300000001
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 92.760049,
+              "meanMs": 89.8928425,
+              "medianMs": 89.684505,
+              "minMs": 88.868249,
+              "p95Ms": 91.905881
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1759.212799,
+            "meanMs": 1678.6422528666667,
+            "medianMs": 1675.417832,
+            "minMs": 1650.634067,
+            "p95Ms": 1700.994991
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2060.250936,
+            "meanMs": 2031.4721909,
+            "medianMs": 2033.0129220000001,
+            "minMs": 2003.204254,
+            "p95Ms": 2057.735584
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 12.996233,
+              "meanMs": 10.369587066666666,
+              "medianMs": 9.796985,
+              "minMs": 9.572268,
+              "p95Ms": 12.201642
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 128.731487,
+              "meanMs": 119.29558270000001,
+              "medianMs": 117.000204,
+              "minMs": 116.008861,
+              "p95Ms": 128.687095
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 19.172787,
+              "meanMs": 17.775438599999998,
+              "medianMs": 17.590902,
+              "minMs": 17.369038,
+              "p95Ms": 19.13818
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 18.135126,
+              "meanMs": 13.799701833333334,
+              "medianMs": 13.364734,
+              "minMs": 13.011141,
+              "p95Ms": 17.35144
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 24.800633,
+              "meanMs": 19.162200366666664,
+              "medianMs": 18.012203,
+              "minMs": 16.553652,
+              "p95Ms": 24.664691
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 21.763171,
+              "meanMs": 20.772846833333332,
+              "medianMs": 20.691162,
+              "minMs": 20.164159,
+              "p95Ms": 21.496338
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 248.23682300000002,
+              "meanMs": 230.7499948,
+              "medianMs": 228.42742,
+              "minMs": 226.47751999999997,
+              "p95Ms": 240.73098399999998
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 203.76491700000003,
+              "meanMs": 194.23288966666667,
+              "medianMs": 193.348688,
+              "minMs": 189.821033,
+              "p95Ms": 202.717782
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 392.737199,
+              "meanMs": 371.2758456,
+              "medianMs": 367.60682299999996,
+              "minMs": 359.187136,
+              "p95Ms": 390.454027
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 134.722523,
+              "meanMs": 126.37919846666667,
+              "medianMs": 124.950092,
+              "minMs": 124.11270300000001,
+              "p95Ms": 133.25047999999998
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 42.325381,
+              "meanMs": 36.729141899999995,
+              "medianMs": 36.119338,
+              "minMs": 35.917053,
+              "p95Ms": 41.122973
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 15.291803,
+              "meanMs": 12.8270763,
+              "medianMs": 12.527897,
+              "minMs": 12.445243,
+              "p95Ms": 15.063143
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 587.963648,
+              "meanMs": 572.4143074,
+              "medianMs": 567.661389,
+              "minMs": 563.220801,
+              "p95Ms": 587.923079
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 71.920415,
+              "meanMs": 66.45235473333334,
+              "medianMs": 66.98402,
+              "minMs": 62.199176,
+              "p95Ms": 68.876972
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 134.840573,
+              "meanMs": 128.2115775,
+              "medianMs": 128.638914,
+              "minMs": 120.424679,
+              "p95Ms": 134.31397099999998
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 107.437731,
+              "meanMs": 91.02444713333333,
+              "medianMs": 89.805694,
+              "minMs": 88.782928,
+              "p95Ms": 97.708033
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2078.23796,
+            "meanMs": 2046.8544550333331,
+            "medianMs": 2045.916481,
+            "minMs": 2018.566436,
+            "p95Ms": 2071.615811
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2107.733493,
+            "meanMs": 2037.5384774666668,
+            "medianMs": 2035.5775469999999,
+            "minMs": 2009.6409390000001,
+            "p95Ms": 2060.135201
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 16.422114,
+              "meanMs": 10.249824333333333,
+              "medianMs": 9.761102,
+              "minMs": 9.588543,
+              "p95Ms": 11.74766
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 126.4579,
+              "meanMs": 118.10063186666666,
+              "medianMs": 116.999058,
+              "minMs": 116.194818,
+              "p95Ms": 124.131898
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 20.91088,
+              "meanMs": 17.853898800000003,
+              "medianMs": 17.666834,
+              "minMs": 17.333853,
+              "p95Ms": 19.437709
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 26.420648,
+              "meanMs": 14.066730866666667,
+              "medianMs": 13.536452,
+              "minMs": 13.083604,
+              "p95Ms": 14.962607
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 23.673135,
+              "meanMs": 18.87610653333333,
+              "medianMs": 18.224632,
+              "minMs": 15.935522,
+              "p95Ms": 22.410383
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 23.268732,
+              "meanMs": 21.035528866666667,
+              "medianMs": 20.856359,
+              "minMs": 20.036438,
+              "p95Ms": 22.906833
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 239.37480299999999,
+              "meanMs": 229.4155166,
+              "medianMs": 227.81755299999998,
+              "minMs": 226.28197100000003,
+              "p95Ms": 238.13658600000002
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 208.993101,
+              "meanMs": 193.90155056666666,
+              "medianMs": 192.382088,
+              "minMs": 188.41237,
+              "p95Ms": 206.231272
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 389.810287,
+              "meanMs": 374.31809386666663,
+              "medianMs": 371.00794199999996,
+              "minMs": 363.12196600000004,
+              "p95Ms": 387.57373
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 136.18415,
+              "meanMs": 125.93636190000001,
+              "medianMs": 124.87582499999999,
+              "minMs": 124.02097,
+              "p95Ms": 135.74926399999998
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 48.558261,
+              "meanMs": 36.89951436666667,
+              "medianMs": 36.134035,
+              "minMs": 35.902528,
+              "p95Ms": 41.38229
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 15.408379,
+              "meanMs": 12.873322266666666,
+              "medianMs": 12.544598,
+              "minMs": 12.4204,
+              "p95Ms": 14.814506
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 611.525084,
+              "meanMs": 573.9120614333333,
+              "medianMs": 574.616044,
+              "minMs": 562.674787,
+              "p95Ms": 583.130355
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 79.806259,
+              "meanMs": 68.17975826666667,
+              "medianMs": 67.320569,
+              "minMs": 63.722646,
+              "p95Ms": 79.417191
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 137.429794,
+              "meanMs": 130.5825171,
+              "medianMs": 131.72003899999999,
+              "minMs": 119.87742800000001,
+              "p95Ms": 136.65792299999998
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 100.707793,
+              "meanMs": 91.33705983333333,
+              "medianMs": 90.087596,
+              "minMs": 88.959037,
+              "p95Ms": 100.094845
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2121.093515,
+            "meanMs": 2052.9468344,
+            "medianMs": 2050.99952,
+            "minMs": 2030.114049,
+            "p95Ms": 2075.601769
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1707.19073,
+            "meanMs": 1666.1104370666667,
+            "medianMs": 1665.478901,
+            "minMs": 1639.3505539999999,
+            "p95Ms": 1686.934208
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.986196,
+              "meanMs": 10.431802233333334,
+              "medianMs": 9.791615,
+              "minMs": 9.565211,
+              "p95Ms": 13.759693
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 124.11078,
+              "meanMs": 117.71648846666668,
+              "medianMs": 117.143942,
+              "minMs": 116.369446,
+              "p95Ms": 119.67543
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 23.467068,
+              "meanMs": 18.126104633333334,
+              "medianMs": 17.746165,
+              "minMs": 17.492447,
+              "p95Ms": 20.509735
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 21.67765,
+              "meanMs": 14.007537033333334,
+              "medianMs": 13.508028,
+              "minMs": 13.126091,
+              "p95Ms": 17.607963
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 26.749497,
+              "meanMs": 19.708485066666665,
+              "medianMs": 18.097943,
+              "minMs": 16.570294,
+              "p95Ms": 26.533058
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 22.825425,
+              "meanMs": 20.937496066666665,
+              "medianMs": 20.79573,
+              "minMs": 20.202161,
+              "p95Ms": 22.613175
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 240.508757,
+              "meanMs": 229.69992236666667,
+              "medianMs": 228.067812,
+              "minMs": 226.21551999999997,
+              "p95Ms": 240.24582099999998
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 203.084926,
+              "meanMs": 194.68244443333333,
+              "medianMs": 194.13856600000003,
+              "minMs": 188.390061,
+              "p95Ms": 202.85415999999998
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 395.85998300000006,
+              "meanMs": 373.4573185,
+              "medianMs": 369.535793,
+              "minMs": 362.441011,
+              "p95Ms": 388.636261
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 135.631717,
+              "meanMs": 125.35057916666666,
+              "medianMs": 124.80291299999999,
+              "minMs": 123.791236,
+              "p95Ms": 127.84170499999999
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 45.505424,
+              "meanMs": 36.598073066666664,
+              "medianMs": 36.137007,
+              "minMs": 35.904698,
+              "p95Ms": 40.903724
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 16.00039,
+              "meanMs": 12.785051833333334,
+              "medianMs": 12.52042,
+              "minMs": 12.420234,
+              "p95Ms": 14.655021
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 231.359162,
+              "meanMs": 203.18123210000002,
+              "medianMs": 200.144104,
+              "minMs": 197.407788,
+              "p95Ms": 216.456315
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 78.266613,
+              "meanMs": 67.84301756666667,
+              "medianMs": 67.72271,
+              "minMs": 63.161379,
+              "p95Ms": 69.803387
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 140.046985,
+              "meanMs": 130.0152312,
+              "medianMs": 129.801927,
+              "minMs": 123.19748000000001,
+              "p95Ms": 136.3343
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 101.457627,
+              "meanMs": 91.56965333333332,
+              "medianMs": 90.087794,
+              "minMs": 88.550472,
+              "p95Ms": 100.654997
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1723.665091,
+            "meanMs": 1682.4502146999998,
+            "medianMs": 1684.56782,
+            "minMs": 1657.336905,
+            "p95Ms": 1705.053134
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 170388,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        }
+      ],
+      "comparisons": [
+        {
+          "boundedCommandMeanMs": 1668.0890846333336,
+          "boundedCommandP95Ms": 1711.7297509999999,
+          "boundedQueueSpanMeanMs": 1685.217364,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "matchedQuality": true,
+          "meanReductionPercent": 18.329925047780605,
+          "p95ReductionPercent": 16.96500428370327,
+          "referenceCommandMeanMs": 2042.472822033333,
+          "referenceCommandP95Ms": 2061.4558190000002,
+          "referenceQueueSpanMeanMs": 2059.2733909666667,
+          "repeat": 0,
+          "sceneSha256": "a2bdef51b77468599a6c8f827d7018497fce3b134f907d611ccedbec78d2d412",
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "boundedCommandMeanMs": 1662.3940786333328,
+          "boundedCommandP95Ms": 1684.4163060000003,
+          "boundedQueueSpanMeanMs": 1678.642252866667,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "matchedQuality": true,
+          "meanReductionPercent": 18.168012041708295,
+          "p95ReductionPercent": 18.142237559711642,
+          "referenceCommandMeanMs": 2031.4721909000002,
+          "referenceCommandP95Ms": 2057.735584,
+          "referenceQueueSpanMeanMs": 2046.8544550333334,
+          "repeat": 1,
+          "sceneSha256": "a2bdef51b77468599a6c8f827d7018497fce3b134f907d611ccedbec78d2d412",
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        },
+        {
+          "boundedCommandMeanMs": 1666.1104370666667,
+          "boundedCommandP95Ms": 1686.934208,
+          "boundedQueueSpanMeanMs": 1682.4502147,
+          "darkBloomSha256": "e5f9850fc205afc183f9dd65d6c6e4306800a5f46814d32cb08e0d69ad0aea02",
+          "matchedQuality": true,
+          "meanReductionPercent": 18.229252821856285,
+          "p95ReductionPercent": 18.115364118764948,
+          "referenceCommandMeanMs": 2037.5384774666666,
+          "referenceCommandP95Ms": 2060.135201,
+          "referenceQueueSpanMeanMs": 2052.9468343999997,
+          "repeat": 2,
+          "sceneSha256": "a2bdef51b77468599a6c8f827d7018497fce3b134f907d611ccedbec78d2d412",
+          "worldSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f"
+        }
+      ],
+      "controlsRestored": true,
+      "coveredCommandSubmissions": 5040,
+      "coveredSamples": 180,
+      "effectProfile": "off",
+      "finalCompositorPngByteIdenticalAcrossAllSixCases": true,
+      "finalCompositorPngSha256": "0e957392723b68d08cc91c25b0db598aea3101572be070af3bd65b98c49bbec4",
+      "fixedConfiguration": {
+        "effects": {
+          "atmosphere": "Off",
+          "foliageLighting": false,
+          "gtao": "Off",
+          "presentationGrade": "Night",
+          "shadowEdges": "Soft",
+          "ssgi": "Off",
+          "waterLighting": false
+        },
+        "extent": [
+          960,
+          540
+        ],
+        "inputIdentity": {
+          "authoredSettings": {
+            "ambientComplete": 0.3,
+            "ambientInitial": 0.1,
+            "ambientLifeLightIntensity": 0.09,
+            "ambientLifeLightRadius": 56,
+            "ao": true,
+            "aoStrength": 0.8,
+            "bloom": true,
+            "bloomIntensity": 1,
+            "bloomThreshold": 0.7,
+            "brightness": 0,
+            "bump": true,
+            "bumpStrength": 1.45,
+            "companionLightIntensity": 0.07,
+            "companionLightRadius": 56,
+            "contactShadowDistance": 20,
+            "contactShadowQuality": 2,
+            "contactShadowStrength": 0.58,
+            "contactShadows": true,
+            "contrast": 1.12,
+            "debugAlbedo": false,
+            "debugContactShadow": false,
+            "debugDiffuse": false,
+            "debugEmissive": false,
+            "debugFinal": false,
+            "debugMaterialAO": false,
+            "debugMetalness": false,
+            "debugNormals": false,
+            "debugPseudoDepth": false,
+            "debugRoughness": false,
+            "debugSelfShadow": false,
+            "debugSpecular": false,
+            "emissive": 1,
+            "exposure": 1.6,
+            "fireflyLightIntensity": 0.05,
+            "fireflyLightRadius": 34,
+            "floaterFX": false,
+            "floaterStrength": 1,
+            "foliageBendAmount": 1,
+            "foliageCategoryView": false,
+            "foliageFX": true,
+            "foliageFreezeWind": false,
+            "foliageInteractionStrength": 1,
+            "foliageQuality": 3,
+            "foliageShadingStrength": 0.9,
+            "foliageShowInteractionRadii": false,
+            "foliageShowRoots": false,
+            "foliageWindSpeed": 0.82,
+            "foliageWindStrength": 0.78,
+            "forceCompleteLight": false,
+            "fragmentLightIntensity": 0.25,
+            "fragmentLightRadius": 82,
+            "fxIntensity": 0.92,
+            "gamma": 1,
+            "gradeMix": 0.25,
+            "gradeTemperature": 0,
+            "gradeTint": 0,
+            "grain": 0.0006,
+            "grassDensity": 2.15,
+            "grassFX": true,
+            "grassFineFX": true,
+            "grassHeroStrength": 1,
+            "grassPushStrength": 0.95,
+            "grassQuality": 3,
+            "grassWindSpeed": 0.82,
+            "grassWindStrength": 0.82,
+            "heightStrength": 1,
+            "highlightGain": 0.8,
+            "lightRadius": 1,
+            "lighting": true,
+            "magicFX": true,
+            "materialAOStrength": 0.62,
+            "materialPipelineLegacy": false,
+            "materialV2": true,
+            "maxFPS": 60,
+            "metalnessScale": 1,
+            "mothChaos": 0.55,
+            "mothOrbitDistance": 1,
+            "mothOrbitSpeed": 1,
+            "normalStrength": 1,
+            "objectiveLightIntensity": 0.075,
+            "objectiveLightRadius": 72,
+            "orbiterLightIntensity": 0.15,
+            "orbiterLightRadius": 66,
+            "pbrSpecularStrength": 0.7,
+            "playerConeInnerAngle": 17,
+            "playerConeIntensity": 2,
+            "playerConeOuterAngle": 30,
+            "playerConeRange": 248,
+            "playerOmniIntensity": 0.16,
+            "playerOmniRadius": 60,
+            "portalFX": true,
+            "pulseLightIntensity": 1.85,
+            "pulseLightRadius": 245,
+            "roughnessScale": 1,
+            "saturation": 1.2,
+            "selfShadowBias": 1.15,
+            "selfShadowLightCount": 2,
+            "selfShadowMaxDistance": 176,
+            "selfShadowQuality": 3,
+            "selfShadowing": true,
+            "shadowLength": 2,
+            "shadowLift": -0.1,
+            "shadowLightCount": 4,
+            "shadowSoftness": 1.05,
+            "shadowStrength": 0.8,
+            "shadows": true,
+            "shoreFoamStrength": 1.08,
+            "specular": 0.42,
+            "surfaceFX": true,
+            "terrainLightOcclusion": true,
+            "terrainOcclusionQuality": 3,
+            "terrainOcclusionSoftness": 2.6,
+            "terrainOcclusionStrength": 1,
+            "vignette": 0.065,
+            "waterDetailStrength": 2,
+            "waterEdgeStrength": 1.18,
+            "waterFX": true,
+            "waterHighlightStrength": 2,
+            "waterNormalStrength": 1.34,
+            "waterQuality": 4,
+            "waterRefractionStrength": 2.05,
+            "waterRippleBudget": 10,
+            "waterRippleStrength": 2,
+            "waterStrength": 2,
+            "waterWaveScale": 4,
+            "waterWaveSpeed": 2,
+            "webgpuQualityPreset": "Medium"
+          },
+          "extent": [
+            960,
+            540
+          ],
+          "frozenHDRBytes": 4147200,
+          "frozenHDRFormat": "rgba16float",
+          "frozenHDRSha256": "8f0f75fce6f418c2b948003dd1b506b5a7f27f540aed96543b65c9c69447ae9f",
+          "gameplaySha256": "162b41da1227dbe16b845c366c3afed5690c610e5b018d8c2ccb46143c7f80fb",
+          "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+          "logicalTimeMs": 76738.40000000238,
+          "progress": {
+            "collectibles": [
+              "fragment_signal_orchard"
+            ],
+            "companions": [],
+            "completed": [
+              "signal_orchard_1",
+              "signal_orchard_2",
+              "signal_orchard_3"
+            ],
+            "frameErrorCount": 0,
+            "position": [
+              295.9514718625755,
+              83.95147186257515
+            ],
+            "released": [],
+            "room": 0,
+            "roomKey": "signal_orchard"
+          },
+          "quality": "Medium",
+          "room": "signal_orchard",
+          "sceneSha256": "80a668c99ab251f66ed11530a1e3b4c7a4ee11a30b0ef39cd9263e9d82dc0c90"
+        },
+        "renderSettings": {
+          "ambient": 0.2835172007650336,
+          "ambientComplete": 0.3,
+          "ambientInitial": 0.1,
+          "ambientLifeLightIntensity": 0.09,
+          "ambientLifeLightRadius": 56,
+          "ao": true,
+          "aoStrength": 0.8,
+          "bloom": true,
+          "bloomIntensity": 1,
+          "bloomThreshold": 0.7,
+          "brightness": 0,
+          "bump": true,
+          "bumpStrength": 1.45,
+          "companionLightIntensity": 0.07,
+          "companionLightRadius": 56,
+          "contactShadowDistance": 20,
+          "contactShadowQuality": 2,
+          "contactShadowStrength": 0.58,
+          "contactShadows": true,
+          "contrast": 1.12,
+          "debugAlbedo": false,
+          "debugContactShadow": false,
+          "debugDiffuse": false,
+          "debugEmissive": false,
+          "debugFinal": false,
+          "debugMaterialAO": false,
+          "debugMetalness": false,
+          "debugNormals": false,
+          "debugPseudoDepth": false,
+          "debugRoughness": false,
+          "debugSelfShadow": false,
+          "debugSpecular": false,
+          "emissive": 1,
+          "exposure": 1.6,
+          "fireflyLightIntensity": 0.05,
+          "fireflyLightRadius": 34,
+          "floaterFX": false,
+          "floaterStrength": 1,
+          "foliageBendAmount": 1,
+          "foliageCategoryView": false,
+          "foliageFX": true,
+          "foliageFreezeWind": false,
+          "foliageInteractionStrength": 1,
+          "foliageQuality": 3,
+          "foliageShadingStrength": 0.9,
+          "foliageShowInteractionRadii": false,
+          "foliageShowRoots": false,
+          "foliageWindSpeed": 0.82,
+          "foliageWindStrength": 0.78,
+          "forceCompleteLight": false,
+          "fragmentLightIntensity": 0.25,
+          "fragmentLightRadius": 82,
+          "fxIntensity": 0.92,
+          "gamma": 1,
+          "gradeMix": 0.25,
+          "gradeTemperature": 0,
+          "gradeTint": 0,
+          "grain": 0.0006,
+          "grassDensity": 2.15,
+          "grassFX": true,
+          "grassFineFX": true,
+          "grassHeroStrength": 1,
+          "grassPushStrength": 0.95,
+          "grassQuality": 3,
+          "grassWindSpeed": 0.82,
+          "grassWindStrength": 0.82,
+          "heightStrength": 1,
+          "highlightGain": 0.8,
+          "lightRadius": 1,
+          "lighting": true,
+          "magicFX": true,
+          "materialAOStrength": 0.62,
+          "materialPipelineLegacy": false,
+          "materialV2": true,
+          "maxFPS": 60,
+          "metalnessScale": 1,
+          "mothChaos": 0.55,
+          "mothOrbitDistance": 1,
+          "mothOrbitSpeed": 1,
+          "normalStrength": 1,
+          "objectiveLightIntensity": 0.075,
+          "objectiveLightRadius": 72,
+          "orbiterLightIntensity": 0.15,
+          "orbiterLightRadius": 66,
+          "pbrSpecularStrength": 0.7,
+          "playerConeInnerAngle": 17,
+          "playerConeIntensity": 2,
+          "playerConeOuterAngle": 30,
+          "playerConeRange": 248,
+          "playerOmniIntensity": 0.16,
+          "playerOmniRadius": 60,
+          "portalFX": true,
+          "pulseLightIntensity": 1.85,
+          "pulseLightRadius": 245,
+          "roughnessScale": 1,
+          "saturation": 1.2,
+          "selfShadowBias": 1.15,
+          "selfShadowLightCount": 2,
+          "selfShadowMaxDistance": 176,
+          "selfShadowQuality": 3,
+          "selfShadowing": true,
+          "shadowLength": 2,
+          "shadowLift": -0.1,
+          "shadowLightCount": 4,
+          "shadowSoftness": 1.05,
+          "shadowStrength": 0.8,
+          "shadows": true,
+          "shoreFoamStrength": 1.08,
+          "specular": 0.42,
+          "surfaceFX": true,
+          "terrainLightOcclusion": true,
+          "terrainOcclusionQuality": 3,
+          "terrainOcclusionSoftness": 2.6,
+          "terrainOcclusionStrength": 1,
+          "vignette": 0.065,
+          "waterDetailStrength": 2,
+          "waterEdgeStrength": 1.18,
+          "waterFX": true,
+          "waterHighlightStrength": 2,
+          "waterNormalStrength": 1.34,
+          "waterQuality": 4,
+          "waterRefractionStrength": 2.05,
+          "waterRippleBudget": 10,
+          "waterRippleStrength": 2,
+          "waterStrength": 2,
+          "waterWaveScale": 4,
+          "waterWaveSpeed": 2,
+          "webgpuQualityPreset": "Medium"
+        },
+        "replay": "Exact RenderScene captured by ordinary Game.render, replayed through unchanged production presenter.consume; CPU scene preparation excluded",
+        "room": "signal_orchard",
+        "samples": 30,
+        "warmup": 10
+      },
+      "noJavaScriptOrUnexpectedBrowserEvents": true,
+      "observerInfoEventCount": 18,
+      "outerActionsZipSha256": "50faf6dc2afbd58494980b308cecf8f099f1ef1e00229430ecb7d88722f7b7b1",
+      "perFrameSubmissionLabels": [
+        "SM505GBuffer:sm202-frame",
+        "SM505:background-receiver",
+        "SM505Depth:build",
+        "SteelMothDSO:encoder",
+        "SteelMothDSOHierarchy:encoder",
+        "SteelMothDarkBloom:encoder",
+        "SteelMothDarkBloomTemporal:encoder",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-direct-resolve",
+        "SM505:opaque-resolve",
+        "SteelMothWater:encoder",
+        "SM505:forward-compose"
+      ],
+      "profileKey": "room0_off",
+      "reportSha256": "fbf17896f96db827b2c2ec78b3489b340d6d818681b5d3cdc66b2625603046e1",
+      "room": 0,
+      "roomKey": "signal_orchard",
+      "verifiedChecksumEntries": 19,
+      "verifiedRuntimeFiles": 76
+    },
+    {
+      "adapter": {
+        "architecture": "swiftshader",
+        "subgroupMaxSize": 4,
+        "subgroupMinSize": 4,
+        "vendor": "google"
+      },
+      "artifactBytes": 4467924,
+      "artifactGitBlobSha1": "065d49bb10ccc84d2e942194dd2f05c84c05c3ad",
+      "artifactId": 16236734828,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48200935247/artifacts/16236734828",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "cases": [
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2105.322745,
+            "meanMs": 2058.7517439,
+            "medianMs": 2055.755265,
+            "minMs": 2034.795764,
+            "p95Ms": 2101.834057
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.571759,
+              "meanMs": 10.414257333333333,
+              "medianMs": 9.657108,
+              "minMs": 9.40036,
+              "p95Ms": 13.334079
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 129.138049,
+              "meanMs": 118.65354213333333,
+              "medianMs": 116.510984,
+              "minMs": 115.278893,
+              "p95Ms": 125.819341
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 21.07896,
+              "meanMs": 18.13472396666667,
+              "medianMs": 17.915465,
+              "minMs": 17.375529,
+              "p95Ms": 20.787962
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 19.715728,
+              "meanMs": 15.1737541,
+              "medianMs": 14.006219,
+              "minMs": 13.507347,
+              "p95Ms": 19.243033
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 31.764752,
+              "meanMs": 21.8165184,
+              "medianMs": 21.357343,
+              "minMs": 17.492761,
+              "p95Ms": 26.218842
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 22.734945,
+              "meanMs": 20.773204466666666,
+              "medianMs": 20.505526,
+              "minMs": 19.954491,
+              "p95Ms": 22.640006
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 254.55517,
+              "meanMs": 246.8953803,
+              "medianMs": 245.587451,
+              "minMs": 243.071123,
+              "p95Ms": 253.63921
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 205.32790599999998,
+              "meanMs": 193.8228575,
+              "medianMs": 191.939282,
+              "minMs": 187.909334,
+              "p95Ms": 205.138664
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 407.829258,
+              "meanMs": 374.3248490666667,
+              "medianMs": 372.768118,
+              "minMs": 359.960867,
+              "p95Ms": 391.884728
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 137.650553,
+              "meanMs": 128.030185,
+              "medianMs": 126.572388,
+              "minMs": 125.622164,
+              "p95Ms": 135.947684
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 46.03118,
+              "meanMs": 38.07395506666667,
+              "medianMs": 36.8754,
+              "minMs": 36.549766,
+              "p95Ms": 44.474812
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 21.058814,
+              "meanMs": 17.352530133333335,
+              "medianMs": 17.125561,
+              "minMs": 16.873001,
+              "p95Ms": 19.157341
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 574.506773,
+              "meanMs": 563.9209148666666,
+              "medianMs": 562.213827,
+              "minMs": 559.756977,
+              "p95Ms": 573.653322
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 81.317759,
+              "meanMs": 68.64605643333333,
+              "medianMs": 67.920129,
+              "minMs": 61.915754,
+              "p95Ms": 78.731266
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 143.449655,
+              "meanMs": 131.44323939999998,
+              "medianMs": 130.594087,
+              "minMs": 122.554706,
+              "p95Ms": 142.036072
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 103.294645,
+              "meanMs": 91.27577573333333,
+              "medianMs": 90.440234,
+              "minMs": 88.871754,
+              "p95Ms": 96.575883
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2124.040487,
+            "meanMs": 2075.2771374666668,
+            "medianMs": 2074.838319,
+            "minMs": 2050.66156,
+            "p95Ms": 2122.006958
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1731.552689,
+            "meanMs": 1680.1913714666666,
+            "medianMs": 1675.6326099999999,
+            "minMs": 1647.671413,
+            "p95Ms": 1716.802872
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.638207,
+              "meanMs": 10.205494866666667,
+              "medianMs": 9.634097,
+              "minMs": 9.39548,
+              "p95Ms": 11.920796
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 124.738902,
+              "meanMs": 117.44392806666666,
+              "medianMs": 116.288858,
+              "minMs": 114.749411,
+              "p95Ms": 124.51964
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 20.259758,
+              "meanMs": 18.0369974,
+              "medianMs": 17.875365,
+              "minMs": 17.538668,
+              "p95Ms": 19.817229
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 16.803052,
+              "meanMs": 13.9792755,
+              "medianMs": 13.688697,
+              "minMs": 13.242212,
+              "p95Ms": 16.752217
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 26.514866,
+              "meanMs": 20.782981666666668,
+              "medianMs": 19.325771,
+              "minMs": 17.079871,
+              "p95Ms": 26.266527
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 26.987576,
+              "meanMs": 20.735460866666664,
+              "medianMs": 20.311705,
+              "minMs": 19.682792,
+              "p95Ms": 23.528968
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 267.292105,
+              "meanMs": 248.89061083333334,
+              "medianMs": 247.590093,
+              "minMs": 243.43053200000003,
+              "p95Ms": 256.42679400000003
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 210.299647,
+              "meanMs": 193.8512171333333,
+              "medianMs": 191.687415,
+              "minMs": 187.350681,
+              "p95Ms": 206.52261900000002
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 381.519387,
+              "meanMs": 365.6751423,
+              "medianMs": 363.91393,
+              "minMs": 354.378463,
+              "p95Ms": 378.545877
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 143.623375,
+              "meanMs": 128.82427856666666,
+              "medianMs": 126.860624,
+              "minMs": 125.62384800000001,
+              "p95Ms": 141.386438
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 43.594822,
+              "meanMs": 37.188830233333334,
+              "medianMs": 36.755572,
+              "minMs": 36.549522,
+              "p95Ms": 39.205336
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 19.110874,
+              "meanMs": 17.185250866666667,
+              "medianMs": 17.103382,
+              "minMs": 16.854558,
+              "p95Ms": 17.568904
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 222.600287,
+              "meanMs": 205.46395256666668,
+              "medianMs": 203.713276,
+              "minMs": 198.861845,
+              "p95Ms": 218.355694
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 82.239114,
+              "meanMs": 65.14513333333333,
+              "medianMs": 63.793728,
+              "minMs": 59.848498,
+              "p95Ms": 71.693358
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 139.48643099999998,
+              "meanMs": 125.606141,
+              "medianMs": 124.21681699999999,
+              "minMs": 116.227612,
+              "p95Ms": 136.788487
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 99.297365,
+              "meanMs": 91.17667626666666,
+              "medianMs": 90.054247,
+              "minMs": 88.650351,
+              "p95Ms": 97.72624
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1744.156526,
+            "meanMs": 1695.3640956333334,
+            "medianMs": 1692.165257,
+            "minMs": 1659.196014,
+            "p95Ms": 1730.181826
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1750.706804,
+            "meanMs": 1668.5160980666667,
+            "medianMs": 1663.37925,
+            "minMs": 1647.701435,
+            "p95Ms": 1694.024689
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.525928,
+              "meanMs": 9.9488525,
+              "medianMs": 9.61493,
+              "minMs": 9.398549,
+              "p95Ms": 11.086792
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 129.478514,
+              "meanMs": 117.2644701,
+              "medianMs": 115.571852,
+              "minMs": 114.886085,
+              "p95Ms": 127.960286
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 21.849632,
+              "meanMs": 18.1101607,
+              "medianMs": 17.84363,
+              "minMs": 17.448637,
+              "p95Ms": 20.310067
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 18.998564,
+              "meanMs": 13.840464966666667,
+              "medianMs": 13.592031,
+              "minMs": 13.139217,
+              "p95Ms": 15.22669
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 31.64776,
+              "meanMs": 20.298324533333336,
+              "medianMs": 18.570571,
+              "minMs": 16.733891,
+              "p95Ms": 30.079758
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 28.660161,
+              "meanMs": 20.697452133333336,
+              "medianMs": 20.341476,
+              "minMs": 20.04131,
+              "p95Ms": 22.093997
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 259.43310399999996,
+              "meanMs": 247.70954369999998,
+              "medianMs": 245.167119,
+              "minMs": 242.787561,
+              "p95Ms": 255.42820999999998
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 203.820268,
+              "meanMs": 192.36068793333334,
+              "medianMs": 191.22476699999999,
+              "minMs": 187.35361799999998,
+              "p95Ms": 202.85130099999998
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 383.89763700000003,
+              "meanMs": 362.4162530666666,
+              "medianMs": 359.466986,
+              "minMs": 353.70594900000003,
+              "p95Ms": 377.965828
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 135.24316199999998,
+              "meanMs": 127.94297639999999,
+              "medianMs": 126.52981,
+              "minMs": 125.634809,
+              "p95Ms": 135.014976
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 41.913808,
+              "meanMs": 37.23721633333333,
+              "medianMs": 36.762405,
+              "minMs": 36.590686,
+              "p95Ms": 39.625773
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 20.985892,
+              "meanMs": 17.439457433333335,
+              "medianMs": 17.069796,
+              "minMs": 16.850798,
+              "p95Ms": 19.805963
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 245.568062,
+              "meanMs": 204.5676461,
+              "medianMs": 200.678947,
+              "minMs": 198.499937,
+              "p95Ms": 217.483887
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 88.204334,
+              "meanMs": 65.27029013333333,
+              "medianMs": 63.123562,
+              "minMs": 60.63156,
+              "p95Ms": 85.02309
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 132.05172,
+              "meanMs": 123.07710286666666,
+              "medianMs": 123.063017,
+              "minMs": 115.595912,
+              "p95Ms": 130.80773299999998
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 98.163553,
+              "meanMs": 90.33519916666665,
+              "medianMs": 89.839307,
+              "minMs": 88.867467,
+              "p95Ms": 97.038976
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1764.142815,
+            "meanMs": 1684.1503053333333,
+            "medianMs": 1678.465439,
+            "minMs": 1658.660187,
+            "p95Ms": 1706.323295
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2082.91477,
+            "meanMs": 2027.4941289333333,
+            "medianMs": 2022.821375,
+            "minMs": 2008.139389,
+            "p95Ms": 2071.777381
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.742455,
+              "meanMs": 10.135320133333332,
+              "medianMs": 9.53225,
+              "minMs": 9.406677,
+              "p95Ms": 13.201397
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 129.028638,
+              "meanMs": 117.40309006666666,
+              "medianMs": 115.890766,
+              "minMs": 114.760724,
+              "p95Ms": 127.484723
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 20.219802,
+              "meanMs": 18.113759566666666,
+              "medianMs": 17.927784,
+              "minMs": 17.331974,
+              "p95Ms": 19.548524
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 20.124376,
+              "meanMs": 14.358569933333333,
+              "medianMs": 13.511963,
+              "minMs": 13.285846,
+              "p95Ms": 19.392936
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 26.688981,
+              "meanMs": 20.045545466666667,
+              "medianMs": 18.891154,
+              "minMs": 16.53806,
+              "p95Ms": 25.181657
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 23.252015,
+              "meanMs": 20.6391208,
+              "medianMs": 20.343905,
+              "minMs": 19.838635,
+              "p95Ms": 22.629621
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 260.28646399999997,
+              "meanMs": 247.15321183333336,
+              "medianMs": 244.725997,
+              "minMs": 243.487192,
+              "p95Ms": 258.55279900000005
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 202.490156,
+              "meanMs": 191.4574763,
+              "medianMs": 190.156328,
+              "minMs": 186.458889,
+              "p95Ms": 198.948124
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 383.349883,
+              "meanMs": 363.1882137,
+              "medianMs": 360.218588,
+              "minMs": 353.27741100000003,
+              "p95Ms": 378.523006
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 136.07207,
+              "meanMs": 127.6606319,
+              "medianMs": 126.215303,
+              "minMs": 125.393474,
+              "p95Ms": 134.880943
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 43.707283,
+              "meanMs": 37.60138656666666,
+              "medianMs": 36.821817,
+              "minMs": 36.569443,
+              "p95Ms": 42.809572
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 19.777687,
+              "meanMs": 17.2673448,
+              "medianMs": 17.119973,
+              "minMs": 16.895068,
+              "p95Ms": 18.035808
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 581.715263,
+              "meanMs": 567.2497756,
+              "medianMs": 562.561407,
+              "minMs": 558.508967,
+              "p95Ms": 581.321967
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 74.404,
+              "meanMs": 63.5915187,
+              "medianMs": 62.754782,
+              "minMs": 58.779452,
+              "p95Ms": 68.96547
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 137.755775,
+              "meanMs": 120.85194196666666,
+              "medianMs": 119.911451,
+              "minMs": 112.304472,
+              "p95Ms": 130.021446
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 102.204425,
+              "meanMs": 90.7772216,
+              "medianMs": 89.561075,
+              "minMs": 88.547334,
+              "p95Ms": 101.248408
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2096.548738,
+            "meanMs": 2043.1724269333333,
+            "medianMs": 2039.462811,
+            "minMs": 2022.309775,
+            "p95Ms": 2088.470754
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2092.59285,
+            "meanMs": 2036.7854093333333,
+            "medianMs": 2033.6532,
+            "minMs": 2018.88826,
+            "p95Ms": 2051.970394
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 13.699018,
+              "meanMs": 10.336850866666667,
+              "medianMs": 9.624687,
+              "minMs": 9.4015,
+              "p95Ms": 13.694768
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 126.877959,
+              "meanMs": 117.55646203333335,
+              "medianMs": 115.815622,
+              "minMs": 115.093747,
+              "p95Ms": 126.236812
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 21.329354,
+              "meanMs": 18.0966645,
+              "medianMs": 17.88924,
+              "minMs": 17.410261,
+              "p95Ms": 20.412417
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 20.954994,
+              "meanMs": 14.1193467,
+              "medianMs": 13.512725,
+              "minMs": 13.219494,
+              "p95Ms": 19.668107
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 25.505947,
+              "meanMs": 21.1717078,
+              "medianMs": 21.16757,
+              "minMs": 17.203858,
+              "p95Ms": 24.653733
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 25.428071,
+              "meanMs": 20.918723433333334,
+              "medianMs": 20.444803,
+              "minMs": 19.952718,
+              "p95Ms": 23.327012
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 257.054254,
+              "meanMs": 246.28355116666668,
+              "medianMs": 244.693526,
+              "minMs": 243.440273,
+              "p95Ms": 253.47541
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 210.10328500000003,
+              "meanMs": 192.51492886666668,
+              "medianMs": 190.067548,
+              "minMs": 187.448195,
+              "p95Ms": 203.41536000000002
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 381.90367399999997,
+              "meanMs": 364.6116126333334,
+              "medianMs": 360.227437,
+              "minMs": 355.93649,
+              "p95Ms": 379.158286
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 138.676028,
+              "meanMs": 127.39411213333332,
+              "medianMs": 126.451841,
+              "minMs": 125.48959500000001,
+              "p95Ms": 133.574968
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 43.940463,
+              "meanMs": 37.29677373333333,
+              "medianMs": 36.767189,
+              "minMs": 36.569699,
+              "p95Ms": 42.67128
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 20.96151,
+              "meanMs": 17.2260981,
+              "medianMs": 17.092086,
+              "minMs": 16.873885,
+              "p95Ms": 17.418474
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 582.751295,
+              "meanMs": 567.6007003666667,
+              "medianMs": 563.938662,
+              "minMs": 558.850262,
+              "p95Ms": 581.419931
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 78.037454,
+              "meanMs": 64.81577513333333,
+              "medianMs": 63.69657,
+              "minMs": 59.212611,
+              "p95Ms": 72.536884
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 133.76862500000001,
+              "meanMs": 124.81223923333333,
+              "medianMs": 124.384556,
+              "minMs": 112.80361400000001,
+              "p95Ms": 132.91884699999997
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 102.002845,
+              "meanMs": 92.02986263333334,
+              "medianMs": 90.15483,
+              "minMs": 89.144311,
+              "p95Ms": 100.922858
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2112.05008,
+            "meanMs": 2052.3906074,
+            "medianMs": 2050.230649,
+            "minMs": 2034.66006,
+            "p95Ms": 2071.568209
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1746.70239,
+            "meanMs": 1680.5609865666668,
+            "medianMs": 1677.7513940000001,
+            "minMs": 1650.262942,
+            "p95Ms": 1708.57511
+          },
+          "coveredSubmissions": 840,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 14.227173,
+              "meanMs": 10.055248366666666,
+              "medianMs": 9.544417,
+              "minMs": 9.385631,
+              "p95Ms": 13.567946
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 128.30388,
+              "meanMs": 117.37009516666667,
+              "medianMs": 116.094414,
+              "minMs": 115.155154,
+              "p95Ms": 125.252545
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 20.889794,
+              "meanMs": 18.205163833333334,
+              "medianMs": 17.920831,
+              "minMs": 17.38106,
+              "p95Ms": 20.545294
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 17.619014,
+              "meanMs": 13.967238866666666,
+              "medianMs": 13.638991,
+              "minMs": 13.183474,
+              "p95Ms": 17.415407
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 26.627055,
+              "meanMs": 19.750318699999998,
+              "medianMs": 18.392652,
+              "minMs": 16.784385,
+              "p95Ms": 26.175725
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 24.496995,
+              "meanMs": 20.550415833333332,
+              "medianMs": 20.372447,
+              "minMs": 19.558159,
+              "p95Ms": 21.022352
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 257.62861499999997,
+              "meanMs": 247.87449633333333,
+              "medianMs": 245.89838400000002,
+              "minMs": 243.52479300000002,
+              "p95Ms": 256.41817000000003
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 204.826859,
+              "meanMs": 193.1258921,
+              "medianMs": 191.43981000000002,
+              "minMs": 186.365927,
+              "p95Ms": 204.47122000000002
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 418.16587599999997,
+              "meanMs": 368.5000386333333,
+              "medianMs": 365.97463700000003,
+              "minMs": 356.156241,
+              "p95Ms": 386.376127
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 135.117146,
+              "meanMs": 126.90041833333333,
+              "medianMs": 126.387833,
+              "minMs": 125.454062,
+              "p95Ms": 130.383906
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 38.013366,
+              "meanMs": 36.949896800000005,
+              "medianMs": 36.79705,
+              "minMs": 36.574831,
+              "p95Ms": 37.834529
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 18.923118,
+              "meanMs": 17.224214099999998,
+              "medianMs": 17.155372,
+              "minMs": 16.870183,
+              "p95Ms": 17.602679
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 219.467554,
+              "meanMs": 205.0619178,
+              "medianMs": 202.085127,
+              "minMs": 198.547489,
+              "p95Ms": 218.340037
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 70.042082,
+              "meanMs": 65.58688593333333,
+              "medianMs": 65.43498,
+              "minMs": 60.229595,
+              "p95Ms": 69.440485
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 138.057658,
+              "meanMs": 127.81231416666667,
+              "medianMs": 126.87461499999999,
+              "minMs": 116.68961300000001,
+              "p95Ms": 137.070759
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 101.927952,
+              "meanMs": 91.62643159999999,
+              "medianMs": 90.553315,
+              "minMs": 89.223346,
+              "p95Ms": 98.895683
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1760.974629,
+            "meanMs": 1696.7435264333333,
+            "medianMs": 1693.689486,
+            "minMs": 1665.014559,
+            "p95Ms": 1724.00216
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179672,
+            "writeBuffer": 71,
+            "writeTexture": 0
+          },
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        }
+      ],
+      "comparisons": [
+        {
+          "boundedCommandMeanMs": 1680.1913714666664,
+          "boundedCommandP95Ms": 1716.8028719999998,
+          "boundedQueueSpanMeanMs": 1695.364095633333,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "matchedQuality": true,
+          "meanReductionPercent": 18.38785922367732,
+          "p95ReductionPercent": 18.318819400498462,
+          "referenceCommandMeanMs": 2058.7517439000003,
+          "referenceCommandP95Ms": 2101.8340569999996,
+          "referenceQueueSpanMeanMs": 2075.2771374666668,
+          "repeat": 0,
+          "sceneSha256": "f9399aede16846c8ebdab1993064a18fa91101831a54cbc2fe5621de21b20a79",
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "boundedCommandMeanMs": 1668.5160980666667,
+          "boundedCommandP95Ms": 1694.0246889999999,
+          "boundedQueueSpanMeanMs": 1684.1503053333333,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "matchedQuality": true,
+          "meanReductionPercent": 17.705502854182154,
+          "p95ReductionPercent": 18.23326654033009,
+          "referenceCommandMeanMs": 2027.4941289333337,
+          "referenceCommandP95Ms": 2071.777381,
+          "referenceQueueSpanMeanMs": 2043.1724269333338,
+          "repeat": 1,
+          "sceneSha256": "f9399aede16846c8ebdab1993064a18fa91101831a54cbc2fe5621de21b20a79",
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        },
+        {
+          "boundedCommandMeanMs": 1680.5609865666663,
+          "boundedCommandP95Ms": 1708.57511,
+          "boundedQueueSpanMeanMs": 1696.7435264333333,
+          "darkBloomSha256": "8999fe6b9426adcab13add3c302ddbc0645588ff7815697c4438ca7aa5dcf738",
+          "matchedQuality": true,
+          "meanReductionPercent": 17.489541172786794,
+          "p95ReductionPercent": 16.734904412076034,
+          "referenceCommandMeanMs": 2036.7854093333337,
+          "referenceCommandP95Ms": 2051.970394,
+          "referenceQueueSpanMeanMs": 2052.3906073999997,
+          "repeat": 2,
+          "sceneSha256": "f9399aede16846c8ebdab1993064a18fa91101831a54cbc2fe5621de21b20a79",
+          "worldSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a"
+        }
+      ],
+      "controlsRestored": true,
+      "coveredCommandSubmissions": 5040,
+      "coveredSamples": 180,
+      "effectProfile": "off",
+      "finalCompositorPngByteIdenticalAcrossAllSixCases": true,
+      "finalCompositorPngSha256": "c5f26d474fccecf32c993c468901d918be7d1edf9d00a943ba8cfd6305d29af7",
+      "fixedConfiguration": {
+        "effects": {
+          "atmosphere": "Off",
+          "foliageLighting": false,
+          "gtao": "Off",
+          "presentationGrade": "Night",
+          "shadowEdges": "Soft",
+          "ssgi": "Off",
+          "waterLighting": false
+        },
+        "extent": [
+          960,
+          540
+        ],
+        "inputIdentity": {
+          "authoredSettings": {
+            "ambientComplete": 0.3,
+            "ambientInitial": 0.1,
+            "ambientLifeLightIntensity": 0.09,
+            "ambientLifeLightRadius": 56,
+            "ao": true,
+            "aoStrength": 0.8,
+            "bloom": true,
+            "bloomIntensity": 1,
+            "bloomThreshold": 0.7,
+            "brightness": 0,
+            "bump": true,
+            "bumpStrength": 1.45,
+            "companionLightIntensity": 0.07,
+            "companionLightRadius": 56,
+            "contactShadowDistance": 20,
+            "contactShadowQuality": 2,
+            "contactShadowStrength": 0.58,
+            "contactShadows": true,
+            "contrast": 1.12,
+            "debugAlbedo": false,
+            "debugContactShadow": false,
+            "debugDiffuse": false,
+            "debugEmissive": false,
+            "debugFinal": false,
+            "debugMaterialAO": false,
+            "debugMetalness": false,
+            "debugNormals": false,
+            "debugPseudoDepth": false,
+            "debugRoughness": false,
+            "debugSelfShadow": false,
+            "debugSpecular": false,
+            "emissive": 1,
+            "exposure": 1.6,
+            "fireflyLightIntensity": 0.05,
+            "fireflyLightRadius": 34,
+            "floaterFX": false,
+            "floaterStrength": 1,
+            "foliageBendAmount": 1,
+            "foliageCategoryView": false,
+            "foliageFX": true,
+            "foliageFreezeWind": false,
+            "foliageInteractionStrength": 1,
+            "foliageQuality": 3,
+            "foliageShadingStrength": 0.9,
+            "foliageShowInteractionRadii": false,
+            "foliageShowRoots": false,
+            "foliageWindSpeed": 0.82,
+            "foliageWindStrength": 0.78,
+            "forceCompleteLight": false,
+            "fragmentLightIntensity": 0.25,
+            "fragmentLightRadius": 82,
+            "fxIntensity": 0.92,
+            "gamma": 1,
+            "gradeMix": 0.25,
+            "gradeTemperature": 0,
+            "gradeTint": 0,
+            "grain": 0.0006,
+            "grassDensity": 2.15,
+            "grassFX": true,
+            "grassFineFX": true,
+            "grassHeroStrength": 1,
+            "grassPushStrength": 0.95,
+            "grassQuality": 3,
+            "grassWindSpeed": 0.82,
+            "grassWindStrength": 0.82,
+            "heightStrength": 1,
+            "highlightGain": 0.8,
+            "lightRadius": 1,
+            "lighting": true,
+            "magicFX": true,
+            "materialAOStrength": 0.62,
+            "materialPipelineLegacy": false,
+            "materialV2": true,
+            "maxFPS": 60,
+            "metalnessScale": 1,
+            "mothChaos": 0.55,
+            "mothOrbitDistance": 1,
+            "mothOrbitSpeed": 1,
+            "normalStrength": 1,
+            "objectiveLightIntensity": 0.075,
+            "objectiveLightRadius": 72,
+            "orbiterLightIntensity": 0.15,
+            "orbiterLightRadius": 66,
+            "pbrSpecularStrength": 0.7,
+            "playerConeInnerAngle": 17,
+            "playerConeIntensity": 2,
+            "playerConeOuterAngle": 30,
+            "playerConeRange": 248,
+            "playerOmniIntensity": 0.16,
+            "playerOmniRadius": 60,
+            "portalFX": true,
+            "pulseLightIntensity": 1.85,
+            "pulseLightRadius": 245,
+            "roughnessScale": 1,
+            "saturation": 1.2,
+            "selfShadowBias": 1.15,
+            "selfShadowLightCount": 2,
+            "selfShadowMaxDistance": 176,
+            "selfShadowQuality": 3,
+            "selfShadowing": true,
+            "shadowLength": 2,
+            "shadowLift": -0.1,
+            "shadowLightCount": 4,
+            "shadowSoftness": 1.05,
+            "shadowStrength": 0.8,
+            "shadows": true,
+            "shoreFoamStrength": 1.08,
+            "specular": 0.42,
+            "surfaceFX": true,
+            "terrainLightOcclusion": true,
+            "terrainOcclusionQuality": 3,
+            "terrainOcclusionSoftness": 2.6,
+            "terrainOcclusionStrength": 1,
+            "vignette": 0.065,
+            "waterDetailStrength": 2,
+            "waterEdgeStrength": 1.18,
+            "waterFX": true,
+            "waterHighlightStrength": 2,
+            "waterNormalStrength": 1.34,
+            "waterQuality": 4,
+            "waterRefractionStrength": 2.05,
+            "waterRippleBudget": 10,
+            "waterRippleStrength": 2,
+            "waterStrength": 2,
+            "waterWaveScale": 4,
+            "waterWaveSpeed": 2,
+            "webgpuQualityPreset": "Medium"
+          },
+          "extent": [
+            960,
+            540
+          ],
+          "frozenHDRBytes": 4147200,
+          "frozenHDRFormat": "rgba16float",
+          "frozenHDRSha256": "953d7700de16f6df8cf38d9e2122e1929a5d1100603975d8dc0a9604b259b79a",
+          "gameplaySha256": "c43b09499bff3a592667ab6c8333d8612e4634cc6c53632358163dc7d1aed5c6",
+          "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+          "logicalTimeMs": 89906.73333333997,
+          "progress": {
+            "collectibles": [
+              "fragment_signal_orchard",
+              "fragment_wet_relay"
+            ],
+            "companions": [],
+            "completed": [
+              "signal_orchard_1",
+              "signal_orchard_2",
+              "signal_orchard_3",
+              "wet_relay_1",
+              "wet_relay_2",
+              "wet_relay_3"
+            ],
+            "frameErrorCount": 0,
+            "position": [
+              312.0970562748473,
+              99.90294372515149
+            ],
+            "released": [],
+            "room": 1,
+            "roomKey": "wet_relay"
+          },
+          "quality": "Medium",
+          "room": "wet_relay",
+          "sceneSha256": "7a72f428521a7b99b2f68d0c59c789c7e975bc09bdd97f182295ce7054ab504e"
+        },
+        "renderSettings": {
+          "ambient": 0.26848960893393187,
+          "ambientComplete": 0.3,
+          "ambientInitial": 0.1,
+          "ambientLifeLightIntensity": 0.09,
+          "ambientLifeLightRadius": 56,
+          "ao": true,
+          "aoStrength": 0.8,
+          "bloom": true,
+          "bloomIntensity": 1,
+          "bloomThreshold": 0.7,
+          "brightness": 0,
+          "bump": true,
+          "bumpStrength": 1.45,
+          "companionLightIntensity": 0.07,
+          "companionLightRadius": 56,
+          "contactShadowDistance": 20,
+          "contactShadowQuality": 2,
+          "contactShadowStrength": 0.58,
+          "contactShadows": true,
+          "contrast": 1.12,
+          "debugAlbedo": false,
+          "debugContactShadow": false,
+          "debugDiffuse": false,
+          "debugEmissive": false,
+          "debugFinal": false,
+          "debugMaterialAO": false,
+          "debugMetalness": false,
+          "debugNormals": false,
+          "debugPseudoDepth": false,
+          "debugRoughness": false,
+          "debugSelfShadow": false,
+          "debugSpecular": false,
+          "emissive": 1,
+          "exposure": 1.6,
+          "fireflyLightIntensity": 0.05,
+          "fireflyLightRadius": 34,
+          "floaterFX": false,
+          "floaterStrength": 1,
+          "foliageBendAmount": 1,
+          "foliageCategoryView": false,
+          "foliageFX": true,
+          "foliageFreezeWind": false,
+          "foliageInteractionStrength": 1,
+          "foliageQuality": 3,
+          "foliageShadingStrength": 0.9,
+          "foliageShowInteractionRadii": false,
+          "foliageShowRoots": false,
+          "foliageWindSpeed": 0.82,
+          "foliageWindStrength": 0.78,
+          "forceCompleteLight": false,
+          "fragmentLightIntensity": 0.25,
+          "fragmentLightRadius": 82,
+          "fxIntensity": 0.92,
+          "gamma": 1,
+          "gradeMix": 0.25,
+          "gradeTemperature": 0,
+          "gradeTint": 0,
+          "grain": 0.0006,
+          "grassDensity": 2.15,
+          "grassFX": true,
+          "grassFineFX": true,
+          "grassHeroStrength": 1,
+          "grassPushStrength": 0.95,
+          "grassQuality": 3,
+          "grassWindSpeed": 0.82,
+          "grassWindStrength": 0.82,
+          "heightStrength": 1,
+          "highlightGain": 0.8,
+          "lightRadius": 1,
+          "lighting": true,
+          "magicFX": true,
+          "materialAOStrength": 0.62,
+          "materialPipelineLegacy": false,
+          "materialV2": true,
+          "maxFPS": 60,
+          "metalnessScale": 1,
+          "mothChaos": 0.55,
+          "mothOrbitDistance": 1,
+          "mothOrbitSpeed": 1,
+          "normalStrength": 1,
+          "objectiveLightIntensity": 0.075,
+          "objectiveLightRadius": 72,
+          "orbiterLightIntensity": 0.15,
+          "orbiterLightRadius": 66,
+          "pbrSpecularStrength": 0.7,
+          "playerConeInnerAngle": 17,
+          "playerConeIntensity": 2,
+          "playerConeOuterAngle": 30,
+          "playerConeRange": 248,
+          "playerOmniIntensity": 0.16,
+          "playerOmniRadius": 60,
+          "portalFX": true,
+          "pulseLightIntensity": 1.85,
+          "pulseLightRadius": 245,
+          "roughnessScale": 1,
+          "saturation": 1.2,
+          "selfShadowBias": 1.15,
+          "selfShadowLightCount": 2,
+          "selfShadowMaxDistance": 176,
+          "selfShadowQuality": 3,
+          "selfShadowing": true,
+          "shadowLength": 2,
+          "shadowLift": -0.1,
+          "shadowLightCount": 4,
+          "shadowSoftness": 1.05,
+          "shadowStrength": 0.8,
+          "shadows": true,
+          "shoreFoamStrength": 1.08,
+          "specular": 0.42,
+          "surfaceFX": true,
+          "terrainLightOcclusion": true,
+          "terrainOcclusionQuality": 3,
+          "terrainOcclusionSoftness": 2.6,
+          "terrainOcclusionStrength": 1,
+          "vignette": 0.065,
+          "waterDetailStrength": 2,
+          "waterEdgeStrength": 1.18,
+          "waterFX": true,
+          "waterHighlightStrength": 2,
+          "waterNormalStrength": 1.34,
+          "waterQuality": 4,
+          "waterRefractionStrength": 2.05,
+          "waterRippleBudget": 10,
+          "waterRippleStrength": 2,
+          "waterStrength": 2,
+          "waterWaveScale": 4,
+          "waterWaveSpeed": 2,
+          "webgpuQualityPreset": "Medium"
+        },
+        "replay": "Exact RenderScene captured by ordinary Game.render, replayed through unchanged production presenter.consume; CPU scene preparation excluded",
+        "room": "wet_relay",
+        "samples": 30,
+        "warmup": 10
+      },
+      "noJavaScriptOrUnexpectedBrowserEvents": true,
+      "observerInfoEventCount": 18,
+      "outerActionsZipSha256": "fed2be45f157a26229d0a3f42d5cfdf75df4d55fea641345e9d33bb02c84e6e7",
+      "perFrameSubmissionLabels": [
+        "SM505GBuffer:sm202-frame",
+        "SM505:background-receiver",
+        "SM505Depth:build",
+        "SteelMothDSO:encoder",
+        "SteelMothDSOHierarchy:encoder",
+        "SteelMothDarkBloom:encoder",
+        "SteelMothDarkBloomTemporal:encoder",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-direct-resolve",
+        "SM505:opaque-resolve",
+        "SteelMothWater:encoder",
+        "SM505:forward-compose"
+      ],
+      "profileKey": "room1_off",
+      "reportSha256": "7b0cc9436f8ba643bd7735967ad6ea4c77033721138b78f299fdef3f73232a04",
+      "room": 1,
+      "roomKey": "wet_relay",
+      "verifiedChecksumEntries": 19,
+      "verifiedRuntimeFiles": 76
+    },
+    {
+      "adapter": {
+        "architecture": "swiftshader",
+        "subgroupMaxSize": 4,
+        "subgroupMinSize": 4,
+        "vendor": "google"
+      },
+      "artifactBytes": 4476639,
+      "artifactGitBlobSha1": "a0f3dcbd26be78117d43376fb0f215e1cfe8c32c",
+      "artifactId": 16238585871,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48200935247/artifacts/16238585871",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "cases": [
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2187.802718,
+            "meanMs": 2110.414361033333,
+            "medianMs": 2102.660193,
+            "minMs": 2072.761819,
+            "p95Ms": 2161.719814
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 5.98494,
+              "meanMs": 3.308331166666667,
+              "medianMs": 3.185055,
+              "minMs": 3.09946,
+              "p95Ms": 3.916369
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 11.457565,
+              "meanMs": 9.177161766666666,
+              "medianMs": 8.77229,
+              "minMs": 8.556154,
+              "p95Ms": 11.024186
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 96.797614,
+              "meanMs": 89.5819594,
+              "medianMs": 88.809192,
+              "minMs": 86.905023,
+              "p95Ms": 96.212883
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 71.790716,
+              "meanMs": 63.841742133333334,
+              "medianMs": 63.088942,
+              "minMs": 62.439093,
+              "p95Ms": 70.450889
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 16.850442,
+              "meanMs": 13.392145533333332,
+              "medianMs": 13.074708,
+              "minMs": 12.609118,
+              "p95Ms": 16.248216
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 25.8902,
+              "meanMs": 18.821346366666667,
+              "medianMs": 17.717816,
+              "minMs": 14.971086,
+              "p95Ms": 24.881755
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 24.45536,
+              "meanMs": 18.65775573333333,
+              "medianMs": 18.32497,
+              "minMs": 17.547124,
+              "p95Ms": 22.507955
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 187.274265,
+              "meanMs": 173.9672052,
+              "medianMs": 172.150756,
+              "minMs": 169.705712,
+              "p95Ms": 181.463142
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 186.670234,
+              "meanMs": 175.5831886,
+              "medianMs": 174.279145,
+              "minMs": 171.864328,
+              "p95Ms": 182.853966
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 326.837412,
+              "meanMs": 317.86883589999997,
+              "medianMs": 315.691154,
+              "minMs": 312.354025,
+              "p95Ms": 326.77056500000003
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 98.670946,
+              "meanMs": 97.1038652,
+              "medianMs": 97.038341,
+              "minMs": 96.05677,
+              "p95Ms": 98.211276
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 30.446156,
+              "meanMs": 26.560223133333334,
+              "medianMs": 26.176545,
+              "minMs": 25.743396,
+              "p95Ms": 27.914853
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 10.296876,
+              "meanMs": 9.715326733333333,
+              "medianMs": 9.68374,
+              "minMs": 9.558043,
+              "p95Ms": 9.828221
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 562.793022,
+              "meanMs": 551.3921677333333,
+              "medianMs": 551.418546,
+              "minMs": 543.254816,
+              "p95Ms": 556.836439
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 66.322464,
+              "meanMs": 58.98140206666667,
+              "medianMs": 58.751353,
+              "minMs": 54.975839,
+              "p95Ms": 64.539379
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 31.212805,
+              "meanMs": 28.943168,
+              "medianMs": 28.788635,
+              "minMs": 28.559118,
+              "p95Ms": 29.51343
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 218.862705,
+              "meanMs": 172.416039,
+              "medianMs": 172.234023,
+              "minMs": 151.556394,
+              "p95Ms": 194.398353
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 101.510465,
+              "meanMs": 84.5350773,
+              "medianMs": 83.502352,
+              "minMs": 80.603042,
+              "p95Ms": 90.024444
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 118.90715800000001,
+              "meanMs": 107.51262530000001,
+              "medianMs": 106.773019,
+              "minMs": 101.908631,
+              "p95Ms": 116.941391
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 107.078753,
+              "meanMs": 89.05479476666666,
+              "medianMs": 86.050646,
+              "minMs": 84.46039,
+              "p95Ms": 100.641923
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2202.578235,
+            "meanMs": 2125.136890566667,
+            "medianMs": 2117.749493,
+            "minMs": 2089.93858,
+            "p95Ms": 2181.662607
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1766.679362,
+            "meanMs": 1723.2997182,
+            "medianMs": 1720.827446,
+            "minMs": 1697.600121,
+            "p95Ms": 1763.6871760000001
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 3.877402,
+              "meanMs": 3.2152064666666664,
+              "medianMs": 3.170339,
+              "minMs": 3.091406,
+              "p95Ms": 3.68447
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 12.068212,
+              "meanMs": 8.858998933333334,
+              "medianMs": 8.615571,
+              "minMs": 8.502646,
+              "p95Ms": 9.512052
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 94.895326,
+              "meanMs": 88.1030893,
+              "medianMs": 87.522721,
+              "minMs": 86.908278,
+              "p95Ms": 92.090783
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 71.488832,
+              "meanMs": 63.497581866666664,
+              "medianMs": 62.883807,
+              "minMs": 62.104119,
+              "p95Ms": 69.095096
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 18.938521,
+              "meanMs": 13.079539966666665,
+              "medianMs": 12.771611,
+              "minMs": 12.512599,
+              "p95Ms": 14.492146
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 29.455729,
+              "meanMs": 18.807251233333332,
+              "medianMs": 18.028396,
+              "minMs": 15.324984,
+              "p95Ms": 22.433426
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 20.135144,
+              "meanMs": 18.3928879,
+              "medianMs": 18.19045,
+              "minMs": 17.677051,
+              "p95Ms": 19.624456
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 179.724008,
+              "meanMs": 171.88706703333335,
+              "medianMs": 170.750026,
+              "minMs": 168.560026,
+              "p95Ms": 178.117799
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 183.502124,
+              "meanMs": 174.1739644,
+              "medianMs": 172.992903,
+              "minMs": 171.13446599999997,
+              "p95Ms": 181.360726
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 326.18447100000003,
+              "meanMs": 314.33467029999997,
+              "medianMs": 313.13834199999997,
+              "minMs": 307.399047,
+              "p95Ms": 321.796462
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 104.234656,
+              "meanMs": 97.2321972,
+              "medianMs": 96.49535399999999,
+              "minMs": 95.360901,
+              "p95Ms": 103.419416
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 27.702816,
+              "meanMs": 26.176207633333334,
+              "medianMs": 25.956911,
+              "minMs": 25.739393,
+              "p95Ms": 27.682346
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 11.254663,
+              "meanMs": 9.7027715,
+              "medianMs": 9.651991,
+              "minMs": 9.514828,
+              "p95Ms": 9.797551
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 197.702607,
+              "meanMs": 190.31619426666666,
+              "medianMs": 188.946159,
+              "minMs": 188.154854,
+              "p95Ms": 195.881738
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 65.992395,
+              "meanMs": 58.14636133333333,
+              "medianMs": 57.234655,
+              "minMs": 54.929108,
+              "p95Ms": 65.85578
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 34.169341,
+              "meanMs": 29.134827299999998,
+              "medianMs": 28.652149,
+              "minMs": 28.39802,
+              "p95Ms": 31.795331
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 201.517364,
+              "meanMs": 166.98591646666668,
+              "medianMs": 160.94946,
+              "minMs": 139.708695,
+              "p95Ms": 198.216747
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 89.152017,
+              "meanMs": 82.71413843333333,
+              "medianMs": 82.09706,
+              "minMs": 79.760243,
+              "p95Ms": 87.970198
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 111.60458899999999,
+              "meanMs": 102.80111116666667,
+              "medianMs": 102.393272,
+              "minMs": 99.44502,
+              "p95Ms": 109.36211599999999
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 100.782624,
+              "meanMs": 85.73973550000001,
+              "medianMs": 85.033021,
+              "minMs": 84.1536,
+              "p95Ms": 87.06983
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1778.104097,
+            "meanMs": 1737.6506403666667,
+            "medianMs": 1733.856053,
+            "minMs": 1711.987966,
+            "p95Ms": 1775.490238
+          },
+          "repeat": 0,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1774.764943,
+            "meanMs": 1726.7255006333332,
+            "medianMs": 1725.313885,
+            "minMs": 1695.41505,
+            "p95Ms": 1765.229583
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 5.422832,
+              "meanMs": 3.2488089333333336,
+              "medianMs": 3.15897,
+              "minMs": 3.094779,
+              "p95Ms": 3.263806
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 12.46122,
+              "meanMs": 9.1726449,
+              "medianMs": 8.685189,
+              "minMs": 8.497324,
+              "p95Ms": 12.283872
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 95.9302,
+              "meanMs": 88.39765436666667,
+              "medianMs": 87.875188,
+              "minMs": 87.049754,
+              "p95Ms": 93.115461
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 67.911881,
+              "meanMs": 63.21029016666667,
+              "medianMs": 62.803326,
+              "minMs": 62.085119,
+              "p95Ms": 66.400762
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 14.826066,
+              "meanMs": 12.979824433333333,
+              "medianMs": 12.925779,
+              "minMs": 12.596402,
+              "p95Ms": 13.515693
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 24.602011,
+              "meanMs": 18.458652066666666,
+              "medianMs": 16.844337,
+              "minMs": 15.894713,
+              "p95Ms": 22.100592
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 22.454304,
+              "meanMs": 18.642038099999997,
+              "medianMs": 18.314017,
+              "minMs": 17.683147,
+              "p95Ms": 21.225828
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 179.77574699999997,
+              "meanMs": 171.50950516666666,
+              "medianMs": 170.397448,
+              "minMs": 168.835094,
+              "p95Ms": 179.51771200000002
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 179.27281599999998,
+              "meanMs": 173.47357323333333,
+              "medianMs": 173.055438,
+              "minMs": 171.40100999999999,
+              "p95Ms": 178.09341999999998
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 326.680457,
+              "meanMs": 314.81625106666667,
+              "medianMs": 311.723375,
+              "minMs": 309.63956899999994,
+              "p95Ms": 325.542919
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 101.56421399999999,
+              "meanMs": 97.16795956666667,
+              "medianMs": 96.50146799999999,
+              "minMs": 95.900741,
+              "p95Ms": 101.414722
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 28.599882,
+              "meanMs": 26.4348341,
+              "medianMs": 26.064923,
+              "minMs": 25.730462,
+              "p95Ms": 28.017785
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 10.234138,
+              "meanMs": 9.675521833333333,
+              "medianMs": 9.65531,
+              "minMs": 9.559592,
+              "p95Ms": 9.823943
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 196.764967,
+              "meanMs": 190.2722853,
+              "medianMs": 189.066644,
+              "minMs": 187.639441,
+              "p95Ms": 195.519861
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 64.263591,
+              "meanMs": 57.924289933333334,
+              "medianMs": 57.707582,
+              "minMs": 54.415164,
+              "p95Ms": 60.715511
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 32.302448,
+              "meanMs": 28.80447343333333,
+              "medianMs": 28.655416,
+              "minMs": 28.432819,
+              "p95Ms": 29.198962
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 218.054327,
+              "meanMs": 171.5531178,
+              "medianMs": 169.737517,
+              "minMs": 148.044103,
+              "p95Ms": 216.476542
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 86.939624,
+              "meanMs": 81.81969113333334,
+              "medianMs": 81.287984,
+              "minMs": 79.330748,
+              "p95Ms": 86.36971
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 109.89047899999998,
+              "meanMs": 103.44220453333334,
+              "medianMs": 102.84847500000001,
+              "minMs": 98.938838,
+              "p95Ms": 109.40655
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 100.181241,
+              "meanMs": 85.72188056666667,
+              "medianMs": 84.929416,
+              "minMs": 84.306627,
+              "p95Ms": 88.580314
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1790.256089,
+            "meanMs": 1740.8179369666666,
+            "medianMs": 1738.286766,
+            "minMs": 1710.590164,
+            "p95Ms": 1779.140142
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2115.801904,
+            "meanMs": 2076.9999030999998,
+            "medianMs": 2076.163557,
+            "minMs": 2048.2180670000002,
+            "p95Ms": 2107.134314
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 3.956595,
+              "meanMs": 3.1944147000000003,
+              "medianMs": 3.16417,
+              "minMs": 3.104063,
+              "p95Ms": 3.249898
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 12.842667,
+              "meanMs": 9.1188846,
+              "medianMs": 8.653198,
+              "minMs": 8.510556,
+              "p95Ms": 12.353716
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 94.320511,
+              "meanMs": 88.3530128,
+              "medianMs": 87.696323,
+              "minMs": 86.925966,
+              "p95Ms": 94.311519
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 71.20272,
+              "meanMs": 63.2266259,
+              "medianMs": 62.684024,
+              "minMs": 62.222969,
+              "p95Ms": 68.692439
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 17.279387,
+              "meanMs": 13.224476366666666,
+              "medianMs": 13.019593,
+              "minMs": 12.611725,
+              "p95Ms": 14.704594
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 23.481429,
+              "meanMs": 18.073500533333334,
+              "medianMs": 16.88994,
+              "minMs": 15.131578,
+              "p95Ms": 23.012189
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 19.734814,
+              "meanMs": 18.44572206666667,
+              "medianMs": 18.252479,
+              "minMs": 17.552682,
+              "p95Ms": 19.474985
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 180.312055,
+              "meanMs": 171.4406275,
+              "medianMs": 170.245542,
+              "minMs": 169.169982,
+              "p95Ms": 180.26937099999998
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 180.98170299999998,
+              "meanMs": 173.23820036666666,
+              "medianMs": 172.27644,
+              "minMs": 171.268685,
+              "p95Ms": 179.489757
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 321.905091,
+              "meanMs": 314.631514,
+              "medianMs": 311.80217,
+              "minMs": 308.652246,
+              "p95Ms": 321.874319
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 103.347234,
+              "meanMs": 96.89058953333333,
+              "medianMs": 96.463,
+              "minMs": 95.663847,
+              "p95Ms": 100.84148
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 27.867788,
+              "meanMs": 26.048719533333333,
+              "medianMs": 25.987947,
+              "minMs": 25.71153,
+              "p95Ms": 26.447309
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 9.738154,
+              "meanMs": 9.645005033333332,
+              "medianMs": 9.647317,
+              "minMs": 9.533967,
+              "p95Ms": 9.725394
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 554.861861,
+              "meanMs": 547.8350594,
+              "medianMs": 548.090215,
+              "minMs": 543.602387,
+              "p95Ms": 553.645324
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 64.169721,
+              "meanMs": 57.92814563333333,
+              "medianMs": 57.564216,
+              "minMs": 54.742506,
+              "p95Ms": 62.447854
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 36.03922,
+              "meanMs": 29.2750734,
+              "medianMs": 28.690458,
+              "minMs": 28.408728,
+              "p95Ms": 34.03786
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 203.036306,
+              "meanMs": 164.6580037,
+              "medianMs": 163.539966,
+              "minMs": 140.094061,
+              "p95Ms": 189.90949
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 87.640464,
+              "meanMs": 81.55578773333333,
+              "medianMs": 81.220297,
+              "minMs": 78.855977,
+              "p95Ms": 85.841498
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 109.73310000000001,
+              "meanMs": 103.78934333333333,
+              "medianMs": 103.282292,
+              "minMs": 99.18022099999999,
+              "p95Ms": 108.60226999999999
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 100.546286,
+              "meanMs": 86.42719696666667,
+              "medianMs": 84.849599,
+              "minMs": 84.395006,
+              "p95Ms": 100.456526
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2127.287254,
+            "meanMs": 2091.231960533333,
+            "medianMs": 2089.564615,
+            "minMs": 2061.573998,
+            "p95Ms": 2123.108243
+          },
+          "repeat": 1,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 2117.194838,
+            "meanMs": 2074.6224091,
+            "medianMs": 2073.7958630000003,
+            "minMs": 2039.58647,
+            "p95Ms": 2106.413994
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "reference",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 3.31726,
+              "meanMs": 3.1648720000000004,
+              "medianMs": 3.149924,
+              "minMs": 3.090279,
+              "p95Ms": 3.231971
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 11.702381,
+              "meanMs": 8.976479166666667,
+              "medianMs": 8.643804,
+              "minMs": 8.524115,
+              "p95Ms": 10.136885
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 89.472632,
+              "meanMs": 87.65941636666666,
+              "medianMs": 87.669527,
+              "minMs": 86.881907,
+              "p95Ms": 88.577656
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 65.655183,
+              "meanMs": 62.7543527,
+              "medianMs": 62.528328,
+              "minMs": 61.988794,
+              "p95Ms": 64.080834
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 13.860837,
+              "meanMs": 13.075924133333332,
+              "medianMs": 13.058427,
+              "minMs": 12.550411,
+              "p95Ms": 13.289354
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 22.869797,
+              "meanMs": 17.749895033333335,
+              "medianMs": 16.908586,
+              "minMs": 13.47341,
+              "p95Ms": 22.561632
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 20.037283,
+              "meanMs": 18.359777466666667,
+              "medianMs": 18.221314,
+              "minMs": 17.494184,
+              "p95Ms": 19.74402
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 181.78588100000002,
+              "meanMs": 171.46434983333333,
+              "medianMs": 170.116171,
+              "minMs": 168.87948799999998,
+              "p95Ms": 179.36841
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 183.208353,
+              "meanMs": 174.60224146666667,
+              "medianMs": 172.95010100000002,
+              "minMs": 171.309317,
+              "p95Ms": 181.935522
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 322.731589,
+              "meanMs": 314.31549226666664,
+              "medianMs": 312.465984,
+              "minMs": 308.835513,
+              "p95Ms": 322.414766
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 102.695786,
+              "meanMs": 96.68527156666667,
+              "medianMs": 96.228756,
+              "minMs": 95.33500799999999,
+              "p95Ms": 100.755994
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 27.732828,
+              "meanMs": 26.215058600000003,
+              "medianMs": 25.995484,
+              "minMs": 25.797447,
+              "p95Ms": 27.553082
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 10.06185,
+              "meanMs": 9.646961000000001,
+              "medianMs": 9.63753,
+              "minMs": 9.483781,
+              "p95Ms": 9.75812
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 555.389332,
+              "meanMs": 549.6934522333333,
+              "medianMs": 549.4674,
+              "minMs": 543.602656,
+              "p95Ms": 555.171458
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 59.759321,
+              "meanMs": 56.99405063333334,
+              "medianMs": 56.786288,
+              "minMs": 54.388831,
+              "p95Ms": 59.596026
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 29.459347,
+              "meanMs": 28.724704033333335,
+              "medianMs": 28.672371,
+              "minMs": 28.386984,
+              "p95Ms": 29.072664
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 213.584643,
+              "meanMs": 164.45970066666666,
+              "medianMs": 159.038051,
+              "minMs": 133.986903,
+              "p95Ms": 196.552345
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 88.64218,
+              "meanMs": 81.28465686666667,
+              "medianMs": 81.00146,
+              "minMs": 77.027887,
+              "p95Ms": 85.428836
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 113.797529,
+              "meanMs": 103.8245741,
+              "medianMs": 103.56119699999999,
+              "minMs": 97.53087,
+              "p95Ms": 112.361906
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 86.822139,
+              "meanMs": 84.97117896666667,
+              "medianMs": 84.863398,
+              "minMs": 83.912965,
+              "p95Ms": 86.225336
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 2130.167555,
+            "meanMs": 2088.7673236333335,
+            "medianMs": 2088.036842,
+            "minMs": 2051.720859,
+            "p95Ms": 2122.121614
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "commandGpu": {
+            "count": 30,
+            "maxMs": 1766.450141,
+            "meanMs": 1725.7318825333334,
+            "medianMs": 1729.577118,
+            "minMs": 1696.26578,
+            "p95Ms": 1761.371697
+          },
+          "coveredSubmissions": 960,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "mode": "bounded",
+          "perFrameCommandLabelTotals": {
+            "NativeAtmosphere:trace": {
+              "count": 30,
+              "maxMs": 3.243052,
+              "meanMs": 3.1514756333333334,
+              "medianMs": 3.144325,
+              "minMs": 3.094904,
+              "p95Ms": 3.222459
+            },
+            "SM505:background-receiver": {
+              "count": 30,
+              "maxMs": 12.140316,
+              "meanMs": 9.0621922,
+              "medianMs": 8.609609,
+              "minMs": 8.481361,
+              "p95Ms": 11.853418
+            },
+            "SM505:forward-compose": {
+              "count": 30,
+              "maxMs": 93.563086,
+              "meanMs": 88.05752916666667,
+              "medianMs": 87.596277,
+              "minMs": 86.970785,
+              "p95Ms": 92.240306
+            },
+            "SM505:opaque-resolve": {
+              "count": 30,
+              "maxMs": 68.316826,
+              "meanMs": 62.84500893333333,
+              "medianMs": 62.66001,
+              "minMs": 62.077993,
+              "p95Ms": 63.240268
+            },
+            "SM505Depth:build": {
+              "count": 30,
+              "maxMs": 16.771325,
+              "meanMs": 13.3000313,
+              "medianMs": 13.026263,
+              "minMs": 12.666607,
+              "p95Ms": 15.915371
+            },
+            "SM505GBuffer:sm202-frame": {
+              "count": 30,
+              "maxMs": 23.527658,
+              "meanMs": 18.3381594,
+              "medianMs": 16.9009,
+              "minMs": 14.393728,
+              "p95Ms": 22.913869
+            },
+            "SM505Lighting:sm505-direct-resolve": {
+              "count": 30,
+              "maxMs": 21.130471,
+              "meanMs": 18.510778366666667,
+              "medianMs": 18.327085,
+              "minMs": 17.363986,
+              "p95Ms": 20.661618
+            },
+            "SM505Lighting:sm505-raw-direct": {
+              "count": 30,
+              "maxMs": 179.213506,
+              "meanMs": 172.5303504,
+              "medianMs": 170.789347,
+              "minMs": 169.198801,
+              "p95Ms": 178.909932
+            },
+            "SM505Shadows:contact-frame": {
+              "count": 30,
+              "maxMs": 179.895137,
+              "meanMs": 173.45905589999998,
+              "medianMs": 172.37026199999997,
+              "minMs": 171.448197,
+              "p95Ms": 179.638354
+            },
+            "SM505Shadows:self-frame": {
+              "count": 30,
+              "maxMs": 321.42369999999994,
+              "meanMs": 312.79691756666665,
+              "medianMs": 311.272511,
+              "minMs": 308.818133,
+              "p95Ms": 320.715633
+            },
+            "SM505Shadows:self-reconstruction-frame": {
+              "count": 30,
+              "maxMs": 102.31020799999999,
+              "meanMs": 96.72557416666668,
+              "medianMs": 96.24193199999999,
+              "minMs": 95.607287,
+              "p95Ms": 100.097925
+            },
+            "SteelMothDSO:encoder": {
+              "count": 30,
+              "maxMs": 28.803074,
+              "meanMs": 26.395239666666665,
+              "medianMs": 26.068003,
+              "minMs": 25.747291,
+              "p95Ms": 28.245716
+            },
+            "SteelMothDSOHierarchy:encoder": {
+              "count": 30,
+              "maxMs": 11.624517,
+              "meanMs": 9.712395766666667,
+              "medianMs": 9.649812,
+              "minMs": 9.529973,
+              "p95Ms": 9.9895
+            },
+            "SteelMothDarkBloom:encoder": {
+              "count": 30,
+              "maxMs": 196.579923,
+              "meanMs": 190.43794606666668,
+              "medianMs": 188.664526,
+              "minMs": 188.033564,
+              "p95Ms": 196.140669
+            },
+            "SteelMothDarkBloomTemporal:encoder": {
+              "count": 30,
+              "maxMs": 64.784591,
+              "meanMs": 57.3288462,
+              "medianMs": 56.976869,
+              "minMs": 53.518332,
+              "p95Ms": 60.598944
+            },
+            "SteelMothGTAO:native": {
+              "count": 30,
+              "maxMs": 31.698727,
+              "meanMs": 28.765935066666668,
+              "medianMs": 28.64645,
+              "minMs": 28.403211,
+              "p95Ms": 28.943417
+            },
+            "SteelMothGTAOReadback:encoder": {
+              "count": 30,
+              "maxMs": 213.08838,
+              "meanMs": 172.35887313333333,
+              "medianMs": 170.242531,
+              "minMs": 148.498833,
+              "p95Ms": 206.274215
+            },
+            "SteelMothSSGI:encoder": {
+              "count": 30,
+              "maxMs": 89.895493,
+              "meanMs": 82.16254239999999,
+              "medianMs": 81.743386,
+              "minMs": 78.795235,
+              "p95Ms": 87.846768
+            },
+            "SteelMothVisibility:encoder": {
+              "count": 30,
+              "maxMs": 110.684696,
+              "meanMs": 103.76081359999999,
+              "medianMs": 103.460268,
+              "minMs": 98.507997,
+              "p95Ms": 110.022756
+            },
+            "SteelMothWater:encoder": {
+              "count": 30,
+              "maxMs": 100.467309,
+              "meanMs": 86.0322176,
+              "medianMs": 85.161347,
+              "minMs": 84.207345,
+              "p95Ms": 93.976294
+            }
+          },
+          "queueSpanGpu": {
+            "count": 30,
+            "maxMs": 1785.122907,
+            "meanMs": 1740.7845128000001,
+            "medianMs": 1741.696146,
+            "minMs": 1709.102529,
+            "p95Ms": 1773.642139
+          },
+          "repeat": 2,
+          "samples": 30,
+          "uploadCallsAndSourceBytesPerFrame": {
+            "copyExternalImageToTexture": 0,
+            "sourceBytes": 179300,
+            "writeBuffer": 78,
+            "writeTexture": 0
+          },
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        }
+      ],
+      "comparisons": [
+        {
+          "boundedCommandMeanMs": 1723.2997181999997,
+          "boundedCommandP95Ms": 1763.6871760000006,
+          "boundedQueueSpanMeanMs": 1737.6506403666665,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "matchedQuality": true,
+          "meanReductionPercent": 18.343063333012424,
+          "p95ReductionPercent": 18.41277650425421,
+          "referenceCommandMeanMs": 2110.4143610333335,
+          "referenceCommandP95Ms": 2161.7198140000005,
+          "referenceQueueSpanMeanMs": 2125.1368905666664,
+          "repeat": 0,
+          "sceneSha256": "e01a0aa9bbe37883d346e10775d08ee9501d7e6e8a8c26083c3096cc2e54ad94",
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "boundedCommandMeanMs": 1726.725500633333,
+          "boundedCommandP95Ms": 1765.2295829999998,
+          "boundedQueueSpanMeanMs": 1740.8179369666664,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "matchedQuality": true,
+          "meanReductionPercent": 16.864440000400055,
+          "p95ReductionPercent": 16.226053020367626,
+          "referenceCommandMeanMs": 2076.9999030999998,
+          "referenceCommandP95Ms": 2107.1343139999994,
+          "referenceQueueSpanMeanMs": 2091.2319605333337,
+          "repeat": 1,
+          "sceneSha256": "e01a0aa9bbe37883d346e10775d08ee9501d7e6e8a8c26083c3096cc2e54ad94",
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        },
+        {
+          "boundedCommandMeanMs": 1725.7318825333334,
+          "boundedCommandP95Ms": 1761.3716970000003,
+          "boundedQueueSpanMeanMs": 1740.7845127999997,
+          "darkBloomSha256": "bda9d12c0f4d83e484fa59af8e8078f5f916a8d51285ac5e360c10fd7e50e3df",
+          "matchedQuality": true,
+          "meanReductionPercent": 16.817061506533136,
+          "p95ReductionPercent": 16.38055472394474,
+          "referenceCommandMeanMs": 2074.6224091,
+          "referenceCommandP95Ms": 2106.4139940000005,
+          "referenceQueueSpanMeanMs": 2088.7673236333335,
+          "repeat": 2,
+          "sceneSha256": "e01a0aa9bbe37883d346e10775d08ee9501d7e6e8a8c26083c3096cc2e54ad94",
+          "worldSha256": "24737a0866c5e3a9c588b5565812ec137cd7f704da894c09d12ace3482ce218a"
+        }
+      ],
+      "controlsRestored": true,
+      "coveredCommandSubmissions": 5760,
+      "coveredSamples": 180,
+      "effectProfile": "all",
+      "finalCompositorPngByteIdenticalAcrossAllSixCases": true,
+      "finalCompositorPngSha256": "860a8e80de6aa70eac436b35bb8e0fc3bb331c6e53bc4af13d67375f4c96b7e9",
+      "fixedConfiguration": {
+        "effects": {
+          "atmosphere": "Medium",
+          "foliageLighting": true,
+          "gtao": "Medium",
+          "presentationGrade": "Night",
+          "shadowEdges": "Soft",
+          "ssgi": "Medium",
+          "waterLighting": true
+        },
+        "extent": [
+          960,
+          540
+        ],
+        "inputIdentity": {
+          "authoredSettings": {
+            "ambientComplete": 0.3,
+            "ambientInitial": 0.1,
+            "ambientLifeLightIntensity": 0.09,
+            "ambientLifeLightRadius": 56,
+            "ao": true,
+            "aoStrength": 0.8,
+            "bloom": true,
+            "bloomIntensity": 1,
+            "bloomThreshold": 0.7,
+            "brightness": 0,
+            "bump": true,
+            "bumpStrength": 1.45,
+            "companionLightIntensity": 0.07,
+            "companionLightRadius": 56,
+            "contactShadowDistance": 20,
+            "contactShadowQuality": 2,
+            "contactShadowStrength": 0.58,
+            "contactShadows": true,
+            "contrast": 1.12,
+            "debugAlbedo": false,
+            "debugContactShadow": false,
+            "debugDiffuse": false,
+            "debugEmissive": false,
+            "debugFinal": false,
+            "debugMaterialAO": false,
+            "debugMetalness": false,
+            "debugNormals": false,
+            "debugPseudoDepth": false,
+            "debugRoughness": false,
+            "debugSelfShadow": false,
+            "debugSpecular": false,
+            "emissive": 1,
+            "exposure": 1.6,
+            "fireflyLightIntensity": 0.05,
+            "fireflyLightRadius": 34,
+            "floaterFX": false,
+            "floaterStrength": 1,
+            "foliageBendAmount": 1,
+            "foliageCategoryView": false,
+            "foliageFX": true,
+            "foliageFreezeWind": false,
+            "foliageInteractionStrength": 1,
+            "foliageQuality": 3,
+            "foliageShadingStrength": 0.9,
+            "foliageShowInteractionRadii": false,
+            "foliageShowRoots": false,
+            "foliageWindSpeed": 0.82,
+            "foliageWindStrength": 0.78,
+            "forceCompleteLight": false,
+            "fragmentLightIntensity": 0.25,
+            "fragmentLightRadius": 82,
+            "fxIntensity": 0.92,
+            "gamma": 1,
+            "gradeMix": 0.25,
+            "gradeTemperature": 0,
+            "gradeTint": 0,
+            "grain": 0.0006,
+            "grassDensity": 2.15,
+            "grassFX": true,
+            "grassFineFX": true,
+            "grassHeroStrength": 1,
+            "grassPushStrength": 0.95,
+            "grassQuality": 3,
+            "grassWindSpeed": 0.82,
+            "grassWindStrength": 0.82,
+            "heightStrength": 1,
+            "highlightGain": 0.8,
+            "lightRadius": 1,
+            "lighting": true,
+            "magicFX": true,
+            "materialAOStrength": 0.62,
+            "materialPipelineLegacy": false,
+            "materialV2": true,
+            "maxFPS": 60,
+            "metalnessScale": 1,
+            "mothChaos": 0.55,
+            "mothOrbitDistance": 1,
+            "mothOrbitSpeed": 1,
+            "normalStrength": 1,
+            "objectiveLightIntensity": 0.075,
+            "objectiveLightRadius": 72,
+            "orbiterLightIntensity": 0.15,
+            "orbiterLightRadius": 66,
+            "pbrSpecularStrength": 0.7,
+            "playerConeInnerAngle": 17,
+            "playerConeIntensity": 2,
+            "playerConeOuterAngle": 30,
+            "playerConeRange": 248,
+            "playerOmniIntensity": 0.16,
+            "playerOmniRadius": 60,
+            "portalFX": true,
+            "pulseLightIntensity": 1.85,
+            "pulseLightRadius": 245,
+            "roughnessScale": 1,
+            "saturation": 1.2,
+            "selfShadowBias": 1.15,
+            "selfShadowLightCount": 2,
+            "selfShadowMaxDistance": 176,
+            "selfShadowQuality": 3,
+            "selfShadowing": true,
+            "shadowLength": 2,
+            "shadowLift": -0.1,
+            "shadowLightCount": 4,
+            "shadowSoftness": 1.05,
+            "shadowStrength": 0.8,
+            "shadows": true,
+            "shoreFoamStrength": 1.08,
+            "specular": 0.42,
+            "surfaceFX": true,
+            "terrainLightOcclusion": true,
+            "terrainOcclusionQuality": 3,
+            "terrainOcclusionSoftness": 2.6,
+            "terrainOcclusionStrength": 1,
+            "vignette": 0.065,
+            "waterDetailStrength": 2,
+            "waterEdgeStrength": 1.18,
+            "waterFX": true,
+            "waterHighlightStrength": 2,
+            "waterNormalStrength": 1.34,
+            "waterQuality": 4,
+            "waterRefractionStrength": 2.05,
+            "waterRippleBudget": 10,
+            "waterRippleStrength": 2,
+            "waterStrength": 2,
+            "waterWaveScale": 4,
+            "waterWaveSpeed": 2,
+            "webgpuQualityPreset": "Medium"
+          },
+          "extent": [
+            960,
+            540
+          ],
+          "frozenHDRBytes": 4147200,
+          "frozenHDRFormat": "rgba16float",
+          "frozenHDRSha256": "9494e43fd3b6e9813d5573e4b37d777f1e46e061d4358ba5ca431e22ab87c00a",
+          "gameplaySha256": "c43b09499bff3a592667ab6c8333d8612e4634cc6c53632358163dc7d1aed5c6",
+          "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+          "logicalTimeMs": 74118.73333333377,
+          "progress": {
+            "collectibles": [
+              "fragment_signal_orchard",
+              "fragment_wet_relay"
+            ],
+            "companions": [],
+            "completed": [
+              "signal_orchard_1",
+              "signal_orchard_2",
+              "signal_orchard_3",
+              "wet_relay_1",
+              "wet_relay_2",
+              "wet_relay_3"
+            ],
+            "frameErrorCount": 0,
+            "position": [
+              312.0970562748473,
+              99.90294372515149
+            ],
+            "released": [],
+            "room": 1,
+            "roomKey": "wet_relay"
+          },
+          "quality": "Medium",
+          "room": "wet_relay",
+          "sceneSha256": "997964c11500024cf23be0e9dbd903f8a0cbeb87d1009f961e48e8af47c47a9b"
+        },
+        "renderSettings": {
+          "ambient": 0.26848960893393187,
+          "ambientComplete": 0.3,
+          "ambientInitial": 0.1,
+          "ambientLifeLightIntensity": 0.09,
+          "ambientLifeLightRadius": 56,
+          "ao": true,
+          "aoStrength": 0.8,
+          "bloom": true,
+          "bloomIntensity": 1,
+          "bloomThreshold": 0.7,
+          "brightness": 0,
+          "bump": true,
+          "bumpStrength": 1.45,
+          "companionLightIntensity": 0.07,
+          "companionLightRadius": 56,
+          "contactShadowDistance": 20,
+          "contactShadowQuality": 2,
+          "contactShadowStrength": 0.58,
+          "contactShadows": true,
+          "contrast": 1.12,
+          "debugAlbedo": false,
+          "debugContactShadow": false,
+          "debugDiffuse": false,
+          "debugEmissive": false,
+          "debugFinal": false,
+          "debugMaterialAO": false,
+          "debugMetalness": false,
+          "debugNormals": false,
+          "debugPseudoDepth": false,
+          "debugRoughness": false,
+          "debugSelfShadow": false,
+          "debugSpecular": false,
+          "emissive": 1,
+          "exposure": 1.6,
+          "fireflyLightIntensity": 0.05,
+          "fireflyLightRadius": 34,
+          "floaterFX": false,
+          "floaterStrength": 1,
+          "foliageBendAmount": 1,
+          "foliageCategoryView": false,
+          "foliageFX": true,
+          "foliageFreezeWind": false,
+          "foliageInteractionStrength": 1,
+          "foliageQuality": 3,
+          "foliageShadingStrength": 0.9,
+          "foliageShowInteractionRadii": false,
+          "foliageShowRoots": false,
+          "foliageWindSpeed": 0.82,
+          "foliageWindStrength": 0.78,
+          "forceCompleteLight": false,
+          "fragmentLightIntensity": 0.25,
+          "fragmentLightRadius": 82,
+          "fxIntensity": 0.92,
+          "gamma": 1,
+          "gradeMix": 0.25,
+          "gradeTemperature": 0,
+          "gradeTint": 0,
+          "grain": 0.0006,
+          "grassDensity": 2.15,
+          "grassFX": true,
+          "grassFineFX": true,
+          "grassHeroStrength": 1,
+          "grassPushStrength": 0.95,
+          "grassQuality": 3,
+          "grassWindSpeed": 0.82,
+          "grassWindStrength": 0.82,
+          "heightStrength": 1,
+          "highlightGain": 0.8,
+          "lightRadius": 1,
+          "lighting": true,
+          "magicFX": true,
+          "materialAOStrength": 0.62,
+          "materialPipelineLegacy": false,
+          "materialV2": true,
+          "maxFPS": 60,
+          "metalnessScale": 1,
+          "mothChaos": 0.55,
+          "mothOrbitDistance": 1,
+          "mothOrbitSpeed": 1,
+          "normalStrength": 1,
+          "objectiveLightIntensity": 0.075,
+          "objectiveLightRadius": 72,
+          "orbiterLightIntensity": 0.15,
+          "orbiterLightRadius": 66,
+          "pbrSpecularStrength": 0.7,
+          "playerConeInnerAngle": 17,
+          "playerConeIntensity": 2,
+          "playerConeOuterAngle": 30,
+          "playerConeRange": 248,
+          "playerOmniIntensity": 0.16,
+          "playerOmniRadius": 60,
+          "portalFX": true,
+          "pulseLightIntensity": 1.85,
+          "pulseLightRadius": 245,
+          "roughnessScale": 1,
+          "saturation": 1.2,
+          "selfShadowBias": 1.15,
+          "selfShadowLightCount": 2,
+          "selfShadowMaxDistance": 176,
+          "selfShadowQuality": 3,
+          "selfShadowing": true,
+          "shadowLength": 2,
+          "shadowLift": -0.1,
+          "shadowLightCount": 4,
+          "shadowSoftness": 1.05,
+          "shadowStrength": 0.8,
+          "shadows": true,
+          "shoreFoamStrength": 1.08,
+          "specular": 0.42,
+          "surfaceFX": true,
+          "terrainLightOcclusion": true,
+          "terrainOcclusionQuality": 3,
+          "terrainOcclusionSoftness": 2.6,
+          "terrainOcclusionStrength": 1,
+          "vignette": 0.065,
+          "waterDetailStrength": 2,
+          "waterEdgeStrength": 1.18,
+          "waterFX": true,
+          "waterHighlightStrength": 2,
+          "waterNormalStrength": 1.34,
+          "waterQuality": 4,
+          "waterRefractionStrength": 2.05,
+          "waterRippleBudget": 10,
+          "waterRippleStrength": 2,
+          "waterStrength": 2,
+          "waterWaveScale": 4,
+          "waterWaveSpeed": 2,
+          "webgpuQualityPreset": "Medium"
+        },
+        "replay": "Exact RenderScene captured by ordinary Game.render, replayed through unchanged production presenter.consume; CPU scene preparation excluded",
+        "room": "wet_relay",
+        "samples": 30,
+        "warmup": 10
+      },
+      "noJavaScriptOrUnexpectedBrowserEvents": true,
+      "observerInfoEventCount": 18,
+      "outerActionsZipSha256": "bc207aa0669fc966698cb1f1cc8f13173a2aa3936d7c78ae7b13952f06c52d9b",
+      "perFrameSubmissionLabels": [
+        "SM505GBuffer:sm202-frame",
+        "SM505:background-receiver",
+        "SM505Depth:build",
+        "SteelMothGTAO:native",
+        "SteelMothGTAOReadback:encoder",
+        "SteelMothDSO:encoder",
+        "SteelMothDSOHierarchy:encoder",
+        "SteelMothDarkBloom:encoder",
+        "SteelMothDarkBloomTemporal:encoder",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:self-reconstruction-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-raw-direct",
+        "SM505Shadows:self-frame",
+        "SM505Shadows:contact-frame",
+        "SteelMothVisibility:encoder",
+        "SM505Lighting:sm505-direct-resolve",
+        "SteelMothSSGI:encoder",
+        "NativeAtmosphere:trace",
+        "SM505:opaque-resolve",
+        "SteelMothWater:encoder",
+        "SM505:forward-compose"
+      ],
+      "profileKey": "room1_all",
+      "reportSha256": "69dbd49916ca31b123689c95691f0e4e71dccaf9097fc575012a37c5bc8033da",
+      "room": 1,
+      "roomKey": "wet_relay",
+      "verifiedChecksumEntries": 19,
+      "verifiedRuntimeFiles": 76
+    }
+  ],
+  "schema": "steelmoth-native-timing-independent-verification/v1",
+  "source": {
+    "commit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+    "tree": "8c7d2992febfb624f2490cedf84bba321fa5530d"
+  },
+  "statisticsPolicy": "Reported P50 and P95 use nearest-rank order statistics; P50 is the lower middle observation for an even sample count. All means, quantiles, span sums, coverage counts and paired reduction arithmetic were recomputed independently from retained raw frames.",
+  "verifierSha256": "e377c3cf3cac10e8ebcb7ef89c802e92ccb498d11868fefd15d46dc92aa7e10b",
+  "workflowRun": 48200935247
+}

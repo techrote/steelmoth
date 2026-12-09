@@ -1,0 +1,177 @@
+{
+  "schema": "steelmoth-native-water-coverage-causal-audit/v1",
+  "sourceBasis": {
+    "candidate": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+    "originalPresenterBlob": "1ee1eefe0fc4b5d832047812a2ae079e3c4ea912",
+    "correctedPresenterBlob": "aededcd306461d75b34cfb50e929f66ad0c7adde",
+    "regressionBlob": "42c4ad78c1bdf8cebb5164c79d1efa796c1412f0",
+    "status": "Corrected presenter is a narrow unreferenced blob in the parent unpublished checkpoint; ordinary GPU requalification is pending."
+  },
+  "defect": {
+    "input": "Canvas ImageData RGBA: four bytes per pixel",
+    "consumer": "Water.buildShoreField scalar mask: one byte per logical pixel",
+    "previousCall": "setMask(img.data, mask.width, mask.height, ...)",
+    "correction": "Convert each authored pixel using the existing WebGL2 SurfaceFX predicate red > 20 && alpha > 20, then preserve original logical dimensions and metadata.",
+    "actualWetRelay": {
+      "logicalExtent": [
+        640,
+        360
+      ],
+      "nativeExtentInObservedMatrix": [
+        960,
+        540
+      ],
+      "waterTiles": 13,
+      "firstWetRow": 176,
+      "oldInputRowsReadAsCompleteMask": [
+        0,
+        89
+      ],
+      "expectedWetPixels": 3328,
+      "previousActualFieldWetPixels": 0,
+      "correctedCPUFieldWetPixels": 3328
+    },
+    "geometry": "No added tiles, altered water locations, changed depth ownership, light injection, native scale or animation-time changes."
+  },
+  "sourceFiles": {
+    "engine/webgpu_scene_presenter.js": {
+      "bytes": 44826,
+      "sha256": "4346c21e9d3f0b45c4d0b6607bf2ec7c4a5f2b078b6775d2bfc04e74f84bec19",
+      "gitBlob": "aededcd306461d75b34cfb50e929f66ad0c7adde"
+    },
+    "tools/validate_sm505_water_coverage.js": {
+      "bytes": 6024,
+      "sha256": "a0573d5f79a15ea3c8a12f4cd1e2ad9383441703d6bbfba3c637cf7ac0be7359",
+      "gitBlob": "42c4ad78c1bdf8cebb5164c79d1efa796c1412f0"
+    },
+    "game_data/maps.json": {
+      "bytes": 65165,
+      "sha256": "7124659dd3486f892838672a6ef2b3f5fc7f1747dd0946807c9ba2149427adf6",
+      "gitBlob": "8eb97f91f056b3119d5a2c725aed1d2c3bd3e3a0"
+    },
+    "engine/webgpu_water.js": {
+      "bytes": 37334,
+      "sha256": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+      "gitBlob": "662c2f3282aa45166a85c4ff96084196eaac3ce2"
+    }
+  },
+  "actualAuthoredMasks": {
+    "signal_orchard": {
+      "authoredTiles": 0,
+      "authoredWetPixels": 0,
+      "minLogicalY": null,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 0
+    },
+    "wet_relay": {
+      "authoredTiles": 13,
+      "authoredWetPixels": 3328,
+      "minLogicalY": 176,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 3328
+    },
+    "greenhouse_below": {
+      "authoredTiles": 14,
+      "authoredWetPixels": 3584,
+      "minLogicalY": 128,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 3584
+    },
+    "pump_choir": {
+      "authoredTiles": 14,
+      "authoredWetPixels": 3584,
+      "minLogicalY": 176,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 3584
+    },
+    "sleeper_gantry": {
+      "authoredTiles": 0,
+      "authoredWetPixels": 0,
+      "minLogicalY": null,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 0
+    },
+    "field_of_small_machines": {
+      "authoredTiles": 0,
+      "authoredWetPixels": 0,
+      "minLogicalY": null,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 0
+    },
+    "dusk_switchyard": {
+      "authoredTiles": 0,
+      "authoredWetPixels": 0,
+      "minLogicalY": null,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 0
+    },
+    "edge_station": {
+      "authoredTiles": 0,
+      "authoredWetPixels": 0,
+      "minLogicalY": null,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 0
+    },
+    "edge_of_night": {
+      "authoredTiles": 14,
+      "authoredWetPixels": 3584,
+      "minLogicalY": 128,
+      "brokenWetPixels": 0,
+      "correctWetPixels": 3584
+    }
+  },
+  "regression": {
+    "schema": "steelmoth-sm505-water-coverage/v1",
+    "ok": true,
+    "checks": 34,
+    "roomResults": {
+      "signal_orchard": {
+        "tiles": 0,
+        "wetPixels": 0
+      },
+      "wet_relay": {
+        "tiles": 13,
+        "wetPixels": 3328
+      },
+      "greenhouse_below": {
+        "tiles": 14,
+        "wetPixels": 3584
+      },
+      "pump_choir": {
+        "tiles": 14,
+        "wetPixels": 3584
+      },
+      "sleeper_gantry": {
+        "tiles": 0,
+        "wetPixels": 0
+      },
+      "field_of_small_machines": {
+        "tiles": 0,
+        "wetPixels": 0
+      },
+      "dusk_switchyard": {
+        "tiles": 0,
+        "wetPixels": 0
+      },
+      "edge_station": {
+        "tiles": 0,
+        "wetPixels": 0
+      },
+      "edge_of_night": {
+        "tiles": 14,
+        "wetPixels": 3584
+      }
+    },
+    "boundary": "Actual authored campaign masks through the production presenter conversion and production shore-field builder. CPU/canvas-boundary regression; GPU upload/alignment and visible water require the ordinary browser coverage observer."
+  },
+  "mutation": {
+    "method": "Replace only the patched prototype method with the exact method extracted from original candidate668 presenter; run the unchanged new validator.",
+    "command": "node check_original_water_mutation.js",
+    "exitCode": 1,
+    "assertion": "ordinary presenter preserves every authored Wet Relay water pixel (typed-array bytes)",
+    "runtime": "Node.js v24.22.3",
+    "exactOriginalMethod": "_updateWaterField(roomId){\n      const s=this.game.renderer.webgpuPresentationSources||{},mask=s.waterMask,revision=s.waterRevision??0;if(!mask||revision===this.lastSourceRevision.water)return;\n      const ctx=mask.getContext?.('2d'),img=ctx?.getImageData?.(0,0,mask.width,mask.height);if(img)this.water.setMask(img.data,mask.width,mask.height,{roomId,revision:String(revision)});this.lastSourceRevision.water=revision;\n    }"
+  },
+  "scope": "CPU authored-mask and producer-boundary proof. This does not establish actual GPU field upload, visible water, receiver GI response, physical GPU performance or owner acceptance.",
+  "remaining": "Independent browser observer must compare the actual room canvas and production field and read the actual production water output; preserve the neutral668 captures as defect evidence."
+}

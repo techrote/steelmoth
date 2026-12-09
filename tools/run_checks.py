@@ -74,6 +74,12 @@ CHECKS = [
     ("native-scene-fallback", "regression", ["node", "tools/validate_native_scene_fallback.js"]),
     ("native-material-coverage", "regression", ["node", "tools/validate_native_material_coverage.js"]),
     ("native-forward-geometry", "regression", ["node", "tools/validate_native_forward_geometry.js"]),
+    ("native-water-coverage", "regression", ["node", "tools/validate_sm505_water_coverage.js"]),
+    ("native-foliage-snapshot", "regression", ["node", "tools/validate_sm505_foliage_snapshot.js"]),
+    ("native-water-capture", "regression", ["node", "tools/validate_native_water_capture.js"]),
+    ("native-foliage-receiver-capture", "regression", ["node", "tools/validate_native_foliage_receiver_capture.js"]),
+    ("native-readback-cleanup", "regression", ["node", "tools/validate_native_readback_cleanup.js"]),
+    ("native-foliage-controls", "regression", ["node", "tools/validate_native_foliage_controls.js"]),
     ("sm505-scene-scale", "regression", ["node", "tools/validate_sm505_scene_scale.js"]),
     ("sm505-native-units", "regression", ["node", "tools/validate_sm505_native_units.js"]),
     ("sm505-raster-anchor", "regression", ["node", "tools/validate_sm505_raster_anchor.js"]),
@@ -221,4 +227,5 @@ def main() -> int:
 
 if __name__=="__main__":
     raise SystemExit(main())
+
 

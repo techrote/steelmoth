@@ -139,10 +139,14 @@ jobs:
           if-no-files-found: error
 
   campaign:
-    name: Nine-room native WebGPU campaign
+    name: Nine-room native WebGPU campaign (${{ matrix.effects }})
     needs: [interop, presentation]
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        effects: [default, all]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -151,12 +155,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - run: python tools/run_native_gameplay_campaign.py --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/campaign-webgpu --timeout 1800
+      - run: python tools/run_native_gameplay_campaign.py --mode campaign --native-effect-profile ${{ matrix.effects }} --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/campaign-webgpu-${{ matrix.effects }} --timeout 1800
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-campaign-webgpu-${{ github.run_id }}
-          path: artifacts/campaign-webgpu
+          name: native-campaign-webgpu-${{ matrix.effects }}-${{ github.run_id }}
+          path: artifacts/campaign-webgpu-${{ matrix.effects }}
           if-no-files-found: error
   fallback:
     name: Nine-room fallback campaign (${{ matrix.backend }})
@@ -261,8 +265,53 @@ jobs:
       - name: Serve exact committed bytes from the disposable Firefox checkout
         shell: python
         run: |
-          import subprocess
-          subprocess.run(['git','-c','core.autocrlf=false','checkout-index','--force','--all'],check=True)
+          import hashlib, json, pathlib, subprocess
+          for folder in ('.',):
+              root=pathlib.Path(folder).resolve()
+              listing=subprocess.check_output(['git','-C',str(root),'ls-tree','-r','-z','HEAD'])
+              entries=[]
+              for record in listing.split(b'\0'):
+                  if not record:
+                      continue
+                  metadata,name=record.split(b'\t',1)
+                  mode,kind,object_id=metadata.decode('ascii').split()
+                  relative=pathlib.PurePosixPath(name.decode('utf-8'))
+                  if relative.is_absolute() or '..' in relative.parts:
+                      raise ValueError('unsafe tracked path')
+                  if relative.parts[0]=='benchmarks':
+                      continue
+                  path=root.joinpath(*relative.parts)
+                  if not path.exists():
+                      continue
+                  if mode not in ('100644','100755') or kind!='blob' or path.is_symlink() or not path.is_file():
+                      raise ValueError('non-regular tracked checkout member: '+str(relative))
+                  entries.append((path,object_id))
+              query=b''.join(object_id.encode('ascii')+b'\n' for _,object_id in entries)
+              payload=subprocess.run(['git','-C',str(root),'cat-file','--batch'],input=query,
+                                     stdout=subprocess.PIPE,check=True).stdout
+              offset=changed=total=0
+              for path,object_id in entries:
+                  end=payload.index(b'\n',offset)
+                  actual_id,kind,size=payload[offset:end].decode('ascii').split()
+                  size=int(size)
+                  if actual_id!=object_id or kind!='blob':
+                      raise ValueError('unexpected committed blob response')
+                  data=payload[end+1:end+1+size]
+                  offset=end+1+size
+                  if len(data)!=size or payload[offset:offset+1]!=b'\n':
+                      raise ValueError('truncated committed blob response')
+                  offset+=1
+                  actual=hashlib.sha1(b'blob '+str(len(data)).encode()+b'\0'+data).hexdigest()
+                  if actual!=object_id:
+                      raise ValueError('committed blob digest mismatch')
+                  if path.read_bytes()!=data:
+                      path.write_bytes(data)
+                      changed+=1
+                  total+=size
+              if offset!=len(payload):
+                  raise ValueError('unexpected trailing committed blob data')
+              print('EXACT_GIT_CHECKOUT '+json.dumps({'root':folder,'files':len(entries),
+                                                   'bytes':total,'restoredFiles':changed}))
       - name: Exercise the ordinary game with explicit Firefox capability evidence
         shell: python
         run: |

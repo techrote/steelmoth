@@ -303,7 +303,9 @@ def main() -> int:
             'tools/build_native_evaluator.py','tools/validate_native_evaluator.py','tools/native_evaluator/main.go','tools/native_evaluator/main_test.go','000PLAY.bat','000WEBGL2.bat','evaluator.html','docs/NATIVE_WEBGPU_EVALUATOR.md',
             'tools/validate_native_scene_fallback.js',
             'tools/validate_native_material_coverage.js',
-            'tools/validate_native_forward_geometry.js',
+            'tools/validate_native_forward_geometry.js','tools/validate_sm505_water_coverage.js',
+            'tools/validate_sm505_foliage_snapshot.js','tools/validate_native_water_capture.js','tools/validate_native_foliage_receiver_capture.js',
+            'tools/validate_native_readback_cleanup.js','tools/validate_native_foliage_controls.js',
             'tools/validate_webgpu_effect_native_units.js',
             'tools/validate_webgpu_dark_bloom_dispatch.js',
             'engine/webgpu_volumetrics.js','tools/validate_webgpu_volumetrics.js','docs/WEBGPU_VOLUMETRIC_SM700.md',
@@ -383,6 +385,12 @@ def main() -> int:
                 ['node','tools/validate_native_scene_fallback.js'],
                 ['node','tools/validate_native_material_coverage.js'],
                 ['node','tools/validate_native_forward_geometry.js'],
+                ["node","tools/validate_sm505_water_coverage.js"],
+                ['node','tools/validate_sm505_foliage_snapshot.js'],
+                ['node','tools/validate_native_water_capture.js'],
+                ['node','tools/validate_native_foliage_receiver_capture.js'],
+                ['node','tools/validate_native_readback_cleanup.js'],
+                ['node','tools/validate_native_foliage_controls.js'],
                 ['node','tools/validate_webgpu_effect_native_units.js'],
                 ['node','tools/validate_webgpu_dark_bloom_dispatch.js'],
                 [sys.executable,'tools/validate_native_gameplay_campaign.py'],
@@ -475,4 +483,5 @@ def main() -> int:
     return 0 if report['ok'] else 1
 
 if __name__=='__main__': raise SystemExit(main())
+
 

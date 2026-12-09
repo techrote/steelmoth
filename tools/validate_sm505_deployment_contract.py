@@ -13,9 +13,9 @@ def main():
     sw=read('sw.js'); manifest=json.loads(read('DEPLOYMENT_MANIFEST.json'))
     deploy=read('DEPLOY.md'); readme=read('README_WEBAPP.md')
     index=read('index.html'); webapp=read('webapp.js'); device=read('engine/webgpu_device.js')
-    revision='small-machine-web-v1.2.3-r33'; assets='renaissance-001-3'
-    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r33 cache',errors)
-    need(manifest.get('distribution_revision')==33,'distribution_revision must be 33',errors)
+    revision='small-machine-web-v1.2.3-r34'; assets='renaissance-001-4'
+    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r34 cache',errors)
+    need(manifest.get('distribution_revision')==34,'distribution_revision must be 34',errors)
     need(manifest.get('service_worker_cache')==revision,'manifest/cache disagreement',errors)
     need(manifest.get('renderer_candidate')=='native-webgpu-renaissance-001','native candidate identity missing',errors)
     need(manifest.get('renderer_presentation_asset_revision')==assets,'native presentation revision missing',errors)
@@ -45,7 +45,8 @@ def main():
         print('NATIVE DEPLOYMENT CONTRACT FAIL',file=sys.stderr)
         for error in errors: print(' -',error,file=sys.stderr)
         return 1
-    print('NATIVE DEPLOYMENT CONTRACT PASS: r33 import/cache/manifest coherence, opt-in native effects, recorded native presentation defaults, Draft/HOLD and unchanged Auto gate')
+    print('NATIVE DEPLOYMENT CONTRACT PASS: r34 import/cache/manifest coherence, opt-in native effects, recorded native presentation defaults, Draft/HOLD and unchanged Auto gate')
     return 0
 if __name__=='__main__': raise SystemExit(main())
+
 
