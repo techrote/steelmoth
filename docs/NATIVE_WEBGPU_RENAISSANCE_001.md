@@ -158,3 +158,31 @@ records early bootstrap/capability errors without waiting for a generic timeout.
 exact boundary, alternating kernel order, raw timestamp spans and byte-identical
 HDR/residual requirement. Reference remains the default until actual evidence
 supports a change. The final report must identify the precise measured head.
+
+## Reconciled qualification failures
+
+The retained SM-305 smoke failure used incomplete hand-written hierarchy bindings:
+it uploaded a tile list without its actual dispatch count, so production correctly
+refused the GPU spatial-index shortcut. The smoke now obtains real SM-304 producer
+bindings and retains all original GPU/CPU checks. Actual GPU results cover cold
+48 uploaded / 30 current tiles, moving 35 uploaded / 30 current / 5 stale, removal
+30 uploaded / zero current, and restoration 30 / 30. All 71 checks passed; maximum
+residual error was 5.96e-8 against the unchanged 2e-5 bound. See
+[dark-bloom-dispatch-gpu.json](../benchmarks/native-webgpu-renaissance-001/dark-bloom-dispatch-gpu.json).
+
+Windows portable alias validation now uses exact committed Git path records,
+including path-prefix collisions. The adversarial fixture no longer depends on
+creating two filenames that Windows folds into one. Exact Git-byte staging and
+CRLF checks remain required.
+
+The ordinary effects workflow now starts all optional producers through real URL
+controls and tests their allocation, seven graphics-menu controls, restoration,
+backend retirement, resize and actual device loss. Source tests are not reported
+as proof that these all-on browser transitions have already passed.
+
+The local Chromium 141 attempt at 960x540 is retained under
+[2b0db756-effects/failed-960](../benchmarks/native-webgpu-renaissance-001/2b0db756-effects/failed-960/).
+Its GPU process exited with code 9 repeatedly before a capture. Memory pressure
+and the older browser are possible causes, not established diagnoses. Source
+remained unchanged. It does not supersede the earlier Chrome 158 hosted native
+presentation proof, and does not establish new graphics acceptance.

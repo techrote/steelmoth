@@ -161,18 +161,25 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
 
 
 def wait(cdp, expression, deadline, label, fail_on_fallback=False):
-    while time.monotonic() < deadline:
-        state = cdp.evaluate(expression)
-        if state:
-            return state
-        if fail_on_fallback:
-            backend = cdp.evaluate("globalThis.steelMothBackendRuntime?.diagnostics?.()||null")
-            if backend and str(backend.get('status', '')).startswith('fallback'):
-                raise RuntimeError('Requested presentation failed during startup: ' + json.dumps({
-                    key: backend.get(key) for key in ('requestedBackend', 'activeBackend', 'presentationBackend',
-                    'status', 'fallbackReason', 'lastError', 'failureSnapshotCount')}))
-        time.sleep(.1)
-    raise TimeoutError('Timed out: ' + label)
+    # A single Runtime.evaluate must obey this stage's bound as well as the
+    # overall browser deadline. Restore it for failure capture and cleanup.
+    previous_deadline = cdp.deadline
+    cdp.deadline = min(previous_deadline, deadline) if previous_deadline is not None else deadline
+    try:
+        while time.monotonic() < cdp.deadline:
+            state = cdp.evaluate(expression)
+            if state:
+                return state
+            if fail_on_fallback:
+                backend = cdp.evaluate("globalThis.steelMothBackendRuntime?.diagnostics?.()||null")
+                if backend and str(backend.get('status', '')).startswith('fallback'):
+                    raise RuntimeError('Requested presentation failed during startup: ' + json.dumps({
+                        key: backend.get(key) for key in ('requestedBackend', 'activeBackend', 'presentationBackend',
+                        'status', 'fallbackReason', 'lastError', 'failureSnapshotCount')}))
+            time.sleep(.1)
+        raise TimeoutError('Timed out: ' + label)
+    finally:
+        cdp.deadline = previous_deadline
 
 
 def capture(cdp, out, name):
@@ -200,6 +207,26 @@ SOFTWARE_PROFILES = {
                          '--disable-vulkan-surface'],
 }
 
+
+
+NATIVE_EFFECT_ALL = {'gtao': 'Medium', 'ssgi': 'Medium', 'atmosphere': 'Medium',
+                     'waterLighting': True, 'foliageLighting': True,
+                     'shadowEdges': 'Detail', 'presentationGrade': 'Night'}
+NATIVE_EFFECT_QUERY = {'gtao': 'webgpuGTAO', 'ssgi': 'webgpuSSGI', 'atmosphere': 'webgpuAtmosphere',
+                       'waterLighting': 'webgpuWaterLighting', 'foliageLighting': 'webgpuFoliageLighting',
+                       'shadowEdges': 'webgpuShadowEdges', 'presentationGrade': 'webgpuPresentationGrade'}
+
+
+def native_effect_checkpoint(cdp, profile, label):
+    result = cdp.evaluate("""(()=>{const runtime=globalThis.steelMothWebGPUEffectsRuntime;
+      const effects=globalThis.steelMothBackendRuntime?.presenter?.effects;
+      return {settings:runtime?.settings?.()||null,diagnostics:effects?.diagnostics?.()||null,
+        allocated:Object.fromEntries(['gtao','temporal','ssgi','atmosphere'].map(name=>
+          [name,!!effects?.[name]&&!effects[name].closed]))}})()""")
+    if profile == 'all' and (result.get('settings') != NATIVE_EFFECT_ALL or
+                            not all(result.get('allocated', {}).get(name) for name in ('gtao', 'temporal', 'ssgi', 'atmosphere'))):
+        raise RuntimeError(label + ': requested all-effects resources are not active: ' + json.dumps(result))
+    return {'label': label, **result}
 
 
 def validate_effect_capture(payload):
@@ -349,6 +376,7 @@ def main():
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
     parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default=None, help='Software profile; defaults to the pixel-qualified swiftshader-vulkan profile. baseline preserves the original failing environment for diagnosis')
     parser.add_argument('--mode', choices=('presentation', 'campaign', 'effects'), default='campaign')
+    parser.add_argument('--native-effect-profile', choices=('default', 'all'), default='default', help='Explicit normal-game effect URL controls; all allocates all effects for room, resize, backend and device-loss qualification')
     parser.add_argument('--effect-room', type=int, default=1, help='Authored room index reached through real campaign controls for --mode effects')
     parser.add_argument('--stage-probe', action='store_true', help='Diagnostic producer completion fences; serializes stages and is invalid for performance claims')
     parser.add_argument('--width', type=int, default=960)
@@ -364,6 +392,8 @@ def main():
         parser.error('--software-profile requires --adapter software')
     if not 0 <= args.effect_room <= 8:
         parser.error('--effect-room must be between 0 and 8')
+    if args.native_effect_profile == 'all' and args.backend != 'webgpu':
+        parser.error('--native-effect-profile all requires --backend webgpu')
     if args.mode == 'effects' and args.backend != 'webgpu':
         parser.error('--mode effects requires --backend webgpu')
     root, out = args.root.resolve(), args.out.resolve()
@@ -378,6 +408,7 @@ def main():
                                 'width': args.width, 'height': args.height,
                                 'dpr': 1, 'mode': args.mode, 'seed': 1397572098,
                                 'stageCompletionProbe': args.stage_probe,
+                                'nativeEffectProfile': args.native_effect_profile,
                                 'effectRoom': args.effect_room if args.mode == 'effects' else None},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
@@ -393,7 +424,12 @@ def main():
         report['browserExecutable'] = executable
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=str(root)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
-        query = urllib.parse.urlencode({'rendererBackend': args.backend, 'webgpuQuality': 'Medium'})
+        query_options = {'rendererBackend': args.backend, 'webgpuQuality': 'Medium'}
+        if args.native_effect_profile == 'all':
+            query_options.update({NATIVE_EFFECT_QUERY[key]: ('1' if value else '0') if isinstance(value, bool) else value
+                                  for key, value in NATIVE_EFFECT_ALL.items()})
+        report['configuration']['gameQuery'] = query_options
+        query = urllib.parse.urlencode(query_options)
         url = f'http://127.0.0.1:{server.server_address[1]}/index.html?{query}'
         with tempfile.TemporaryDirectory(prefix='steelmoth-native-campaign-', ignore_cleanup_errors=True) as profile:
             command = [executable, '--headless=new', '--no-first-run', '--no-default-browser-check',
@@ -432,12 +468,17 @@ def main():
                     options = {'backend': expected_backend, 'renderEverySteps': args.render_every_steps}
                     cdp.evaluate('globalThis.nativeCampaign=new NativeGameplayCampaign(' + json.dumps(options) + '); nativeCampaign.start()')
                     report['initial'] = cdp.evaluate('nativeCampaign.snapshot()')
+                    if expected_backend == 'webgpu':
+                        report['nativeEffectLifecycle'] = [native_effect_checkpoint(cdp, args.native_effect_profile, 'ordinary startup')]
                     if args.stage_probe:
                         report['stageProbe'] = cdp.evaluate('globalThis.__smNativeStageProbe||null')
                     report['adapter'] = cdp.evaluate("(()=>{const r=steelMothBackendRuntime,g=game.renderer.gl,e=g.getExtension('WEBGL_debug_renderer_info');return {webgpu:r.diagnostics().webgpu?.adapterInfo||null,isFallbackAdapter:r.manager?.adapter?.isFallbackAdapter??r.manager?.adapter?.info?.isFallbackAdapter??null,webgl2:e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()")
                     report['captures'].append(capture(cdp, out, '00-ordinary-startup-' + expected_backend))
                     report['controlsAndMovement'] = cdp.evaluate('nativeCampaign.modalAndInputChecks()')
                     report['captures'].append(capture(cdp, out, '00-controls-and-movement-' + expected_backend))
+                    report['graphicsControls'] = cdp.evaluate('nativeCampaign.openGraphicsControls()')
+                    report['captures'].append(capture(cdp, out, '00-independent-graphics-controls'))
+                    cdp.evaluate('nativeCampaign.closeGraphicsControls()')
                     if args.mode == 'effects':
                         run_effect_captures(cdp, out, args, report)
                     if args.mode == 'campaign':
@@ -458,9 +499,11 @@ def main():
                         if failures:
                             raise RuntimeError('; '.join(failures))
                     if expected_backend == 'webgpu':
+                        report['nativeEffectLifecycle'].append(native_effect_checkpoint(cdp, args.native_effect_profile, 'before backend retirement'))
                         report['switchToWebGL2'] = cdp.evaluate("nativeCampaign.switchBackend('webgl2')")
                         report['captures'].append(capture(cdp, out, '11-explicit-webgl2-fallback'))
                         report['switchToWebGPU'] = cdp.evaluate("nativeCampaign.switchBackend('webgpu')")
+                        report['nativeEffectLifecycle'].append(native_effect_checkpoint(cdp, args.native_effect_profile, 'backend reselected'))
                         report['captures'].append(capture(cdp, out, '12-restored-webgpu'))
                         original_extent = [args.width, args.height]
                         reduced_extent = [max(320, args.width // 2), max(180, args.height // 2)]
@@ -470,7 +513,9 @@ def main():
                             if result['canvas'] != extent:
                                 raise RuntimeError('Resize did not reach exact native canvas extent: ' + str(result['canvas']))
                             report[label] = result
+                            report['nativeEffectLifecycle'].append(native_effect_checkpoint(cdp, args.native_effect_profile, label))
                         report['deviceLoss'] = cdp.evaluate('nativeCampaign.deviceLoss()')
+                        report['resourceRetirementChecks'] = cdp.evaluate("nativeCampaign.report.checks.filter(item=>item.name.includes('native effect resources'))")
                         report['captures'].append(capture(cdp, out, '13-actual-device-loss-fallback'))
                     # This reload exercises the real save/load/bootstrap, not a
                     # synthetic StoryState instance or a direct state assignment.

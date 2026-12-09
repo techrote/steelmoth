@@ -254,6 +254,44 @@ class NativeGameplayCampaign {
       {before, after: [g.x, g.y], simulationSteps: movement.steps});
     return this.render('input and graphics controls');
   }
+  async openGraphicsControls() {
+    this.keys(); await this.idle('before graphics controls');
+    this.check('graphics capture starts in ordinary gameplay', !this.game.isModal());
+    this.tap('g');
+    const menu=document.querySelector('#graphicsMenu'),runtime=globalThis.steelMothWebGPUEffectsRuntime;
+    this.check('G opens actual graphics menu', !!menu&&!menu.classList.contains('hidden'));
+    const settings=runtime?.settings?.(),names=['gtao','ssgi','atmosphere','waterLighting','foliageLighting','shadowEdges','presentationGrade'];
+    const controls=names.map(name=>{
+      const nodes=document.querySelectorAll('#webgpuEffect_'+name),node=nodes[0];
+      return {name,count:nodes.length,tag:node?.tagName||null,type:node?.type||null,
+        disabled:node?.disabled??true,value:node?.type==='checkbox'?node.checked:node?.value??null};
+    });
+    this.check('seven independent native graphics controls reflect selection',
+      !!settings&&controls.every(item=>item.count===1&&!item.disabled&&
+        item.value===settings[item.name]&&(typeof settings[item.name]==='boolean'?item.type==='checkbox':item.tag==='SELECT')),
+      {settings,controls});
+    await this.render('actual graphics menu');
+    return {settings,controls,snapshot:this.snapshot()};
+  }
+  async closeGraphicsControls() {
+    this.keys();this.tap('g');
+    this.check('graphics capture closes to ordinary gameplay', !this.game.isModal());
+    return this.render('graphics menu closed');
+  }
+  retainEffectResources(presenter) {
+    const coordinator=presenter?.effects||null;
+    return {coordinator, before:coordinator?.diagnostics?.()||null,
+      producers:Object.fromEntries(['gtao','temporal','ssgi','atmosphere'].map(name=>[name,coordinator?.[name]||null]))};
+  }
+  checkEffectRetirement(retained,label) {
+    if(!retained.coordinator)return null;
+    const result={before:retained.before,coordinatorClosed:retained.coordinator.closed===true,
+      producers:Object.fromEntries(Object.entries(retained.producers).map(([name,producer])=>[name,
+        {wasAllocated:!!producer,closed:producer?.closed??null,slotCleared:retained.coordinator[name]===null}]))};
+    this.check(label+' closes native effect resources',result.coordinatorClosed&&
+      Object.values(result.producers).every(item=>item.slotCleared&&(!item.wasAllocated||item.closed===true)),result);
+    return result;
+  }
   async editorRoundTrip() {
     const g = this.game, e = globalThis.rmfEditor;
     this.check('ordinary editor available', !!e?.paintAt && !!e?.undoOne && !!e?.redoOne);
@@ -278,17 +316,22 @@ class NativeGameplayCampaign {
   async switchBackend(mode) {
     this.keys(); await this.idle('before backend switch');
     const progress = JSON.stringify(this.progress()), old = this.runtime.presenter;
+    const effects = this.retainEffectResources(old);
     await this.runtime.select(mode, {persist: false}); this.expectedBackend = mode;
     const after = await this.render('switch to ' + mode);
     this.check('switch to ' + mode + ' preserves gameplay', JSON.stringify(this.progress()) === progress);
     this.check('switch to ' + mode + ' owns one surface', after.presentationCanvases === (mode === 'webgpu' ? 1 : 0));
-    if (old && old !== this.runtime.presenter) this.check('retired presenter after switch', old.closed === true && old.canvas === null);
+    if (old && old !== this.runtime.presenter) {
+      this.check('retired presenter after switch', old.closed === true && old.canvas === null);
+      after.effectRetirement = this.checkEffectRetirement(effects, 'backend switch');
+    }
     return after;
   }
   async deviceLoss() {
     this.keys(); await this.idle('before explicit device destruction');
     this.check('device loss starts on real WebGPU presenter', this.runtime.presentationBackend === 'webgpu' && !!this.runtime.manager?.device);
     const progress = JSON.stringify(this.progress()), old = this.runtime.presenter, device = this.runtime.manager.device;
+    const effects = this.retainEffectResources(old);
     device.destroy();
     const deadline = performance.now() + this.options.frameTimeoutMs;
     while (this.runtime.presentationBackend !== 'webgl2') {
@@ -299,6 +342,7 @@ class NativeGameplayCampaign {
     const result = await this.render('actual device.destroy fallback');
     this.check('actual device.destroy preserves gameplay', JSON.stringify(this.progress()) === progress);
     this.check('actual device.destroy removes GPU surface', result.presentationCanvases === 0 && old.closed === true);
+    result.effectRetirement = this.checkEffectRetirement(effects, 'device.destroy');
     result.boundary = 'Actual browser GPUDevice.destroy() resolves device.lost; this is not a spontaneous hardware/driver reset.';
     return result;
   }

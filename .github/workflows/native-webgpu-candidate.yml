@@ -7,7 +7,7 @@ permissions:
   actions: read
 concurrency:
   group: native-playable-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   interop:
     name: Qualify hosted canvas interoperability
@@ -99,7 +99,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - run: python tools/run_native_gameplay_campaign.py --mode effects --effect-room 1 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-effects --timeout 1800
+      - run: python tools/run_native_gameplay_campaign.py --mode effects --native-effect-profile all --effect-room 1 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-effects --timeout 1800
       - uses: actions/upload-artifact@v4
         if: always()
         with:

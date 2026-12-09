@@ -4,10 +4,15 @@ from __future__ import annotations
 
 import copy
 import json
+import hashlib
+import subprocess
+import tempfile
 from pathlib import Path
 import unittest
+from unittest import mock
 
-from run_native_gameplay_campaign import source_equal, validate_campaign
+import run_native_gameplay_campaign as runner
+from run_native_gameplay_campaign import source_equal, validate_campaign, wait
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -63,6 +68,77 @@ class EvidenceTests(unittest.TestCase):
         for key in ('runtimeFileSha256', 'observerSha256'):
             after = copy.deepcopy(before); after[key][next(iter(after[key]))] = 'different'
             with self.subTest(key=key): self.assertFalse(source_equal(before, after))
+
+    def test_stage_deadline_bounds_each_protocol_evaluation_and_restores(self):
+        class FakeCDP:
+            def __init__(self, deadline, result):
+                self.deadline, self.result, self.observed = deadline, result, []
+            def evaluate(self, expression):
+                self.observed.append(self.deadline)
+                if isinstance(self.result, Exception):
+                    raise self.result
+                return self.result
+        for outer, stage, effective in ((500, 180, 180), (100, 180, 100), (None, 180, 180)):
+            for outcome in (True, TimeoutError('protocol exceeded stage bound')):
+                with self.subTest(outer=outer, outcome=type(outcome).__name__):
+                    cdp = FakeCDP(outer, outcome)
+                    with mock.patch('run_native_gameplay_campaign.time.monotonic', return_value=0):
+                        if isinstance(outcome, Exception):
+                            with self.assertRaises(TimeoutError):
+                                wait(cdp, 'ordinary ready', stage, 'startup')
+                        else:
+                            self.assertTrue(wait(cdp, 'ordinary ready', stage, 'startup'))
+                    self.assertEqual(cdp.observed, [effective])
+                    self.assertEqual(cdp.deadline, outer)
+
+
+    def test_all_effect_lifecycle_rejects_unallocated_or_wrong_selection(self):
+        good = {'settings': dict(runner.NATIVE_EFFECT_ALL),
+                'allocated': dict.fromkeys(('gtao', 'temporal', 'ssgi', 'atmosphere'), True)}
+        cdp = mock.Mock()
+        cdp.evaluate.return_value = good
+        self.assertEqual(runner.native_effect_checkpoint(cdp, 'all', 'startup')['settings'], good['settings'])
+        for key in good['allocated']:
+            bad = copy.deepcopy(good); bad['allocated'][key] = False
+            cdp.evaluate.return_value = bad
+            with self.subTest(producer=key), self.assertRaisesRegex(RuntimeError, 'not active'):
+                runner.native_effect_checkpoint(cdp, 'all', 'startup')
+        bad = copy.deepcopy(good); bad['settings']['atmosphere'] = 'Off'
+        cdp.evaluate.return_value = bad
+        with self.assertRaisesRegex(RuntimeError, 'not active'):
+            runner.native_effect_checkpoint(cdp, 'all', 'startup')
+
+    def test_external_snapshot_verifies_both_git_and_sha_bytes(self):
+        with tempfile.TemporaryDirectory(prefix='steelmoth-identity-test-') as temp:
+            base = Path(temp); root = base / 'runtime'; root.mkdir()
+            names = ('index.html', 'style.css', 'webapp.js', 'sw.js', 'manifest.webmanifest',
+                     'DEPLOYMENT_MANIFEST.json', 'game_manifest.json', 'WEBAPP_VERSION.txt', 'engine/game.js')
+            manifest = {'schema': 'steelmoth-runtime-snapshot/v1', 'repository': 'techrote/steelmoth',
+                        'commit': 'a' * 40, 'tree': 'b' * 40, 'files': {}}
+            for name in names:
+                payload = ('source bytes for ' + name + '\n').encode()
+                path = root / name; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(payload)
+                manifest['files'][name] = {'sha256': hashlib.sha256(payload).hexdigest(),
+                    'gitBlobSha1': hashlib.sha1(b'blob ' + str(len(payload)).encode() + b'\0' + payload).hexdigest()}
+            (base / 'tools').mkdir()
+            for name in ('native_gameplay_campaign.js', 'run_native_gameplay_campaign.py'):
+                (base / 'tools' / name).write_text('observer fixture')
+            identity = root / 'NATIVE_SOURCE_IDENTITY.json'
+            identity.write_text(json.dumps(manifest))
+            with mock.patch.object(runner, 'ROOT', base), \
+                 mock.patch.object(runner.subprocess, 'run', side_effect=subprocess.CalledProcessError(1, ['git'])):
+                result = runner.source_identity(root)
+                self.assertEqual(result['commit'], manifest['commit'])
+                self.assertEqual(result['sourceProvenance']['kind'], 'externally-verified-runtime-snapshot')
+                for field in ('sha256', 'gitBlobSha1'):
+                    bad = copy.deepcopy(manifest); bad['files']['engine/game.js'][field] = '0' * len(bad['files']['engine/game.js'][field])
+                    identity.write_text(json.dumps(bad))
+                    with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'identity mismatch'):
+                        runner.source_identity(root)
+                identity.write_text(json.dumps(manifest))
+                (root / 'engine/game.js').write_text('changed runtime')
+                with self.assertRaisesRegex(ValueError, 'identity mismatch'):
+                    runner.source_identity(root)
 
 
 if __name__ == '__main__':

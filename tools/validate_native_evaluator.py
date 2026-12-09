@@ -121,16 +121,25 @@ class EvaluatorPackagingTests(unittest.TestCase):
                 builder.portable_name(name)
 
     def test_case_and_unicode_aliases_rejected(self):
+        # Exact tracked identities must be tested without asking Windows or
+        # normalization-insensitive filesystems to create impossible files.
         pairs = (('engine/Mixed/a.js', 'engine/mixed/b.js'),
-                 ('engine/café.js', 'engine/cafe\u0301.js'))
+                 ('engine/caf\u00e9.js', 'engine/cafe\u0301.js'))
         for first, second in pairs:
             with self.subTest(first=first):
-                self.write(first, 'first')
-                self.write(second, 'second')
                 with self.assertRaisesRegex(ValueError, 'collision'):
-                    builder.source_files(self.root)
-                (self.root / first).unlink()
-                (self.root / second).unlink()
+                    builder.validate_portable_paths([first, second])
+                tree = b''.join(b'100644 blob ' + b'a' * 40 + b'\t' +
+                                name.encode('utf-8') + b'\0' for name in (first, second))
+                result = subprocess.CompletedProcess([], 0, stdout=tree, stderr=b'')
+                with mock.patch.object(builder.subprocess, 'run', return_value=result):
+                    with self.assertRaisesRegex(ValueError, 'collision'):
+                        builder.committed_sources(self.root, 'a' * 40,
+                                                  {first: self.root / first, second: self.root / second})
+                    # The same guard applies if a normalized checkout lost one
+                    # exact identity before filesystem enumeration.
+                    with self.assertRaisesRegex(ValueError, 'collision'):
+                        builder.committed_sources(self.root, 'a' * 40, {first: self.root / first})
 
     def test_source_file_symlink_rejected_even_when_bytes_match(self):
         target = self.root / 'engine/webgpu_device.js'

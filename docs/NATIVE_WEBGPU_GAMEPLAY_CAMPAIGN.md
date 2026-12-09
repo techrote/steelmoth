@@ -33,7 +33,9 @@ scene/material/quality settings change. The default is 960 x 540 at DPR 1 for bo
 Every output directory must be new. Failed attempts retain partial campaign
 state, the original browser log, JavaScript errors, failure screenshot where
 available, exact runtime/controller SHA-256 maps, and an evidence manifest.
-Changed source during execution fails the report.
+Changed source during execution fails the report. Each startup stage constrains
+individual browser protocol calls to the same stage deadline, then restores the
+overall deadline so failure capture and teardown remain possible.
 
 ## What the campaign executes
 
@@ -137,7 +139,7 @@ capability negative controls. These do not substitute for browser execution.
 Run the real controller to an authored room, then compare isolated native options:
 
 ```text
-python tools/run_native_gameplay_campaign.py --adapter software --backend webgpu --mode effects --effect-room 1 --out artifacts/native-effects --timeout 1800
+python tools/run_native_gameplay_campaign.py --adapter software --backend webgpu --mode effects --native-effect-profile all --effect-room 1 --out artifacts/native-effects --timeout 1800
 ```
 
 Room indices are zero based. Room 1 is Wet Relay; the controller reaches it by
@@ -148,8 +150,7 @@ replays the same captured ordinary RenderScene through the production presenter.
 
 The eleven cases are Original grade, Night grade, Raw/Detail/Soft shadow edges,
 GTAO only, SSGI only, water lighting only, foliage lighting only, atmosphere only,
-and their
-combined Medium configuration. Effect cases use Night grade for readability.
+and their combined Medium configuration. Effect cases use Night grade for readability.
 Histories are explicitly invalidated before three completed frames, retaining
 real prior direct-colour donors for SSGI. Each case has a compositor PNG, native
 option fingerprint, common scene/gameplay/authored-quality hashes and complete
@@ -173,3 +174,27 @@ and owner acceptance remain false in all capture reports.
 `python tools/validate_native_effect_capture.py` runs seven negative controls
 for scene/quality drift, missing cases/captures, wrong effect isolation,
 uncompleted frames and false acceptance claims.
+
+## All-effects lifecycle and visible controls
+
+`--native-effect-profile all` selects Medium GTAO, SSGI and atmosphere, water and
+foliage lighting, Detail shadows and Night visibility through the ordinary URL
+controls. It is restricted to an explicit WebGPU request; defaults and Auto
+remain unchanged. The effects run starts with these resources allocated, crosses
+the actual first room boundary, executes its isolated comparisons, restores all
+initial controls, and then exercises backend retirement/reselection, two real
+resizes and actual device destruction. Every checkpoint records exact selections
+and allocated producer state. Retained coordinator/producer references must
+report closed and all coordinator producer slots must be cleared after backend
+retirement and device loss; these checks do not measure physical memory usage.
+
+The Chromium runner also opens the real graphics menu with G, checks the seven
+independent controls against actual runtime selection, captures that visible
+menu, and returns to gameplay. This is separate from calling the option API for
+the matched capture matrix.
+
+For an extracted verified snapshot, `NATIVE_SOURCE_IDENTITY.json` can identify
+the externally verified GitHub commit/tree and exact runtime Git blob/SHA-256
+maps. Every served runtime file must match both hashes. Reports explicitly
+distinguish this external association from a local Git checkout; a mismatched
+or incomplete manifest fails before browser execution.

@@ -57,6 +57,20 @@ def portable_name(name):
     return unicodedata.normalize('NFC', name).casefold()
 
 
+def validate_portable_paths(names):
+    """Check exact path identities before any host filesystem normalization."""
+    aliases = {}
+    for name in names:
+        portable_name(name)
+        # Directory aliases can merge independently named trees on Windows.
+        for count in range(1, len(PurePosixPath(name).parts) + 1):
+            prefix = '/'.join(PurePosixPath(name).parts[:count])
+            alias = portable_name(prefix)
+            if alias in aliases and aliases[alias] != prefix:
+                raise ValueError('portable path collision: ' + prefix + ' / ' + aliases[alias])
+            aliases[alias] = prefix
+
+
 def source_files(root):
     paths = [root / name for name in FIXED_FILES]
     for name in DIRECTORIES:
@@ -68,17 +82,11 @@ def source_files(root):
                 if (Path(directory) / child).is_symlink():
                     raise ValueError('linked runtime directory: ' + str(Path(directory) / child))
             paths.extend(Path(directory) / child for child in files)
-    names, aliases = {}, {}
-    for path in sorted(set(paths)):
+    names = {}
+    unique_paths = sorted(set(paths))
+    validate_portable_paths(path.relative_to(root).as_posix() for path in unique_paths)
+    for path in unique_paths:
         name = path.relative_to(root).as_posix()
-        portable_name(name)
-        # Directory aliases can merge independently named trees on Windows.
-        for count in range(1, len(PurePosixPath(name).parts) + 1):
-            prefix = '/'.join(PurePosixPath(name).parts[:count])
-            alias = portable_name(prefix)
-            if alias in aliases and aliases[alias] != prefix:
-                raise ValueError('portable path collision: ' + prefix + ' / ' + aliases[alias])
-            aliases[alias] = prefix
         info = path.lstat()
         if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
             raise ValueError('source must be an independent regular file: ' + name)
@@ -201,18 +209,24 @@ def committed_sources(root, commit, paths):
     result = subprocess.run(['git', '-C', str(root), 'ls-tree', '-r', '-z', '--full-tree', commit],
                             check=True, capture_output=True, timeout=30)
     objects = {}
+    selected_names = []
     for record in result.stdout.split(b'\0'):
         if not record:
             continue
         metadata, raw_name = record.split(b'\t', 1)
         mode, kind, object_id = metadata.split()
         name = raw_name.decode('utf-8')
+        if name in FIXED_FILES or any(name.startswith(directory + '/') for directory in DIRECTORIES):
+            selected_names.append(name)
         if name not in paths:
             continue
         if kind != b'blob' or mode not in (b'100644', b'100755'):
             raise ValueError('committed package source must be a regular Git blob: ' + name)
         objects[name] = object_id.decode('ascii')
-    if set(objects) != set(paths):
+    # A case-insensitive checkout can merge distinct tracked directory names.
+    # Inspect the exact Git tree even if that checkout cannot represent them.
+    validate_portable_paths(selected_names)
+    if set(selected_names) != set(paths) or set(objects) != set(paths):
         raise ValueError('package source is missing from the exact committed tree')
     return objects
 

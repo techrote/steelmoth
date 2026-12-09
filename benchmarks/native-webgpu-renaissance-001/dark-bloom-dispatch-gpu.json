@@ -1,0 +1,607 @@
+{
+  "schema": "steelmoth-sm305-dispatch-fixture-local/v1",
+  "ok": true,
+  "browser": "141.0.7390.37",
+  "pageErrors": [],
+  "smoke": {
+    "schema": "steelmoth-webgpu-dark-bloom-browser-smoke/v1",
+    "ok": true,
+    "checks": [
+      {
+        "ok": true,
+        "label": "SM-305 Dark Bloom API available"
+      },
+      {
+        "ok": true,
+        "label": "SM-305 residual field runs at fixed half resolution"
+      },
+      {
+        "ok": true,
+        "label": "production tier map consumes SM-304 near/mid/far distance semantics"
+      },
+      {
+        "ok": true,
+        "label": "cold SM-304 uploads and dispatches the complete grid"
+      },
+      {
+        "ok": true,
+        "label": "SM-304 separately exposes current active tiles"
+      },
+      {
+        "ok": true,
+        "label": "cold fixture contains inactive off-origin tiles before active work"
+      },
+      {
+        "ok": true,
+        "label": "Low GPU residual matches CPU bounded reference"
+      },
+      {
+        "ok": true,
+        "label": "Low residual is visible and weaker than the unit hard core"
+      },
+      {
+        "ok": true,
+        "label": "Low peak stays within configured residual strength"
+      },
+      {
+        "ok": true,
+        "label": "Low leaves hard DSO core ownership untouched"
+      },
+      {
+        "ok": true,
+        "label": "Low produces a non-empty feather around DSO core"
+      },
+      {
+        "ok": true,
+        "label": "Low reaches production path"
+      },
+      {
+        "ok": true,
+        "label": "Low reports bounded radius"
+      },
+      {
+        "ok": true,
+        "label": "Low remains non-temporal in SM-305"
+      },
+      {
+        "ok": true,
+        "label": "Low generates tiers from the SM-304 GPU spatial index"
+      },
+      {
+        "ok": true,
+        "label": "Low consumes the complete uploaded list after clearing old tiers"
+      },
+      {
+        "ok": true,
+        "label": "Medium GPU residual matches CPU bounded reference"
+      },
+      {
+        "ok": true,
+        "label": "Medium residual is visible and weaker than the unit hard core"
+      },
+      {
+        "ok": true,
+        "label": "Medium peak stays within configured residual strength"
+      },
+      {
+        "ok": true,
+        "label": "Medium leaves hard DSO core ownership untouched"
+      },
+      {
+        "ok": true,
+        "label": "Medium produces a non-empty feather around DSO core"
+      },
+      {
+        "ok": true,
+        "label": "Medium reaches production path"
+      },
+      {
+        "ok": true,
+        "label": "Medium reports bounded radius"
+      },
+      {
+        "ok": true,
+        "label": "Medium remains non-temporal in SM-305"
+      },
+      {
+        "ok": true,
+        "label": "Medium generates tiers from the SM-304 GPU spatial index"
+      },
+      {
+        "ok": true,
+        "label": "Medium consumes the complete uploaded list after clearing old tiers"
+      },
+      {
+        "ok": true,
+        "label": "High GPU residual matches CPU bounded reference"
+      },
+      {
+        "ok": true,
+        "label": "High residual is visible and weaker than the unit hard core"
+      },
+      {
+        "ok": true,
+        "label": "High peak stays within configured residual strength"
+      },
+      {
+        "ok": true,
+        "label": "High leaves hard DSO core ownership untouched"
+      },
+      {
+        "ok": true,
+        "label": "High produces a non-empty feather around DSO core"
+      },
+      {
+        "ok": true,
+        "label": "High reaches production path"
+      },
+      {
+        "ok": true,
+        "label": "High reports bounded radius"
+      },
+      {
+        "ok": true,
+        "label": "High remains non-temporal in SM-305"
+      },
+      {
+        "ok": true,
+        "label": "High generates tiers from the SM-304 GPU spatial index"
+      },
+      {
+        "ok": true,
+        "label": "High consumes the complete uploaded list after clearing old tiers"
+      },
+      {
+        "ok": true,
+        "label": "Ultra GPU residual matches CPU bounded reference"
+      },
+      {
+        "ok": true,
+        "label": "Ultra residual is visible and weaker than the unit hard core"
+      },
+      {
+        "ok": true,
+        "label": "Ultra peak stays within configured residual strength"
+      },
+      {
+        "ok": true,
+        "label": "Ultra leaves hard DSO core ownership untouched"
+      },
+      {
+        "ok": true,
+        "label": "Ultra produces a non-empty feather around DSO core"
+      },
+      {
+        "ok": true,
+        "label": "Ultra reaches production path"
+      },
+      {
+        "ok": true,
+        "label": "Ultra reports bounded radius"
+      },
+      {
+        "ok": true,
+        "label": "Ultra remains non-temporal in SM-305"
+      },
+      {
+        "ok": true,
+        "label": "Ultra generates tiers from the SM-304 GPU spatial index"
+      },
+      {
+        "ok": true,
+        "label": "Ultra consumes the complete uploaded list after clearing old tiers"
+      },
+      {
+        "ok": true,
+        "label": "quality controls monotonically expand the bounded radius"
+      },
+      {
+        "ok": true,
+        "label": "quality controls monotonically raise long-throw residual strength"
+      },
+      {
+        "ok": true,
+        "label": "no Dark Bloom is generated when the DSO hard core is absent"
+      },
+      {
+        "ok": true,
+        "label": "depth-barrier fixture retains valid residual on matching-depth receiver side"
+      },
+      {
+        "ok": true,
+        "label": "depth-aware expansion and upsample reject residual across unrelated foreground depth"
+      },
+      {
+        "ok": true,
+        "label": "restored Medium residual remains deterministic after no-core/depth-barrier frames"
+      },
+      {
+        "ok": true,
+        "label": "debug view exposes Dark Bloom scope and strength contract"
+      },
+      {
+        "ok": true,
+        "label": "editor invalidation rejects stale SM-305 bindings"
+      },
+      {
+        "ok": true,
+        "label": "SM-305 rebuild restores valid current-room resources"
+      },
+      {
+        "ok": true,
+        "label": "moved-casters dispatches exactly current plus stale uploaded tiles"
+      },
+      {
+        "ok": true,
+        "label": "moved-casters actual SM-304 hard mask matches current CPU ownership"
+      },
+      {
+        "ok": true,
+        "label": "moved-casters actual SM-305 residual matches every CPU pixel"
+      },
+      {
+        "ok": true,
+        "label": "moved-casters stays on the complete GPU spatial-index path"
+      },
+      {
+        "ok": true,
+        "label": "moving fixture actually exercises stale-tile cleanup"
+      },
+      {
+        "ok": true,
+        "label": "removed-casters dispatches exactly current plus stale uploaded tiles"
+      },
+      {
+        "ok": true,
+        "label": "removed-casters actual SM-304 hard mask matches current CPU ownership"
+      },
+      {
+        "ok": true,
+        "label": "removed-casters actual SM-305 residual matches every CPU pixel"
+      },
+      {
+        "ok": true,
+        "label": "removed-casters stays on the complete GPU spatial-index path"
+      },
+      {
+        "ok": true,
+        "label": "removal fixture has no live caster tiles"
+      },
+      {
+        "ok": true,
+        "label": "restored-casters dispatches exactly current plus stale uploaded tiles"
+      },
+      {
+        "ok": true,
+        "label": "restored-casters actual SM-304 hard mask matches current CPU ownership"
+      },
+      {
+        "ok": true,
+        "label": "restored-casters actual SM-305 residual matches every CPU pixel"
+      },
+      {
+        "ok": true,
+        "label": "restored-casters stays on the complete GPU spatial-index path"
+      },
+      {
+        "ok": true,
+        "label": "binsup fixture is in the SM-305 evidence chain"
+      },
+      {
+        "ok": true,
+        "label": "binsup target explicitly requires a soft feathered residual"
+      }
+    ],
+    "captures": [
+      {
+        "quality": "Low",
+        "maxError": 2.9802322387695312e-8,
+        "peak": 0.1925000101327896,
+        "nonzero": 1704,
+        "maxRadiusPixels": 6,
+        "nearStrength": 0.08,
+        "farStrength": 0.28
+      },
+      {
+        "quality": "Medium",
+        "maxError": 2.9802322387695312e-8,
+        "peak": 0.2550000250339508,
+        "nonzero": 2036,
+        "maxRadiusPixels": 8,
+        "nearStrength": 0.1,
+        "farStrength": 0.34
+      },
+      {
+        "quality": "High",
+        "maxError": 2.9802322387695312e-8,
+        "peak": 0.3285714387893677,
+        "nonzero": 3040,
+        "maxRadiusPixels": 12,
+        "nearStrength": 0.12,
+        "farStrength": 0.4
+      },
+      {
+        "quality": "Ultra",
+        "maxError": 5.960464477539063e-8,
+        "peak": 0.38750001788139343,
+        "nonzero": 3680,
+        "maxRadiusPixels": 16,
+        "nearStrength": 0.14,
+        "farStrength": 0.45
+      }
+    ],
+    "diagnostics": {
+      "schema": "steelmoth-webgpu-dark-bloom/v1",
+      "valid": true,
+      "kernelMode": "reference",
+      "generation": 1,
+      "roomId": "sm305-browser",
+      "updateCount": 11,
+      "uploadCount": 22,
+      "dispatchCount": 33,
+      "tierBuildCount": 0,
+      "tierReuseCount": 0,
+      "invalidationCount": 2,
+      "lastInvalidationReason": "",
+      "extent": {
+        "width": 128,
+        "height": 96
+      },
+      "snapshot": {
+        "schema": "steelmoth-webgpu-dark-bloom-snapshot/v1",
+        "roomId": "sm305-browser",
+        "quality": "Medium",
+        "kernelMode": "reference",
+        "settings": {
+          "nearRadius": 1,
+          "midRadius": 3,
+          "farRadius": 4,
+          "nearStrength": 0.1,
+          "midStrength": 0.22,
+          "farStrength": 0.34,
+          "depthThreshold": 0.02
+        },
+        "width": 128,
+        "height": 96,
+        "lowWidth": 64,
+        "lowHeight": 48,
+        "tierCounts": null,
+        "sourceHierarchySignature": 3241587555,
+        "diagnostics": {
+          "boundedRadius": true,
+          "maxRadiusReduced": 4,
+          "maxRadiusPixels": 8,
+          "peakBound": 0.34,
+          "nearContribution": 0.1,
+          "farContribution": 0.34,
+          "depthAwareUpsample": true,
+          "temporalAccumulation": false,
+          "tierSource": "gpu-sm304-active-tiles",
+          "tierMapReused": false,
+          "tierMapBuilds": 0,
+          "tierMapReuses": 0,
+          "tierMap": {
+            "jobCount": 1,
+            "tileCount": 30,
+            "activeTileCount": 30,
+            "dispatchTileCount": 30,
+            "clearedBeforeDispatch": true,
+            "spatialIndex": "gpu-sm304-current-and-stale-tiles"
+          }
+        }
+      },
+      "resourceDiagnostics": {
+        "schema": "steelmoth-webgpu-resources/v1",
+        "extent": {
+          "width": 128,
+          "height": 96
+        },
+        "frameIndex": 0,
+        "generation": 1,
+        "definitionCount": 5,
+        "resourceCount": 5,
+        "estimatedBytes": 73824,
+        "createCount": 5,
+        "destroyCount": 0,
+        "rebuildCount": 0,
+        "resizeCount": 0,
+        "uploads": {
+          "static": {
+            "count": 0,
+            "bytes": 0
+          },
+          "dynamic": {
+            "count": 0,
+            "bytes": 0
+          }
+        },
+        "dynamicArenas": [],
+        "resources": [
+          {
+            "name": "sm305:full",
+            "kind": "texture",
+            "lifetime": "persistent",
+            "resizeDependent": true,
+            "width": 128,
+            "height": 96,
+            "depthOrArrayLayers": 1,
+            "format": "r32float",
+            "size": null,
+            "usage": 13,
+            "estimatedBytes": 49152,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          },
+          {
+            "name": "sm305:low",
+            "kind": "texture",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": 64,
+            "height": 48,
+            "depthOrArrayLayers": 1,
+            "format": "r32float",
+            "size": null,
+            "usage": 13,
+            "estimatedBytes": 12288,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          },
+          {
+            "name": "sm305:params",
+            "kind": "buffer",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": null,
+            "height": null,
+            "depthOrArrayLayers": null,
+            "format": null,
+            "size": 64,
+            "usage": 72,
+            "estimatedBytes": 64,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          },
+          {
+            "name": "sm305:tier-params",
+            "kind": "buffer",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": null,
+            "height": null,
+            "depthOrArrayLayers": null,
+            "format": null,
+            "size": 32,
+            "usage": 72,
+            "estimatedBytes": 32,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          },
+          {
+            "name": "sm305:tiers",
+            "kind": "buffer",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": null,
+            "height": null,
+            "depthOrArrayLayers": null,
+            "format": null,
+            "size": 12288,
+            "usage": 140,
+            "estimatedBytes": 12288,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          }
+        ]
+      },
+      "pipelineDiagnostics": {
+        "schema": "steelmoth-webgpu-pipeline-cache/v1",
+        "generation": 1,
+        "count": 3,
+        "hits": 0,
+        "misses": 3,
+        "clearCount": 0,
+        "keys": [
+          "compute:dark-bloom-tier-v2",
+          "compute:dark-bloom-upsample-v1",
+          "compute:dark-bloom-v1:reference"
+        ]
+      }
+    },
+    "readback": {
+      "format": "r32float",
+      "pixelCount": 12288,
+      "gpuCpuTolerance": 0.00002,
+      "noCoreZero": true,
+      "depthBarrierLeak": 0,
+      "hardOwnershipPreserved": true
+    },
+    "timing": {
+      "timestampQueryAvailable": true,
+      "gpuTimingClaimed": false,
+      "submitWallMs": [
+        {
+          "quality": "Low",
+          "value": 257.40000000596046
+        },
+        {
+          "quality": "Medium",
+          "value": 108
+        },
+        {
+          "quality": "High",
+          "value": 67.19999999552965
+        },
+        {
+          "quality": "Ultra",
+          "value": 23.30000000447035
+        }
+      ]
+    },
+    "binsup": {
+      "fixture": "binsup",
+      "automatedResidualPixels": 2036,
+      "hardOwnershipPreserved": true,
+      "humanVisualReviewClaimed": false
+    },
+    "dispatchContract": {
+      "source": "production-sm304-bindings",
+      "cold": {
+        "dispatchTileCount": 48,
+        "activeTileCount": 30
+      },
+      "transitions": [
+        {
+          "label": "moved-casters",
+          "dispatchTileCount": 35,
+          "activeTileCount": 30,
+          "staleTileCount": 5,
+          "maxError": 2.9802322387695312e-8,
+          "tierSource": "gpu-sm304-active-tiles"
+        },
+        {
+          "label": "removed-casters",
+          "dispatchTileCount": 30,
+          "activeTileCount": 0,
+          "staleTileCount": 30,
+          "maxError": 0,
+          "tierSource": "gpu-sm304-active-tiles"
+        },
+        {
+          "label": "restored-casters",
+          "dispatchTileCount": 30,
+          "activeTileCount": 30,
+          "staleTileCount": 0,
+          "maxError": 2.9802322387695312e-8,
+          "tierSource": "gpu-sm304-active-tiles"
+        }
+      ]
+    },
+    "error": null
+  },
+  "sourceFiles": {
+    "webgpu-dark-bloom-smoke.html": {
+      "gitBlobSha": "b1aee30220c849ffa92ead012a87be3bb6ddf50c",
+      "sha256": "a38f15468284ad68571d3d418ad120eceacfa5357e900f11e16ac8a1e5cfd2a8",
+      "bytes": 14195
+    },
+    "engine/webgpu_dso_hierarchy.js": {
+      "gitBlobSha": "150232b09604f34099e90fd23d3ea7b727720cb8",
+      "sha256": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+      "bytes": 26018
+    },
+    "engine/webgpu_dark_bloom.js": {
+      "gitBlobSha": "3a8d17fb2cc84e54b8aa8e2ea34c643caa7f0ca8",
+      "sha256": "923314f74409b98bb3c97265c7b7436adc6d6b09d68ba33a51ec388e7b649278",
+      "bytes": 37853
+    }
+  },
+  "evidenceBoundary": "Actual production SM304/305 GPU dispatch and full texture readback on a software adapter. No ordinary-game visual review or physical GPU timing claim.",
+  "launchProfile": "swiftshader-vulkan",
+  "productionCandidate": "2b0db756ff16484198a9bcc796dbf93dfddd971b"
+}
