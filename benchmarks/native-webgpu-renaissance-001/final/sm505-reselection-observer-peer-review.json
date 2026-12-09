@@ -1,0 +1,67 @@
+{
+  "schema": "steelmoth-sm505-reselection-observer-peer-review/v2",
+  "reviewer": "lighting specialist; independent from native-scene author",
+  "source": {
+    "base": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+    "baseRunnerGitBlob": "dbf79735034e873dea50506421e1aab06e442200",
+    "runnerGitBlob": "b9366418e61b100d6c45f5f230ebab6c09a24eda",
+    "validatorGitBlob": "266c25407140c9ff6c0a9df35554150502d5e8da",
+    "localGitBlobIdsIndependentlyVerified": true,
+    "runChecksGitBlob": "21e12318ea1255e1a468d810ff154c07f6bfcd9f",
+    "cleanPackageGitBlob": "e0e5f004af081492d7af6c2f710e525ea604df53"
+  },
+  "scope": "Only tools/validate_sm505_presentation_browser.py observer helper/constants and the two-line reselection callsite change; added focused validator. No renderer/runtime/quality/geometry/shader modification.",
+  "result": "APPROVED_FOR_HOSTED_REQUALIFICATION",
+  "sourceReview": {
+    "cdpClassAstUnchanged": true,
+    "startupWaitAstUnchanged": true,
+    "transportTimeoutSeconds": 30,
+    "originalGlobalWorkloadDeadlineSeconds": 240,
+    "globalDeadlineNotRestarted": true,
+    "exactlyOneRealSelection": true,
+    "nextPageTask": true,
+    "primitiveAcknowledgement": true,
+    "boundedScalarStateOnly": true,
+    "renderGraphNotReturned": true,
+    "syncThrowAndRejectedPromisePropagated": true,
+    "acceptance": "Selection fulfilled; requested/active/presentation all WebGPU; real presenter ready and open; at least one completed native frame; exactly one presentation canvas.",
+    "noFalsePasses": [
+      "manager ready-platform without presenter",
+      "unfulfilled selection",
+      "submitted/presented but no completed native frame",
+      "closed presenter",
+      "zero or duplicate presentation canvas",
+      "fallback state",
+      "rejected selection",
+      "expired original workload deadline",
+      "CDP transport failure",
+      "apparently ready scalar response arriving after the original global deadline"
+    ],
+    "responseAfterOriginalGlobalDeadlineIsRejected": true,
+    "gateRegistration": "Exactly one new source-regression command; clean extracted package now explicitly requires observer source and validator and executes the same validator. Existing checks are unchanged."
+  },
+  "tests": {
+    "command": "python tools/validate_sm505_reselection_observer.py",
+    "exitCode": 0,
+    "count": 14,
+    "actualNodeExpressionsExecuted": true,
+    "output": "test_acknowledgement_must_be_primitive_true (__main__.ReselectionTests.test_acknowledgement_must_be_primitive_true) ... ok\ntest_closed_presenter_or_duplicate_surface_never_pass (__main__.ReselectionTests.test_closed_presenter_or_duplicate_surface_never_pass) ... ok\ntest_exact_page_javascript_next_task_success_rejection_and_stale_callbacks (__main__.ReselectionTests.test_exact_page_javascript_next_task_success_rejection_and_stale_callbacks) ... ok\ntest_existing_deadline_is_not_restarted (__main__.ReselectionTests.test_existing_deadline_is_not_restarted) ... ok\ntest_fulfilled_runtime_fallback_is_not_a_success (__main__.ReselectionTests.test_fulfilled_runtime_fallback_is_not_a_success) ... ok\ntest_initialization_longer_than_scalar_timeout_uses_same_global_deadline (__main__.ReselectionTests.test_initialization_longer_than_scalar_timeout_uses_same_global_deadline) ... ok\ntest_manager_ready_and_pending_presenter_never_pass (__main__.ReselectionTests.test_manager_ready_and_pending_presenter_never_pass) ... ok\ntest_presentation_is_not_inferred_from_active_device (__main__.ReselectionTests.test_presentation_is_not_inferred_from_active_device) ... ok\ntest_ready_response_arriving_after_global_deadline_is_rejected (__main__.ReselectionTests.test_ready_response_arriving_after_global_deadline_is_rejected) ... ok\ntest_ready_state_without_selection_fulfillment_never_pass (__main__.ReselectionTests.test_ready_state_without_selection_fulfillment_never_pass) ... ok\ntest_real_ready_completed_frame_and_one_select (__main__.ReselectionTests.test_real_ready_completed_frame_and_one_select) ... ok\ntest_rejected_selection_is_immediate_and_error_is_preserved (__main__.ReselectionTests.test_rejected_selection_is_immediate_and_error_is_preserved) ... ok\ntest_submitted_or_legacy_presented_without_completed_frame_never_pass (__main__.ReselectionTests.test_submitted_or_legacy_presented_without_completed_frame_never_pass) ... ok\ntest_transport_failure_survives_phase_recording (__main__.ReselectionTests.test_transport_failure_survives_phase_recording) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.124s\n\nOK\n"
+  },
+  "interpretation": "The observer schedules one normal selection in the page, immediately acknowledges it with a primitive and polls real completion. Initialization may span multiple transport calls while remaining inside the pre-existing global workload deadline. The previous30-second awaited transport transaction is no longer treated as a full initialization budget. This is an explicit observation-protocol change, not proof that either original failure was purely transport-related.",
+  "originalFailures": {
+    "attempt1Raw": "66924162f85bed75f44cfa9ddee40410507d57a4",
+    "attempt1Audit": "fe4093adf691319a38d14604b54de943e1937b24",
+    "attempt2Raw": "f21e12aaa683aeba2e15927c2b4cdbe7905c5d4c",
+    "attempt2Audit": "e3db5f2dbddcf6539eeca5e3157142da3d39aad6"
+  },
+  "boundaries": {
+    "actualHostedSuccessStillRequired": true,
+    "noOldFailureErased": true,
+    "physicalGpuAcceptance": false,
+    "ownerArtAcceptance": false,
+    "autoPromotion": false,
+    "status": "Draft/HOLD"
+  },
+  "supersedesReviewGitBlob": "25b850a399e441d793d0e05c8b4b259bb82b7060",
+  "finalDelta": "One explicit post-evaluation deadline check and its negative test were added after the first review. Both final source and validator Git IDs independently match local bytes. The two gate-registration files are syntactically valid and their exact diffs add only required source/validator entries and execution."
+}

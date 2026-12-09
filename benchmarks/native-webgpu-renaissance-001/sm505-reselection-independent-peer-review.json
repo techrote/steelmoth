@@ -1,0 +1,78 @@
+{
+  "schema": "steelmoth-sm505-reselection-independent-peer-review/v1",
+  "reviewBaseCommit": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+  "reviewedProposedTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+  "ok": true,
+  "reviewedSources": [
+    {
+      "path": "tools/validate_sm505_presentation_browser.py",
+      "gitBlobSha1": "b9366418e61b100d6c45f5f230ebab6c09a24eda"
+    },
+    {
+      "path": "tools/validate_sm505_reselection_observer.py",
+      "gitBlobSha1": "266c25407140c9ff6c0a9df35554150502d5e8da"
+    },
+    {
+      "path": "tools/run_checks.py",
+      "gitBlobSha1": "21e12318ea1255e1a468d810ff154c07f6bfcd9f"
+    },
+    {
+      "path": "tools/validate_clean_package.py",
+      "gitBlobSha1": "e0e5f004af081492d7af6c2f710e525ea604df53"
+    }
+  ],
+  "independentExecution": {
+    "pythonTestsPassed": 14,
+    "exactPageJavaScriptExecutedInNode": true,
+    "causalNegative": {
+      "priorObserverGitBlobSha1": "d05a6201d7b1f9db26ae2abd956ac792c95ad458",
+      "test": "test_ready_response_arriving_after_global_deadline_is_rejected",
+      "priorObserverResult": "Expected failure: TimeoutError not raised",
+      "finalObserverResult": "PASS"
+    }
+  },
+  "findings": {
+    "primitiveCDPAcknowledgement": true,
+    "exactlyOneOrdinarySelectionDeferredToNextPageTask": true,
+    "boundedErrorsForSyncThrowAndRejectedPromise": true,
+    "stalePromiseUpdatesOnlyCapturedLocalMarker": true,
+    "originalCDPTimeoutAndGlobalDeadlineUnchanged": true,
+    "expiredAndLateCompletionRejected": true,
+    "startupTwoCompletedFrameRequirementRetained": true,
+    "reselectionRequirements": [
+      "selection fulfilled",
+      "requested backend webgpu",
+      "active backend webgpu",
+      "presentation backend webgpu",
+      "presenter ready true",
+      "presenter closed false",
+      "completedFrames integer >=1",
+      "exactly one presentation canvas"
+    ],
+    "negativeControls": [
+      "manager ready-platform only",
+      "legacy submissions without GPU-completed frame",
+      "selection still pending",
+      "closed presenter",
+      "zero or duplicate canvas",
+      "retained WebGL2 presentation",
+      "rejected selection",
+      "fulfilled fallback-runtime",
+      "already expired deadline",
+      "late valid status response",
+      "transport failure",
+      "nonprimitive acknowledgment"
+    ],
+    "sourceGateAdded": true,
+    "extractedGateAdded": true,
+    "requiredExtractedInventory": [
+      "tools/validate_sm505_presentation_browser.py",
+      "tools/validate_sm505_reselection_observer.py"
+    ],
+    "portableSourceIntersection": []
+  },
+  "boundary": "Observer/test/gate-only correction. Independent CPU/actual Node verification and exact Git-blob review, not a claim that the pending hosted browser retry or physical GPU acceptance has passed.",
+  "physicalAcceptance": false,
+  "ownerAcceptance": false,
+  "autoWebGPUPromoted": false
+}

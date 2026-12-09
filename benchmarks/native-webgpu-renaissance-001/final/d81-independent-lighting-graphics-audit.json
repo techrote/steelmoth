@@ -1,0 +1,2518 @@
+{
+  "schema": "steelmoth-native-webgpu-lighting-qualification/v3",
+  "candidate": {
+    "commit": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+    "tree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9"
+  },
+  "workflow": {
+    "runId": 48213285424,
+    "jobId": 147996631907,
+    "artifactId": 16242905323,
+    "conclusion": "success"
+  },
+  "rawArtifact": {
+    "gitBlob": "70a9aaa35c7a32dfc9e42609f4cbfff0f8e31a00",
+    "bytes": 11580957,
+    "sha256": "fa03d4b14b6e2fb71291197bd5654f92c0f20f04e7f1c53d2ee5e4faac932327",
+    "custodian": "native-scene specialist preserves original ZIP and individual captures"
+  },
+  "source": {
+    "actualExactCheckout": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+    "actualTree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9",
+    "unchangedDuringCapture": true,
+    "runtimeFileCount": 76,
+    "allReportedRuntimeSha256EqualTo0a711": true,
+    "allReportedPrePostRuntimeSha256Equal": true,
+    "fourIndependentGitSourceHashes": [
+      {
+        "path": "engine/webgpu_ssgi.js",
+        "gitBlob": "e90cf02d8a3bd548252a85a7ad79bd13ef096435",
+        "sha256": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8"
+      },
+      {
+        "path": "engine/webgpu_forward_lighting.js",
+        "gitBlob": "d295f27fca96dc709f392173f763e3602f315c9d",
+        "sha256": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2"
+      },
+      {
+        "path": "engine/webgpu_water.js",
+        "gitBlob": "662c2f3282aa45166a85c4ff96084196eaac3ce2",
+        "sha256": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab"
+      },
+      {
+        "path": "engine/webgpu_scene_presenter.js",
+        "gitBlob": "116b72581c3bfb1499ee986d91cce1f02afaf5e3",
+        "sha256": "c368070b534ffc9e782c43bcb2baa7387460c3dcc77824316e1cd0c7b1e4a1fb"
+      }
+    ],
+    "continuity": "Independently fetched Git comparison proves 0a711→d81d changes only one validator line outside every runtime file and these observer files. The fresh d81 capture is retained as a separate execution with its own pose/time/HDR hashes.",
+    "observerSha256": {
+      "native_effect_capture.js": "7d0e7166d792a1ff7d99d57dbc8fad79df4b16c8e3452bdd66a5de9867395972",
+      "native_gameplay_campaign.js": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c",
+      "run_native_gameplay_campaign.py": "90e080c3f7eb7b0dd94300b552a1099af6a866cadda9288cbb4a8a5dc97063b4"
+    },
+    "reportSha256": {
+      "report.json": "4f217478ec97589e6556683d932b307df8d07d48372de36843d7bcd489933abc",
+      "effects-comparison.json": "fc0a228d229854c68b1c8a75f0234011f447944069acc754fe7afa77d9e51aaa",
+      "effects-frozen-ordinary-scene.json": "ab7801eb1f62552bc17c6e01a67cc324fbead5445d4c5ef29eece1a0ce661e67"
+    }
+  },
+  "result": {
+    "matrixPassed": true,
+    "ordinaryRunnerPassed": true,
+    "review": "technical graphics PASS with explicit limitations",
+    "javascriptExceptions": [],
+    "physicalAcceptance": false,
+    "ownerArtAcceptance": false,
+    "performanceAcceptance": false,
+    "autoPromotion": false,
+    "release": "Draft/HOLD"
+  },
+  "methods": [
+    "Directly viewed original fresh d81 strict Original/Night, water-only, atmosphere-only and all-effects PNGs. No regenerated or enhanced image.",
+    "Independently decoded all 14 original-PNG comparisons using Pillow/NumPy and reproduced reported changed-pixel count, percentage and mean absolute RGB8 exactly; independently recorded max difference, bounds and original PNG SHA256.",
+    "Verified 13 cases each complete three native frames and retain exact scene/gameplay/authored-graphics/foliage hashes within this run.",
+    "Asserted exact source/field water masks, finite aligned production output and stable readback counters in every case.",
+    "Reviewed all eight bounded actual macro-foliage receiver records and unchanged source counters."
+  ],
+  "browser": {
+    "jsVersion": "15.8.62.31",
+    "product": "Chrome/158.0.8127.88",
+    "protocolVersion": "1.3",
+    "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "adapter": {
+    "isFallbackAdapter": true,
+    "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": {
+      "architecture": "swiftshader",
+      "subgroupMaxSize": 4,
+      "subgroupMinSize": 4,
+      "vendor": "google"
+    }
+  },
+  "identity": {
+    "authoredSettings": {
+      "ambientComplete": 0.3,
+      "ambientInitial": 0.1,
+      "ambientLifeLightIntensity": 0.09,
+      "ambientLifeLightRadius": 56,
+      "ao": true,
+      "aoStrength": 0.8,
+      "bloom": true,
+      "bloomIntensity": 1,
+      "bloomThreshold": 0.7,
+      "brightness": 0,
+      "bump": true,
+      "bumpStrength": 1.45,
+      "companionLightIntensity": 0.07,
+      "companionLightRadius": 56,
+      "contactShadowDistance": 20,
+      "contactShadowQuality": 2,
+      "contactShadowStrength": 0.58,
+      "contactShadows": true,
+      "contrast": 1.12,
+      "debugAlbedo": false,
+      "debugContactShadow": false,
+      "debugDiffuse": false,
+      "debugEmissive": false,
+      "debugFinal": false,
+      "debugMaterialAO": false,
+      "debugMetalness": false,
+      "debugNormals": false,
+      "debugPseudoDepth": false,
+      "debugRoughness": false,
+      "debugSelfShadow": false,
+      "debugSpecular": false,
+      "emissive": 1,
+      "exposure": 1.6,
+      "fireflyLightIntensity": 0.05,
+      "fireflyLightRadius": 34,
+      "floaterFX": false,
+      "floaterStrength": 1,
+      "foliageBendAmount": 1,
+      "foliageCategoryView": false,
+      "foliageFX": true,
+      "foliageFreezeWind": false,
+      "foliageInteractionStrength": 1,
+      "foliageQuality": 3,
+      "foliageShadingStrength": 0.9,
+      "foliageShowInteractionRadii": false,
+      "foliageShowRoots": false,
+      "foliageWindSpeed": 0.82,
+      "foliageWindStrength": 0.78,
+      "forceCompleteLight": false,
+      "fragmentLightIntensity": 0.25,
+      "fragmentLightRadius": 82,
+      "fxIntensity": 0.92,
+      "gamma": 1,
+      "gradeMix": 0.25,
+      "gradeTemperature": 0,
+      "gradeTint": 0,
+      "grain": 0.0006,
+      "grassDensity": 2.15,
+      "grassFX": true,
+      "grassFineFX": true,
+      "grassHeroStrength": 1,
+      "grassPushStrength": 0.95,
+      "grassQuality": 3,
+      "grassWindSpeed": 0.82,
+      "grassWindStrength": 0.82,
+      "heightStrength": 1,
+      "highlightGain": 0.8,
+      "lightRadius": 1,
+      "lighting": true,
+      "magicFX": true,
+      "materialAOStrength": 0.62,
+      "materialPipelineLegacy": false,
+      "materialV2": true,
+      "maxFPS": 60,
+      "metalnessScale": 1,
+      "mothChaos": 0.55,
+      "mothOrbitDistance": 1,
+      "mothOrbitSpeed": 1,
+      "normalStrength": 1,
+      "objectiveLightIntensity": 0.075,
+      "objectiveLightRadius": 72,
+      "orbiterLightIntensity": 0.15,
+      "orbiterLightRadius": 66,
+      "pbrSpecularStrength": 0.7,
+      "playerConeInnerAngle": 17,
+      "playerConeIntensity": 2,
+      "playerConeOuterAngle": 30,
+      "playerConeRange": 248,
+      "playerOmniIntensity": 0.16,
+      "playerOmniRadius": 60,
+      "portalFX": true,
+      "pulseLightIntensity": 1.85,
+      "pulseLightRadius": 245,
+      "roughnessScale": 1,
+      "saturation": 1.2,
+      "selfShadowBias": 1.15,
+      "selfShadowLightCount": 2,
+      "selfShadowMaxDistance": 176,
+      "selfShadowQuality": 3,
+      "selfShadowing": true,
+      "shadowLength": 2,
+      "shadowLift": -0.1,
+      "shadowLightCount": 4,
+      "shadowSoftness": 1.05,
+      "shadowStrength": 0.8,
+      "shadows": true,
+      "shoreFoamStrength": 1.08,
+      "specular": 0.42,
+      "surfaceFX": true,
+      "terrainLightOcclusion": true,
+      "terrainOcclusionQuality": 3,
+      "terrainOcclusionSoftness": 2.6,
+      "terrainOcclusionStrength": 1,
+      "vignette": 0.065,
+      "waterDetailStrength": 2,
+      "waterEdgeStrength": 1.18,
+      "waterFX": true,
+      "waterHighlightStrength": 2,
+      "waterNormalStrength": 1.34,
+      "waterQuality": 4,
+      "waterRefractionStrength": 2.05,
+      "waterRippleBudget": 10,
+      "waterRippleStrength": 2,
+      "waterStrength": 2,
+      "waterWaveScale": 4,
+      "waterWaveSpeed": 2,
+      "webgpuQualityPreset": "Medium"
+    },
+    "extent": [
+      960,
+      540
+    ],
+    "foliageFrame": {
+      "count": 20,
+      "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+      "descriptorSignature": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module",
+      "quality": 3,
+      "roomId": "wet_relay",
+      "source": "original-gameplay-foliage",
+      "timeSeconds": 66.12899999999824
+    },
+    "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+    "frozenHDRBytes": 4147200,
+    "frozenHDRFormat": "rgba16float",
+    "frozenHDRSha256": "d6fe78ef706e62ae375829c942db20a355acb9b62f22a8eb5fa44bfe50f87ad9",
+    "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+    "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+    "logicalExtent": [
+      640,
+      360
+    ],
+    "logicalTimeMs": 66145.66666666491,
+    "progress": {
+      "collectibles": [
+        "fragment_signal_orchard"
+      ],
+      "companions": [],
+      "completed": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3"
+      ],
+      "frameErrorCount": 0,
+      "position": [
+        56,
+        152
+      ],
+      "released": [],
+      "room": 1,
+      "roomKey": "wet_relay"
+    },
+    "quality": "Medium",
+    "room": "wet_relay",
+    "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+    "waterCoverage": {
+      "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+      "fieldBounds": [
+        272,
+        176,
+        352,
+        224
+      ],
+      "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+      "fieldPixels": 3328,
+      "fieldRevision": "wet_relay|6|640x360",
+      "fieldRoomId": "wet_relay",
+      "fieldUploadCount": 5,
+      "firstMismatches": [],
+      "label": "frozen ordinary source",
+      "lifecycle": {
+        "completedFrames": 20,
+        "invalidationCount": 6,
+        "producerLifecycle": 6,
+        "submittedFrames": 20,
+        "unchanged": true
+      },
+      "logicalExtent": [
+        640,
+        360
+      ],
+      "mismatches": 0,
+      "nonBinaryPixels": 0,
+      "output": {
+        "boundaryRoundoffPixels": 0,
+        "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+        "expectedPixels": 7488,
+        "nativeExtent": [
+          960,
+          540
+        ],
+        "negativeAlphaPixels": 0,
+        "nonfiniteComponents": 0,
+        "outsideMaskPixels": 0,
+        "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+        "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+        "visibleBounds": [
+          408,
+          264,
+          528,
+          336
+        ],
+        "visiblePixels": 7482
+      },
+      "renderCount": 20,
+      "room": "wet_relay",
+      "schema": "steelmoth-native-water-coverage/v1",
+      "sourceBounds": [
+        272,
+        176,
+        352,
+        224
+      ],
+      "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+      "sourcePixels": 3328,
+      "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+    }
+  },
+  "findings": {
+    "grade": "The same copied actual HDR world is nearly black under Original and readable under Night. Room layout, props, machinery, boundary vegetation and route are visible with dark tonal character retained. This supports a readability profile, not additional scene lighting.",
+    "atmosphere": "The optional atmosphere adds localized player-cone haze. The all-effects capture remains visually coherent in this frozen pose; art acceptance and thin-blocker/motion quality are still open.",
+    "shadowsAndAO": "Raw/Detail/Soft and GTAO have independently measurable localized output differences. Raw changes8468 pixels, Detail8165 and GTAO3237 relative to Night/Soft. Canonical unowned floor remains outside broad terrain AO/GI support.",
+    "ssgi": "SSGI changes25 final pixels at most1 RGB8 channel level. A substantial visible GI enhancement is not demonstrated.",
+    "water": "Authored native water is now present and aligned. Advanced water changes31 final pixels at most2 RGB8 channel levels; the small optional delta should not be advertised as a substantial water-GI improvement.",
+    "foliage": "Foliage indirect remains exactly neutral, with actual zero incident irradiance at all eight inspected roots. This is consistent with current canonical support/donor inputs, not evidence of an unwired receiver.",
+    "combined": "All effects change66052 of518400 pixels (12.741512345679013 percent) relative to Night with effects Off. Pixel change measures output difference, not art merit or matched-quality optimization."
+  },
+  "independentPngCheck": {
+    "ok": true,
+    "method": "Independent Pillow RGB/NumPy absolute differences of original exact-d81 artifact PNGs",
+    "pairs": {
+      "all-effects": {
+        "changedPixels": 66052,
+        "pixels": 518400,
+        "changedPercent": 12.741512345679013,
+        "meanAbsoluteRGB8": 0.5951909722222222,
+        "maxChannelDifferenceRGB8": 19,
+        "boundsInclusive": [
+          83,
+          0,
+          843,
+          447
+        ],
+        "imageSha256": "aae2f3371c8449ec85abd2aa87a83681fd98f203602d450d4e9fe9ef818ef0a2",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "atmosphere-only": {
+        "changedPixels": 63154,
+        "pixels": 518400,
+        "changedPercent": 12.182484567901234,
+        "meanAbsoluteRGB8": 0.591761188271605,
+        "maxChannelDifferenceRGB8": 19,
+        "boundsInclusive": [
+          83,
+          0,
+          457,
+          335
+        ],
+        "imageSha256": "22d6e790e4f6b77cc2db87a8f8230b507b1613d6502c1b68a025e54aa095a0f8",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "foliage-only": {
+        "changedPixels": 0,
+        "pixels": 518400,
+        "changedPercent": 0,
+        "meanAbsoluteRGB8": 0,
+        "maxChannelDifferenceRGB8": 0,
+        "boundsInclusive": null,
+        "imageSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "frozen-hdr-night-vs-original": {
+        "changedPixels": 515020,
+        "pixels": 518400,
+        "changedPercent": 99.3479938271605,
+        "meanAbsoluteRGB8": 14.99691550925926,
+        "maxChannelDifferenceRGB8": 122,
+        "boundsInclusive": [
+          0,
+          0,
+          959,
+          539
+        ],
+        "imageSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "referenceSha256": "a277e17fcde6a06bb68b4e29f2fea3b4c8783a0458700b232cffbb9b6728990a",
+        "reportedMetricsMatch": true
+      },
+      "gtao-only": {
+        "changedPixels": 3237,
+        "pixels": 518400,
+        "changedPercent": 0.6244212962962963,
+        "meanAbsoluteRGB8": 0.008955761316872427,
+        "maxChannelDifferenceRGB8": 7,
+        "boundsInclusive": [
+          124,
+          70,
+          843,
+          381
+        ],
+        "imageSha256": "3b248f5902bc7dffee1716ca47cc05dbcbf7510b26c3e6767ca3e2125032e83f",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "night": {
+        "changedPixels": 0,
+        "pixels": 518400,
+        "changedPercent": 0,
+        "meanAbsoluteRGB8": 0,
+        "maxChannelDifferenceRGB8": 0,
+        "boundsInclusive": null,
+        "imageSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "original": {
+        "changedPixels": 515020,
+        "pixels": 518400,
+        "changedPercent": 99.3479938271605,
+        "meanAbsoluteRGB8": 14.99691550925926,
+        "maxChannelDifferenceRGB8": 122,
+        "boundsInclusive": [
+          0,
+          0,
+          959,
+          539
+        ],
+        "imageSha256": "a277e17fcde6a06bb68b4e29f2fea3b4c8783a0458700b232cffbb9b6728990a",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "shadow-detail": {
+        "changedPixels": 8165,
+        "pixels": 518400,
+        "changedPercent": 1.5750385802469136,
+        "meanAbsoluteRGB8": 0.03223701131687243,
+        "maxChannelDifferenceRGB8": 9,
+        "boundsInclusive": [
+          203,
+          0,
+          455,
+          290
+        ],
+        "imageSha256": "7039079f06a27661fee88d5094079e0e42cfeff249be566e86e9f21e5fabc803",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "shadow-raw": {
+        "changedPixels": 8468,
+        "pixels": 518400,
+        "changedPercent": 1.6334876543209877,
+        "meanAbsoluteRGB8": 0.049684927983539094,
+        "maxChannelDifferenceRGB8": 16,
+        "boundsInclusive": [
+          203,
+          0,
+          455,
+          290
+        ],
+        "imageSha256": "dab564e9038e0db0603bf88abb5b9b6b52db3ef9d23de6c87d907a63b1e58921",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "shadow-soft": {
+        "changedPixels": 0,
+        "pixels": 518400,
+        "changedPercent": 0,
+        "meanAbsoluteRGB8": 0,
+        "maxChannelDifferenceRGB8": 0,
+        "boundsInclusive": null,
+        "imageSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "ssgi-foliage": {
+        "changedPixels": 0,
+        "pixels": 518400,
+        "changedPercent": 0,
+        "meanAbsoluteRGB8": 0,
+        "maxChannelDifferenceRGB8": 0,
+        "boundsInclusive": null,
+        "imageSha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b",
+        "referenceSha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b",
+        "reportedMetricsMatch": true
+      },
+      "ssgi-only": {
+        "changedPixels": 25,
+        "pixels": 518400,
+        "changedPercent": 0.004822530864197531,
+        "meanAbsoluteRGB8": 0.000016075102880658438,
+        "maxChannelDifferenceRGB8": 1,
+        "boundsInclusive": [
+          144,
+          1,
+          655,
+          447
+        ],
+        "imageSha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      },
+      "ssgi-water": {
+        "changedPixels": 31,
+        "pixels": 518400,
+        "changedPercent": 0.005979938271604939,
+        "meanAbsoluteRGB8": 0.00003150720164609053,
+        "maxChannelDifferenceRGB8": 2,
+        "boundsInclusive": [
+          422,
+          264,
+          505,
+          288
+        ],
+        "imageSha256": "23b6e1e14f9677a1c9abaff9b3eb45bf6e14026f02251cf31773f45e644416ac",
+        "referenceSha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b",
+        "reportedMetricsMatch": true
+      },
+      "water-only": {
+        "changedPixels": 31,
+        "pixels": 518400,
+        "changedPercent": 0.005979938271604939,
+        "meanAbsoluteRGB8": 0.00003150720164609053,
+        "maxChannelDifferenceRGB8": 2,
+        "boundsInclusive": [
+          422,
+          264,
+          505,
+          288
+        ],
+        "imageSha256": "76c5df38020c7b83aa1fb281b80aa2f8560a6d660904f621f422b7782cccce04",
+        "referenceSha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4",
+        "reportedMetricsMatch": true
+      }
+    }
+  },
+  "water": {
+    "logicalPixels": 3328,
+    "sourceFieldMismatchPixels": 0,
+    "nonBinaryPixels": 0,
+    "sourceFieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+    "logicalBounds": [
+      272,
+      176,
+      352,
+      224
+    ],
+    "expectedNativePixels": 7488,
+    "baselineVisibleAlphaPixels": 7482,
+    "advancedVisibleAlphaPixels": 6944,
+    "outsideMaskPixels": 0,
+    "boundaryRoundoffPixels": 0,
+    "nonfiniteComponents": 0,
+    "negativeAlphaPixels": 0,
+    "baselineOutputSha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+    "advancedWaterOutputSha256": "ee6618f20db2a31c0ab736014024cbd80e2f35549b59bff8bc02751676fa4cbd",
+    "advancedWaterAndSsgiWaterOutputIdentical": true,
+    "inference": "The538-pixel alpha-footprint reduction is consistent with the advanced canonical surface-visibility guard in exact source. No per-pixel debug rerender was captured, so this remains an inferred mechanism.",
+    "giBoundary": "Equal advanced-water output hashes with and without SSGI demonstrate no additional water GI in this pose.",
+    "cases": [
+      {
+        "name": "original",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:original",
+          "lifecycle": {
+            "completedFrames": 23,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 23,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 23,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "night",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:night",
+          "lifecycle": {
+            "completedFrames": 26,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 26,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 26,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "shadow-raw",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:shadow-raw",
+          "lifecycle": {
+            "completedFrames": 29,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 29,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "bcdca1659d0bf2e340472a962518c9e62a0369451095f85b6c8e81a0241ecd44",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 29,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "shadow-detail",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:shadow-detail",
+          "lifecycle": {
+            "completedFrames": 32,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 32,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "92997857413cdc9d14c651443623b1a2571e065bdf7621c4dffe9a221733d0fc",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 32,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "shadow-soft",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:shadow-soft",
+          "lifecycle": {
+            "completedFrames": 35,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 35,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 35,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "gtao-only",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:gtao-only",
+          "lifecycle": {
+            "completedFrames": 38,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 38,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "d89edbe725f7c936e37dbfe4734fa36979a044b291081d80b8df869da6fbe820",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 38,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "ssgi-only",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:ssgi-only",
+          "lifecycle": {
+            "completedFrames": 41,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 41,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 41,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "water-only",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:water-only",
+          "lifecycle": {
+            "completedFrames": 44,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 44,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "ee6618f20db2a31c0ab736014024cbd80e2f35549b59bff8bc02751676fa4cbd",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 6944
+          },
+          "renderCount": 44,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "foliage-only",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:foliage-only",
+          "lifecycle": {
+            "completedFrames": 47,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 47,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 47,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "ssgi-water",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:ssgi-water",
+          "lifecycle": {
+            "completedFrames": 50,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 50,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "ee6618f20db2a31c0ab736014024cbd80e2f35549b59bff8bc02751676fa4cbd",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 6944
+          },
+          "renderCount": 50,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "ssgi-foliage",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:ssgi-foliage",
+          "lifecycle": {
+            "completedFrames": 53,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 53,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "dc0da12883877a98c83099cc9e2252acc2c7d3af8a3a63169a47763a10a83c5a",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7482
+          },
+          "renderCount": 53,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "atmosphere-only",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:atmosphere-only",
+          "lifecycle": {
+            "completedFrames": 56,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 56,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "a702c58f4a284ad70e697b4482ab9c748bbe2d684af13800ae2e0e2a1ea1f11e",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 7484
+          },
+          "renderCount": 56,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      },
+      {
+        "name": "all-effects",
+        "coverage": {
+          "boundary": "Untimed actual retained canvas, production shore-field bytes and production water output. No scene, radiance, shader mode or texture usage changes.",
+          "fieldBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "fieldMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "fieldPixels": 3328,
+          "fieldRevision": "wet_relay|6|640x360",
+          "fieldRoomId": "wet_relay",
+          "fieldUploadCount": 5,
+          "firstMismatches": [],
+          "label": "case:all-effects",
+          "lifecycle": {
+            "completedFrames": 59,
+            "invalidationCount": 6,
+            "producerLifecycle": 6,
+            "submittedFrames": 59,
+            "unchanged": true
+          },
+          "logicalExtent": [
+            640,
+            360
+          ],
+          "mismatches": 0,
+          "nonBinaryPixels": 0,
+          "output": {
+            "boundaryRoundoffPixels": 0,
+            "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+            "expectedPixels": 7488,
+            "nativeExtent": [
+              960,
+              540
+            ],
+            "negativeAlphaPixels": 0,
+            "nonfiniteComponents": 0,
+            "outsideMaskPixels": 0,
+            "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent",
+            "sha256": "a1563ec318ff0d3f78b30bd366bdf98a3553923604136e981726521d3f528480",
+            "visibleBounds": [
+              408,
+              264,
+              528,
+              336
+            ],
+            "visiblePixels": 6944
+          },
+          "renderCount": 59,
+          "room": "wet_relay",
+          "schema": "steelmoth-native-water-coverage/v1",
+          "sourceBounds": [
+            272,
+            176,
+            352,
+            224
+          ],
+          "sourceMaskSha256": "6d7d8a2ed7404308a1af14a14f8fd2afbc57c82286cffa975105137dd74f9452",
+          "sourcePixels": 3328,
+          "sourceRGBASha256": "631168f9f4ae5f48816bfd909197ec2a1d52bd811041f5508d90fecc731f597e"
+        }
+      }
+    ]
+  },
+  "foliage": {
+    "count": 20,
+    "macroEligible": 8,
+    "inspected": 8,
+    "truncated": false,
+    "unownedCpuSupportReason2": 6,
+    "supportedCpuReason0": 2,
+    "supportedCpuVisible": 1,
+    "actualIncidentAllZero": true,
+    "actualDonorRejectionAll": [
+      5,
+      0,
+      0,
+      1
+    ],
+    "actualColourMinusRecordedDirectReferenceAllZero": true,
+    "interpretation": "Production SSGI reason5 is owner/donor rejection after temporal validity. With donorReject0 and raw donor alpha0, these roots have no accepted donor contribution. Six also lack canonical owner support; one of two owned roots is CPU-predicted hidden. No floor ownership, donor radiance or debug rerender was invented.",
+    "labels": "Support and surface visibility are CPU references, not readback Boolean outputs. The numerical colour residual is not a separately rendered GI-only pass.",
+    "evidence": {
+      "boundary": "Untimed readback of actual production foliage, ownership and incident outputs. CPU support/diffuse predictions are labeled references; no debug rerender, private ownership, geometry change or manufactured contribution. The numerical colour residual is not a separately rendered GI-only pass.",
+      "consumedFrame": {
+        "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+        "descriptorSignature": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module",
+        "quality": 3,
+        "roomId": "wet_relay",
+        "sceneTimeSeconds": 66.14566666666491,
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 66.12899999999824
+      },
+      "count": 20,
+      "eligibleCount": 8,
+      "inspectedCount": 8,
+      "policy": {
+        "advancedLighting": true,
+        "depthThreshold": 0.012,
+        "energyMax": 0.08,
+        "indirectWeight": 1,
+        "normalThreshold": 0.84
+      },
+      "rows": [
+        {
+          "actualOutput": {
+            "bend": 1.3558456897735596,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.010324948467314243,
+              0.03343316912651062,
+              0.02704153209924698,
+              0.9200000166893005
+            ],
+            "state": [
+              0.09833284467458725,
+              1,
+              0.931640625,
+              0.5689238905906677
+            ]
+          },
+          "authoredHeight": 19.756693167987738,
+          "authoredRoot": [
+            343.01166290711126,
+            151.91237933553106
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 0,
+          "cpuSurfaceVisible": false,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 3,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 0.5689238905906677,
+            "normal": [
+              0.501953125,
+              0.439208984375,
+              0.99609375
+            ],
+            "object": 519622197
+          },
+          "nativePixel": [
+            515,
+            228
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            514.5175170898438,
+            227.8685760498047
+          ],
+          "quarterPixel": [
+            128,
+            57
+          ],
+          "representative": {
+            "depth": 0.5688105225563049,
+            "normal": [
+              0.501953125,
+              0.439208984375,
+              0.99609375
+            ],
+            "object": 519622197
+          },
+          "representativePixel": [
+            514,
+            230
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": -2.2795238494873047,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.010499999858438969,
+              0.03400000184774399,
+              0.027500001713633537,
+              0.9200000166893005
+            ],
+            "state": [
+              0.10000000149011612,
+              0.289306640625,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 12.469486056192453,
+          "authoredRoot": [
+            498.85405600529515,
+            220.76794872965453
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 5,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            748,
+            331
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            748.2810668945312,
+            331.15191650390625
+          ],
+          "quarterPixel": [
+            187,
+            82
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            750,
+            330
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": -1.9293098449707031,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.00958227552473545,
+              0.031028322875499725,
+              0.025096436962485313,
+              0.9200000166893005
+            ],
+            "state": [
+              0.09125977009534836,
+              0.25244140625,
+              0.91259765625,
+              0.5562748908996582
+            ]
+          },
+          "authoredHeight": 14.004604559064239,
+          "authoredRoot": [
+            457.0633051700921,
+            223.3829936534169
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 0,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 7,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 0.5562748908996582,
+            "normal": [
+              0.498046875,
+              0.258544921875,
+              0.93798828125
+            ],
+            "object": 2432564953
+          },
+          "nativePixel": [
+            686,
+            335
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            685.594970703125,
+            335.0744934082031
+          ],
+          "quarterPixel": [
+            171,
+            83
+          ],
+          "representative": {
+            "depth": 0.5562443137168884,
+            "normal": [
+              0.498046875,
+              0.258544921875,
+              0.93798828125
+            ],
+            "object": 2432564953
+          },
+          "representativePixel": [
+            686,
+            334
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": -2.226125955581665,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.010499999858438969,
+              0.03400000184774399,
+              0.027500001713633537,
+              0.9200000166893005
+            ],
+            "state": [
+              0.10000000149011612,
+              0.2493896484375,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 17.794849272580215,
+          "authoredRoot": [
+            466.0088061655695,
+            223.6395355627646
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 8,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            699,
+            335
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            699.01318359375,
+            335.45928955078125
+          ],
+          "quarterPixel": [
+            174,
+            83
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            698,
+            334
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": 1.3749995231628418,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.040139466524124146,
+              0.12997542321681976,
+              0.10512717813253403,
+              0.9200000166893005
+            ],
+            "state": [
+              0.3822806477546692,
+              1,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 14.974968606569526,
+          "authoredRoot": [
+            151.59391526635213,
+            228.58668088574208
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 10,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            227,
+            343
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            227.390869140625,
+            342.8800354003906
+          ],
+          "quarterPixel": [
+            56,
+            85
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            226,
+            342
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": -2.4427437782287598,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.010499999858438969,
+              0.03400000184774399,
+              0.027500001713633537,
+              0.9200000166893005
+            ],
+            "state": [
+              0.10000000149011612,
+              0.318115234375,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 17.260708498797097,
+          "authoredRoot": [
+            484.9034521649885,
+            231.49284278730565
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 11,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            727,
+            347
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            727.3551635742188,
+            347.2392578125
+          ],
+          "quarterPixel": [
+            181,
+            86
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            726,
+            346
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": -1.9827306270599365,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.010499999858438969,
+              0.03400000184774399,
+              0.027500001713633537,
+              0.9200000166893005
+            ],
+            "state": [
+              0.10000000149011612,
+              0.3310546875,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 16.718502401370205,
+          "authoredRoot": [
+            505.29923954615185,
+            231.9640254629501
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 12,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            758,
+            348
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            757.9488525390625,
+            347.946044921875
+          ],
+          "quarterPixel": [
+            189,
+            87
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            758,
+            350
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actualOutput": {
+            "bend": 0.9324941039085388,
+            "categoryId": 3,
+            "classFlags": 7,
+            "color": [
+              0.03419935330748558,
+              0.1107407733798027,
+              0.08956973999738693,
+              0.9200000166893005
+            ],
+            "state": [
+              0.32570815086364746,
+              1,
+              1,
+              1
+            ]
+          },
+          "authoredHeight": 19.861285016534517,
+          "authoredRoot": [
+            154.08170706841656,
+            247.22085072137344
+          ],
+          "category": "BROAD_LEAF",
+          "colourMinusRecordedDirectReference": [
+            0,
+            0,
+            0
+          ],
+          "cpuPredictedIndirect": [
+            0,
+            0,
+            0
+          ],
+          "cpuSupportReason": 2,
+          "cpuSurfaceVisible": true,
+          "frontBlend": 0,
+          "incidentRGBA": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "index": 17,
+          "name": "foliage_metal_succulent",
+          "native": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "nativePixel": [
+            231,
+            371
+          ],
+          "ownDiffuse": [
+            0.10499999672174454,
+            0.3400000035762787,
+            0.2750000059604645
+          ],
+          "packedRoot": [
+            231.12255859375,
+            370.8312683105469
+          ],
+          "quarterPixel": [
+            57,
+            92
+          ],
+          "representative": {
+            "depth": 1,
+            "normal": [
+              0.5,
+              0.5,
+              1
+            ],
+            "object": 0
+          },
+          "representativePixel": [
+            230,
+            370
+          ],
+          "rootAtHalfPixel": false,
+          "ssgiRejection": [
+            5,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "schema": "steelmoth-native-foliage-receiver-evidence/v1",
+      "sourceAfter": {
+        "completed": 53,
+        "foliageGeneration": 1,
+        "foliageInvalidation": 53,
+        "giGeneration": 1,
+        "giInvalidation": 2,
+        "giUpdate": 6,
+        "ownership": 53,
+        "submitted": 53,
+        "waitingForGPU": false
+      },
+      "sourceBefore": {
+        "completed": 53,
+        "foliageGeneration": 1,
+        "foliageInvalidation": 53,
+        "giGeneration": 1,
+        "giInvalidation": 2,
+        "giUpdate": 6,
+        "ownership": 53,
+        "submitted": 53,
+        "waitingForGPU": false
+      },
+      "truncated": false
+    }
+  },
+  "caseOptions": [
+    {
+      "name": "original",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Original",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "cc46be670e4f45b58726b6ed07db2229733b1031c9df04bf7b541b4fedba9f0e",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "night",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "0f60437f39942b141d50a365ede8f56ca35addf1e222510ab79bb4ea5f37e78e",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "shadow-raw",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Raw",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "9c6be3d6bf1fcf3de2e767d002bfaff3f1a6224e2e148d3ac4574ebc503f883d",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "shadow-detail",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "315571a984c5e6cdaf3f713b249518051f8e5551197a81eb2e07159426dd7021",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "shadow-soft",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "0f60437f39942b141d50a365ede8f56ca35addf1e222510ab79bb4ea5f37e78e",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "gtao-only",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "090002ca0436406a32674544917ec5dae648bedac403038717ff96740949ade4",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "ssgi-only",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Medium",
+        "waterLighting": false
+      },
+      "optionsSha256": "382526075765bba81381538481c6aec15cf73489b0b33cf341ec7332272b9572",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": {
+        "boundary": "Untimed production opaque SSGI input; receiver toggles must not change this source.",
+        "bytes": 8294400,
+        "format": "rgba16float decoded to float32",
+        "height": 540,
+        "sha256": "943228673ff11c846fbe7415a03110b2bed57949a534b0bb61529af65385ff4a",
+        "width": 960
+      }
+    },
+    {
+      "name": "water-only",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": true
+      },
+      "optionsSha256": "14913d9bd09152ff95ed1f73dcf4912fd9e6e44406fee7d7c86d5abc24ac9dd9",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "foliage-only",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": true,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "d865c558fd0646531e8611bbc329b4c83a3e3d7d040a09e82508e54de8ad22b1",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "ssgi-water",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Medium",
+        "waterLighting": true
+      },
+      "optionsSha256": "1db9b77e8530442b70f684f1160a50984c51a37cf8ba5fab305aeab80bfff7c0",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": {
+        "boundary": "Untimed production opaque SSGI input; receiver toggles must not change this source.",
+        "bytes": 8294400,
+        "format": "rgba16float decoded to float32",
+        "height": 540,
+        "sha256": "943228673ff11c846fbe7415a03110b2bed57949a534b0bb61529af65385ff4a",
+        "width": 960
+      }
+    },
+    {
+      "name": "ssgi-foliage",
+      "options": {
+        "atmosphere": "Off",
+        "foliageLighting": true,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Medium",
+        "waterLighting": false
+      },
+      "optionsSha256": "3ac1cfa8ef4a63c7eb6a35e25b17c19feb2f07e64e8bc570e5d9319147e1fa4e",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": {
+        "boundary": "Untimed production opaque SSGI input; receiver toggles must not change this source.",
+        "bytes": 8294400,
+        "format": "rgba16float decoded to float32",
+        "height": 540,
+        "sha256": "943228673ff11c846fbe7415a03110b2bed57949a534b0bb61529af65385ff4a",
+        "width": 960
+      }
+    },
+    {
+      "name": "atmosphere-only",
+      "options": {
+        "atmosphere": "Medium",
+        "foliageLighting": false,
+        "gtao": "Off",
+        "presentationGrade": "Night",
+        "shadowEdges": "Soft",
+        "ssgi": "Off",
+        "waterLighting": false
+      },
+      "optionsSha256": "6ab35c0a216f54b7d519f8570c9270dc4b60dd9070c2288ce1f3fee56da7ee12",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": null
+    },
+    {
+      "name": "all-effects",
+      "options": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      },
+      "optionsSha256": "ddc4b9fccf604197891d4cd48bb407ce9d43089c7019f03b86b353aae2dc1fbe",
+      "completedFrames": 3,
+      "sceneSha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c",
+      "gameplaySha256": "cef3ae405155682ef5409ce68f5b41f919b10057dffec7a511ea74bfc6f19807",
+      "graphicsSha256": "1be1b50d8d468d68df794b3453d67d064191993e933a30d22af974091e7643a1",
+      "foliageFrameSha256": "c7171aee9ae474f17efc249a49b794beafe42ab4eddc3af2b312bf0eda44482c",
+      "ssgiOpaqueInput": {
+        "boundary": "Untimed production opaque SSGI input; receiver toggles must not change this source.",
+        "bytes": 8294400,
+        "format": "rgba16float decoded to float32",
+        "height": 540,
+        "sha256": "f7fdb7a7828989bf80acb6e7dbe47fb61ca64a8a4e2e39fcf13c1d1ec40d3157",
+        "width": 960
+      }
+    }
+  ],
+  "relatedEvidence": {
+    "previous0aGraphicsAudit": "a43ace9baca2b046ca2ccbe6a0f9e10c7e79a577",
+    "d81ComponentSm702Attempt1": "fe4093adf691319a38d14604b54de943e1937b24",
+    "d81VerificationRetry": "e3db5f2dbddcf6539eeca5e3157142da3d39aad6",
+    "qualificationBoundary": "Both d81 Verification attempts pass86 SM702 component checks but remain red at a later bounded WebGPU reselection wait. This separate successful graphics job does not erase that repeated gate failure."
+  },
+  "limitations": [
+    "Chrome158 SwiftShader software rendering; no physical GPU frame-budget, cross-vendor or owner art acceptance.",
+    "Frozen ordinary scene with three settled native frames per case; not a full temporal-motion quality judgment.",
+    "Optional effects/grade comparisons change output quality and are not matched-quality performance measurements.",
+    "Small or zero GI/receiver changes in this pose are reported honestly.",
+    "The saved scene JSON has CDP typed-array serialization differences; native specialist preserves original and canonical sidecar separately rather than rewriting source evidence.",
+    "Draft/HOLD, WebGL2 Auto policy and explicit physical/owner admission gates remain."
+  ]
+}
