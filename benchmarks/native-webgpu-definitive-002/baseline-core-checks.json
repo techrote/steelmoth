@@ -1,0 +1,2068 @@
+{
+  "schema": "steelmoth-ci-report/v1",
+  "groups": [
+    "regression",
+    "source"
+  ],
+  "ok": true,
+  "failed": [],
+  "checks": [
+    {
+      "name": "native-atlas-lifecycle",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_atlas_lifecycle.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.223,
+      "stdout": "{\"ok\":true,\"checks\":51,\"boundary\":\"Fault-injected production setAtlases lifecycle. No graphics settings, atlas pixels or upload serialization changes; not a memory-saving measurement.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-scene-clock",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_scene_clock.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.119,
+      "stdout": "NATIVE SCENE CLOCK PASS: 104 checks using the original Game.render method; live, zero, frozen and restored render clocks; native scaling and unchanged WebGL2 descriptor replay. No wall-clock substitution.\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-atmosphere",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_atmosphere.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.127,
+      "stdout": "{\"ok\":true,\"checks\":70,\"positive\":[0.00487032903327124,0.0031657138716263064,0.0014610987099813722],\"boundary\":\"CPU/reference and mocked GPU lifecycle only. Actual game capture, thin-occluder visual qualification and physical timing remain mandatory.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-effects-capture",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_native_effect_capture.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.184,
+      "stdout": "",
+      "stderr": ".............\n----------------------------------------------------------------------\nRan 13 tests in 0.041s\n\nOK\n"
+    },
+    {
+      "name": "native-frame-timing",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_frame_timing.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.069,
+      "stdout": "PASS nearest-rank statistics retain every sample\nPASS original own descriptor and inherited methods restored exactly\nPASS encoder labels preserve actual command buffer identity and finish options\nPASS encoder finish failure still retires its wrapper\nPASS real instrumentation submits markers and original work atomically\nPASS uploads retain native arguments and are reported separately\nPASS query resources close without a timing claim from fake GPU\nPASS overflow preserves renderer submissions and marks incomplete evidence\nPASS empty native submission remains valid but cannot masquerade as a measured span\nPASS foreign receiver keeps native brand error behavior\nPASS a competing observer is not overwritten and all other methods restore\nPASS invalid bounds refuse before production methods change\nNATIVE FRAME TIMING OBSERVER PASS: 12 API/order/lifetime checks; no GPU execution or timing measured by mocks\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-frame-evidence",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_native_frame_benchmark.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.107,
+      "stdout": "",
+      "stderr": "................\n----------------------------------------------------------------------\nRan 16 tests in 0.001s\n\nOK\n"
+    },
+    {
+      "name": "native-dark-bloom-radius",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_dark_bloom_radius.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.11,
+      "stdout": "{\"ok\":true,\"checks\":143082,\"interior\":{\"Low\":{\"reference\":289,\"bounded\":49},\"Medium\":{\"reference\":289,\"bounded\":81},\"High\":{\"reference\":289,\"bounded\":169},\"Ultra\":{\"reference\":289,\"bounded\":289}},\"comparisons\":[{\"quality\":\"Low\",\"width\":19,\"height\":11,\"referenceCandidateVisits\":48552,\"boundedCandidateVisits\":8232,\"outputIdentical\":true},{\"quality\":\"Low\",\"width\":1,\"height\":7,\"referenceCandidateVisits\":1734,\"boundedCandidateVisits\":294,\"outputIdentical\":true},{\"quality\":\"Low\",\"width\":7,\"height\":1,\"referenceCandidateVisits\":1734,\"boundedCandidateVisits\":294,\"outputIdentical\":true},{\"quality\":\"Low\",\"width\":2,\"height\":2,\"referenceCandidateVisits\":867,\"boundedCandidateVisits\":147,\"outputIdentical\":true},{\"quality\":\"Medium\",\"width\":19,\"height\":11,\"referenceCandidateVisits\":50286,\"boundedCandidateVisits\":14094,\"outputIdentical\":true},{\"quality\":\"Medium\",\"width\":1,\"height\":7,\"referenceCandidateVisits\":1445,\"boundedCandidateVisits\":405,\"outputIdentical\":true},{\"quality\":\"Medium\",\"width\":7,\"height\":1,\"referenceCandidateVisits\":1445,\"boundedCandidateVisits\":405,\"outputIdentical\":true},{\"quality\":\"Medium\",\"width\":2,\"height\":2,\"referenceCandidateVisits\":1156,\"boundedCandidateVisits\":324,\"outputIdentical\":true},{\"quality\":\"High\",\"width\":19,\"height\":11,\"referenceCandidateVisits\":50864,\"boundedCandidateVisits\":29744,\"outputIdentical\":true},{\"quality\":\"High\",\"width\":1,\"height\":7,\"referenceCandidateVisits\":2023,\"boundedCandidateVisits\":1183,\"outputIdentical\":true},{\"quality\":\"High\",\"width\":7,\"height\":1,\"referenceCandidateVisits\":1734,\"boundedCandidateVisits\":1014,\"outputIdentical\":true},{\"quality\":\"High\",\"width\":2,\"height\":2,\"referenceCandidateVisits\":867,\"boundedCandidateVisits\":507,\"outputIdentical\":true},{\"quality\":\"Ultra\",\"width\":19,\"height\":11,\"referenceCandidateVisits\":50286,\"boundedCandidateVisits\":50286,\"outputIdentical\":true},{\"quality\":\"Ultra\",\"width\":1,\"height\":7,\"referenceCandidateVisits\":2023,\"boundedCandidateVisits\":2023,\"outputIdentical\":true},{\"quality\":\"Ultra\",\"width\":7,\"height\":1,\"referenceCandidateVisits\":1734,\"boundedCandidateVisits\":1734,\"outputIdentical\":true},{\"quality\":\"Ultra\",\"width\":2,\"height\":2,\"referenceCandidateVisits\":867,\"boundedCandidateVisits\":867,\"outputIdentical\":true}],\"evidenceBoundary\":\"Exact candidate/CPU value comparison only. No GPU timing, frame-budget, browser-compatibility or owner-acceptance claim.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-night-grade",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_night_grade.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.075,
+      "stdout": "{\"schema\":\"steelmoth-native-night-grade-cpu/v1\",\"ok\":true,\"checks\":44,\"samples\":[{\"linearInput\":0.001,\"originalSRGB\":0,\"nightSRGB\":0.02194534117483184},{\"linearInput\":0.003,\"originalSRGB\":0,\"nightSRGB\":0.06184553584654028},{\"linearInput\":0.01,\"originalSRGB\":0,\"nightSRGB\":0.13748795693100066},{\"linearInput\":0.025,\"originalSRGB\":0,\"nightSRGB\":0.2254892040556415},{\"linearInput\":0.05,\"originalSRGB\":0,\"nightSRGB\":0.31614263996489705},{\"linearInput\":0.1,\"originalSRGB\":0,\"nightSRGB\":0.4319033501667205}],\"boundary\":\"CPU reference transfer and configuration isolation only; real scene GPU captures remain required.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-scene-effects",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_scene_effects.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.114,
+      "stdout": "{\"ok\":true,\"checks\":272,\"evidenceBoundary\":\"CPU/reference and producer lifecycle tests; actual normal-game captures and GPU compilation are separate mandatory evidence.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-firefox-evidence",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_native_gameplay_firefox.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.175,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.074s\n\nOK\n"
+    },
+    {
+      "name": "native-portable-integrity",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_native_evaluator.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.957,
+      "stdout": "",
+      "stderr": "...............\n----------------------------------------------------------------------\nRan 15 tests in 0.853s\n\nOK\n"
+    },
+    {
+      "name": "native-dark-bloom-dispatch",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_dark_bloom_dispatch.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.095,
+      "stdout": "{\"ok\":true,\"checks\":11,\"cases\":[{\"name\":\"cold off-origin island\",\"activePixels\":110,\"activeTiles\":6,\"dispatchTiles\":48,\"tierSource\":\"gpu-sm304-active-tiles\"},{\"name\":\"moving island clears previous tiles\",\"activePixels\":102,\"activeTiles\":6,\"dispatchTiles\":12,\"tierSource\":\"gpu-sm304-active-tiles\"},{\"name\":\"disappearing island clears all tiers\",\"activePixels\":0,\"activeTiles\":0,\"dispatchTiles\":6,\"tierSource\":\"gpu-sm304-active-tiles\"},{\"name\":\"CPU tier fallback at distant island\",\"activePixels\":102,\"activeTiles\":6,\"dispatchTiles\":6,\"tierSource\":\"cpu-reference-fallback\"},{\"name\":\"CPU to GPU transition clears outside dispatch\",\"activePixels\":102,\"activeTiles\":6,\"dispatchTiles\":6,\"tierSource\":\"gpu-sm304-active-tiles\"},{\"name\":\"room reset restores cold full-list contract\",\"activePixels\":102,\"activeTiles\":8,\"dispatchTiles\":48,\"tierSource\":\"gpu-sm304-active-tiles\"},{\"name\":\"explicit invalidation restores tier coverage\",\"activePixels\":102,\"activeTiles\":8,\"dispatchTiles\":48,\"tierSource\":\"gpu-sm304-active-tiles\"}],\"evidenceBoundary\":\"CPU/mock command execution of the canonical producer tile-buffer contract; not WGSL or physical GPU qualification.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-campaign-evidence",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_native_gameplay_campaign.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.103,
+      "stdout": "",
+      "stderr": "...........\n----------------------------------------------------------------------\nRan 11 tests in 0.007s\n\nOK\n"
+    },
+    {
+      "name": "native-effect-units",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_effect_native_units.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.129,
+      "stdout": "Native effect units PASS: 916 assertions; canonical lane/ray invariance, GTAO radius/slope, unchanged scale-one controls.\n",
+      "stderr": ""
+    },
+    {
+      "name": "python-compile",
+      "group": "source",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "compileall",
+        "-q",
+        "tools"
+      ],
+      "returncode": 0,
+      "duration_s": 0.225,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-game",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/game.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.063,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-editor",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/editor.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-surfacefx",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/surfacefx.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.053,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-foliagefx",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/foliagefx.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.066,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-transform",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_transform.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.129,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-pseudo-depth",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/pseudo_depth.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.088,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-transform-integration",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_transform_integration.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.06,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-scene",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_scene.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.066,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-transform-scene-adapter",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_transform_scene_adapter.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.058,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgl2-scene-adapter",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgl2_scene_adapter.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.058,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-device",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_device.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.059,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-resources",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_resources.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.08,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-performance",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_performance.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.077,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-validation",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_validation.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.069,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-gbuffer",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_gbuffer.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.068,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-ownership",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_ownership.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.057,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-depth-hierarchy",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_depth_hierarchy.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.059,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-lighting",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_lighting.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.054,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-local-shadows",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_local_shadows.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.064,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-forward-lighting",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_forward_lighting.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.063,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm702-forward-fixtures",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm702_forward_fixtures.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.057,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-transparent-fx",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_transparent_fx.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-water",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_water.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-foliage",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_foliage.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.065,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-clusters",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_clusters.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-dominance",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_dominance.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.054,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-transition-state",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_transition_state.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.052,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-gtao",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_gtao.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.06,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-gtao-readback",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_gtao_readback.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.053,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-ssgi",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_ssgi.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.054,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webgpu-volumetrics",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_volumetrics.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.064,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm603-ssgi-fixtures",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm603_ssgi_fixtures.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.052,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-backend-runtime",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/backend_runtime.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.05,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-presenter",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/webgpu_scene_presenter.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.053,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-harness",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_harness.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.062,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-render-fixture-adapter",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "engine/render_fixture_adapter.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.06,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-webapp",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "webapp.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.066,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-service-worker",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "sw.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.075,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "clean-package-source-safety",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/test_clean_package_sources.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.121,
+      "stdout": "",
+      "stderr": "test_archive_at_source_root_rejected_before_creation (__main__.CleanPackageSourceTests.test_archive_at_source_root_rejected_before_creation) ... CLEAN PACKAGE FAIL: --archive output is included in source package: release.zip; use artifacts/ or a destination outside the repository\nok\ntest_archive_members_are_cross_platform_safe (__main__.CleanPackageSourceTests.test_archive_members_are_cross_platform_safe) ... ok\ntest_archive_publish_copy_failure_preserves_existing_zip (__main__.CleanPackageSourceTests.test_archive_publish_copy_failure_preserves_existing_zip) ... ok\ntest_archive_publish_preserves_existing_file_mode (__main__.CleanPackageSourceTests.test_archive_publish_preserves_existing_file_mode) ... ok\ntest_archive_publish_preserves_symlink_destination (__main__.CleanPackageSourceTests.test_archive_publish_preserves_symlink_destination) ... ok\ntest_archive_publish_silent_copy_corruption_preserves_existing_zip (__main__.CleanPackageSourceTests.test_archive_publish_silent_copy_corruption_preserves_existing_zip) ... ok\ntest_archive_publish_silent_short_copy_refuses_new_destination (__main__.CleanPackageSourceTests.test_archive_publish_silent_short_copy_refuses_new_destination) ... ok\ntest_archive_publish_success_replaces_complete_bytes (__main__.CleanPackageSourceTests.test_archive_publish_success_replaces_complete_bytes) ... ok\ntest_archive_report_collision_preserves_existing_artifact (__main__.CleanPackageSourceTests.test_archive_report_collision_preserves_existing_artifact) ... CLEAN PACKAGE FAIL: --report and --archive must have distinct destinations\nok\ntest_archive_report_marks_partial_copy_failure_and_retains_prior_zip (__main__.CleanPackageSourceTests.test_archive_report_marks_partial_copy_failure_and_retains_prior_zip) ... ok\ntest_archive_report_marks_silent_corrupt_copy_and_withholds_new_zip (__main__.CleanPackageSourceTests.test_archive_report_marks_silent_corrupt_copy_and_withholds_new_zip) ... ok\ntest_archive_report_normalized_alias_collision (__main__.CleanPackageSourceTests.test_archive_report_normalized_alias_collision) ... ok\ntest_case_insensitive_collision_refuses_archive_with_report (__main__.CleanPackageSourceTests.test_case_insensitive_collision_refuses_archive_with_report) ... CLEAN PACKAGE FAIL: case-insensitive archive member collision: steelmoth/assets/Tile.png vs steelmoth/assets/tile.png\nok\ntest_case_insensitive_directory_alias_rejected (__main__.CleanPackageSourceTests.test_case_insensitive_directory_alias_rejected) ... ok\ntest_case_insensitive_member_collision_oracle (__main__.CleanPackageSourceTests.test_case_insensitive_member_collision_oracle) ... ok\ntest_case_insensitive_source_file_collision_rejected (__main__.CleanPackageSourceTests.test_case_insensitive_source_file_collision_rejected) ... ok\ntest_dangling_symlink_rejected (__main__.CleanPackageSourceTests.test_dangling_symlink_rejected) ... ok\ntest_directory_symlink_rejected (__main__.CleanPackageSourceTests.test_directory_symlink_rejected) ... ok\ntest_distinct_existing_artifacts_are_allowed (__main__.CleanPackageSourceTests.test_distinct_existing_artifacts_are_allowed) ... ok\ntest_distinct_uncreated_output_destinations_remain_allowed (__main__.CleanPackageSourceTests.test_distinct_uncreated_output_destinations_remain_allowed) ... ok\ntest_excluded_report_hardlinked_to_included_source_rejected (__main__.CleanPackageSourceTests.test_excluded_report_hardlinked_to_included_source_rejected) ... CLEAN PACKAGE FAIL: unsafe hardlink in clean package source: main.js\nok\ntest_excluded_special_node_is_ignored (__main__.CleanPackageSourceTests.test_excluded_special_node_is_ignored) ... ok\ntest_existing_archive_inside_source_cannot_be_repacked (__main__.CleanPackageSourceTests.test_existing_archive_inside_source_cannot_be_repacked) ... ok\ntest_existing_device_archive_destination_rejected (__main__.CleanPackageSourceTests.test_existing_device_archive_destination_rejected) ... ok\ntest_existing_directory_output_destination_rejected (__main__.CleanPackageSourceTests.test_existing_directory_output_destination_rejected) ... ok\ntest_existing_fifo_report_destination_rejected (__main__.CleanPackageSourceTests.test_existing_fifo_report_destination_rejected) ... ok\ntest_external_archive_hardlinked_to_included_source_rejected (__main__.CleanPackageSourceTests.test_external_archive_hardlinked_to_included_source_rejected) ... ok\ntest_external_file_symlink_rejected (__main__.CleanPackageSourceTests.test_external_file_symlink_rejected) ... ok\ntest_external_hardlink_fails_without_publishing_archive (__main__.CleanPackageSourceTests.test_external_hardlink_fails_without_publishing_archive) ... CLEAN PACKAGE FAIL: unsafe hardlink in clean package source: leak.txt\nok\ntest_external_hardlinked_source_rejected (__main__.CleanPackageSourceTests.test_external_hardlinked_source_rejected) ... ok\ntest_failed_extraction_does_not_publish_archive (__main__.CleanPackageSourceTests.test_failed_extraction_does_not_publish_archive) ... ok\ntest_failed_extraction_does_not_replace_previous_archive (__main__.CleanPackageSourceTests.test_failed_extraction_does_not_replace_previous_archive) ... ok\ntest_hardlinked_report_archive_collision_preserves_artifact (__main__.CleanPackageSourceTests.test_hardlinked_report_archive_collision_preserves_artifact) ... CLEAN PACKAGE FAIL: --report and --archive must have distinct destinations\nok\ntest_included_fifo_source_rejected (__main__.CleanPackageSourceTests.test_included_fifo_source_rejected) ... ok\ntest_included_unix_socket_source_rejected (__main__.CleanPackageSourceTests.test_included_unix_socket_source_rejected) ... skipped 'platform cannot create UNIX sockets: [Errno 1] Operation not permitted'\ntest_internal_hardlink_alias_also_rejected (__main__.CleanPackageSourceTests.test_internal_hardlink_alias_also_rejected) ... ok\ntest_literal_backslash_archive_member_rejected (__main__.CleanPackageSourceTests.test_literal_backslash_archive_member_rejected) ... ok\ntest_literal_backslash_source_refuses_archive_with_report (__main__.CleanPackageSourceTests.test_literal_backslash_source_refuses_archive_with_report) ... CLEAN PACKAGE FAIL: unsafe archive member: steelmoth/assets/foo\\bar.png\nok\ntest_output_destinations_in_excluded_artifacts_or_outside_root (__main__.CleanPackageSourceTests.test_output_destinations_in_excluded_artifacts_or_outside_root) ... ok\ntest_portable_output_alias_refusal_preserves_existing_zip (__main__.CleanPackageSourceTests.test_portable_output_alias_refusal_preserves_existing_zip) ... CLEAN PACKAGE FAIL: --report and --archive must have distinct destinations\nok\ntest_regular_files_and_ignored_directories (__main__.CleanPackageSourceTests.test_regular_files_and_ignored_directories) ... ok\ntest_report_cannot_overwrite_included_source (__main__.CleanPackageSourceTests.test_report_cannot_overwrite_included_source) ... CLEAN PACKAGE FAIL: --report output is included in source package: main.js; use artifacts/ or a destination outside the repository\nok\ntest_special_source_refuses_archive_with_structured_report (__main__.CleanPackageSourceTests.test_special_source_refuses_archive_with_structured_report) ... CLEAN PACKAGE FAIL: non-regular entry in clean package source: unsafe.pipe\nok\ntest_uncreated_case_insensitive_output_alias_rejected (__main__.CleanPackageSourceTests.test_uncreated_case_insensitive_output_alias_rejected) ... ok\ntest_uncreated_directory_prefix_output_alias_rejected (__main__.CleanPackageSourceTests.test_uncreated_directory_prefix_output_alias_rejected) ... ok\ntest_uncreated_unicode_normalization_output_alias_rejected (__main__.CleanPackageSourceTests.test_uncreated_unicode_normalization_output_alias_rejected) ... ok\ntest_uncreated_win32_trailing_output_component_alias_rejected (__main__.CleanPackageSourceTests.test_uncreated_win32_trailing_output_component_alias_rejected) ... ok\ntest_unicode_normalization_directory_prefix_rejected (__main__.CleanPackageSourceTests.test_unicode_normalization_directory_prefix_rejected) ... ok\ntest_unicode_normalization_member_collision_oracle (__main__.CleanPackageSourceTests.test_unicode_normalization_member_collision_oracle) ... ok\ntest_unicode_normalization_source_collision_rejected (__main__.CleanPackageSourceTests.test_unicode_normalization_source_collision_rejected) ... CLEAN PACKAGE FAIL: case-insensitive archive member collision: steelmoth/assets/Cafe\u0301.png vs steelmoth/assets/Caf\u00e9.png\nok\ntest_unreadable_directory_refuses_archive_and_reports_error (__main__.CleanPackageSourceTests.test_unreadable_directory_refuses_archive_and_reports_error) ... CLEAN PACKAGE FAIL: cannot inspect clean package source directory: /tmp/steelmoth-package-safety-cc7g_5vf/root/restricted: Permission denied\nok\ntest_unreadable_source_directory_fails_closed (__main__.CleanPackageSourceTests.test_unreadable_source_directory_fails_closed) ... ok\ntest_win32_trailing_dot_report_alias_preserves_existing_zip (__main__.CleanPackageSourceTests.test_win32_trailing_dot_report_alias_preserves_existing_zip) ... CLEAN PACKAGE FAIL: --report and --archive must have distinct destinations\nok\ntest_windows_reserved_archive_components_rejected (__main__.CleanPackageSourceTests.test_windows_reserved_archive_components_rejected) ... ok\ntest_windows_reserved_source_fails_before_zip_with_report (__main__.CleanPackageSourceTests.test_windows_reserved_source_fails_before_zip_with_report) ... CLEAN PACKAGE FAIL: unsafe archive member: steelmoth/assets/CON.txt\nok\n\n----------------------------------------------------------------------\nRan 55 tests in 0.032s\n\nOK (skipped=1)\n"
+    },
+    {
+      "name": "planning",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_planning.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.022,
+      "stdout": "PASS: Steel Moth planning documents are internally consistent\n  canonical tasks: 50\n  mapped GitHub task issues: 50\n  dependency task references: 50 unique codes\n  milestone counts: {'M0': 6, 'M1': 5, 'M2': 8, 'M3': 8, 'M4': 6, 'M5': 6, 'M6': 4, 'M7': 3, 'M8': 4}\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-transform",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_render_transform.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.074,
+      "stdout": "SM-101 render-transform parity: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-transform-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_render_transform_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.03,
+      "stdout": "SM-101 render-transform source contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "pseudo-depth",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_pseudo_depth.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.057,
+      "stdout": "Pseudo-depth model PASS: steelmoth-pseudo-depth/v1; 5 fixture prototypes; production depth writes remain deferred to SM-202.\n",
+      "stderr": ""
+    },
+    {
+      "name": "pseudo-depth-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_pseudo_depth_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.023,
+      "stdout": "Pseudo-depth source contract PASS: SM-201 remains the canonical formula; SM-200 is the depth-disabled control and SM-202 is the production ownership adopter.\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-scene",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_render_scene.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.065,
+      "stdout": "RENDER SCENE PASS: typed scene validates; static/dynamic/foreground/procedural categories explicit; stable scope IDs retained; WebGL2 replay order preserved; gameplay state untouched\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-scene-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_render_scene_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.03,
+      "stdout": "RENDER SCENE CONTRACT PASS: typed schemas, explicit categories, stable identity basis, WebGL2 compatibility bridge, offline module registration, and fail-open authority boundary are present\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-lifecycle",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_lifecycle.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.074,
+      "stdout": "SM-102 WEBGPU LIFECYCLE PASS: policy, capability inventory, optional negotiation, validation scope, resize/reconfigure, uncaptured errors, device loss, deliberate failure and WebGL2 fallback verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.023,
+      "stdout": "SM-102 WEBGPU CONTRACT PASS: staged Auto policy, lifecycle APIs, runtime diagnostics, offline registration and verification wiring present\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-presentation",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_presentation.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.072,
+      "stdout": "SM-505 PRESENTATION ROUTING PASS: normal RenderScene consumption, truthful presentation diagnostics, deterministic fallback/replay, partial-init cleanup, stale callback isolation, lifecycle reset, Auto gate, and non-mutating scene derivation verified\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-reselection-observer",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_reselection_observer.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.123,
+      "stdout": "",
+      "stderr": "test_acknowledgement_must_be_primitive_true (__main__.ReselectionTests.test_acknowledgement_must_be_primitive_true) ... ok\ntest_closed_presenter_or_duplicate_surface_never_pass (__main__.ReselectionTests.test_closed_presenter_or_duplicate_surface_never_pass) ... ok\ntest_exact_page_javascript_next_task_success_rejection_and_stale_callbacks (__main__.ReselectionTests.test_exact_page_javascript_next_task_success_rejection_and_stale_callbacks) ... ok\ntest_existing_deadline_is_not_restarted (__main__.ReselectionTests.test_existing_deadline_is_not_restarted) ... ok\ntest_fulfilled_runtime_fallback_is_not_a_success (__main__.ReselectionTests.test_fulfilled_runtime_fallback_is_not_a_success) ... ok\ntest_initialization_longer_than_scalar_timeout_uses_same_global_deadline (__main__.ReselectionTests.test_initialization_longer_than_scalar_timeout_uses_same_global_deadline) ... ok\ntest_manager_ready_and_pending_presenter_never_pass (__main__.ReselectionTests.test_manager_ready_and_pending_presenter_never_pass) ... ok\ntest_presentation_is_not_inferred_from_active_device (__main__.ReselectionTests.test_presentation_is_not_inferred_from_active_device) ... ok\ntest_ready_response_arriving_after_global_deadline_is_rejected (__main__.ReselectionTests.test_ready_response_arriving_after_global_deadline_is_rejected) ... ok\ntest_ready_state_without_selection_fulfillment_never_pass (__main__.ReselectionTests.test_ready_state_without_selection_fulfillment_never_pass) ... ok\ntest_real_ready_completed_frame_and_one_select (__main__.ReselectionTests.test_real_ready_completed_frame_and_one_select) ... ok\ntest_rejected_selection_is_immediate_and_error_is_preserved (__main__.ReselectionTests.test_rejected_selection_is_immediate_and_error_is_preserved) ... ok\ntest_submitted_or_legacy_presented_without_completed_frame_never_pass (__main__.ReselectionTests.test_submitted_or_legacy_presented_without_completed_frame_never_pass) ... ok\ntest_transport_failure_survives_phase_recording (__main__.ReselectionTests.test_transport_failure_survives_phase_recording) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 0.069s\n\nOK\n"
+    },
+    {
+      "name": "native-scene-fallback",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_scene_fallback.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.066,
+      "stdout": "NATIVE SCENE FALLBACK PASS: static/dynamic/finalize faults, visible surface retirement before replay, next-frame continuity, unchanged gameplay/save state, pending initialization and stale-source guards. CPU lifecycle evidence.\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-material-coverage",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_material_coverage.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.062,
+      "stdout": "NATIVE MATERIAL COVERAGE PASS: 36 independent imported-renderer rooted grass cases, ground/foreground ownership, scaled bend, flip/UV, source immutability and retained material-height calibration. CPU geometry evidence.\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-forward-geometry",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_forward_geometry.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.109,
+      "stdout": "NATIVE FORWARD GEOMETRY PASS: 36 imported renderer vertex comparisons, anchored HD/legacy bend, native scaling, flip, subrect UVs, 640-source/four-quad hard bounds and explicit crisp sampling. CPU geometry evidence.\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-water-coverage",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_water_coverage.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.198,
+      "stdout": "{\"schema\":\"steelmoth-sm505-water-coverage/v1\",\"ok\":true,\"checks\":34,\"roomResults\":{\"signal_orchard\":{\"tiles\":0,\"wetPixels\":0},\"wet_relay\":{\"tiles\":13,\"wetPixels\":3328},\"greenhouse_below\":{\"tiles\":14,\"wetPixels\":3584},\"pump_choir\":{\"tiles\":14,\"wetPixels\":3584},\"sleeper_gantry\":{\"tiles\":0,\"wetPixels\":0},\"field_of_small_machines\":{\"tiles\":0,\"wetPixels\":0},\"dusk_switchyard\":{\"tiles\":0,\"wetPixels\":0},\"edge_station\":{\"tiles\":0,\"wetPixels\":0},\"edge_of_night\":{\"tiles\":14,\"wetPixels\":3584}},\"boundary\":\"Actual authored campaign masks through the production presenter conversion and production shore-field builder. CPU/canvas-boundary regression; GPU upload/alignment and visible water require the ordinary browser coverage observer.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-foliage-snapshot",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_foliage_snapshot.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.104,
+      "stdout": "{\"ok\":true,\"checks\":40,\"boundary\":\"Original Game.update/actor-source code and real foliage generation/classifier/buffers; native async render with mocked GPU resources. Physical visual qualification remains separate.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-water-capture",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_water_capture.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.069,
+      "stdout": "{\"ok\":true,\"checks\":73,\"boundary\":\"CPU observer contracts and fault-injected readback cleanup; real water coverage still requires actual browser output.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-foliage-receiver-capture",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_foliage_receiver_capture.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.076,
+      "stdout": "{\"status\":\"pass\",\"checks\":24,\"scope\":\"Observer decoding, bounds and stale-input rejection with mocked readbacks and actual production pack/support/diffuse helpers. No GPU or ordinary-scene qualification claim.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-readback-cleanup",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_readback_cleanup.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.074,
+      "stdout": "{\"ok\":true,\"checks\":111,\"boundary\":\"Production readback methods under successful copies and fault-injected partial allocations, encode/copy/submit/map/decode failures; no GPU timing or physical qualification claim.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "native-foliage-controls",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_native_foliage_controls.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.074,
+      "stdout": "{\"ok\":true,\"checks\":40,\"boundary\":\"Original WebGL2 uniform behavior, actual authored foliage generation and production native encode/packing with mocked GPU. Enabled/default WGSL and uniform bytes match published668; no shader/ABI or actor-bend expansion. Physical GPU output remains a separate gate.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-scene-scale",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_scene_scale.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.066,
+      "stdout": "SM-505 SCENE SCALE PASS: 4 extents, duplicate/standalone/radius-only cones, canonical default/zero elevation, lighting invariance, non-mutation and pre-fix negative witnesses\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-native-units",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_native_units.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.077,
+      "stdout": "SM-505 NATIVE UNITS CPU PASS: actual SM204/205 at1/2/3x, nonzero material/Z/bias/span/jitter, production packers, real Ownership full/subrect material clamps, sprite/transparent logical depth, cluster topology, occluder geometry, nonmutation and old mixed-unit witnesses; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-raster-anchor",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_raster_anchor.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.068,
+      "stdout": "SM-505 RASTER ANCHOR CPU PASS: 48 independent Canvas2D matrix/quad corner cases, full/subrect center/bottom/top rotation/flip, immutable root semantics and two retained incorrect-placement witnesses; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-ownership-units",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_ownership_units.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.068,
+      "stdout": "SM-505 OWNERSHIP UNITS CPU PASS: real frame/instance packing, canonical logical depth and stable winning IDs at1/2/3x, default compatibility, alpha discard and retained old native-Y reversal; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-dso-world-scale",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_dso_world_scale.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.363,
+      "stdout": "SM-505 DSO world-distance CPU regression: PASS {\"scales\":[1,2,3],\"primaryCases\":18,\"secondaryCases\":15,\"defaultByteIdenticalPlans\":96,\"oldMixedUnitWitness\":{\"ownerThrow\":96,\"secondaryThrow\":4},\"correctNative3\":{\"ownerThrow\":288,\"secondaryThrow\":12},\"gpuExecution\":false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-uploads",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_uploads.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.122,
+      "stdout": "SM-505 UPLOADS PASS: canonical external-copy usages/colour space, revision reuse, crisp foliage albedo sampling, old-descriptor rejection, async init/resize validation, cleanup and cancellation\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-exclusive-ownership",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_exclusive_ownership.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.154,
+      "stdout": "SM-505 EXCLUSIVE OWNERSHIP PASS: canonical .5/.92/.94/.995 ownership, pre-fix duplicates, low-alpha/glow/top/legacy/overlay controls, order/non-mutation, one canonical array and unchanged 4096/640 bounds\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-presenter-lifecycle",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_presenter_lifecycle.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.085,
+      "stdout": "SM-505 PRESENTER LIFECYCLE PASS: 12 deferred initialization and 18 render cancellation boundaries (all original 15 plus ambient, indirect and atmosphere), streamed lighting, effects close, resize cancellation, live success, canonical post/top/overlay ordering, immutable grade inputs, closed-entry refusal and real-failure reporting\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-frame-completion",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_frame_completion.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.088,
+      "stdout": "SM-505 FRAME COMPLETION CPU PASS: one GPU frame plus latest pending scene, completion before frame proof, host wait labelling, cancellation/device failure and no retry; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-failure-snapshots",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_failure_snapshots.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.097,
+      "stdout": "SM-505 FIRST-FAILURE SNAPSHOT PASS: synchronous before-close state, explicit unknown GPU completion, deep-copy isolation, session retention, last-failure update, stale callbacks, circular/opaque/throwing diagnostics, bounded error/payload custody and initialization failure\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-self-reconstruction",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_self_reconstruction.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.226,
+      "stdout": "SM-505 SELF RECONSTRUCTION CPU PASS: symmetric guide-gated conservative diffusion, range/constant/bounds/no-halo/near protection/thin shadow/HF controls, real optional resource/queue/lifecycle; rawHF=275.17929560879367,filteredHF=15.345466077806702; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-self-probe",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_self_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.079,
+      "stdout": "SM-505 SELF PROBE CPU PASS: real injected observer rejects inactive/busy/lost/oversized/missing-light/inconsistent-light states before GPU work; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-self-reconstruction-probe",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_self_reconstruction_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.077,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-lifecycle-probe",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_lifecycle_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.063,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-lifecycle-probe",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_lifecycle_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.323,
+      "stdout": "SM-505 LIFECYCLE PROBE CPU PASS: mocked completed normal-bridge frames, two backend rounds, real-reference generation proof, native1280/1920 extent restoration, retained last controlled fallback, PNG return shape, failure-stop/no-retry, unsupported NOTRUN and no device-loss injection; NO browser/GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-physical-guard",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_physical_guard.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.117,
+      "stdout": "",
+      "stderr": "test_ambiguous_targets_refused (__main__.TelemetryTests.test_ambiguous_targets_refused) ... ok\ntest_failed_query_and_timeout_are_not_retried (__main__.TelemetryTests.test_failed_query_and_timeout_are_not_retried) ... ok\ntest_foreign_devices_not_substituted (__main__.TelemetryTests.test_foreign_devices_not_substituted) ... ok\ntest_identity_and_units (__main__.TelemetryTests.test_identity_and_units) ... ok\ntest_missing_optional_power_clocks_retained_as_null (__main__.TelemetryTests.test_missing_optional_power_clocks_retained_as_null) ... ok\ntest_required_telemetry_or_identity_refused (__main__.TelemetryTests.test_required_telemetry_or_identity_refused) ... ok\ntest_uuid_change_stops_monitoring (__main__.TelemetryTests.test_uuid_change_stops_monitoring) ... ok\ntest_deadline_inclusive_even_when_cool (__main__.WatchdogTests.test_deadline_inclusive_even_when_cool) ... ok\ntest_exact_utc_required (__main__.WatchdogTests.test_exact_utc_required) ... ok\ntest_global_deadline_precedes_workload_deadline (__main__.WatchdogTests.test_global_deadline_precedes_workload_deadline) ... ok\ntest_immediate_inclusive_85 (__main__.WatchdogTests.test_immediate_inclusive_85) ... ok\ntest_sustained_inclusive_82_sixty_seconds (__main__.WatchdogTests.test_sustained_inclusive_82_sixty_seconds) ... ok\ntest_temperature_dip_resets_sustained_window (__main__.WatchdogTests.test_temperature_dip_resets_sustained_window) ... ok\ntest_child_failure_retained_without_retry_and_cleanup_before_unlock (__main__.WrapperTests.test_child_failure_retained_without_retry_and_cleanup_before_unlock) ... ok\ntest_existing_output_refused_without_changes (__main__.WrapperTests.test_existing_output_refused_without_changes) ... ok\ntest_expired_deadline_never_queries_or_launches (__main__.WrapperTests.test_expired_deadline_never_queries_or_launches) ... ok\ntest_hot_preflight_never_launches_child (__main__.WrapperTests.test_hot_preflight_never_launches_child) ... ok\ntest_invalid_cli_refused (__main__.WrapperTests.test_invalid_cli_refused) ... ok\ntest_monitoring_failure_never_launches_or_retries (__main__.WrapperTests.test_monitoring_failure_never_launches_or_retries) ... ok\ntest_success_is_host_guard_success_only (__main__.WrapperTests.test_success_is_host_guard_success_only) ... ok\n\n----------------------------------------------------------------------\nRan 20 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "name": "js-sm505-capture-stages",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_capture_stages.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.07,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-post-replay",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_replay_post.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.062,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-receiver-probe",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_receiver_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.064,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-normal-benchmark",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_normal_benchmark.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.064,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-normal-benchmark",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_normal_benchmark.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.119,
+      "stdout": "SM-505 NORMAL BENCHMARK CPU CONTRACT PASS: mocked 300+600 real-path scheduling, no retry, null uncovered command time, failure cleanup, descriptor dedup, canonical profile preparation and inspection refusal; NO browser/GPU measurements\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-normal-benchmark-provenance",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_normal_benchmark.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.981,
+      "stdout": "",
+      "stderr": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.732s\n\nOK\n"
+    },
+    {
+      "name": "sm505-capture-formats",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_capture_formats.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.178,
+      "stdout": "",
+      "stderr": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.009s\n\nOK\n"
+    },
+    {
+      "name": "sm505-light-stream",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_light_stream.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.076,
+      "stdout": "SM-505 LIGHT STREAM CPU PASS: canonical identity, per-driver term isolation, neutral batching, unchanged caps/toggles, one clear, final canonical restore and cancellation; no GPU/visual acceptance\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-streamed-lighting",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_streamed_lighting.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.064,
+      "stdout": "SM-505 STREAMED LIGHTING CPU PASS: uncompressed per-light isolation, one compression, composed AO once, emissive unmasked, unchanged default shader, one lazy HDR target, clear/resize/pending-compiler cancellation and full canonical-state restoration; GPU execution not claimed\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm205-light-queue",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm205_light_queue.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.081,
+      "stdout": "SM-205 LIGHT QUEUE PASS: real render queue ordering, two distinct selected lights, contact-only driver, no added light buffer/CPU wait, neutral clears and retained pre-fix overwrite witness; GPU execution not claimed\n",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-visibility-probe",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_visibility_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "js-sm505-emissive-probe",
+      "group": "source",
+      "command": [
+        "node",
+        "--check",
+        "tools/sm505_emissive_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.072,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-emissive-probe",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_emissive_probe.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.085,
+      "stdout": "SM-505 EMISSIVE PROBE CPU PASS: IEEE binary16 vectors, synthetic-only result custody, quantized 256-byte payloads/hashes, independent controls, old global-mask detection, partial failure evidence/no retry, scope/lifecycle cleanup and busy-presenter refusal; mocked transport is not GPU evidence\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-firefox-safeguards",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_firefox.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.195,
+      "stdout": "",
+      "stderr": "test_default_preferences_never_force_webgpu_or_software (__main__.InjectionTests.test_default_preferences_never_force_webgpu_or_software) ... ok\ntest_external_preload_precedes_runtime_and_preserves_original (__main__.InjectionTests.test_external_preload_precedes_runtime_and_preserves_original) ... ok\ntest_http_handler_serves_exact_transformation_no_store (__main__.InjectionTests.test_http_handler_serves_exact_transformation_no_store) ... ok\ntest_actual_native_proof (__main__.ProofTests.test_actual_native_proof) ... ok\ntest_backend_initialization_is_not_real_frame_proof (__main__.ProofTests.test_backend_initialization_is_not_real_frame_proof) ... ok\ntest_fallback_forbidden_until_real_api_proof (__main__.ProofTests.test_fallback_forbidden_until_real_api_proof) ... ok\ntest_native_extent_required (__main__.ProofTests.test_native_extent_required) ... ok\ntest_software_fallback_unknown_adapter_and_wrong_host_refused (__main__.ProofTests.test_software_fallback_unknown_adapter_and_wrong_host_refused) ... ok\ntest_wrong_browser_gl_gpu_cannot_borrow_host_inventory (__main__.ProofTests.test_wrong_browser_gl_gpu_cannot_borrow_host_inventory) ... ok\ntest_cli_requires_hardware_and_active_guard_path (__main__.RunnerTests.test_cli_requires_hardware_and_active_guard_path) ... ok\ntest_defaults_are_canonical_and_modes_explicit (__main__.RunnerTests.test_defaults_are_canonical_and_modes_explicit) ... ok\ntest_execution_success_cannot_claim_visual_performance_release (__main__.RunnerTests.test_execution_success_cannot_claim_visual_performance_release) ... ok\ntest_existing_evidence_refused (__main__.RunnerTests.test_existing_evidence_refused) ... ok\ntest_guard_failure_never_starts_execution (__main__.RunnerTests.test_guard_failure_never_starts_execution) ... ok\ntest_owned_cleanup_failure_prevents_success (__main__.RunnerTests.test_owned_cleanup_failure_prevents_success) ... ok\ntest_unsupported_api_is_fail_and_no_retry (__main__.RunnerTests.test_unsupported_api_is_fail_and_no_retry) ... ok\ntest_async_errors_are_not_swallowed_or_retried (__main__.SessionTests.test_async_errors_are_not_swallowed_or_retried) ... ok\ntest_expired_workload_prevents_dispatch (__main__.SessionTests.test_expired_workload_prevents_dispatch) ... ok\ntest_invalid_guard_prevents_dispatch (__main__.SessionTests.test_invalid_guard_prevents_dispatch) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 0.021s\n\nOK\n"
+    },
+    {
+      "name": "sm505-background-receiver",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_background_receiver.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.063,
+      "stdout": "SM-505 BACKGROUND RECEIVER CPU PASS: material-only load descriptors, exact owner guard, neutral defaults, nearest sRGB source, bounded cache refresh/cleanup, async compiler cancellation/errors/warnings and canonical cone-on/rotated/off/old-empty witnesses; GPU execution not claimed\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-inspection-preset",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm505_inspection_preset.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.086,
+      "stdout": "SM-505 INSPECTION PRESET CPU PASS: v2 .18 ambient/900 range/35 degree full angle/intensity6, paused-only wrapper before visibility/canonical lights, unchanged production clamps/defaults, fixture precedence, metadata, disabled/none controls and benchmark refusal; no GPU/visual acceptance\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm505-deployment",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm505_deployment_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.091,
+      "stdout": "NATIVE DEPLOYMENT CONTRACT PASS: r34 import/cache/manifest coherence, opt-in native effects, recorded native presentation defaults, Draft/HOLD and unchanged Auto gate\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-resources",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_resources.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.169,
+      "stdout": "SM-103 WEBGPU INFRASTRUCTURE PASS: persistent resources, resize/reset invalidation, bounded uploads, explicit frame graph, validation scopes, pipeline cache and diagnostics verified\nSM-500 TIMING BOUNDARY PASS: aligned and bounded command resolves, changing counts/ring reuse, legacy queue span preserved, explicit command span excludes host gaps, host waits/readback latency separated, scopes bounded, unavailable/disabled paths safe\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-resources-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_resources_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.034,
+      "stdout": "SM-103/SM-500 WEBGPU RESOURCE CONTRACT PASS: persistent resources plus optional pass-level timestamp instrumentation, separate CPU phases, workload/memory export and unavailable-feature fallback are wired\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-performance",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_performance.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.096,
+      "stdout": "SM-500 TIMING BOUNDARY PASS: aligned and bounded command resolves, changing counts/ring reuse, legacy queue span preserved, explicit command span excludes host gaps, host waits/readback latency separated, scopes bounded, unavailable/disabled paths safe\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-performance-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_performance_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.024,
+      "stdout": "SM-500 TIMING CONTRACT PASS: legacy queue span retained, explicit command span isolated, host waits/readback latency labeled, normal and dedicated gates wired\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-validation",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_validation.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.078,
+      "stdout": "SM-104 WebGPU validation unit checks: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-validation-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_validation_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.025,
+      "stdout": "SM-104 WebGPU validation source contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-gbuffer",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_gbuffer.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.069,
+      "stdout": "{\n  \"ok\": true,\n  \"schema\": \"steelmoth-webgpu-gbuffer/v1\",\n  \"instances\": 4,\n  \"instanceStride\": 80,\n  \"debugModes\": [\n    \"albedo\",\n    \"normals\",\n    \"roughness\",\n    \"height\",\n    \"metalness\",\n    \"ao\",\n    \"emissive\",\n    \"object-id\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-gbuffer-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_gbuffer_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.025,
+      "stdout": "SM-200 WebGPU G-buffer source contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-ownership",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_ownership.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.058,
+      "stdout": "{\n  \"ok\": true,\n  \"schema\": \"steelmoth-webgpu-ownership/v1\",\n  \"instanceStride\": 80,\n  \"debugModes\": [\n    \"albedo\",\n    \"normals\",\n    \"roughness\",\n    \"height\",\n    \"metalness\",\n    \"ao\",\n    \"emissive\",\n    \"object-id\",\n    \"depth\"\n  ],\n  \"pseudoDepth\": {\n    \"schema\": \"steelmoth-pseudo-depth/v1\",\n    \"maxWorldZ\": 64,\n    \"zToScreenY\": 1,\n    \"layerStride\": 1024,\n    \"depthKeyRange\": [\n      -2048,\n      3072\n    ],\n    \"categoryLayer\": {\n      \"ground\": -1,\n      \"static\": 0,\n      \"dynamic\": 0,\n      \"foreground\": 1,\n      \"top\": 2\n    },\n    \"alphaCutoff\": 0.12,\n    \"materialHeightEncoding\": \"G2.R * MAX_WORLD_Z after uniform render-scale compatibility\",\n    \"materialHeightSemantics\": \"SM-503/v1\",\n    \"productionDepthWrites\": true,\n    \"productionOwner\": \"SM-202\",\n    \"productionModule\": \"engine/webgpu_ownership.js\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-ownership-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_ownership_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.023,
+      "stdout": "SM-202 ownership contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-depth-hierarchy",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_depth_hierarchy.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.059,
+      "stdout": "SM-203 depth hierarchy deterministic tests: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-depth-hierarchy-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_depth_hierarchy_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.026,
+      "stdout": "SM-203 depth hierarchy contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-lighting",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_lighting.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.068,
+      "stdout": "SM-204 lighting semantics PASS: 3 canonical lights, 8-angle reference matrix, normal-axis convention, debug/PBR/material roles validated.\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-lighting-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_lighting_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.035,
+      "stdout": "SM-204 canonical lighting contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-local-shadows",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_local_shadows.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.082,
+      "stdout": "SM-205 local-shadow semantics PASS: self tiers 0/8/12/16/28, contact tiers 0/4/8/12, 8-angle local-height matrix and short-range depth-aware contact reconstruction validated.\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-local-shadows-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_local_shadows_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.032,
+      "stdout": "SM-205 local shadow contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-transparent-fx",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_transparent_fx.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.077,
+      "stdout": "SM-206 transparent FX model PASS: 29 checks\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-transparent-fx-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_transparent_fx_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.024,
+      "stdout": "SM-206 transparent FX contract PASS: baseline caps/order/blend, atlas sampling, bounded WebGPU ownership and fallback are coherent\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-water",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_water.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.065,
+      "stdout": "SM-400 water deterministic tests: PASS {\"fieldBytes\":100,\"ripples\":12,\"dark\":[0,0,0,0],\"lit\":[0.04278948309480236,0.047205360304017695,0.051619443916044554,0.04741984105158251],\"shadow\":[0.0399470464,0.0399470464,0.0399470464,0.014352000000000002],\"depthReject\":0,\"canonicalLightBuffer\":\"sm204:lights\",\"debugModes\":9}\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-water-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_water_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.022,
+      "stdout": "SM-400 water contract validation: PASS (13 assertions)\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-foliage",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_foliage.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.072,
+      "stdout": "SM-401 foliage deterministic tests: PASS {\"instances\":14,\"classes\":{\"receiverOnly\":9,\"contact\":5,\"macro\":0},\"dark\":[0,0,0],\"lit\":[0.034879994303641186,0.13683690072966928,0.12073844182029642],\"shadow\":[0.0032500000000000003,0.012750000000000001,0.011250000000000001],\"angleSpread\":0.012539827156918038,\"canonicalLightBuffer\":\"sm204:lights\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-foliage-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_foliage_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.022,
+      "stdout": "SM-401 foliage contract validation: PASS (14 assertions)\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-clusters",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_clusters.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.073,
+      "stdout": "SM-301 stable occluder clustering deterministic tests: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-clusters-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_clusters_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.022,
+      "stdout": "SM-301 cluster contract PASS: deterministic geometry membership, bounded candidate work, perturbation stability and SM-302 boundary are coherent\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-dominance",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_dominance.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.078,
+      "stdout": "SM-302 dominant-occluder scoring + hysteresis deterministic tests: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-dominance-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_dominance_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.023,
+      "stdout": "SM-302 dominance contract PASS: directional exposed-silhouette scoring, stable single-owner hysteresis, bounded GPU data and SM-303 boundary are coherent\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-dark-bloom-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_dark_bloom_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.026,
+      "stdout": "SM-305 Dark Bloom source/staging contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-dark-bloom-temporal-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_dark_bloom_temporal_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.025,
+      "stdout": "SM-306 Dark Bloom temporal source/staging contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-visibility-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_visibility_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.026,
+      "stdout": "SM-307 bounded visibility source/staging contract: PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm303-browser-diagnostics",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/test_webgpu_dso_browser_diagnostics.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.105,
+      "stdout": "SM-303 DSO timeout-diagnostics regression: PASS 21 checks\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-transition",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_transition.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.091,
+      "stdout": "SM-404 TRANSITION INVALIDATION PASS: 191 assertions, rooms=9, events=24, revision=24\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-transition-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_transition_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.027,
+      "stdout": "SM-404 TRANSITION CONTRACT PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-gtao",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_gtao.js"
+      ],
+      "returncode": 0,
+      "duration_s": 1.621,
+      "stdout": "{\n  \"referencePolicy\": {\n    \"schema\": \"steelmoth-gtao-reference-policy-cpu/v1\",\n    \"ok\": true,\n    \"node\": \"v24.22.3\",\n    \"sourceSha256\": \"3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771\",\n    \"rawWGSL\": \"d6bbbf28517866d9b3ca6e5de3b54847e4147f89a15df1be3ce47200d0cbae78\",\n    \"upsampleWGSL\": \"7ddda64b8e31f11998ce77abb721c4b1e105e468e1e3785e28374eb0c9ef81cd\",\n    \"cutoff\": 9.999999974752427e-7,\n    \"cutoffBits\": 897988541,\n    \"boundary\": [\n      {\n        \"weight\": 0,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.999999717180685e-10,\n        \"supported\": false\n      },\n      {\n        \"weight\": 4.999999969612645e-9,\n        \"supported\": false\n      },\n      {\n        \"weight\": 4.999999987376214e-7,\n        \"supported\": false\n      },\n      {\n        \"weight\": 0.0000019999999949504854,\n        \"supported\": true\n      },\n      {\n        \"weight\": 1,\n        \"supported\": true\n      },\n      {\n        \"weight\": 9.999998162868451e-9,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.99999905104687e-9,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.99999993922529e-9,\n        \"supported\": false\n      },\n      {\n        \"weight\": 1.000000082740371e-8,\n        \"supported\": false\n      },\n      {\n        \"weight\": 1.000000171558213e-8,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.999997701015673e-7,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.99999883788405e-7,\n        \"supported\": false\n      },\n      {\n        \"weight\": 9.999999974752427e-7,\n        \"supported\": false\n      },\n      {\n        \"weight\": 0.0000010000001111620804,\n        \"supported\": true\n      },\n      {\n        \"weight\": 0.0000010000002248489182,\n        \"supported\": true\n      }\n    ],\n    \"witness\": {\n      \"weightSum\": 4.505561440773591e-7,\n      \"legacyVisibility\": 0.5591996312141418,\n      \"repairedVisibility\": 0.25,\n      \"repairedConfidence\": 0\n    },\n    \"fixtureConfigurations\": 256,\n    \"randomCases\": 512,\n    \"testedPixels\": 43737,\n    \"changedPolicyPixels\": 755,\n    \"stock\": [\n      {\n        \"name\": \"plane\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"box\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"bin\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"cabinet\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"dense\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"tilted\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      },\n      {\n        \"name\": \"disabled\",\n        \"allThreeFieldsByteIdentical\": true,\n        \"retainedBaselineHashMatch\": true\n      }\n    ],\n    \"cpuOnly\": true\n  },\n  \"schema\": \"steelmoth-sm600-deterministic-report/v1\",\n  \"ok\": true,\n  \"plane\": {\n    \"min\": 1,\n    \"max\": 1,\n    \"mean\": 1,\n    \"occludedPixels\": 0\n  },\n  \"box\": {\n    \"metrics\": {\n      \"min\": 0.44999998807907104,\n      \"max\": 1,\n      \"mean\": 0.8964261676301248,\n      \"occludedPixels\": 1080\n    },\n    \"bandMean\": 0.6669555176463392,\n    \"coreMean\": 1\n  },\n  \"fixtures\": {\n    \"box\": {\n      \"min\": 0.44999998807907104,\n      \"max\": 1,\n      \"mean\": 0.8910626642522402,\n      \"occludedPixels\": 1128\n    },\n    \"bin\": {\n      \"min\": 0.2721710503101349,\n      \"max\": 1,\n      \"mean\": 0.8608038560952991,\n      \"occludedPixels\": 1476\n    },\n    \"cabinet\": {\n      \"min\": 0.4526510238647461,\n      \"max\": 1,\n      \"mean\": 0.8524482171982527,\n      \"occludedPixels\": 1661\n    },\n    \"dense\": {\n      \"min\": 0.2666666805744171,\n      \"max\": 1,\n      \"mean\": 0.7922739280387759,\n      \"occludedPixels\": 2038\n    }\n  },\n  \"materialAOPolicy\": {\n    \"semantic\": \"Material AO remains intra-object; GTAO is inter-surface/world occlusion.\",\n    \"composition\": \"SM-307 combines material AO and GTAO with strongest-occluder/min semantics rather than multiplication.\",\n    \"recommendedMaterialAOStrength\": 0.5,\n    \"gtaoStrength\": 1\n  },\n  \"halfResolution\": [\n    32,\n    20\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-gtao-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_gtao_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.028,
+      "stdout": "SM-600 CONTRACT PASS: half-resolution non-temporal GTAO -> depth/normal-aware upscale -> SM-307 reserved input\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm601-gtao-readback",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm601_gtao_readback.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.109,
+      "stdout": "{\n  \"schema\": \"steelmoth-sm601-readback-cpu/v1\",\n  \"ok\": true,\n  \"evidenceBoundary\": \"Mocked API ordering/lifecycle and CPU references only; no GPU execution or performance claim.\",\n  \"cases\": 37,\n  \"checks\": [\n    {\n      \"name\": \"production counter shader exactly preserves measured source identity and four storage textures\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"counter mode defaults baseline, is bounded/immutable, and selects the exact shader\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"aggregated/deferred producer preserves quality tiers and lifecycle rejection parameters\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"acceptance diagnostic collector preserves submitted frame identity and refuses stale/lost records\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"reject invalid capacity and mode before resource allocation\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"deferred submission resolves while diagnostic map remains pending\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"bounded overflow skips telemetry only, with no mapped-buffer reuse\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"out-of-order maps publish monotonically and retain exact frame metadata\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"blocking remains default and returns own current-frame counters\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"blocking overflow waits for a bounded slot then its own map\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"explicit queue wait remains separate from stats policy\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"resize rejects pending diagnostics and recreates only a bounded pool\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"explicit invalidation clears completed data and pending data\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"old successful callbacks after invalidation cannot publish stale counters\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"roomId transition cancels old stats but preserves new frame attribution\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"deviceGeneration transition cancels old stats but preserves new frame attribution\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"backendGeneration transition cancels old stats but preserves new frame attribution\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"device loss cancels telemetry, invalidates history, and blocks submission\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"device reset cannot publish old maps or react to old device loss\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"close is idempotent and cancels pending maps without unhandled rejection\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"map rejection remains diagnostic in deferred mode and subsequent frames recover\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"map failure propagates to explicit blocking caller\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"throwMap is caught, unmapped and reported without GPU-output invalidation\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"throwRange is caught, unmapped and reported without GPU-output invalidation\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"invalid count totals cannot masquerade as current-frame statistics\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"unmap failure retires the slot instead of reusing a mapped buffer\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"concurrent updates are explicitly rejected instead of corrupting history\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"pending compilation cannot install a stale pipeline after resize\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"submission failure releases reservation and does not advance history\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"invalid input does not reserve a slot or submit GPU commands\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"bounded completion retention explicitly counts evicted records\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"quality transitions and disabled temporal mode retain exact rejection counts\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"baseline and candidate blocking submission statistics agree\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"seeded slow-map stress keeps memory bounded and never rewinds frame attribution\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"close before the map microtask makes no late GPUBuffer API call\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"blocking update cannot publish after close\",\n      \"ok\": true\n    },\n    {\n      \"name\": \"slot capacity cannot be mutated into an unbounded allocation\",\n      \"ok\": true\n    }\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm601-gtao-adoption-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm601_gtao_adoption_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.032,
+      "stdout": "SM-601 ADOPTION CONTRACT PASS: exact measured shader, bounded attribution, explicit caller, preserved timing/quality authority, production/frozen correctness and offline/CI gates wired\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm601-gtao-browser-discovery",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm601_gtao_browser_discovery.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.137,
+      "stdout": "",
+      "stderr": "test_each_inherited_path_alias_resolves_when_it_is_the_only_browser (__main__.BrowserDiscoveryTests.test_each_inherited_path_alias_resolves_when_it_is_the_only_browser) ... ok\ntest_each_windows_installation_location_is_a_fallback (__main__.BrowserDiscoveryTests.test_each_windows_installation_location_is_a_fallback) ... ok\ntest_empty_environment_needs_no_filesystem_lookup (__main__.BrowserDiscoveryTests.test_empty_environment_needs_no_filesystem_lookup) ... ok\ntest_existing_path_precedence_is_preserved (__main__.BrowserDiscoveryTests.test_existing_path_precedence_is_preserved) ... ok\ntest_missing_path_and_windows_browsers_return_none (__main__.BrowserDiscoveryTests.test_missing_path_and_windows_browsers_return_none) ... ok\ntest_path_browser_precedes_a_windows_installation (__main__.BrowserDiscoveryTests.test_path_browser_precedes_a_windows_installation) ... ok\ntest_windows_fallback_skips_missing_installations (__main__.BrowserDiscoveryTests.test_windows_fallback_skips_missing_installations) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.012s\n\nOK\n"
+    },
+    {
+      "name": "webgpu-ssgi",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_ssgi.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.328,
+      "stdout": "SM-602 DETERMINISTIC PASS: 81 assertions; diffuse bounce, prior colour, clamp, rejection, off, odd/empty/dense fixtures\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm700-volumetrics-reference",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_volumetrics.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.531,
+      "stdout": "SM-700 REFERENCE PASS: 86 assertions; quarter extent, cone, supercover, depth/DSO, off, bounds, no mutation\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm602-ssgi-lifecycle",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm602_ssgi_lifecycle.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.095,
+      "stdout": "SM-602 LIFECYCLE PASS: 18/18 CPU/API-ordering cases; no GPU execution\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm603-ssgi-stabilization",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_webgpu_ssgi_stabilization.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.595,
+      "stdout": "SM-603 DETERMINISTIC PASS: 77 assertions; baseline stale=0.00359693 candidate=0.00000000 donor-coordinates, disocclusion, reset, firefly and ambient-once gates\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm702-forward-lighting",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm702_forward_lighting.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.102,
+      "stdout": "{\"schema\":\"steelmoth-sm702-forward-cpu-api/v1\",\"ok\":true,\"checks\":25,\"names\":[\"optional settings off and bounded\",\"ambient channel once, own receiver, malformed energy\",\"shared ownership/native Y, explicit lane and bias\",\"SM601 support rejection and empty ownership\",\"large foliage only, grass/medium unchanged\",\"water behind actor rejects, indirect separated\",\"foliage ABI retained and light work capped\",\"borrowed incident alternates without generation change\",\"stale/mismatched upstream and quarter extents reject\",\"actual ownership close cannot retain cached destroyed views\",\"actual lighting close invalidates already captured light resources\",\"actual ownership resize round-trip is a distinct resource lifetime\",\"actual SSGI reset cannot reuse old raw composed view\",\"actual canonical record replacement and destruction are detected\",\"actual SSGI known in-flight update cannot be borrowed\",\"neutral advanced resources persistent, cached groups bounded\",\"water persistent resources, two history bindings, pass timestamp forwarding\",\"foliage persistent buffers, bounded groups and timestamp forwarding\",\"water explicit SM500 submission excludes blocking waits and failure invalidates output\",\"overlapping initialization shares persistent pipelines and forward resources\",\"producer changes during pipeline preparation reject before submission\",\"post-submission source invalidation cannot publish valid water output\",\"concurrent water update and close during compile reject without submission\",\"device replacement isolates pending pipelines and generation-scoped loss\",\"explicit foliage invalidation during queue wait remains invalid\"],\"evidenceBoundary\":\"Deterministic math and mocked API/lifetime checks only; no GPU execution, timing or visual claim.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm702-transparent-materials",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm702_transparent_materials.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.067,
+      "stdout": "SM-702 transparent material contract PASS: 81 checks\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm702-forward-fixtures",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/validate_sm702_forward_fixtures.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.127,
+      "stdout": "{\"schema\":\"steelmoth-sm702-forward-fixture-validation/v1\",\"ok\":true,\"assertions\":67,\"boundary\":\"CPU fixture/reference and instrumentation contracts only; no GPU, visual, hardware or performance claim.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm702-target-report-provenance",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm702_target_report.py",
+        "--self-test"
+      ],
+      "returncode": 0,
+      "duration_s": 1.796,
+      "stdout": "{\"ok\": true, \"structuralMutantsRejected\": 61, \"retainedReferenceMutantsRejected\": 8, \"adapterAttributionCases\": 2, \"historicalGitProofCases\": 2, \"boundary\": \"CPU schema self-test only. Synthetic values are not measured browser, GPU or hardware evidence.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "sm603-target-report-provenance",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_sm603_target_report.py",
+        "--self-test"
+      ],
+      "returncode": 0,
+      "duration_s": 0.288,
+      "stdout": "{\"ok\": true, \"structuralMutantsRejected\": 18, \"additionalProvenanceCases\": 3, \"boundary\": \"CPU schema self-test only; no browser, GPU or measured performance evidence.\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-harness",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_render_harness.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.126,
+      "stdout": "render harness validation: PASS\nfixture: harness-smoke\nangles: 0,45,90,135,180,225,270,315\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-capture-failure-diagnostics",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/test_render_capture_failure.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.092,
+      "stdout": "Capture failure diagnostics: 3 cases PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-harness-stage-diagnostics",
+      "group": "regression",
+      "command": [
+        "node",
+        "tools/test_render_harness_stages.js"
+      ],
+      "returncode": 0,
+      "duration_s": 0.076,
+      "stdout": "Render harness stage diagnostics: disabled + failed fixture + readiness refusal/control PASS\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgl2-benchmark",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgl2_benchmark.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.146,
+      "stdout": "WebGL2 benchmark validation: PASS\nbaseline: measured artifact validated\n",
+      "stderr": ""
+    },
+    {
+      "name": "webgpu-target-benchmark-contract",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webgpu_target_benchmark_contract.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.031,
+      "stdout": "WEBGPU TARGET BENCHMARK CONTRACT PASS: production chain, SM-501 totals, SM-601 GTAO gate, SM-800 full-renderer A/B, raw samples, canonical matrices and strict report validators are wired\n",
+      "stderr": ""
+    },
+    {
+      "name": "render-fixtures",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_render_fixtures.py",
+        "--repeat",
+        "3"
+      ],
+      "returncode": 0,
+      "duration_s": 0.056,
+      "stdout": "PASS barrel a9d8b0e2a263e7a4c43da0094d9e60ac405ae7099dd7e126927108741dc13e8b\nPASS binsleft 5492756c8adeca1857d88b17cacabbb1168cd98ee9fa97490eb9bc0ea9db4c4b\nPASS binsright 8714d997396eee58d8391818768b4ddbb4cde02b9164c6b3658ce39b603f8f47\nPASS binsup e636d5d7262a84aba9918066adc95c0feee3e2dae5eea4c1b5368541f65e1349\nPASS binsupleft c07bcbc489b0bce746e26533353b2750f99629e92c970f64938f656af758af31\nPASS box-pair 6f92e7462704df76d94086710753ac5b31d278ae8cf32ab4b538143f65e479b6\nPASS cabinet 2bcac897c569e7a94e061fd3625fb0f86e364a59bfdfac753bf996e17eb990ea\nPASS crate 7172eecca15e82dcb79db62f610f45450ae90d99dd41325d2638442f38f0b47e\nPASS dense-mixed 4dc7b52eff7147e82f97681229ebe752b2c7897c972766288c1b744fc6eac8be\nPASS empty-floor b76ccbc405f0438d013d8066add2a1c939997877aa653eb131604114fadaf836\nPASS foliage-dense 49b67c61b8ac6183a66664c22811eee03522d0d719dfdbcefd01b6353215be42\nPASS lamp-pole d443e23ac379ca54f634f81c30c5fdfb2595a22e7da3604be062c73f5c1416d6\nPASS pipe-bundle e06db8e96cd98a5a8b93a692c1937c41d1c808c5aa6ffebb20ce3586cf4c384c\nPASS robot 081be674a5fc43cfd154575721f071b2f70c658d339226c020855a496cd3b1b9\nPASS single-box 448f734d0e5b47d1546f3458ceb46f355697bc29b7fe6f284e36b2d941466e4d\nPASS water-material 56b48810bf8c0ff808d642bc58ff3f372c2d463d98d18b485b9dd545d9121bf1\nPASS references 8 exact PNGs\nPASS auxiliary fixtures harness-smoke.json\nPASS corpus 16 fixtures; repeated loads=3; gameplay save state=not required\n",
+      "stderr": ""
+    },
+    {
+      "name": "webapp-v123",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_webapp_v123.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.048,
+      "stdout": "WEBAPP V1.2.3 PASS: version/cache closure, 9 rooms/27 objectives, Material-v2 assets, staged SM-101 transforms through SM-204 canonical lighting runtime present, 193/257-ray visibility profile declared\n",
+      "stderr": ""
+    },
+    {
+      "name": "surface-coherence-v123",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_v123_surface_coherence.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.043,
+      "stdout": "V1.2.3 SURFACE COHERENCE PASS: amber Fine GrassField root cause removed; grass/foliage use lit scene; foliage consumes Material-v2 normals; 193/257-ray hard-light profile\n",
+      "stderr": ""
+    },
+    {
+      "name": "renderer-v120",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_renderer_v120.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.044,
+      "stdout": "RENDERER V1.2 PASS: baseline fixes, shared foot anchor, deterministic clears, MRT, GGX, height self-shadow, half-res contact shadows, UI/debug/fallback/timer contracts\n",
+      "stderr": ""
+    },
+    {
+      "name": "material-v2",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_material_v2.py"
+      ],
+      "returncode": 0,
+      "duration_s": 3.043,
+      "stdout": "MATERIAL V2 PASS: 314 regions, calibrated geometry/material priors, explicit world-height/AO semantics, deterministic hashes\n",
+      "stderr": ""
+    },
+    {
+      "name": "ghost-material",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_ghost_material_v120.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.994,
+      "stdout": "GHOST MATERIAL PASS: static descriptors reset, all static material canvases explicitly cleared, all MRT attachments cleared, editor invalidates rebuild, deleted region returns to baseline\n",
+      "stderr": ""
+    },
+    {
+      "name": "visual-material",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_visual_material_v120.py"
+      ],
+      "returncode": 0,
+      "duration_s": 1.926,
+      "stdout": "VISUAL MATERIAL PASS: semantic box/barrel/pole/pipe/floor/robot response, bounded painted-steel weathering, exact roots, and scale-relative crate height self-shadow blockers (1846/2082)\n",
+      "stderr": ""
+    },
+    {
+      "name": "v122-coherence",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_v122_coherence.py"
+      ],
+      "returncode": 0,
+      "duration_s": 0.071,
+      "stdout": "V1.2.2 COHERENCE FIXES RETAINED: world-normal convention, bounded water, cool companion light, pseudo-depth flashlight shadows, semantic rough-floor/material response\n",
+      "stderr": ""
+    },
+    {
+      "name": "v112-regression",
+      "group": "regression",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "tools/validate_v1_1_2.py"
+      ],
+      "returncode": 0,
+      "duration_s": 1.497,
+      "stdout": "V1.1.2 TERRAIN SHADOW PASS: 26 sectioned profiles retained in v1.2.3; max sampled world height=20.59px; material alpha alignment exact\n",
+      "stderr": ""
+    }
+  ]
+}

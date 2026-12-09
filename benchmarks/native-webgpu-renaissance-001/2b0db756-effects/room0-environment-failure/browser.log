@@ -1,0 +1,51 @@
+[1209/003814.879925:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/003814.880351:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003814.885210:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/003814.885316:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/003814.885948:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003814.885986:WARNING:dbus/object_proxy.cc:439] Failed to connect to NameOwnerChanged signal for object: /org/freedesktop/portal/desktop
+[1209/003814.886041:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003814.886072:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003814.886077:ERROR:net/base/address_tracker_linux.cc:224] Could not create NETLINK socket: Operation not permitted (1)
+[1209/003814.890984:ERROR:device/udev_linux/udev_watcher.cc:51] Failed to initialize a udev monitor.
+[1209/003814.945145:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+
+DevTools listening on ws://127.0.0.1:36707/devtools/browser/2dd27151-7de3-403c-ae17-48b4850d645a
+[1209/003814.948533:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[1209/003814.948734:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.
+[1209/003814.948814:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003814.954895:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/003814.964535:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[1209/003815.065772:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[1209/003815.065890:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[1209/004023.580565:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004023.580687:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 1 time(s)
+[1209/004023.733784:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1209/004023.756896:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/004023.764900:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 164 ms
+[1209/004025.572594:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004025.572614:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 2 time(s)
+[1209/004025.801873:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1209/004025.830949:WARNING:sandbox/policy/linux/sandbox_linux.cc:405] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/004025.849316:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 108 ms
+[1209/004030.769164:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004030.769190:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 3 time(s)
+[1209/004030.842050:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004030.842076:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 4 time(s)
+[1209/004030.960951:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004030.960998:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 5 time(s)
+[1209/004031.310069:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004031.310097:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 6 time(s)
+[1209/004031.751937:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1209/004031.776942:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 0 ms
+[1209/004041.448987:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004041.449022:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 7 time(s)
+[1209/004041.713111:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1209/004041.732939:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 0 ms
+[1209/004043.509108:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004043.509139:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 8 time(s)
+[1209/004043.646232:WARNING:media/gpu/vaapi/vaapi_wrapper.cc:1652] drmGetDevices2() has not found any devices
+[1209/004043.925715:WARNING:content/browser/gpu/gpu_process_host.cc:1064] Reinitialized the GPU process after a crash. The reported initialization time was 0 ms
+[1209/004044.456528:ERROR:content/browser/gpu/gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=9
+[1209/004044.456559:WARNING:content/browser/gpu/gpu_process_host.cc:1501] The GPU process has crashed 9 time(s)
+[1209/004044.456639:FATAL:content/browser/gpu/gpu_data_manager_impl_private.cc:385] GPU process isn't usable. Goodbye.

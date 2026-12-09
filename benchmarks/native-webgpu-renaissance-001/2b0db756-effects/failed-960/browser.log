@@ -1,0 +1,28 @@
+[1209/001036.540836:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/001036.544420:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/001036.544516:ERROR:net/base/address_tracker_linux.cc:223] Could not create NETLINK socket: Operation not permitted (1)
+[1209/001036.545187:ERROR:dbus/bus.cc:408] Failed to connect to the bus: Failed to open socket: Operation not permitted
+[1209/001036.547562:ERROR:device/udev_linux/udev_watcher.cc:51] Failed to initialize a udev monitor.
+[1209/001036.567804:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+
+DevTools listening on ws://127.0.0.1:45189/devtools/browser/8489e38c-577e-41a3-b4aa-95e346438333
+[1209/001036.577424:WARNING:device/bluetooth/dbus/bluez_dbus_manager.cc:209] Floss manager service not available, cannot set Floss enable/disable.
+[1209/001213.402707:ERROR:content/browser/gpu/gpu_process_host.cc:970] GPU process exited unexpectedly: exit_code=9
+[1209/001213.402752:WARNING:content/browser/gpu/gpu_process_host.cc:1412] The GPU process has crashed 1 time(s)
+[1209/001213.448748:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/001213.457160:WARNING:content/browser/gpu/gpu_process_host.cc:992] Reinitialized the GPU process after a crash. The reported initialization time was 31 ms
+[1209/001214.151551:ERROR:gpu/ipc/client/command_buffer_proxy_impl.cc:128] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
+[1209/001214.156830:ERROR:content/browser/gpu/gpu_process_host.cc:970] GPU process exited unexpectedly: exit_code=9
+[1209/001214.156860:WARNING:content/browser/gpu/gpu_process_host.cc:1412] The GPU process has crashed 2 time(s)
+[1209/001214.205462:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/001214.217038:WARNING:content/browser/gpu/gpu_process_host.cc:992] Reinitialized the GPU process after a crash. The reported initialization time was 37 ms
+[1209/001328.980098:ERROR:content/browser/gpu/gpu_process_host.cc:970] GPU process exited unexpectedly: exit_code=9
+[1209/001328.980148:WARNING:content/browser/gpu/gpu_process_host.cc:1412] The GPU process has crashed 3 time(s)
+[1209/001329.322006:ERROR:content/browser/gpu/gpu_process_host.cc:970] GPU process exited unexpectedly: exit_code=9
+[1209/001329.322038:WARNING:content/browser/gpu/gpu_process_host.cc:1412] The GPU process has crashed 4 time(s)
+[1209/001329.830212:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/001329.838501:WARNING:content/browser/gpu/gpu_process_host.cc:992] Reinitialized the GPU process after a crash. The reported initialization time was 126 ms
+[1209/001438.162755:ERROR:content/browser/gpu/gpu_process_host.cc:970] GPU process exited unexpectedly: exit_code=9
+[1209/001438.162790:WARNING:content/browser/gpu/gpu_process_host.cc:1412] The GPU process has crashed 5 time(s)
+[1209/001438.240554:WARNING:sandbox/policy/linux/sandbox_linux.cc:414] InitializeSandbox() called with multiple threads in process gpu-process.
+[1209/001438.246736:WARNING:content/browser/gpu/gpu_process_host.cc:992] Reinitialized the GPU process after a crash. The reported initialization time was 71 ms

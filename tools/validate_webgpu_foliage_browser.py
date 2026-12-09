@@ -50,7 +50,7 @@ def validate(smoke,require_webgpu):
     rd=caps['root-depth'].get('authority') or {}
     if not 0<=rd.get('foregroundCount',-1)<=rd.get('instanceCount',-2):raise RuntimeError('root/depth partition accounting invalid')
     rb=smoke.get('readback') or {}
-    for key in ('realWebGPU','eightAngles','visibility','depth','classification','rootDepth','interactionAuthority','darkNoGlow'):
+    for key in ('realWebGPU','eightAngles','visibility','depth','classification','rootDepth','interactionAuthority','actorBendRecovery','canonicalCone','darkNoGlow'):
         if not rb.get(key):raise RuntimeError(f'missing SM-401 readback evidence: {key}')
     diag=smoke.get('diagnostics') or {}
     if diag.get('schema')!='steelmoth-webgpu-foliage/v1' or diag.get('canonicalLightBuffer')!='sm204:lights':raise RuntimeError('foliage diagnostics do not identify canonical SM-204 state')

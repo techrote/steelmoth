@@ -1,0 +1,103 @@
+{
+  "schema": "steelmoth-native-independent-integration-review/v1",
+  "reviewer": "qualification specialist",
+  "scope": "Pre-publication r34 water observer and canonical foliage snapshot integration; exact blobs listed below",
+  "runtimeQualified": false,
+  "physicalAcceptance": false,
+  "ownerAcceptance": false,
+  "autoPromotion": false,
+  "source": [
+    {
+      "path": "engine/webgl2_scene_adapter.js",
+      "sha": "7cf902277329cc55b4ead30548dc53c027b8676c"
+    },
+    {
+      "path": "engine/webgpu_scene_presenter.js",
+      "sha": "116b72581c3bfb1499ee986d91cce1f02afaf5e3"
+    },
+    {
+      "path": "tools/native_effect_capture.js",
+      "sha": "03e1b5f4705d9384c55584e87e6b5f5c21cab4fb"
+    },
+    {
+      "path": "tools/validate_sm505_foliage_snapshot.js",
+      "sha": "c2411c5621b76c5c11513e5a358263af6186107d"
+    },
+    {
+      "path": "tools/validate_native_water_capture.js",
+      "sha": "e83137989584f835737340e53dcfd0133c118fc9"
+    },
+    {
+      "path": "tools/validate_native_foliage_receiver_capture.js",
+      "sha": "1ef1a4a981eb21bd843a83a199d9fffd22f0ce99"
+    },
+    {
+      "path": "tools/run_native_gameplay_campaign.py",
+      "sha": "e56ef927f314691f01589557211fae9040146061"
+    },
+    {
+      "path": "tools/validate_native_effect_capture.py",
+      "sha": "02756cc1ed4cd27fec48ca9ea2edb5f9f38f573b"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node tools/validate_sm505_foliage_snapshot.js",
+      "exitCode": 0,
+      "checks": 40,
+      "boundary": "Original Game.update and actual actor-source method execute with the real foliage generator, interaction/depth classifier and buffer packing; GPU orchestration is mocked."
+    },
+    {
+      "command": "node tools/validate_native_water_capture.js",
+      "exitCode": 0,
+      "checks": 73,
+      "boundary": "Canvas/field/output decoding, stale-frame rejection and temporary-buffer cleanup with injected readback faults."
+    },
+    {
+      "command": "node tools/validate_native_foliage_receiver_capture.js",
+      "exitCode": 0,
+      "checks": 24,
+      "boundary": "Bounded actual production pack/support/diffuse helpers with mocked GPU readback records; no ordinary GPU qualification."
+    },
+    {
+      "command": "node tools/validate_sm505_presenter_lifecycle.js",
+      "exitCode": 0,
+      "initializationCancellationBoundaries": 12,
+      "renderCancellationBoundaries": 18
+    },
+    {
+      "command": "python3 tools/validate_native_effect_capture.py",
+      "exitCode": 0,
+      "tests": 13
+    }
+  ],
+  "review": [
+    "Verified snapshot field set against the native instance packer and raster; copied nested UV arrays and a second native clone prevent live-source aliasing across GPU awaits.",
+    "Descriptor signature and room identity are consistent with the original Game.buildFoliageDescriptor format; the 208-instance cap equals the retained FOLIAGE_HARD_CAP.",
+    "Ordinary native presence, geometry, front blend, quality and wind clock are sourced solely from the original gameplay snapshot. A zero wind clock remains zero when render time advances or wind is frozen.",
+    "Real overlap reaches foreground through original Game.update; a causal negative using the old update(0) authority does not. Room rebuild, backend reselection, explicit empty state and frozen replay are covered.",
+    "Ordering diagnostics, lastFoliageFrame and receiver evidence use the same consumed snapshot; lastFoliageFrame is published after completed GPU presentation and cleared on retirement.",
+    "Water observation guards presenter/device/queue/producer/registry/field/output/canvas identities, revisions, generation/lifecycle and submission/completion/render counters across source hashing, GPU mapping and output hashing.",
+    "Water source-to-field coverage is exact. GPU alpha sampling reports narrowly bounded texel-boundary rounding ambiguity separately, rather than claiming every ambiguous edge is bit-exact.",
+    "Receiver support and diffuse calculations remain labeled CPU references. The numerical colour residual is explicitly not a separately rendered GI-only pass.",
+    "All-on full campaign uses the existing runner without observer changes: same 9 rooms, 27 objectives, 126 campaign checks and 16 native captures, with additional allocated-resource checkpoints and actual device.destroy fallback."
+  ],
+  "findings": [
+    {
+      "id": "water-readback-async-identity",
+      "status": "resolved in reviewed observer",
+      "detail": "Previous observer could mix old readback bytes with changed same-presenter water state. New stamps and 73-check fault suite reject changes and release the observer buffer."
+    },
+    {
+      "id": "native-foliage-private-zero-dt-authority",
+      "status": "resolved in reviewed runtime",
+      "detail": "Private zero-dt classification could not pass the actual overlap debounce. Native now consumes the already-advanced canonical gameplay snapshot."
+    },
+    {
+      "id": "diagnostic-readback-map-rejection-cleanup",
+      "status": "pending separate lighting handoff",
+      "detail": "Independently invoked actual WebGPUFoliagePass.readback with a rejected mapAsync; temporary-buffer destroy count remained 0. Native delegated narrow try/finally fixes for foliage, G-buffer and ownership-depth diagnostic helpers plus rejection tests. This report does not claim those later fixes were already executed."
+    }
+  ],
+  "disposition": "Reviewed integration is ready subject to the separately tracked diagnostic-readback cleanup and fresh source-matched browser, campaign and portable qualification. Draft/HOLD remains."
+}

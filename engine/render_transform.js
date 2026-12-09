@@ -25,6 +25,30 @@
     return {left:x-w*.5,top,right:x+w*.5,bottom:top+h,width:w,height:h,centerX:x,centerY:top+h*.5,anchorMode:String(anchor||'center')};
   }
 
+  // Raster geometry is distinct from the unrotated ordering/contact root.
+  // Translate the authored anchored rectangle into a centre-based GPU quad,
+  // retaining rotation about the original draw anchor. Flip affects UVs only;
+  // subrect sampling does not change the explicitly supplied draw rectangle.
+  function rasterCenter(opts={}){
+    const x=finite(opts.x),y=finite(opts.y),b=frameBounds({...opts,x,y}),rotation=finite(opts.rotation),co=Math.cos(rotation),si=Math.sin(rotation),dx=b.centerX-x,dy=b.centerY-y;
+    return{x:x+dx*co-dy*si,y:y+dx*si+dy*co};
+  }
+
+  // Native grass uses the authored rigid bands above a single fixed root.
+  // Contact/root semantics are independent of these derived raster centres.
+  function rootedRasterBands({x=0,rootY=0,w=0,h=0,sway=0,sourceHeight=1}={}){
+    x=finite(x);rootY=finite(rootY);w=finite(w);h=finite(h);sway=finite(sway);
+    const epsilon=Math.min(.004,1/Math.max(1,finite(sourceHeight,1)));
+    return [[0,.38,0],[.38,.61,.14],[.61,.82,.46],[.82,1,.82]].map(([a,b,bend],i)=>{
+      const t0=Math.max(0,a-(i?epsilon:0)),t1=Math.min(1,b+(i<3?epsilon:0));
+      return{x:x+sway*bend,y:rootY-h*(t0+t1)*.5,w,h:h*(t1-t0),sourceY:1-t1,sourceHeight:t1-t0};
+    });
+  }
+  function rootedRasterRows({x=0,rootY=0,w=0,h=0,sway=0}={}){
+    x=finite(x);rootY=finite(rootY);w=finite(w);h=finite(h);sway=finite(sway);
+    return [[0,0,1],[.34,0,.98],[.68,.42,.94],[1,1,.88]].map(([rise,bend,width])=>({left:x-w*.5*width+sway*bend,right:x+w*.5*width+sway*bend,y:rootY-h*rise,v:1-rise}));
+  }
+
   // Root/foot semantics deliberately preserve the accepted v1.2.3 placement contract.
   // Rotation and horizontal flip change texel orientation, not the ground-contact root.
   // The historical material-subrect path treated x/y as the subrect centre even when
@@ -98,5 +122,5 @@
     return{x0:b.left,y0:b.top,x1:b.right,y1:b.bottom,w,h,root:resolve(art,name,{x,y,w,h,anchor:bottomAnchor?'bottom':'center'}).root};
   }
 
-  return{SCHEMA,rootMetadata,sourceRegion,frameBounds,resolve,legacyFootAnchor,shadowFootRect,shadowSections,shadowPlacement,editorBounds};
+  return{SCHEMA,rootMetadata,sourceRegion,frameBounds,rasterCenter,quadCenter:rasterCenter,rootedRasterBands,rootedRasterRows,resolve,legacyFootAnchor,shadowFootRect,shadowSections,shadowPlacement,editorBounds};
 });

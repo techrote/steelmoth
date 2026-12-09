@@ -143,7 +143,7 @@ F2 still opens the editor. A static host cannot overwrite `game_data/maps.json`,
 
 ## PWA / offline behavior
 
-`manifest.webmanifest`, `webapp.js` and `sw.js` provide installable/offline behavior on supporting HTTPS hosts. Application shell and JSON data are pre-cached; large atlas PNGs cache on demand. v1.2.3 uses `small-machine-web-v1.2.3-r29`.
+`manifest.webmanifest`, `webapp.js` and `sw.js` provide installable/offline behavior on supporting HTTPS hosts. Application shell and JSON data are pre-cached; large atlas PNGs cache on demand. v1.2.3 distribution revision r36 uses `small-machine-web-v1.2.3-r36`. The SM-505 normal-game WebGPU presentation candidate is asset revision `definitive-002-2`; normal `Auto` remains WebGL2 pending exact-candidate physical acceptance.
 
 ### v1.1.1 terrain audit artifacts
 
@@ -165,3 +165,5 @@ F2 still opens the editor. A static host cannot overwrite `game_data/maps.json`,
 - `docs/v120_captures/` — deterministic before/after and moving-light material diagnostics for crate, barrel, cabinet, pipe cluster, lamp/pole, robot and mixed terrain.
 - `tools/generate_material_v2.py` — deterministic atlas generator.
 - `tools/validate_*_v120.py` — material, renderer, ghost-material, visual, GLSL/MRT and static-web validators.
+
+

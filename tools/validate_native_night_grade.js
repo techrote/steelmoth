@@ -1,0 +1,34 @@
+'use strict';
+const assert=require('node:assert/strict');
+const Grade=require('../engine/webgpu_night_grade.js');
+const Post=require('../engine/webgpu_post.js');
+let checks=0;
+const ok=(value,label)=>{assert.ok(value,label);checks++;};
+const eq=(a,b,label)=>{assert.deepEqual(a,b,label);checks++;};
+const authored={...Post.DEFAULTS,grain:0,waterFX:true,gtaoIntensity:.5};
+const before=JSON.stringify(authored),original=Grade.apply(authored,'Original'),night=Grade.apply(authored,'Night');
+eq(original,authored,'Original is exact authored configuration');
+ok(original!==authored&&night!==authored,'native grading owns settings clones');
+eq(JSON.stringify(authored),before,'global/shared graphics remain unchanged');
+eq([night.shadowLift,night.contrast],[0,1],'Night has a neutral dark toe');
+for(const key of Object.keys(authored).filter(k=>!['shadowLift','contrast'].includes(k)))eq(night[key],authored[key],'independent authored '+key);
+const black=Post.applyPostReference([0,0,0],[0,0,0],night);
+eq(black,[0,0,0],'true black stays black; no flat brightness floor');
+const radiances=[.001,.003,.01,.025,.05,.10],samples=[];
+let previous=-1;
+for(const radiance of radiances){
+  const input=[radiance,radiance,radiance];
+  const old=Post.applyPostReference(input,[0,0,0],original),fresh=Post.applyPostReference(input,[0,0,0],night);
+  eq(old,[0,0,0],'retained original black-crush witness '+radiance);
+  ok(fresh.every(v=>Number.isFinite(v)&&v>0&&v<.5),'low material radiance stays dark but nonzero '+radiance);
+  ok(fresh[0]>previous,'dark material ordering remains monotonic '+radiance);previous=fresh[0];
+  samples.push({linearInput:radiance,originalSRGB:old[0],nightSRGB:fresh[0]});
+}
+const dim=Post.applyPostReference([.01,.01,.01],[0,0,0],night)[0];
+const bright=Post.applyPostReference([2,2,2],[0,0,0],night)[0];
+ok(bright>.95&&bright>dim*5,'bright emissive separation survives neutral toe');
+eq(Grade.apply({shadowLift:.03,contrast:.8,exposure:2},'Night'),{shadowLift:.03,contrast:.8,exposure:2},'explicit positive lift and low contrast remain authored');
+eq(Grade.apply({},'Night'),{shadowLift:0,contrast:1},'missing inherited controls use the same native profile');
+assert.throws(()=>Grade.apply({},'unknown'),/unknown native presentation grade/);checks++;
+eq(Grade.diagnostics(authored,'Night').effective,{shadowLift:0,contrast:1},'capture diagnostics reveal actual effective controls');
+console.log(JSON.stringify({schema:'steelmoth-native-night-grade-cpu/v1',ok:true,checks,samples,boundary:'CPU reference transfer and configuration isolation only; real scene GPU captures remain required.'}));

@@ -1,0 +1,1460 @@
+{
+  "schema": "steelmoth-native-atmosphere-gpu-probe/v1",
+  "pass": true,
+  "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "device": "",
+    "description": "",
+    "isFallbackAdapter": true
+  },
+  "extent": {
+    "width": 128,
+    "height": 64
+  },
+  "checks": [
+    {
+      "label": "clear-Medium has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "clear-Medium actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0.0047454833984375,
+          0.0030841827392578125,
+          0.0014238357543945312,
+          1
+        ],
+        "expected": [
+          0.004745003570692305,
+          0.0030842523209499983,
+          0.0014235010712076916
+        ]
+      }
+    },
+    {
+      "label": "clear-High has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "clear-High actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0.004749298095703125,
+          0.003086090087890625,
+          0.0014247894287109375,
+          1
+        ],
+        "expected": [
+          0.0047490895488963856,
+          0.0030869082067826507,
+          0.0014247268646689155
+        ]
+      }
+    },
+    {
+      "label": "clear-Ultra has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "clear-Ultra actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0.00475311279296875,
+          0.0030879974365234375,
+          0.0014257431030273438,
+          1
+        ],
+        "expected": [
+          0.0047512080478214385,
+          0.003088285231083935,
+          0.0014253624143464314
+        ]
+      }
+    },
+    {
+      "label": "actual native scattering is faint and warm",
+      "pass": true,
+      "detail": [
+        0.0047454833984375,
+        0.0030841827392578125,
+        0.0014238357543945312,
+        1
+      ]
+    },
+    {
+      "label": "actual full-resolution pass adds into linear HDR world",
+      "pass": true,
+      "detail": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ]
+    },
+    {
+      "label": "Off has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "Off actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "Off clears the previous actual GPU field",
+      "pass": true
+    },
+    {
+      "label": "driver-mismatch has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "driver-mismatch actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "different canonical light driver remains neutral",
+      "pass": true
+    },
+    {
+      "label": "intervening-macro has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "intervening-macro actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "macro blocker occludes beyond its finite shadow endpoint",
+      "pass": true
+    },
+    {
+      "label": "foreground-wall has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "foreground-wall actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "canonical foreground ownership blocks the ray",
+      "pass": true
+    },
+    {
+      "label": "deeper-owned-floor has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "deeper-owned-floor actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0.0047454833984375,
+          0.0030841827392578125,
+          0.0014238357543945312,
+          1
+        ],
+        "expected": [
+          0.004745003570692305,
+          0.0030842523209499983,
+          0.0014235010712076916
+        ]
+      }
+    },
+    {
+      "label": "deeper owned material receives actual scattering",
+      "pass": true
+    },
+    {
+      "label": "unowned-reset has no WebGPU validation error",
+      "pass": true
+    },
+    {
+      "label": "unowned-reset actual quarter output matches CPU reference",
+      "pass": true,
+      "detail": {
+        "actual": [
+          0.0047454833984375,
+          0.0030841827392578125,
+          0.0014238357543945312,
+          1
+        ],
+        "expected": [
+          0.004745003570692305,
+          0.0030842523209499983,
+          0.0014235010712076916
+        ]
+      }
+    },
+    {
+      "label": "a fresh unowned frame does not retain former occlusion",
+      "pass": true
+    },
+    {
+      "label": "actual persistent producer resources remain one field and one uniform",
+      "pass": true,
+      "detail": {
+        "schema": "steelmoth-webgpu-resources/v1",
+        "extent": {
+          "width": 128,
+          "height": 64
+        },
+        "frameIndex": 0,
+        "generation": 1,
+        "definitionCount": 2,
+        "resourceCount": 2,
+        "estimatedBytes": 4192,
+        "createCount": 2,
+        "destroyCount": 0,
+        "rebuildCount": 0,
+        "resizeCount": 0,
+        "uploads": {
+          "static": {
+            "count": 0,
+            "bytes": 0
+          },
+          "dynamic": {
+            "count": 0,
+            "bytes": 0
+          }
+        },
+        "dynamicArenas": [],
+        "resources": [
+          {
+            "name": "atmosphere:params",
+            "kind": "buffer",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": null,
+            "height": null,
+            "depthOrArrayLayers": null,
+            "format": null,
+            "size": 96,
+            "usage": 72,
+            "estimatedBytes": 96,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          },
+          {
+            "name": "atmosphere:quarter",
+            "kind": "texture",
+            "lifetime": "persistent",
+            "resizeDependent": false,
+            "width": 32,
+            "height": 16,
+            "depthOrArrayLayers": 1,
+            "format": "rgba16float",
+            "size": null,
+            "usage": 13,
+            "estimatedBytes": 4096,
+            "createCount": 1,
+            "rebuildCount": 0,
+            "generation": 1
+          }
+        ]
+      }
+    },
+    {
+      "label": "no uncaptured WebGPU errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "clear-Medium",
+      "options": {
+        "enabled": true,
+        "quality": "Medium"
+      },
+      "actual": [
+        0.0047454833984375,
+        0.0030841827392578125,
+        0.0014238357543945312,
+        1
+      ],
+      "expected": [
+        0.004745003570692305,
+        0.0030842523209499983,
+        0.0014235010712076916
+      ],
+      "world": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 1,
+        "renderCount": 1,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "clear-High",
+      "options": {
+        "enabled": true,
+        "quality": "High"
+      },
+      "actual": [
+        0.004749298095703125,
+        0.003086090087890625,
+        0.0014247894287109375,
+        1
+      ],
+      "expected": [
+        0.0047490895488963856,
+        0.0030869082067826507,
+        0.0014247268646689155
+      ],
+      "world": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 2,
+        "renderCount": 2,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "High",
+            "steps": 16,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "clear-Ultra",
+      "options": {
+        "enabled": true,
+        "quality": "Ultra"
+      },
+      "actual": [
+        0.00475311279296875,
+        0.0030879974365234375,
+        0.0014257431030273438,
+        1
+      ],
+      "expected": [
+        0.0047512080478214385,
+        0.003088285231083935,
+        0.0014253624143464314
+      ],
+      "world": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 3,
+        "renderCount": 3,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Ultra",
+            "steps": 20,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "Off",
+      "options": {
+        "enabled": false
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "world": [
+        0.0200042724609375,
+        0.029998779296875,
+        0.040008544921875,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 4,
+        "renderCount": 4,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": false,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": false,
+          "reason": "disabled",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "driver-mismatch",
+      "options": {
+        "enabled": true
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "world": [
+        0.0200042724609375,
+        0.029998779296875,
+        0.040008544921875,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 5,
+        "renderCount": 5,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": false,
+          "reason": "cone-shadow-driver-mismatch",
+          "lightId": "cone",
+          "shadowLightId": "other-light",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "intervening-macro",
+      "options": {
+        "enabled": true
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "world": [
+        0.0200042724609375,
+        0.029998779296875,
+        0.040008544921875,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 6,
+        "renderCount": 6,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "foreground-wall",
+      "options": {
+        "enabled": true
+      },
+      "actual": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "world": [
+        0.0200042724609375,
+        0.029998779296875,
+        0.040008544921875,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 7,
+        "renderCount": 7,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "deeper-owned-floor",
+      "options": {
+        "enabled": true
+      },
+      "actual": [
+        0.0047454833984375,
+        0.0030841827392578125,
+        0.0014238357543945312,
+        1
+      ],
+      "expected": [
+        0.004745003570692305,
+        0.0030842523209499983,
+        0.0014235010712076916
+      ],
+      "world": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 8,
+        "renderCount": 8,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    },
+    {
+      "name": "unowned-reset",
+      "options": {
+        "enabled": true
+      },
+      "actual": [
+        0.0047454833984375,
+        0.0030841827392578125,
+        0.0014238357543945312,
+        1
+      ],
+      "expected": [
+        0.004745003570692305,
+        0.0030842523209499983,
+        0.0014235010712076916
+      ],
+      "world": [
+        0.024749755859375,
+        0.0330810546875,
+        0.04144287109375,
+        1
+      ],
+      "diagnostics": {
+        "schema": "steelmoth-webgpu-atmosphere/v1",
+        "valid": true,
+        "closed": false,
+        "deviceLost": false,
+        "extent": {
+          "width": 128,
+          "height": 64,
+          "quarterWidth": 32,
+          "quarterHeight": 16
+        },
+        "updateCount": 9,
+        "renderCount": 9,
+        "generation": 1,
+        "invalidationCount": 0,
+        "lastInvalidationReason": "",
+        "snapshot": {
+          "options": {
+            "enabled": true,
+            "quality": "Medium",
+            "steps": 12,
+            "strength": 0.06,
+            "density": 0.12,
+            "worldScale": 1
+          },
+          "active": true,
+          "reason": "",
+          "lightId": "cone",
+          "shadowLightId": "cone",
+          "temporalHistory": false,
+          "depthAuthority": "shared SM-203 L0 + SM-202 object IDs",
+          "shadowAuthority": "same-light SM-303 hard DSO mask"
+        },
+        "resourceDiagnostics": {
+          "schema": "steelmoth-webgpu-resources/v1",
+          "extent": {
+            "width": 128,
+            "height": 64
+          },
+          "frameIndex": 0,
+          "generation": 1,
+          "definitionCount": 2,
+          "resourceCount": 2,
+          "estimatedBytes": 4192,
+          "createCount": 2,
+          "destroyCount": 0,
+          "rebuildCount": 0,
+          "resizeCount": 0,
+          "uploads": {
+            "static": {
+              "count": 0,
+              "bytes": 0
+            },
+            "dynamic": {
+              "count": 0,
+              "bytes": 0
+            }
+          },
+          "dynamicArenas": [],
+          "resources": [
+            {
+              "name": "atmosphere:params",
+              "kind": "buffer",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": null,
+              "height": null,
+              "depthOrArrayLayers": null,
+              "format": null,
+              "size": 96,
+              "usage": 72,
+              "estimatedBytes": 96,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            },
+            {
+              "name": "atmosphere:quarter",
+              "kind": "texture",
+              "lifetime": "persistent",
+              "resizeDependent": false,
+              "width": 32,
+              "height": 16,
+              "depthOrArrayLayers": 1,
+              "format": "rgba16float",
+              "size": null,
+              "usage": 13,
+              "estimatedBytes": 4096,
+              "createCount": 1,
+              "rebuildCount": 0,
+              "generation": 1
+            }
+          ]
+        },
+        "policy": "Faint optional bounded flashlight scattering; stable authored-space density, same-cone macro occlusion, canonical depth/owner rejection, no history or hidden diagnostic readback.",
+        "qualification": "Native candidate; thin-occluder visual evidence and physical GPU budget remain required. SM-700/701 owner acceptance is not implied.",
+        "targetHardwareEvidence": false
+      }
+    }
+  ],
+  "evidenceBoundary": "Actual production WGSL, compute, additive render and texture readback on the reported adapter. Isolated canonical-input fixture; not ordinary gameplay, physical-GPU budget, thin-occluder acceptance or SM-700/701 completion.",
+  "browser": "141.0.7390.37",
+  "pageErrors": [],
+  "sourceFiles": {
+    "engine/webgpu_resources.js": {
+      "bytes": 19956,
+      "gitBlobSha": "a91cc2f3e48e0a4c29c92233d6fd5b7bd5c44de9",
+      "sha256": "e8a2cb77b324ec7cd430e3b3ed8a82a8dc5d6a926f7cf65469fd9e04d460c9b0"
+    },
+    "engine/pseudo_depth.js": {
+      "bytes": 4430,
+      "gitBlobSha": "a57ce79f6458d68984e32b9fe7eb13f160fdae96",
+      "sha256": "dd6e9995ab238a144c59b9b0a13609660b07523f3c1e3d9d0e11684f5361e334"
+    },
+    "engine/render_transform.js": {
+      "bytes": 8361,
+      "gitBlobSha": "8eef26b441e7dd8c4ac5e4918f1c55006ca702c8",
+      "sha256": "f0f0eee93f31324219ead666dcaa97dddeaaef8bfa6500fa64776a349b6a6d78"
+    },
+    "engine/webgpu_gbuffer.js": {
+      "bytes": 25302,
+      "gitBlobSha": "0044f766fd13ba318e80dad4f5329ed2955f59b6",
+      "sha256": "6ff34fb524e19138e1bcd9167672545ec03d90badd82c09153170aea849e8351"
+    },
+    "engine/webgpu_ownership.js": {
+      "bytes": 17374,
+      "gitBlobSha": "04e2ce21a673e5a00c57b2422cf4f8a276a6b28b",
+      "sha256": "8a7e0f0a46de8d0d0cdcbcbb1cba08cfbaca50a2bd0c0d8cb8357beb98657b57"
+    },
+    "engine/webgpu_lighting.js": {
+      "bytes": 31283,
+      "gitBlobSha": "636d0ff14c9878b889624a084c135f2dca9c1c88",
+      "sha256": "c8405c9ad70a972daeccc9cdbc9123ea18ebfd588940136768dfeb41772afbb0"
+    },
+    "engine/webgpu_atmosphere.js": {
+      "bytes": 18534,
+      "gitBlobSha": "c3acc7576afc71a8b5b0e52d92e5552f8c4ab3ac",
+      "sha256": "c66f24201a04bb22ac85f6927dbce4e32da9374d6f905d4fd94169f72092d254"
+    },
+    "tools/validate_webgpu_atmosphere_gpu.js": {
+      "bytes": 7276,
+      "gitBlobSha": "dccc5bee8dce3d2efb9312254328ea0d951618fa",
+      "sha256": "2bbdb4832afea3d953b2ee12d3e230156e1b28f806c007a5b57f3c7b53f8d201"
+    }
+  },
+  "generatedAt": "2026-12-09T00:06:17.457Z"
+}

@@ -2,6 +2,10 @@
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+import json,re
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 
 def text(path):return (ROOT/path).read_text(encoding='utf-8')
 def require(cond,msg):
@@ -17,8 +21,8 @@ for token in ["g0:'rgba8unorm'","g1:'rgba16float'","g2:'rgba16float'","objectId:
     require(token in src,f'production G-buffer contract missing {token}')
 for token in ['static','dynamic','foreground']:
     require(token in src,f'G-buffer category missing {token}')
-require("engine/webgpu_gbuffer.js?v=sm200-1" in webapp,'webapp does not register SM-200 module')
-require("engine/webgpu_gbuffer.js?v=sm200-1" in sw,'offline core does not include SM-200 module')
+require(f"engine/webgpu_gbuffer.js?v={ASSET_REVISION}" in webapp,'webapp does not register SM-200 module')
+require(f"engine/webgpu_gbuffer.js?v={ASSET_REVISION}" in sw,'offline core does not include SM-200 module')
 workflow_path=ROOT/'.github/workflows/verification.yml'
 if workflow_path.is_file():
     workflow=workflow_path.read_text(encoding='utf-8')
@@ -30,3 +34,4 @@ for token in ['webgpu material-v2 g-buffer','rgba8unorm','rgba16float','r32uint'
 for token in ['G2.R is not final visibility depth','R = normalized local pseudo-height','G = metalness','B = material AO']:
     require(token in baseline,f'inherited G-buffer semantic missing: {token}')
 print('SM-200 WebGPU G-buffer source contract: PASS')
+

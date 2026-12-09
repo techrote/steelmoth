@@ -12,7 +12,7 @@
 })(typeof globalThis!=='undefined'?globalThis:this,function(Validity,Ownership,PseudoDepth,Lighting,root){
   if(!Validity?.PIXEL_VALIDITY_WGSL||!Ownership?.PSEUDO_DEPTH_WGSL||!PseudoDepth||!Lighting)throw new Error('SM-702 requires canonical SM-601 validity, SM-202 ownership and SM-204 lights');
   const SCHEMA='steelmoth-webgpu-forward-lighting/v1';
-  const PARAM_BYTES=48;
+  const PARAM_BYTES=64;
   const DEFAULTS=Object.freeze({advancedLighting:false,indirectWeight:1,energyMax:.08,depthThreshold:.012,normalThreshold:.84});
   const REJECTION=Object.freeze({accepted:0,depth:1,object:2,normal:3});
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -28,7 +28,7 @@
     const worldZ=clamp(Number(raw.worldZ),0,PseudoDepth.MAX_WORLD_Z);
     return{worldZ,localHeight:worldZ/PseudoDepth.MAX_WORLD_Z,category,layer,bias};
   }
-  function surfaceVisible(fragmentScreenY,opaqueDepth,surface){const s=normalizeSurface(surface);return!s||PseudoDepth.projectFragment({fragmentScreenY,localHeight:s.localHeight,layer:s.layer,bias:s.bias}).depth01<=opaqueDepth+1e-7;}
+  function surfaceVisible(fragmentScreenY,opaqueDepth,surface,worldScale=1){const s=normalizeSurface(surface);return!s||PseudoDepth.projectFragment({fragmentScreenY:fragmentScreenY/Ownership.ownershipWorldScale(worldScale),localHeight:s.localHeight,layer:s.layer,bias:s.bias}).depth01<=opaqueDepth+1e-7;}
   function supportReason(native={},representative={},options={}){
     const cfg=normalizeOptions(options);if(!native.object||!representative.object)return REJECTION.object;
     const d=finite(native.depth,1),pd=finite(representative.depth,1);
@@ -64,7 +64,7 @@
   function sourceFromPaths(paths={}){
     const {lighting,gbuffer,hierarchy,visibility,ssgi=null}=paths;
     if(!gbuffer||typeof gbuffer._views!=='function'||!lighting?.registry?.require||typeof hierarchy?.levelView!=='function'||typeof visibility?.bindings!=='function')throw new Error('SM-702 sourceFromPaths requires canonical light, ownership, hierarchy and visibility producers');
-    const borrowed={lighting,gbuffer,hierarchy,visibility,ssgi,opaqueResolvedView:paths.opaqueResolvedView||null};
+    const borrowed={lighting,gbuffer,hierarchy,visibility,ssgi,opaqueResolvedView:paths.opaqueResolvedView||null,worldScale:Ownership.ownershipWorldScale(paths.worldScale)};
     // A raw scene view cannot reveal its owner/device/extent. Keep it scoped to
     // the factory's resource lifetime and require a new factory after rebuilding.
     const source={_forward:{paths:borrowed,rawSceneLifetime:borrowed.opaqueResolvedView?producers(borrowed).map(resourceStamp):null},width:gbuffer.width,height:gbuffer.height};
@@ -91,7 +91,7 @@
     const lightBuffer=lighting.registry.require(Lighting.LIGHT_BUFFER_NAME).handle;
     if(!lightBuffer)throw new Error('SM-702 canonical light buffer missing');
     const sceneView=opaqueResolvedView||(typeof lighting.outputTexture==='function'?cachedViews(lighting,()=>({scene:lighting.outputTexture().createView()}),handles(lighting)).scene:null);
-    const capture={...source,width,height,quarterWidth:qw,quarterHeight:qh,sceneView,lightBuffer,lightCount:Math.min(Lighting.MAX_LIGHTS||17,Math.max(0,lighting.activeLightCount??lighting.lastLights?.length??0)),depthView:g.depth,normalView:g.g1,objectView:g.objectId,visibilityView:v.visibility,incidentView:b?.indirectQuarter||null};
+    const capture={...source,width,height,worldScale:paths.worldScale,quarterWidth:qw,quarterHeight:qh,sceneView,lightBuffer,lightCount:Math.min(Lighting.MAX_LIGHTS||17,Math.max(0,lighting.activeLightCount??lighting.lastLights?.length??0)),depthView:g.depth,normalView:g.g1,objectView:g.objectId,visibilityView:v.visibility,incidentView:b?.indirectQuarter||null};
     capture._fresh={stamps:producers(paths).map(stamp),records,ssgi,incidentView:capture.incidentView,device};
     return capture;
   }
@@ -123,9 +123,10 @@ fn smForwardDiffuse(p:vec2i,ownDiffuse:vec3f,incident:texture_2d<f32>,depth:text
   return e*clamp(ownDiffuse,vec3f(0),vec3f(1))*ambient*policy.x;
 }
 fn smForwardSurfaceVisible(fragmentScreenY:f32,localHeight:f32,layer:f32,bias:f32,opaqueDepth:f32)->bool{return smOwnershipDepth(fragmentScreenY,localHeight,layer,bias)<=opaqueDepth+.0000001;}
+fn smForwardSurfaceVisibleNative(fragmentScreenY:f32,localHeight:f32,layer:f32,bias:f32,opaqueDepth:f32,worldScale:f32)->bool{return smForwardSurfaceVisible(fragmentScreenY/worldScale,localHeight,layer,bias,opaqueDepth);}
 `;
   function bindingWGSL(group=1){return`${HELPER_WGSL}
-struct SMForwardParams { extent:vec4u,policy:vec4f,surface:vec4f };
+struct SMForwardParams { extent:vec4u,policy:vec4f,surface:vec4f,units:vec4f };
 @group(${group}) @binding(0) var smForwardDepth:texture_depth_2d;
 @group(${group}) @binding(1) var smForwardObject:texture_2d<u32>;
 @group(${group}) @binding(2) var smForwardNormals:texture_2d<f32>;
@@ -136,7 +137,7 @@ fn smForwardBoundDiffuse(p:vec2i,ownDiffuse:vec3f)->vec3f{return smForwardDiffus
 fn smForwardBoundReason(p:vec2i)->u32{return smForwardSupportReason(p,smForwardDepth,smForwardObject,smForwardNormals,smForwardParams.extent.xy,smForwardParams.policy.zw);}
 `;
   }
-  function parameterBytes(source,options={},surface=null){const cfg=normalizeOptions(options),s=normalizeSurface(surface),buffer=new ArrayBuffer(PARAM_BYTES),u=new Uint32Array(buffer),f=new Float32Array(buffer);u.set([source.width,source.height,source.quarterWidth,source.quarterHeight]);f.set([cfg.advancedLighting?cfg.indirectWeight:0,cfg.energyMax,cfg.depthThreshold,cfg.normalThreshold],4);f.set(s?[s.localHeight,s.layer,s.bias,1]:[0,0,0,0],8);return new Uint8Array(buffer);}
+  function parameterBytes(source,options={},surface=null){const cfg=normalizeOptions(options),s=normalizeSurface(surface),buffer=new ArrayBuffer(PARAM_BYTES),u=new Uint32Array(buffer),f=new Float32Array(buffer);u.set([source.width,source.height,source.quarterWidth,source.quarterHeight]);f.set([cfg.advancedLighting?cfg.indirectWeight:0,cfg.energyMax,cfg.depthThreshold,cfg.normalThreshold],4);f.set(s?[s.localHeight,s.layer,s.bias,1]:[0,0,0,0],8);f[12]=Ownership.ownershipWorldScale(source.worldScale);return new Uint8Array(buffer);}
   class BindingOwner{
     constructor(device){this.device=device;this.closed=false;this.groups=[];this.groupCreationCount=0;this.uniform=device.createBuffer({label:'SM702 forward params',size:PARAM_BYTES,usage:Number(root?.GPUBufferUsage?.UNIFORM??64)|Number(root?.GPUBufferUsage?.COPY_DST??8)});this.neutral=device.createTexture({label:'SM702 neutral incident',size:[1,1],format:'rgba16float',usage:Number(root?.GPUTextureUsage?.TEXTURE_BINDING??4)|Number(root?.GPUTextureUsage?.COPY_DST??2)});device.queue.writeTexture({texture:this.neutral},new Uint8Array(8),{bytesPerRow:8},[1,1]);this.neutralView=this.neutral.createView();}
     cachedGroup(layout,entries){const resources=entries.map(e=>e.resource?.buffer||e.resource),old=this.groups.find(g=>g.layout===layout&&g.resources.length===resources.length&&g.resources.every((r,i)=>r===resources[i]));if(old)return old.group;const group=this.device.createBindGroup({layout,entries});this.groupCreationCount++;this.groups.push({layout,resources,group});if(this.groups.length>6)this.groups.shift();return group;}

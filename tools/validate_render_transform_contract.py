@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 from pathlib import Path
-import re
+import json,re
 
 ROOT=Path(__file__).resolve().parents[1]
+# Entry modules follow the declared candidate revision; authority/order assertions stay exact.
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 
 def read(path): return (ROOT/path).read_text(encoding='utf-8')
 def require(cond,msg):
@@ -36,12 +40,12 @@ def main():
     # because the baseline branch mentions render_scene first. Verify the actual
     # normal promise chain instead, and verify the baseline bypass is separately
     # gated to renderTest requests.
-    normal_chain="""import('./engine/render_transform.js?v=sm101-1')
+    normal_chain=f"""import('./engine/render_transform.js?v=sm101-1')
       .then(() => import('./engine/render_transform_integration.js?v=sm101-1'))
       .then(() => import('./engine/render_scene.js?v=sm100-1'))
-      .then(() => import('./engine/render_transform_scene_adapter.js?v=sm101-1')))\n    .then(() => import('./engine/webgl2_scene_adapter.js?v=sm100-1'))"""
+      .then(() => import('./engine/render_transform_scene_adapter.js?v=sm101-1')))\n    .then(() => import('./engine/webgl2_scene_adapter.js?v={ASSET_REVISION}'))"""
     require(normal_chain in webapp,'normal webapp transform/scene modules are not chained in the required execution order')
-    order=['render_transform.js?v=sm101-1','render_transform_integration.js?v=sm101-1','render_scene.js?v=sm100-1','render_transform_scene_adapter.js?v=sm101-1','webgl2_scene_adapter.js?v=sm100-1']
+    order=['render_transform.js?v=sm101-1','render_transform_integration.js?v=sm101-1','render_scene.js?v=sm100-1','render_transform_scene_adapter.js?v=sm101-1',f'webgl2_scene_adapter.js?v={ASSET_REVISION}']
     for item in order:
         require(item in webapp,f'webapp missing transform/scene module: {item}')
     require('renderTransformBaseline' in webapp and "params.get('renderTest')" in webapp,'test-only before/after browser parity mode is missing or insufficiently gated')
@@ -64,3 +68,4 @@ def main():
     return 0
 
 if __name__=='__main__': raise SystemExit(main())
+

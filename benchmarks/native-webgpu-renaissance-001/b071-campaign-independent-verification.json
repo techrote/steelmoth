@@ -1,0 +1,2370 @@
+{
+  "autoWebGPUPromoted": false,
+  "boundary": "Independently checked saved ordinary-game campaign reports, their per-file digests and authored-progress consistency. DOM keyboard events drive unmodified Game.update/render at fixed simulation steps and selected completed frames. These are automated campaign regressions on a software Vulkan adapter, not real-time pacing, human playtesting, owner visual acceptance or physical GPU qualification. All optional native effects were Off for these full-campaign and resource-retirement runs; new allocated-effect teardown remains a separate qualification case.",
+  "cases": [
+    {
+      "adapter": {
+        "isFallbackAdapter": true,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": {
+          "architecture": "swiftshader",
+          "subgroupMaxSize": 4,
+          "subgroupMinSize": 4,
+          "vendor": "google"
+        }
+      },
+      "artifactId": 16235111946,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48194657756/artifacts/16235111946",
+      "authoredRooms": [
+        {
+          "key": "signal_orchard",
+          "objectives": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ]
+        },
+        {
+          "key": "wet_relay",
+          "objectives": [
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ]
+        },
+        {
+          "key": "greenhouse_below",
+          "objectives": [
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ]
+        },
+        {
+          "key": "pump_choir",
+          "objectives": [
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ]
+        },
+        {
+          "key": "sleeper_gantry",
+          "objectives": [
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ]
+        },
+        {
+          "key": "field_of_small_machines",
+          "objectives": [
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ]
+        },
+        {
+          "key": "dusk_switchyard",
+          "objectives": [
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ]
+        },
+        {
+          "key": "edge_station",
+          "objectives": [
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ]
+        },
+        {
+          "key": "edge_of_night",
+          "objectives": [
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ]
+        }
+      ],
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserLogLevels": {
+        "warning": 1
+      },
+      "captures": [
+        {
+          "bytes": 160738,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 1,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgpu.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "f3daad103a9f81d5850040d200fdd2560b901e7b4ef61072d13df7d2c704ac49"
+        },
+        {
+          "bytes": 163682,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 2,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgpu.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "cf885718c17c2e3046a2a4ae1fa43c714a570de920862897c371fe7da7febecd"
+        },
+        {
+          "bytes": 158314,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 3,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "96d746f6366c4e8129f8ff8a255b572a7f5e97b42981ad739f30da7b574b7334"
+        },
+        {
+          "bytes": 198680,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": 13,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            296.4397195730049,
+            83.16985071334332
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "c9bcd32c6f875edf83b7fe33b741317d40087bdfc8c7463e28109a242245df7e"
+        },
+        {
+          "bytes": 199267,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": 25,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgpu",
+          "room": "wet_relay",
+          "sha256": "202e05abbc43d697be9575de12f22cd54bce5f8e8d8b2d869fa83f181f0b02c7"
+        },
+        {
+          "bytes": 199420,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": 38,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgpu",
+          "room": "greenhouse_below",
+          "sha256": "5542994fad64f91997051d4dd2045c16b1070341c4fa87f75e250f963a2e6879"
+        },
+        {
+          "bytes": 201673,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": 50,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgpu",
+          "room": "pump_choir",
+          "sha256": "f223e1a6369ce22615d4fbd32a69c7a464b1e2c06ae92e2a04a9a4bfbe534ddb"
+        },
+        {
+          "bytes": 199216,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": 62,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgpu",
+          "room": "sleeper_gantry",
+          "sha256": "3e6a2896ecaff33965cda97c00eab0c25c5ae1f3fc2c4df8ca87918a7b78ebd1"
+        },
+        {
+          "bytes": 201640,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": 75,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgpu",
+          "room": "field_of_small_machines",
+          "sha256": "969e4ab589007911675de226f957f813e30eed3ac7daae5309c06dc35c714355"
+        },
+        {
+          "bytes": 203012,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": 87,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            339.34502735824987,
+            72.28283043892817
+          ],
+          "presentationBackend": "webgpu",
+          "room": "dusk_switchyard",
+          "sha256": "f9138634828e2eb3535347aa656020c72bc18caff5fe870850c55f29e0ba31e9"
+        },
+        {
+          "bytes": 202687,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": 100,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            343.84681872465484,
+            98.83078500227974
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_station",
+          "sha256": "16997ecc8e1e50a1966b1a4d21cd3e3d7a473af085f782d84d6e638532bf5e80"
+        },
+        {
+          "bytes": 222181,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 111,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "7cac212b0ed6fc26e5137bce16615772d9daf80229f1f37854a04f8086b9e8c9"
+        },
+        {
+          "bytes": 224453,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 115,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "68d0f83d881b09e5ca38912faac3f836ec342143930b659bde575891b4b843ab"
+        },
+        {
+          "bytes": 142697,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "11-explicit-webgl2-fallback.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "611be75a7783f2af128c7ca0e405dae7bdb8d6d77035bcdc2c2503519c485243"
+        },
+        {
+          "bytes": 224452,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 1,
+          "dpr": 1,
+          "file": "12-restored-webgpu.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "2da2ccbd8c17d151b3fcf185af6f466c4a0e28bd56d6f0676c9ccbc7697afccc"
+        },
+        {
+          "bytes": 142711,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "13-actual-device-loss-fallback.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "39816a99a78a0daee35d6047bbda064c9c0050e231917b1ece525ad4d3cf798b"
+        }
+      ],
+      "checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "checksumFileEntries": 29,
+      "collectibleIds": [
+        "fragment_signal_orchard",
+        "fragment_wet_relay",
+        "fragment_greenhouse_below",
+        "fragment_pump_choir",
+        "fragment_sleeper_gantry",
+        "fragment_field_of_small_machines",
+        "fragment_dusk_switchyard",
+        "fragment_edge_station",
+        "fragment_edge_of_night"
+      ],
+      "companionRecruited": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "companionReleased": [
+        "mote"
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgpu",
+        "gameQuery": {
+          "rendererBackend": "webgpu",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "requestedBackend": "webgpu",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "deviceDestroyFallback": {
+        "boundary": "Actual browser GPUDevice.destroy() resolves device.lost; this is not a spontaneous hardware/driver reset.",
+        "nativePresentationCanvases": 0,
+        "presentedBackend": "webgl2",
+        "retainedProgress": {
+          "collectibles": [
+            "fragment_dusk_switchyard",
+            "fragment_edge_of_night",
+            "fragment_edge_station",
+            "fragment_field_of_small_machines",
+            "fragment_greenhouse_below",
+            "fragment_pump_choir",
+            "fragment_signal_orchard",
+            "fragment_sleeper_gantry",
+            "fragment_wet_relay"
+          ],
+          "companions": [],
+          "completed": [
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "frameErrorCount": 0,
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "released": [
+            "mote"
+          ],
+          "room": 8,
+          "roomKey": "edge_of_night"
+        }
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "inputSteps": 308,
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "inputSteps": 282,
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "inputSteps": 251,
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "inputSteps": 269,
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "inputSteps": 295,
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "inputSteps": 263,
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "inputSteps": 281,
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "inputSteps": 256,
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "explicitBackendRoundTrip": [
+        "webgl2",
+        "webgpu"
+      ],
+      "inputEvents": 396,
+      "javascriptExceptions": 0,
+      "objectiveIds": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "objectiveKinds": {
+        "core": 1,
+        "mirror": 4,
+        "node": 7,
+        "pump": 5,
+        "release": 1,
+        "switch": 5,
+        "terminal": 4
+      },
+      "outerActionsZipSha256": "90710c927ad4be43b3d26c5ee4b650b4280027662499077acc54f224fff22ac4",
+      "presentedBackend": "webgpu",
+      "reload": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedCampaignFrames": 115,
+      "reportBytes": 2766703,
+      "reportSha256": "92395788c019ce46cbfa19df0fd67616435d52e95d89499fe95bd1763ae09055",
+      "requestedBackend": "webgpu",
+      "resourceRetirementChecks": [
+        {
+          "coordinatorClosed": true,
+          "name": "backend switch closes native effect resources",
+          "ok": true,
+          "producers": {
+            "atmosphere": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "gtao": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "ssgi": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "temporal": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            }
+          }
+        },
+        {
+          "coordinatorClosed": true,
+          "name": "device.destroy closes native effect resources",
+          "ok": true,
+          "producers": {
+            "atmosphere": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "gtao": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "ssgi": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            },
+            "temporal": {
+              "closed": null,
+              "slotCleared": true,
+              "wasAllocated": false
+            }
+          }
+        }
+      ],
+      "simulationSteps": 7502,
+      "sourceUnchanged": true
+    },
+    {
+      "adapter": {
+        "isFallbackAdapter": null,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": null
+      },
+      "artifactId": 16234126711,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48194657756/artifacts/16234126711",
+      "authoredRooms": [
+        {
+          "key": "signal_orchard",
+          "objectives": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ]
+        },
+        {
+          "key": "wet_relay",
+          "objectives": [
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ]
+        },
+        {
+          "key": "greenhouse_below",
+          "objectives": [
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ]
+        },
+        {
+          "key": "pump_choir",
+          "objectives": [
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ]
+        },
+        {
+          "key": "sleeper_gantry",
+          "objectives": [
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ]
+        },
+        {
+          "key": "field_of_small_machines",
+          "objectives": [
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ]
+        },
+        {
+          "key": "dusk_switchyard",
+          "objectives": [
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ]
+        },
+        {
+          "key": "edge_station",
+          "objectives": [
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ]
+        },
+        {
+          "key": "edge_of_night",
+          "objectives": [
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ]
+        }
+      ],
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserLogLevels": {},
+      "captures": [
+        {
+          "bytes": 42967,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgl2.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "2e0609e13db20b6f99246117d2517416343867f783a4dd3788a8d98d2bdd7bbc"
+        },
+        {
+          "bytes": 45090,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgl2.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "319011b6ddd2348d79a01cedae74e603694d44d0e7241c56e3b9b6436db79fb5"
+        },
+        {
+          "bytes": 65039,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "5a29518bbcf9801bd6e682e4161ba41cd76c85306d9cb9d0a777b1f96f908efc"
+        },
+        {
+          "bytes": 105687,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            295.9080806672837,
+            83.56775968710417
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "7c60509d97274f4ad0f986c51dd23762344cafce2892aecb7f4eccb35fc6571d"
+        },
+        {
+          "bytes": 109030,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "wet_relay",
+          "sha256": "eae49d0e25616bc1b1c7b558bcbd668c9b78915cf16f9a3b919beff7c297bfd7"
+        },
+        {
+          "bytes": 113211,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgl2",
+          "room": "greenhouse_below",
+          "sha256": "41d2107d042404e40c08196e7083680974ffcfb54d5c943fd78301bb9b845568"
+        },
+        {
+          "bytes": 110939,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgl2",
+          "room": "pump_choir",
+          "sha256": "47d473a84c3da3aefc68c3672ee8b6266b1539f092bafd2ce936ab8608dd3ef6"
+        },
+        {
+          "bytes": 109954,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "sleeper_gantry",
+          "sha256": "d8ac1181ff6afb8b8c26708d8a7ccc8fab0634816994696c4c1fc1992c9ecc03"
+        },
+        {
+          "bytes": 113887,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgl2",
+          "room": "field_of_small_machines",
+          "sha256": "5598cb61be4e6427bfec13af79a850f067c27bda8c32f534a96ca6f12b013898"
+        },
+        {
+          "bytes": 111538,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            338.8131407617193,
+            72.34510133777866
+          ],
+          "presentationBackend": "webgl2",
+          "room": "dusk_switchyard",
+          "sha256": "b935a366877d8ff8843c70b1c4d32fbb73d2c2364603751dfb78000c8916e35c"
+        },
+        {
+          "bytes": 114609,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            344.3340893810408,
+            99.7193071552388
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_station",
+          "sha256": "66cb7ca11734d3d8c506491af4a2431dc4b33663d57dfe1011633cb334e251f5"
+        },
+        {
+          "bytes": 138198,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "40fc1b54dac91841c2a5632e5687c6c66eb80624aeb120a52f4816ff7fad0a4d"
+        },
+        {
+          "bytes": 140659,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "687213fbd576902786f72aab1735f1bbeda6b50e382b32f93fb6d02576e362f6"
+        }
+      ],
+      "checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "checksumFileEntries": 26,
+      "collectibleIds": [
+        "fragment_signal_orchard",
+        "fragment_wet_relay",
+        "fragment_greenhouse_below",
+        "fragment_pump_choir",
+        "fragment_sleeper_gantry",
+        "fragment_field_of_small_machines",
+        "fragment_dusk_switchyard",
+        "fragment_edge_station",
+        "fragment_edge_of_night"
+      ],
+      "companionRecruited": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "companionReleased": [
+        "mote"
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgl2",
+        "gameQuery": {
+          "rendererBackend": "auto",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "requestedBackend": "auto",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "inputSteps": 308,
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "inputSteps": 282,
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "inputSteps": 251,
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "inputSteps": 269,
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "inputSteps": 295,
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "inputSteps": 263,
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "inputSteps": 282,
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "inputSteps": 255,
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "inputEvents": 386,
+      "javascriptExceptions": 0,
+      "objectiveIds": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "objectiveKinds": {
+        "core": 1,
+        "mirror": 4,
+        "node": 7,
+        "pump": 5,
+        "release": 1,
+        "switch": 5,
+        "terminal": 4
+      },
+      "outerActionsZipSha256": "4ea506f74c63997191b2c50f0b2fddbbb477a889e300becb0e3511bf22b28c4d",
+      "presentedBackend": "webgl2",
+      "reload": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedCampaignFrames": 115,
+      "reportBytes": 710164,
+      "reportSha256": "f2f64f42fef5ed93e29cc8848e997ad63c0449ce96bc2d839d0cf2e4e55f4678",
+      "requestedBackend": "auto",
+      "simulationSteps": 7463,
+      "sourceUnchanged": true
+    },
+    {
+      "adapter": {
+        "isFallbackAdapter": null,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": null
+      },
+      "artifactId": 16234743494,
+      "artifactUrl": "https://github.com/techrote/steelmoth/actions/runs/48194657756/artifacts/16234743494",
+      "authoredRooms": [
+        {
+          "key": "signal_orchard",
+          "objectives": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ]
+        },
+        {
+          "key": "wet_relay",
+          "objectives": [
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ]
+        },
+        {
+          "key": "greenhouse_below",
+          "objectives": [
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ]
+        },
+        {
+          "key": "pump_choir",
+          "objectives": [
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ]
+        },
+        {
+          "key": "sleeper_gantry",
+          "objectives": [
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ]
+        },
+        {
+          "key": "field_of_small_machines",
+          "objectives": [
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ]
+        },
+        {
+          "key": "dusk_switchyard",
+          "objectives": [
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ]
+        },
+        {
+          "key": "edge_station",
+          "objectives": [
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ]
+        },
+        {
+          "key": "edge_of_night",
+          "objectives": [
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ]
+        }
+      ],
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserLogLevels": {},
+      "captures": [
+        {
+          "bytes": 42298,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgl2.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "891aeb0ce8da884cd83e4a2f20e3d8531188169b857066e885d91794955385fb"
+        },
+        {
+          "bytes": 44219,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgl2.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "967a31d2ef10630e42fc5f5d9cce4b9124d7b95552a3c2b917e3667688ba651b"
+        },
+        {
+          "bytes": 62076,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "67db5c4c6fb817c2175a594d9a6a99e5dfd0741de47a37f127ff8a86679b6126"
+        },
+        {
+          "bytes": 105508,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            295.9514718625755,
+            83.95147186257515
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "26b30c13acd40d5ae762aecf102e6883cf74fab6a62a012db04afc277bcffad8"
+        },
+        {
+          "bytes": 107284,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "wet_relay",
+          "sha256": "1c4a5ca5eb007d06e182a4d98c31b77004c474af19279dcdd5ed5818e3ec3861"
+        },
+        {
+          "bytes": 113492,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgl2",
+          "room": "greenhouse_below",
+          "sha256": "f5e74e199a230a20e77b9935b9505fea68cccf02258bbd184185a875e687dd6c"
+        },
+        {
+          "bytes": 112275,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgl2",
+          "room": "pump_choir",
+          "sha256": "0891b9896e59346357b7f7e88950bccf723e330151e53d91ca5c7d2d9d0158ab"
+        },
+        {
+          "bytes": 109141,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "sleeper_gantry",
+          "sha256": "bbed6bfe77e6b4d6f6c1ac05b8663120d6b55e1ea3232b552bb9b905604c9f16"
+        },
+        {
+          "bytes": 114438,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgl2",
+          "room": "field_of_small_machines",
+          "sha256": "3cb8c55560380c0cf411867b622fcf4c3ce8f61f11f2f09e6314fa660034f8a4"
+        },
+        {
+          "bytes": 111325,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            338.99411254969357,
+            72.30294372515114
+          ],
+          "presentationBackend": "webgl2",
+          "room": "dusk_switchyard",
+          "sha256": "69eaa12fbb6191962ffd38d68983308c084bd86bcf45d902f8aa7b77779ac4bf"
+        },
+        {
+          "bytes": 115832,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            344.0724479534243,
+            99.48206782961309
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_station",
+          "sha256": "1b8ba713f1c1639107f26eeaec8bb71768cd326bd2217e4a7c163b35c37c8be4"
+        },
+        {
+          "bytes": 140132,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            455.6590878040205,
+            146.40056692440797
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "51cf5b689d07267ee8f70991adb17cb741d55172a6f7c2450e4ab13780f12367"
+        },
+        {
+          "bytes": 142684,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            455.6590878040205,
+            146.40056692440797
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "0bbbf47855999c57d108eb718926178b824a282606d62f43985ea2e821104310"
+        }
+      ],
+      "checks": {
+        "passed": 126,
+        "total": 126
+      },
+      "checksumFileEntries": 26,
+      "collectibleIds": [
+        "fragment_signal_orchard",
+        "fragment_wet_relay",
+        "fragment_greenhouse_below",
+        "fragment_pump_choir",
+        "fragment_sleeper_gantry",
+        "fragment_field_of_small_machines",
+        "fragment_dusk_switchyard",
+        "fragment_edge_station",
+        "fragment_edge_of_night"
+      ],
+      "companionRecruited": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "companionReleased": [
+        "mote"
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgl2",
+        "gameQuery": {
+          "rendererBackend": "webgl2",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "requestedBackend": "webgl2",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "inputSteps": 309,
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "inputSteps": 282,
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "inputSteps": 251,
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "inputSteps": 269,
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "inputSteps": 295,
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "inputSteps": 263,
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "inputSteps": 282,
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "inputSteps": 255,
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "inputEvents": 386,
+      "javascriptExceptions": 0,
+      "objectiveIds": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "objectiveKinds": {
+        "core": 1,
+        "mirror": 4,
+        "node": 7,
+        "pump": 5,
+        "release": 1,
+        "switch": 5,
+        "terminal": 4
+      },
+      "outerActionsZipSha256": "6153e07f0710e447c780d761879db85949f59eb1a959bee941eb95971f262b93",
+      "presentedBackend": "webgl2",
+      "reload": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedCampaignFrames": 115,
+      "reportBytes": 710580,
+      "reportSha256": "cd481be703712481dd1e9c60dfdbf884f6cc657bccc02cb95697296352824167",
+      "requestedBackend": "webgl2",
+      "simulationSteps": 7478,
+      "sourceUnchanged": true
+    }
+  ],
+  "ok": true,
+  "ownerAcceptance": false,
+  "performanceAcceptance": false,
+  "physicalAcceptance": false,
+  "portableVerificationGitBlob": "e6b004b6821cb1088bb602b4a2e2e116d4355965",
+  "runtimeMatchesIndependentlyVerifiedPortable": true,
+  "schema": "steelmoth-native-campaign-independent-verification/v1",
+  "source": {
+    "commit": "b071bc426828c6ffbe9b346bb93861f00e812d46",
+    "packagedSourceFiles": 84,
+    "tree": "d64ebe17284eb8b5aac9761c0a82f4360b1c49a8"
+  },
+  "workflowRun": 48194657756
+}

@@ -48,7 +48,16 @@
       return out;
     }catch(_error){return null}
   };
-  const errorRecord=error=>({name:String(error?.name||'Error'),message:String(error?.message||error||'unknown error')});
+  const CAPABILITY_CODES=Object.freeze(['WEBGPU_API_UNAVAILABLE','WEBGPU_ADAPTER_UNAVAILABLE']);
+  function capabilityError(code,message){
+    const error=new Error(message);error.name='WebGPUCapabilityError';error.code=code;return error;
+  }
+  function cancelledInitialization(){
+    const error=new Error('WebGPU initialization was superseded or closed');error.name='AbortError';error.code='WEBGPU_INITIALIZATION_CANCELLED';return error;
+  }
+  const errorRecord=error=>({name:String(error?.name||'Error'),message:String(error?.message||error||'unknown error'),
+    ...(typeof error?.code==='string'?{code:error.code}:{}),
+    ...(CAPABILITY_CODES.includes(error?.code)?{capabilityUnavailable:true}:{})});
 
   class WebGPUDeviceManager{
     constructor(options={}){
@@ -65,21 +74,26 @@
       this._generation=0;
     }
     _fail(stage){if(this.failureStage===stage)throw new Error(`deliberate WebGPU ${stage} failure`)}
-    async _configure(width,height,dpr=1){
+    async _configure(width,height,dpr=1,generation=this._generation){
       if(!this.device||!this.context||!this.canvas)throw new Error('WebGPU device/context not ready');
+      // Keep the exact owners across popErrorScope's asynchronous boundary. A
+      // late configure must neither pop a replacement device's scope nor
+      // publish readiness after close/reselection retired this generation.
+      const device=this.device,context=this.context,canvas=this.canvas;
       this._fail('configure');
-      const w=Math.max(1,Math.round(Number(width)||this.canvas.width||1)),h=Math.max(1,Math.round(Number(height)||this.canvas.height||1)),scale=Math.max(.1,Number(dpr)||1);
-      this.canvas.width=Math.max(1,Math.round(w*scale));this.canvas.height=Math.max(1,Math.round(h*scale));
-      const descriptor={device:this.device,format:this.format,alphaMode:'premultiplied',colorSpace:'srgb'};
+      const w=Math.max(1,Math.round(Number(width)||canvas.width||1)),h=Math.max(1,Math.round(Number(height)||canvas.height||1)),scale=Math.max(.1,Number(dpr)||1);
+      canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
+      const descriptor={device,format:this.format,alphaMode:'premultiplied',colorSpace:'srgb'};
       let thrown=null,scoped=null;
-      if(typeof this.device.pushErrorScope==='function')this.device.pushErrorScope('validation');
-      try{this.context.configure(descriptor)}catch(error){thrown=error}
-      if(typeof this.device.popErrorScope==='function'){
-        try{scoped=await this.device.popErrorScope()}catch(error){if(!thrown)thrown=error}
+      if(typeof device.pushErrorScope==='function')device.pushErrorScope('validation');
+      try{context.configure(descriptor)}catch(error){thrown=error}
+      if(typeof device.popErrorScope==='function'){
+        try{scoped=await device.popErrorScope()}catch(error){if(!thrown)thrown=error}
       }
+      if(generation!==this._generation||device!==this.device||context!==this.context)throw cancelledInitialization();
       if(thrown)throw thrown;
       if(scoped)throw new Error(`WebGPU validation error during canvas configure: ${scoped.message||scoped}`);
-      this.configuration={format:this.format,alphaMode:'premultiplied',colorSpace:'srgb',width:this.canvas.width,height:this.canvas.height,dpr:scale};this.configureCount++;
+      this.configuration={format:this.format,alphaMode:'premultiplied',colorSpace:'srgb',width:canvas.width,height:canvas.height,dpr:scale};this.configureCount++;
       return this.configuration;
     }
     _bindDeviceEvents(device,generation){
@@ -95,29 +109,37 @@
       });
     }
     async initialize(options={}){
-      this.close();this._generation++;const generation=this._generation;this.status='initializing';this.lastError=null;this.loss=null;this.uncapturedErrors=[];this.adapterSelection='none';this.fallbackAdapterRequested=false;
+      this.close();this._generation++;const generation=this._generation;this.status='initializing';this.lastError=null;this.loss=null;this.uncapturedErrors=[];this.adapterSelection='none';this.fallbackAdapterRequested=false;this.info=null;this.features=[];this.limits={};this.requestedFeatures=[];this.initializedAt=0;
       this.canvas=options.canvas||null;const nav=options.navigatorRef||this.navigatorRef,gpu=nav?.gpu;
+      const assertCurrent=()=>{if(generation!==this._generation)throw cancelledInitialization()};
       try{
-        this._fail('navigator');if(!gpu||typeof gpu.requestAdapter!=='function')throw new Error('WebGPU unavailable: navigator.gpu is not exposed');
+        this._fail('navigator');if(!gpu||typeof gpu.requestAdapter!=='function')throw capabilityError('WEBGPU_API_UNAVAILABLE','WebGPU unavailable: navigator.gpu is not exposed');
         this._fail('adapter');
         let adapter=await gpu.requestAdapter({powerPreference:options.powerPreference||this.powerPreference});
+        assertCurrent();
         if(adapter)this.adapterSelection='preferred';
         if(!adapter&&options.allowFallbackAdapter!==false){
           this.fallbackAdapterRequested=true;
           adapter=await gpu.requestAdapter({forceFallbackAdapter:true});
+          assertCurrent();
           if(adapter)this.adapterSelection='fallback';
         }
-        if(!adapter)throw new Error('WebGPU unavailable: requestAdapter returned null (preferred and fallback)');this.adapter=adapter;
-        this.features=featureList(adapter.features);this.limits=limitInventory(adapter.limits);this.info=await adapterInfo(adapter);
+        if(!adapter)throw capabilityError('WEBGPU_ADAPTER_UNAVAILABLE',options.allowFallbackAdapter===false?'WebGPU unavailable: requestAdapter returned null (fallback disabled)':'WebGPU unavailable: requestAdapter returned null (preferred and fallback)');this.adapter=adapter;
+        this.features=featureList(adapter.features);this.limits=limitInventory(adapter.limits);
+        const info=await adapterInfo(adapter);assertCurrent();this.info=info;
         const desired=Array.from(options.desiredFeatures||this.desiredFeatures).map(String);this.requestedFeatures=desired.filter(name=>adapter.features?.has?.(name));
-        this._fail('device');this.device=await adapter.requestDevice({requiredFeatures:this.requestedFeatures});if(!this.device)throw new Error('WebGPU requestDevice returned no device');
+        this._fail('device');const device=await adapter.requestDevice({requiredFeatures:this.requestedFeatures});
+        if(generation!==this._generation){try{device?.destroy?.()}catch(_error){}throw cancelledInitialization()}
+        if(!device)throw new Error('WebGPU requestDevice returned no device');this.device=device;
         this._bindDeviceEvents(this.device,generation);
         this._fail('context');if(!this.canvas||typeof this.canvas.getContext!=='function')throw new Error('WebGPU canvas is missing');this.context=this.canvas.getContext('webgpu');if(!this.context)throw new Error('WebGPU canvas context unavailable');
         if(typeof gpu.getPreferredCanvasFormat!=='function')throw new Error('WebGPU preferred canvas format API unavailable');this.format=gpu.getPreferredCanvasFormat();
-        const width=options.width||this.canvas.width||1,height=options.height||this.canvas.height||1,dpr=options.dpr||1;await this._configure(width,height,dpr);
+        const width=options.width||this.canvas.width||1,height=options.height||this.canvas.height||1,dpr=options.dpr||1;await this._configure(width,height,dpr,generation);assertCurrent();
         this.status='ready';this.initializedAt=Date.now();return this.diagnostics();
       }catch(error){
-        this.status='failed';this.lastError=errorRecord(error);const preserved=this.lastError;this._releaseResources(false);this.lastError=preserved;throw error;
+        // A cancelled asynchronous operation no longer owns this manager. It
+        // must not destroy, overwrite diagnostics or demote a later selection.
+        if(generation===this._generation){this.status='failed';this.lastError=errorRecord(error);const preserved=this.lastError;this._releaseResources(false);this.lastError=preserved}throw error;
       }
     }
     async resize(width,height,dpr=1){if(this.status!=='ready')throw new Error(`cannot resize WebGPU context while status=${this.status}`);this.resizeCount++;return this._configure(width,height,dpr)}
@@ -131,5 +153,5 @@
     diagnostics(){return {schema:'steelmoth-webgpu-device/v1',status:this.status,available:!!this.navigatorRef?.gpu,initializedAt:this.initializedAt,adapterInfo:this.info,adapterFeatures:[...this.features],adapterLimits:{...this.limits},adapterSelection:this.adapterSelection,fallbackAdapterRequested:this.fallbackAdapterRequested,requestedFeatures:[...this.requestedFeatures],preferredCanvasFormat:this.format,configuration:this.configuration?{...this.configuration}:null,configureCount:this.configureCount,resizeCount:this.resizeCount,deviceLost:this.loss?{...this.loss}:null,uncapturedErrors:this.uncapturedErrors.map(x=>({...x})),lastError:this.lastError?{...this.lastError}:null}}
   }
 
-  return {BACKENDS,AUTO_WEBGPU_ENABLED,AUTO_POLICY,DEFAULT_OPTIONAL_FEATURES,KNOWN_LIMITS,normalizeBackend,resolveBackendPolicy,WebGPUDeviceManager};
+  return {BACKENDS,AUTO_WEBGPU_ENABLED,AUTO_POLICY,DEFAULT_OPTIONAL_FEATURES,KNOWN_LIMITS,CAPABILITY_CODES,normalizeBackend,resolveBackendPolicy,WebGPUDeviceManager};
 });

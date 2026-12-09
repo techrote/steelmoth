@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 from pathlib import Path
-import re,sys
+import json,re,sys
 ROOT=Path(__file__).resolve().parents[1]
+# Entry modules follow the declared candidate revision; authority/order assertions stay exact.
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 
 def text(path:str)->str:return (ROOT/path).read_text(encoding='utf-8')
 def require(cond:bool,msg:str,errors:list[str]):
@@ -15,11 +19,11 @@ def main()->int:
     require("webgl2-until-sm505" in device,'Auto policy must name the SM-505 gate',errors)
     for token in ['requestAdapter','requestDevice','adapter.features','adapter.limits','getPreferredCanvasFormat','pushErrorScope','popErrorScope','uncapturederror','device.lost','context.configure','unconfigure','resize']:
         require(token in device,f'missing lifecycle contract token: {token}',errors)
-    for token in ["requestedBackend","activeBackend","presentationBackend","fallbackReason","WebGPU (device test)","device-lost"]:
+    for token in ["requestedBackend","activeBackend","presentationBackend","fallbackReason","WebGPU (release candidate)","device-lost"]:
         require(token in runtime,f'missing backend runtime contract token: {token}',errors)
-    require("import('./engine/webgpu_device.js?v=sm102-1')" in webapp,'webapp must load WebGPU device module',errors)
-    require("import('./engine/backend_runtime.js?v=sm102-1')" in webapp,'webapp must load backend runtime module',errors)
-    require('engine/webgpu_device.js?v=sm102-1' in sw and 'engine/backend_runtime.js?v=sm102-1' in sw,'offline core must include SM-102 modules',errors)
+    require(f"import('./engine/webgpu_device.js?v={ASSET_REVISION}')" in webapp,'webapp must load WebGPU device module',errors)
+    require(f"import('./engine/backend_runtime.js?v={ASSET_REVISION}')" in webapp,'webapp must load backend runtime module',errors)
+    require(f'engine/webgpu_device.js?v={ASSET_REVISION}' in sw and f'engine/backend_runtime.js?v={ASSET_REVISION}' in sw,'offline core must include SM-102 modules',errors)
     require('validate_webgpu_lifecycle.js' in checks,'normal regression gate must execute lifecycle tests',errors)
     require('validate_webgpu_contract.py' in checks,'normal regression gate must execute source contract test',errors)
     for heading in ['Staged backend policy','Device and context lifecycle','Failure isolation','Diagnostics','Verification']:
@@ -32,3 +36,4 @@ def main()->int:
     print('SM-102 WEBGPU CONTRACT PASS: staged Auto policy, lifecycle APIs, runtime diagnostics, offline registration and verification wiring present')
     return 0
 if __name__=='__main__':raise SystemExit(main())
+

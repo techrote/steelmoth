@@ -51,6 +51,13 @@ def validate(smoke,require_webgpu):
     if not sd.get('boundedRadius') or not sd.get('depthAwareUpsample'):raise RuntimeError('Dark Bloom bounded/depth-aware contract diagnostics missing')
     if sd.get('temporalAccumulation'):raise RuntimeError('SM-306 temporal history leaked into SM-305 baseline')
     if sd.get('tierSource')!='gpu-sm304-active-tiles':raise RuntimeError('SM-305 browser gate did not exercise the GPU SM-304 tier-map path')
+    dispatch=smoke.get('dispatchContract') or {};cold=dispatch.get('cold') or {};transitions=dispatch.get('transitions') or []
+    if dispatch.get('source')!='production-sm304-bindings':raise RuntimeError('SM-305 gate must borrow actual SM-304 producer bindings')
+    if not (cold.get('dispatchTileCount',0)>cold.get('activeTileCount',0)>0):raise RuntimeError('cold uploaded-list count regression evidence missing')
+    if [t.get('label') for t in transitions]!=['moved-casters','removed-casters','restored-casters']:raise RuntimeError('SM-304 current/stale lifecycle matrix incomplete')
+    if transitions[0].get('staleTileCount',0)<=0 or transitions[1].get('activeTileCount',-1)!=0:raise RuntimeError('movement and removal did not exercise stale-tile cleanup')
+    if any(t.get('maxError',1)>=2e-5 for t in transitions):raise RuntimeError('GPU residual lifecycle/reference mismatch')
+    if any(t.get('dispatchTileCount',0)>0 and t.get('tierSource')!='gpu-sm304-active-tiles' for t in transitions):raise RuntimeError('GPU dispatch lifecycle fell back to CPU tier uploads')
     rb=smoke.get('readback') or {}
     if not rb.get('noCoreZero') or rb.get('depthBarrierLeak')!=0 or not rb.get('hardOwnershipPreserved'):raise RuntimeError('no-core/depth-barrier/hard-ownership evidence incomplete')
     binsup=smoke.get('binsup') or {}
@@ -106,3 +113,4 @@ def main():
     if not report['ok']:print('ERROR:',report.get('error','unknown'))
     return 0 if report['ok'] else 1
 if __name__=='__main__':raise SystemExit(main())
+

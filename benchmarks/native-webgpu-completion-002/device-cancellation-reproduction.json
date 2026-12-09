@@ -1,0 +1,40 @@
+{
+  "schema": "steelmoth-device-cancellation-reproduction/v1",
+  "boundary": "Deterministic API fakes reproduce exact production manager reentrancy; no native GPU or browser claim.",
+  "predecessor": {
+    "commit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+    "fileSha256": "4d0595555b0f4da060e27f5be8f72c9fafbd7ab6d4402e7f48c470cf838cd880",
+    "result": {
+      "obsoleteResult": {
+        "resolved": true
+      },
+      "currentDevice": "obsolete",
+      "currentStatus": "ready",
+      "obsoleteDeviceDestroyed": 0,
+      "replacementDeviceDestroyed": 0,
+      "replacementCanvasConfigurations": [
+        "replacement",
+        "obsolete"
+      ]
+    }
+  },
+  "candidate": {
+    "commit": "6750e78858c50580d862ba8375174acb289ee42f",
+    "fileSha256": "13752c2b351750e682027022b435333d2348b359a0a592c43b53e11a97069dcf",
+    "result": {
+      "obsoleteResult": {
+        "resolved": false,
+        "errorName": "AbortError",
+        "errorCode": "WEBGPU_INITIALIZATION_CANCELLED",
+        "errorMessage": "WebGPU initialization was superseded or closed"
+      },
+      "currentDevice": "replacement",
+      "currentStatus": "ready",
+      "obsoleteDeviceDestroyed": 1,
+      "replacementDeviceDestroyed": 0,
+      "replacementCanvasConfigurations": [
+        "replacement"
+      ]
+    }
+  }
+}

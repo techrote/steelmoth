@@ -1,0 +1,149 @@
+{
+  "schema": "steelmoth-queued-presentation-source-reproduction/v1",
+  "boundary": "Production queue/capture/upload methods; controllably deferred GPU encoding and fake 2D canvas bytes. This is source ownership evidence, not browser presentation, GPU timing or a physical pass.",
+  "predecessor": {
+    "sourceCommit": "58fea2aeb2e6724c9ad428db7d5311ae51563ba9",
+    "sourcePath": "engine/webgpu_scene_presenter.js",
+    "sha256": "d26ba1203a5a26e99127b44460d5717092f4789b014b400fc439e86da9862a6a",
+    "captureBoundary": "_render entry after pending queue wait",
+    "sameRoom": {
+      "boundary": "input objective change before next frame",
+      "rendered": [
+        {
+          "sequence": 1,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        },
+        {
+          "sequence": 2,
+          "room": "wet_relay",
+          "backgroundRevision": 2,
+          "backgroundPixel": 93,
+          "waterRevision": 2,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        }
+      ],
+      "failures": [],
+      "ready": true,
+      "originalReads": {
+        "background": 1,
+        "water": 1
+      },
+      "queuedSourceRevision": 1,
+      "replacementSourceRevision": 2
+    },
+    "crossRoom": {
+      "boundary": "input room change before next frame",
+      "rendered": [
+        {
+          "sequence": 1,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        }
+      ],
+      "failures": [
+        "SM-505 presentation source belongs to a different room"
+      ],
+      "ready": false,
+      "originalReads": {
+        "background": 1,
+        "water": 1
+      },
+      "queuedSourceRevision": 1,
+      "replacementSourceRevision": 2
+    }
+  },
+  "candidate": {
+    "sourcePath": "engine/webgpu_scene_presenter.js",
+    "sha256": "87842bca34d4f40ee26a098a703c5cc244d6f05ecf0cdd9a4aba2c5577603cd6",
+    "captureBoundary": "consume before entering pending queue",
+    "sameRoom": {
+      "boundary": "input objective change before next frame",
+      "rendered": [
+        {
+          "sequence": 1,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        },
+        {
+          "sequence": 2,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        }
+      ],
+      "failures": [],
+      "ready": true,
+      "originalReads": {
+        "background": 1,
+        "water": 1
+      },
+      "queuedSourceRevision": 1,
+      "replacementSourceRevision": 2
+    },
+    "crossRoom": {
+      "boundary": "input room change before next frame",
+      "rendered": [
+        {
+          "sequence": 1,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        },
+        {
+          "sequence": 2,
+          "room": "wet_relay",
+          "backgroundRevision": 1,
+          "backgroundPixel": 17,
+          "waterRevision": 1,
+          "waterCoverage": [
+            0,
+            1
+          ]
+        }
+      ],
+      "failures": [],
+      "ready": true,
+      "originalReads": {
+        "background": 1,
+        "water": 1
+      },
+      "queuedSourceRevision": 1,
+      "replacementSourceRevision": 2
+    }
+  },
+  "physicalAcceptance": false,
+  "visualAcceptance": false,
+  "performanceAcceptance": false
+}

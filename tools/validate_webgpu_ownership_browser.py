@@ -41,7 +41,7 @@ class CDP:
 def validate(smoke:dict,require_webgpu:bool):
     if not smoke.get('ok'):raise RuntimeError(smoke.get('error','SM-202 ownership page reported failure'))
     fixtures=smoke.get('fixtures') or {}
-    required={'twoBin','alphaHole','categoryParity','foregroundBias','explicitBias','lightAngles','perturbation','deletion'}
+    required={'twoBin','alphaHole','categoryParity','foregroundBias','explicitBias','lightAngles','perturbation','deletion','nativeRootedCoverage'}
     if not required<=set(fixtures):raise RuntimeError(f"missing required ownership fixtures: {sorted(required-set(fixtures))}")
     diag=smoke.get('diagnostics') or {}
     if diag.get('ownershipDepth')!='sm202-canonical-per-pixel':raise RuntimeError(f"unexpected ownership depth mode: {diag.get('ownershipDepth')}")
@@ -56,7 +56,10 @@ def validate(smoke:dict,require_webgpu:bool):
     if len({(q.get('objectId'),round(float(q.get('depth')),7)) for q in angles})!=1:raise RuntimeError(f'ownership changed with light angle: {angles}')
     perturb=fixtures.get('perturbation') or []
     if [q.get('dy') for q in perturb]!=[-1,-.5,-.25,0,.25,.5,1]:raise RuntimeError(f'perturbation matrix incomplete: {perturb}')
-    if len(smoke.get('checks') or [])<20:raise RuntimeError(f"insufficient ownership assertions: {len(smoke.get('checks') or [])}")
+    native=fixtures.get('nativeRootedCoverage') or []
+    if [q.get('scale') for q in native]!=[1,2,3]:raise RuntimeError('native rooted coverage scale matrix is incomplete')
+    if any(q.get('instances')!=4 or q.get('body',{}).get('objectId')!=q.get('owner') or q.get('below',{}).get('objectId')!=0 for q in native):raise RuntimeError('native rooted geometry/ownership readback is incomplete')
+    if len(smoke.get('checks') or [])<41:raise RuntimeError(f"insufficient ownership assertions: {len(smoke.get('checks') or [])}")
     if require_webgpu and not diag:raise RuntimeError('real WebGPU ownership diagnostics missing')
 
 def main()->int:

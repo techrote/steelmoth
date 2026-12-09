@@ -1,0 +1,54 @@
+{
+  "schema": "steelmoth-native-attempt-terminal-summary/v1",
+  "ok": false,
+  "requestedRun": {
+    "sourceCommit": "2b0db756ff16484198a9bcc796dbf93dfddd971b",
+    "sourceTree": "da1ce7d9b7e2b40e19bef3cc433b9dbe63eff8eb",
+    "width": 640,
+    "height": 360,
+    "dpr": 1,
+    "backend": "webgpu",
+    "mode": "effects",
+    "effectRoom": 1,
+    "softwareProfile": "swiftshader-vulkan",
+    "stageCompletionProbe": false,
+    "seed": 1397572098
+  },
+  "environment": {
+    "browserExecutable": "/tmp/contactmic-browser/chromium_headless_shell-1194/chrome-linux/headless_shell",
+    "versionEstablishedBeforeLaunch": "141.0.7390.37",
+    "memoryAvailableAfterFailureKiB": 1247588,
+    "swapTotalKiB": 0
+  },
+  "terminalOutcome": {
+    "session": 2244,
+    "exitCode": 1,
+    "error": "Connection to remote host was lost.",
+    "failureCaptureError": "socket is already closed.",
+    "reportedAdapter": null,
+    "reportedRuntime": null,
+    "captures": 0,
+    "completedRooms": 0,
+    "objectiveEvents": 0,
+    "javascriptErrors": [],
+    "gpuProcessExitCode": 9,
+    "gpuProcessCrashCount": 7,
+    "firstGpuCrashUTC": "2026-12-09T00:16:42.189138Z",
+    "finalGpuCrashUTC": "2026-12-09T00:17:09.796659Z",
+    "finalBrowserMessages": [
+      "Zygote could not fork: process_type gpu-process numfds 3 child_pid -1",
+      "write: Broken pipe (32)"
+    ]
+  },
+  "evidencePreservation": {
+    "kind": "terminal-output-transcription",
+    "source": "Completed exec session2244, returned NATIVE GAMEPLAY FAIL and NATIVE_GAMEPLAY_FAILURE_JSON before host reset.",
+    "completeReportRecovered": false,
+    "browserLogRecovered": false,
+    "reason": "Execution host reset immediately after failure and erased all /tmp and /dev/shm files before the completed report/log could be uploaded.",
+    "priorRuntimeProvenanceBlob": "63d48ea4519ba6dbaf2c8121e3b86893795d00f8",
+    "runtimeFilesVerifiedBeforeLaunch": 76,
+    "sourceUnchangedAfterRun": null
+  },
+  "interpretation": "Repeated GPU-process exit9 and fork failure are established. Resource pressure is plausible; OOM and a shader defect are not established. No ordinary scene presentation, optional effect image, performance or physical qualification is claimed."
+}

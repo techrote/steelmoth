@@ -1,0 +1,3764 @@
+{
+  "schema": "steelmoth-native-sm702-foliage-byte-compatibility/v1",
+  "ok": true,
+  "baseCommit": "b071bc426828c6ffbe9b346bb93861f00e812d46",
+  "boundary": "Actual isolated production SM702 GPU fixture on software SwiftShader. No ordinary-game, physical GPU, target performance or visual acceptance claim. All existing byte, numeric, ownership and CPU oracle gates are unchanged.",
+  "regression": {
+    "cause": "Replacing a constant wind-phase denominator with a runtime product changed one authored-scale bend word by two f32 ULPs. The scale-one branch preserves the original operation order; all other native scales retain the existing normalized expression.",
+    "beforeMustFail": "tiny/medium foliage actual output records byte unchanged",
+    "afterChecks": 86
+  },
+  "deterministicValidation": {
+    "forwardCpuApiChecks": 25,
+    "fixtureContractAssertions": 67,
+    "transparentMaterialChecks": 81
+  },
+  "sourceFiles": {
+    "engine/foliagefx.js": {
+      "before": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+      "after": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e"
+    },
+    "engine/pseudo_depth.js": {
+      "before": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+      "after": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a"
+    },
+    "engine/render_transform.js": {
+      "before": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8",
+      "after": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8"
+    },
+    "engine/webgpu_clusters.js": {
+      "before": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+      "after": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56"
+    },
+    "engine/webgpu_depth_hierarchy.js": {
+      "before": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+      "after": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d"
+    },
+    "engine/webgpu_dominance.js": {
+      "before": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+      "after": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423"
+    },
+    "engine/webgpu_dso.js": {
+      "before": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+      "after": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234"
+    },
+    "engine/webgpu_dso_hierarchy.js": {
+      "before": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+      "after": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b"
+    },
+    "engine/webgpu_foliage.js": {
+      "before": "70a8027da9693d83c5bdde58144a1390e868c257a3247712180eafef3d74cbe4",
+      "after": "762be88fc065b4ce2a9e8e67206a1580f7a6055977d99c882efd96c5153f5f00"
+    },
+    "engine/webgpu_forward_lighting.js": {
+      "before": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+      "after": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2"
+    },
+    "engine/webgpu_gbuffer.js": {
+      "before": "7ec748a2cf20422a1ec9171775c95bd2691f8fd718cd5104445ce8c3d9d3a47b",
+      "after": "7ec748a2cf20422a1ec9171775c95bd2691f8fd718cd5104445ce8c3d9d3a47b"
+    },
+    "engine/webgpu_gtao.js": {
+      "before": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+      "after": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771"
+    },
+    "engine/webgpu_gtao_readback.js": {
+      "before": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+      "after": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558"
+    },
+    "engine/webgpu_gtao_stabilization.js": {
+      "before": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+      "after": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5"
+    },
+    "engine/webgpu_lighting.js": {
+      "before": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+      "after": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730"
+    },
+    "engine/webgpu_occluders.js": {
+      "before": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+      "after": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec"
+    },
+    "engine/webgpu_ordering.js": {
+      "before": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+      "after": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60"
+    },
+    "engine/webgpu_ownership.js": {
+      "before": "7ba05669365f0a41e7cc99320d93bc1f452b726e870ddc3e35af7dd06ce42d3a",
+      "after": "7ba05669365f0a41e7cc99320d93bc1f452b726e870ddc3e35af7dd06ce42d3a"
+    },
+    "engine/webgpu_performance.js": {
+      "before": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+      "after": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c"
+    },
+    "engine/webgpu_resources.js": {
+      "before": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+      "after": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8"
+    },
+    "engine/webgpu_ssgi.js": {
+      "before": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+      "after": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8"
+    },
+    "engine/webgpu_transparent_fx.js": {
+      "before": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7",
+      "after": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7"
+    },
+    "engine/webgpu_visibility.js": {
+      "before": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+      "after": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f"
+    },
+    "engine/webgpu_water.js": {
+      "before": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+      "after": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab"
+    },
+    "tools/experiments/sm702_foliage_baseline.js": {
+      "before": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a",
+      "after": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a"
+    },
+    "tools/experiments/sm702_transparent_fx_baseline.js": {
+      "before": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7",
+      "after": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7"
+    },
+    "tools/experiments/sm702_water_baseline.js": {
+      "before": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d",
+      "after": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d"
+    },
+    "tools/sm702_forward_fixtures.js": {
+      "before": "27a94526dd14b195b42acb221f94297368bb314f6ff3fb72b8908ac32c36cc2d",
+      "after": "27a94526dd14b195b42acb221f94297368bb314f6ff3fb72b8908ac32c36cc2d"
+    },
+    "tools/validate_sm702_forward_fixtures.js": {
+      "before": "67fbce85d4f9ec23dd477b49587de77aa57657a752f2b7c8368772c93a4b4472",
+      "after": "67fbce85d4f9ec23dd477b49587de77aa57657a752f2b7c8368772c93a4b4472"
+    },
+    "tools/validate_sm702_forward_lighting.js": {
+      "before": "f60f139def920763a5fbcf0d897ca63e4313fb4b3f375a07f9e3144431ce2c9a",
+      "after": "f60f139def920763a5fbcf0d897ca63e4313fb4b3f375a07f9e3144431ce2c9a"
+    },
+    "tools/validate_sm702_transparent_materials.js": {
+      "before": "80d69a7b018f851aa32b1224007a807e06d2da136d89254d9aaa8717fbc1629b",
+      "after": "80d69a7b018f851aa32b1224007a807e06d2da136d89254d9aaa8717fbc1629b"
+    },
+    "webgpu-forward-lighting-smoke.html": {
+      "before": "95818a47a67d6670536762225ba34d0db5afdba64f5a925d3b8135904beabf61",
+      "after": "95818a47a67d6670536762225ba34d0db5afdba64f5a925d3b8135904beabf61"
+    }
+  },
+  "cases": {
+    "before": {
+      "browser": "159.0.8154.59",
+      "flags": [
+        "--no-sandbox",
+        "--enable-unsafe-webgpu",
+        "--enable-unsafe-swiftshader",
+        "--use-angle=swiftshader",
+        "--use-vulkan=swiftshader",
+        "--enable-features=Vulkan"
+      ],
+      "pageErrors": [],
+      "elapsedMs": 3569,
+      "schema": "steelmoth-sm702-forward-browser-smoke/v1",
+      "ok": false,
+      "checks": [
+        {
+          "ok": true,
+          "label": "bounded benchmark scene and rotation"
+        },
+        {
+          "ok": true,
+          "label": "bounded benchmark window"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned water baseline"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned foliage baseline"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned transparent baseline"
+        },
+        {
+          "ok": true,
+          "label": "baseline water compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline foliage compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline transparent compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline procedural compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate water compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate foliage compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate transparent compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate procedural compiles"
+        },
+        {
+          "ok": true,
+          "label": "water-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "foliage-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "transparent-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "actual generated Material-v2 height/AO preserved with zero emissive",
+          "details": {
+            "g2": [
+              0.501953125,
+              0,
+              0.7998046875,
+              0
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "label": "positive actual SSGI/DSO/GTAO/SM307 witnesses",
+          "details": {
+            "indirectMax": 0.00649261474609375,
+            "dsoMax": 1,
+            "gtaoMin": 0.9799804091453552,
+            "ambientMin": 0.7998046875,
+            "ssgiHistoryValid": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "fixture-water-composition compiles"
+        },
+        {
+          "ok": true,
+          "label": "fixture-foliage-composition compiles"
+        },
+        {
+          "ok": true,
+          "label": "advanced disabled preserves actual frozen mixed pixels exactly"
+        },
+        {
+          "ok": true,
+          "label": "actual mixed linear HDR finite"
+        },
+        {
+          "ok": true,
+          "label": "enabled candidate changes actual mixed output"
+        },
+        {
+          "ok": true,
+          "label": "actual staged commands follow SM402 order"
+        },
+        {
+          "ok": false,
+          "label": "tiny/medium foliage actual output records byte unchanged",
+          "details": {
+            "comparedRecords": 3,
+            "recordBytes": 48,
+            "differingWords": 1,
+            "firstDifferences": [
+              {
+                "instance": 4,
+                "category": "SHORT_GRASS",
+                "word": 10,
+                "baselineBits": 1065880871,
+                "candidateBits": 1065880869,
+                "baselineFloat": 1.0629013776779175,
+                "candidateFloat": 1.0629011392593384
+              }
+            ]
+          }
+        }
+      ],
+      "validationErrors": [],
+      "uncapturedErrors": [],
+      "compilation": [
+        {
+          "label": "baseline water",
+          "messages": []
+        },
+        {
+          "label": "baseline foliage",
+          "messages": []
+        },
+        {
+          "label": "baseline transparent",
+          "messages": []
+        },
+        {
+          "label": "baseline procedural",
+          "messages": []
+        },
+        {
+          "label": "candidate water",
+          "messages": []
+        },
+        {
+          "label": "candidate foliage",
+          "messages": []
+        },
+        {
+          "label": "candidate transparent",
+          "messages": []
+        },
+        {
+          "label": "candidate procedural",
+          "messages": []
+        },
+        {
+          "label": "water-advanced",
+          "messages": []
+        },
+        {
+          "label": "foliage-advanced",
+          "messages": []
+        },
+        {
+          "label": "transparent-advanced",
+          "messages": []
+        },
+        {
+          "label": "fixture-water-composition",
+          "messages": []
+        },
+        {
+          "label": "fixture-foliage-composition",
+          "messages": []
+        }
+      ],
+      "captureMetadata": {
+        "baseline-mixed": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Frozen cb06832 production forward passes with matched actual upstream",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "candidate-mixed": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Candidate production forward passes with native-depth guard and bounded incident diffuse",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "actor-before": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Actor canonical ownership at x18 before motion",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "indirect": {
+          "kind": "linear",
+          "exposure": 8,
+          "units": "linear incident diffuse irradiance",
+          "testCase": "Actual SM603 quarter incident irradiance",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "visibility": {
+          "kind": "debug",
+          "exposure": 1,
+          "units": "normalized visibility channels",
+          "testCase": "Actual SM307 channels: combined/direct/ambient/DSO",
+          "transform": "direct normalized channels",
+          "channelRanges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        }
+      },
+      "configuration": {
+        "scene": "representative",
+        "width": 1920,
+        "height": 1080,
+        "pixelScale": 3,
+        "dpr": 1,
+        "rotationOffset": 0,
+        "warmup": 1,
+        "samples": 1
+      },
+      "timing": {
+        "requested": false,
+        "available": false
+      },
+      "error": "Error: tiny/medium foliage actual output records byte unchanged\n    at check (http://127.0.0.1:40197/before/webgpu-forward-lighting-smoke.html?scene=representative&timing=0&warmup=1&samples=1:14:114)\n    at http://127.0.0.1:40197/before/webgpu-forward-lighting-smoke.html?scene=representative&timing=0&warmup=1&samples=1:58:1134",
+      "baseline": {
+        "commit": "cb068323a7a93e6273d879126fe261f951d589f7",
+        "lfNormalized": true,
+        "files": {
+          "water": {
+            "path": "tools/experiments/sm702_water_baseline.js",
+            "sha256": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d"
+          },
+          "foliage": {
+            "path": "tools/experiments/sm702_foliage_baseline.js",
+            "sha256": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a"
+          },
+          "transparent": {
+            "path": "tools/experiments/sm702_transparent_fx_baseline.js",
+            "sha256": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7"
+          }
+        }
+      },
+      "gpu": {
+        "realWebGPU": true,
+        "isFallbackAdapter": true,
+        "devicePixelRatio": 1,
+        "adapterInfo": {
+          "vendor": "google",
+          "architecture": "swiftshader",
+          "device": "",
+          "description": ""
+        },
+        "adapterFeatures": [
+          "depth32float-stencil8",
+          "rg11b10ufloat-renderable",
+          "bgra8unorm-storage",
+          "texture-compression-bc",
+          "chromium-experimental-sampling-resource-table",
+          "core-features-and-limits",
+          "chromium-experimental-timestamp-query-inside-passes",
+          "float32-filterable",
+          "indirect-first-instance",
+          "texture-compression-astc-sliced-3d",
+          "float32-blendable",
+          "subgroup-size-control",
+          "texture-compression-unaligned",
+          "texture-compression-astc",
+          "texture-compression-etc2",
+          "depth-clip-control",
+          "texture-compression-bc-sliced-3d",
+          "clip-distances",
+          "timestamp-query",
+          "texture-component-swizzle",
+          "subgroups"
+        ],
+        "deviceFeatures": [
+          "core-features-and-limits"
+        ],
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36"
+      },
+      "shaderIdentity": {
+        "baseline": {
+          "water": "d98477316366d4f3e430287f4b5a2ddef7c4d6fc1cf36f1f6ceb5b9b14cc5849",
+          "foliage": "3f28fecfa44a55efde84672197ac1199ce4bec3cfb3cdf6b9f5b65309f8057f1",
+          "transparent": "276f4569e936d1d055813a5f1a653663e9fa277151ec3f156dd888527040e207",
+          "procedural": "9fca7b2b17712c7fdd82a8b49f29c55774402707adf72c275e48d9f890976cbf"
+        },
+        "candidate": {
+          "water": "67a207a5b20d5d6880341734e4172a8bcb13d37c796c59565d3bbd66f1324dba",
+          "foliage": "46e0e0232b977ab4ce43f4cf7d817a5f8790fd44620d459c582714702c987902",
+          "transparent": "276f4569e936d1d055813a5f1a653663e9fa277151ec3f156dd888527040e207",
+          "procedural": "9fca7b2b17712c7fdd82a8b49f29c55774402707adf72c275e48d9f890976cbf",
+          "water-advanced": "4cc86d3fc94125d591e5e4ab7d59b7de5bedae731f7458eb984ff5797e615e36",
+          "foliage-advanced": "0bd95304cf566582ecd15f6729838bb480c64f125f0d77b0b536d16d95594007",
+          "transparent-advanced": "f61cc7df5063773819acd86153ddad83349d37e79c96208198a5077436c134ab"
+        }
+      },
+      "atlasProbe": {
+        "g0": [
+          255,
+          18,
+          2,
+          255
+        ],
+        "g1": [
+          0.501953125,
+          0.501953125,
+          1,
+          0.7451171875
+        ],
+        "g2": [
+          0.501953125,
+          0,
+          0.7998046875,
+          0
+        ],
+        "objectId": 25200950,
+        "depth": 0.5887450575828552
+      },
+      "support": {
+        "indirectMax": 0.00649261474609375,
+        "dsoMax": 1,
+        "gtaoMin": 0.9799804091453552,
+        "ambientMin": 0.7998046875,
+        "ssgiHistoryValid": true
+      },
+      "fixture": {
+        "settings": {
+          "lighting": {
+            "lighting": true,
+            "ambient": 0.2,
+            "emissive": 1,
+            "lightRadius": 1,
+            "normalStrength": 1,
+            "heightStrength": 1,
+            "roughnessScale": 1,
+            "metalnessScale": 1,
+            "materialAOStrength": 0.62,
+            "pbrSpecularStrength": 0.7
+          },
+          "visibility": {
+            "dso": true,
+            "selfShadow": false,
+            "contactShadow": false,
+            "darkBloom": false,
+            "materialAO": true,
+            "gtao": true,
+            "materialAOStrength": 1,
+            "gtaoStrength": 1,
+            "ambientFloor": 0
+          },
+          "gtao": {
+            "directions": 6,
+            "steps": 4,
+            "radius": 24,
+            "intensity": 1
+          },
+          "ssgi": {
+            "enabled": true,
+            "quality": "Medium"
+          },
+          "water": {
+            "waterQuality": 3,
+            "waterStrength": 1.2,
+            "waterWaveScale": 1.3,
+            "waterWaveSpeed": 0.8,
+            "waterNormalStrength": 1.45,
+            "waterDetailStrength": 1.25,
+            "waterHighlightStrength": 1.55,
+            "waterRefractionStrength": 1.4,
+            "waterDepthReject": 0.004,
+            "indirectWeight": 0.6
+          },
+          "foliage": {
+            "lighting": true,
+            "ambient": 0.2,
+            "foliageQuality": 3,
+            "foliageWindStrength": 0.78,
+            "foliageWindSpeed": 0.82,
+            "foliageShadingStrength": 0.9,
+            "foliageBendAmount": 1,
+            "indirectWeight": 0.6
+          },
+          "caps": {
+            "ripples": 12,
+            "foliage": 208,
+            "transparent": 640,
+            "lights": 17,
+            "opaque": 256
+          }
+        },
+        "metadata": {
+          "kind": "representative",
+          "width": 67,
+          "height": 51,
+          "pixelScale": 1,
+          "synthetic": true,
+          "boundary": "Explicitly generated Material-v2 lab atlas and synthetic canonical scene. Direct pixels come from production SM204 shading; no uploaded fake resolved colour."
+        },
+        "extent": {
+          "width": 67,
+          "height": 51
+        },
+        "sceneCounts": {
+          "ripples": 2,
+          "foliage": 6,
+          "transparent": 5,
+          "lights": 2
+        },
+        "boundary": "Actual production input chain. Explicitly generated atlas is synthetic. The staged GPU foliage consumer is bounded fixture composition, not a normal-game renderer promotion."
+      },
+      "ordering": {
+        "plan": {
+          "schema": "steelmoth-webgpu-ordering/v1",
+          "mode": "raw",
+          "stages": [
+            {
+              "id": "opaque-resolved",
+              "code": 1,
+              "domain": "world",
+              "source": "SM-204/SM-307 resolved opaque scene",
+              "depth": "canonical-owner",
+              "blend": "replace",
+              "post": "pre",
+              "reason": "Canonical opaque/material ownership is the stable scene input for every later forward pass.",
+              "ordinal": 0,
+              "enabled": true,
+              "count": 1,
+              "operation": "opaque-resolved",
+              "bypassed": false
+            },
+            {
+              "id": "water",
+              "code": 2,
+              "domain": "world",
+              "source": "SM-400 water",
+              "depth": "canonical-test+sample",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Water refracts the resolved opaque scene and must reject fragments hidden by nearer canonical ownership.",
+              "ordinal": 1,
+              "enabled": true,
+              "count": 1,
+              "operation": "water",
+              "bypassed": false
+            },
+            {
+              "id": "fine-grass",
+              "code": 3,
+              "domain": "world",
+              "source": "SM-401 Fine Grass",
+              "depth": "canonical-test+sample",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Receiver-only Fine Grass stays in the lit world and cannot become a post/UI overlay.",
+              "ordinal": 2,
+              "enabled": true,
+              "count": 2,
+              "operation": "fine-grass",
+              "bypassed": false
+            },
+            {
+              "id": "foliage-background",
+              "code": 4,
+              "domain": "world",
+              "source": "SM-401 foliage",
+              "depth": "canonical-test+actor-relative",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Background-classified rooted foliage stays behind representative actors/props using canonical depth plus the SM-401 classifier.",
+              "ordinal": 3,
+              "enabled": true,
+              "count": 3,
+              "operation": "foliage-background",
+              "bypassed": false
+            },
+            {
+              "id": "world-alpha",
+              "code": 5,
+              "domain": "world",
+              "source": "SM-206 transparent sprites",
+              "depth": "canonical-less-equal-no-write",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Ordinary transparent world sprites are rejected behind opaque ownership without stealing depth.",
+              "ordinal": 4,
+              "enabled": true,
+              "count": 3,
+              "operation": "world-alpha",
+              "bypassed": false
+            },
+            {
+              "id": "world-additive",
+              "code": 6,
+              "domain": "world",
+              "source": "SM-206 transparent sprites",
+              "depth": "canonical-less-equal-no-write",
+              "blend": "additive",
+              "post": "pre",
+              "reason": "World glow sprites share canonical depth policy but retain additive compatibility blending.",
+              "ordinal": 5,
+              "enabled": true,
+              "count": 1,
+              "operation": "world-additive",
+              "bypassed": false
+            },
+            {
+              "id": "foliage-foreground",
+              "code": 7,
+              "domain": "world",
+              "source": "SM-401 foliage",
+              "depth": "actor-relative-front",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Only foliage explicitly classified in front may cross the actor/prop surface; the ordering decision is data, not submission order.",
+              "ordinal": 6,
+              "enabled": true,
+              "count": 1,
+              "operation": "foliage-foreground",
+              "bypassed": false
+            },
+            {
+              "id": "post",
+              "code": 8,
+              "domain": "output",
+              "source": "SM-207 post/raw/debug",
+              "depth": "none",
+              "blend": "replace",
+              "post": "transform",
+              "reason": "Bloom/grade or raw/debug copy transforms the complete lit world once; bypass changes the operation, not layer semantics.",
+              "ordinal": 7,
+              "enabled": true,
+              "count": 1,
+              "operation": "raw-copy",
+              "bypassed": true
+            },
+            {
+              "id": "post-effects",
+              "code": 9,
+              "domain": "readability",
+              "source": "SM-206 procedural gameplay FX",
+              "depth": "none",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Compatibility shader FX intentionally remain after final world post so feedback intensity/readability is not regraded.",
+              "ordinal": 8,
+              "enabled": true,
+              "count": 1,
+              "operation": "post-effects",
+              "bypassed": false
+            },
+            {
+              "id": "top-additive",
+              "code": 10,
+              "domain": "readability",
+              "source": "SM-206 top sprites",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Top glow feedback bypasses world depth and remains above post-effects.",
+              "ordinal": 9,
+              "enabled": false,
+              "count": 0,
+              "operation": "top-additive",
+              "bypassed": false
+            },
+            {
+              "id": "top-alpha",
+              "code": 11,
+              "domain": "readability",
+              "source": "SM-206 top sprites",
+              "depth": "always-top",
+              "blend": "alpha",
+              "post": "after",
+              "reason": "Top alpha sprites preserve the compatibility ordering after top glows.",
+              "ordinal": 10,
+              "enabled": true,
+              "count": 1,
+              "operation": "top-alpha",
+              "bypassed": false
+            },
+            {
+              "id": "objective",
+              "code": 12,
+              "domain": "readability",
+              "source": "SM-206 objective marker",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "The active objective marker remains readable above top sprites.",
+              "ordinal": 11,
+              "enabled": true,
+              "count": 1,
+              "operation": "objective",
+              "bypassed": false
+            },
+            {
+              "id": "guide",
+              "code": 13,
+              "domain": "readability",
+              "source": "SM-206 guide",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Guide feedback is the final gameplay readability layer, matching the accepted compatibility path.",
+              "ordinal": 12,
+              "enabled": true,
+              "count": 1,
+              "operation": "guide",
+              "bypassed": false
+            },
+            {
+              "id": "debug-ui-present",
+              "code": 14,
+              "domain": "present",
+              "source": "diagnostics/UI/present",
+              "depth": "none",
+              "blend": "explicit",
+              "post": "after",
+              "reason": "Debug ordering visualization and external UI/present happen after gameplay layers and are never implicit renderer ordering.",
+              "ordinal": 13,
+              "enabled": true,
+              "count": 1,
+              "operation": "debug-ui-present",
+              "bypassed": false
+            }
+          ],
+          "order": [
+            "opaque-resolved",
+            "water",
+            "fine-grass",
+            "foliage-background",
+            "world-alpha",
+            "world-additive",
+            "foliage-foreground",
+            "post",
+            "post-effects",
+            "top-additive",
+            "top-alpha",
+            "objective",
+            "guide",
+            "debug-ui-present"
+          ],
+          "postIndex": 7,
+          "diagnostics": {
+            "waterSceneSource": "opaque-resolved",
+            "worldDepthAuthority": "SM-201/SM-202 canonical depth",
+            "foliageAuthority": "SM-401 frontBlend/depth classifier",
+            "postAuthority": "SM-207",
+            "transparentAuthority": "SM-206",
+            "hiddenBackendOrdering": false
+          }
+        },
+        "actualStages": [
+          "opaque-resolved",
+          "water",
+          "fine-grass",
+          "foliage-background",
+          "world-alpha",
+          "world-additive",
+          "foliage-foreground",
+          "post",
+          "post-effects",
+          "top-additive",
+          "top-alpha",
+          "objective",
+          "guide",
+          "debug-ui-present"
+        ],
+        "rawPost": "Actual rgba16float copy before readability stages",
+        "foliageConsumer": "GPU instanced quads read the actual SM401 80-byte instance and48-byte output storage buffers; root bend/front classifier data are preserved."
+      },
+      "captureReadbacks": {
+        "baseline-mixed": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "9527157717f81e70b9dbbc69faa5e9b59373ac0207143eba325fc6d6942f0bdb"
+        },
+        "candidate-mixed": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "4c940af15b47e7a23b124eafb2e30e31a3ca176d2bfc7091427c5799b4f571ae"
+        },
+        "actor-before": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "4c940af15b47e7a23b124eafb2e30e31a3ca176d2bfc7091427c5799b4f571ae"
+        },
+        "indirect": {
+          "width": 17,
+          "height": 13,
+          "components": 884,
+          "float32LEsha256": "02642e5dde6df1ef0b8dfd2719ec8ee6d741f601a2ceed8916ddd30d97d7f476"
+        },
+        "visibility": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "5c463670745d725bc9522675b048a275b9d7111a96f72c5e86b3b7fe660815bc"
+        }
+      },
+      "rawReportSha256": "39918e60b01bb15f47ca1ddaba1184f395871c503cc5fa59696a3a287bee729c",
+      "actualFixturePngSha256": "b63cf70aefbf2340d52ea46097676b6cd60efc68236c19e0a48f7714788965a9"
+    },
+    "after": {
+      "browser": "159.0.8154.59",
+      "flags": [
+        "--no-sandbox",
+        "--enable-unsafe-webgpu",
+        "--enable-unsafe-swiftshader",
+        "--use-angle=swiftshader",
+        "--use-vulkan=swiftshader",
+        "--enable-features=Vulkan"
+      ],
+      "pageErrors": [],
+      "elapsedMs": 7322,
+      "schema": "steelmoth-sm702-forward-browser-smoke/v1",
+      "ok": true,
+      "checks": [
+        {
+          "ok": true,
+          "label": "bounded benchmark scene and rotation"
+        },
+        {
+          "ok": true,
+          "label": "bounded benchmark window"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned water baseline"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned foliage baseline"
+        },
+        {
+          "ok": true,
+          "label": "exact pinned transparent baseline"
+        },
+        {
+          "ok": true,
+          "label": "baseline water compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline foliage compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline transparent compiles"
+        },
+        {
+          "ok": true,
+          "label": "baseline procedural compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate water compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate foliage compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate transparent compiles"
+        },
+        {
+          "ok": true,
+          "label": "candidate procedural compiles"
+        },
+        {
+          "ok": true,
+          "label": "water-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "foliage-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "transparent-advanced compiles"
+        },
+        {
+          "ok": true,
+          "label": "actual generated Material-v2 height/AO preserved with zero emissive",
+          "details": {
+            "g2": [
+              0.501953125,
+              0,
+              0.7998046875,
+              0
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "label": "positive actual SSGI/DSO/GTAO/SM307 witnesses",
+          "details": {
+            "indirectMax": 0.00649261474609375,
+            "dsoMax": 1,
+            "gtaoMin": 0.9799804091453552,
+            "ambientMin": 0.7998046875,
+            "ssgiHistoryValid": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "fixture-water-composition compiles"
+        },
+        {
+          "ok": true,
+          "label": "fixture-foliage-composition compiles"
+        },
+        {
+          "ok": true,
+          "label": "advanced disabled preserves actual frozen mixed pixels exactly"
+        },
+        {
+          "ok": true,
+          "label": "actual mixed linear HDR finite"
+        },
+        {
+          "ok": true,
+          "label": "enabled candidate changes actual mixed output"
+        },
+        {
+          "ok": true,
+          "label": "actual staged commands follow SM402 order"
+        },
+        {
+          "ok": true,
+          "label": "tiny/medium foliage actual output records byte unchanged",
+          "details": {
+            "comparedRecords": 3,
+            "recordBytes": 48,
+            "differingWords": 0,
+            "firstDifferences": []
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual large foliage compute receives bounded positive diffuse irradiance",
+          "details": {
+            "macroMax": 0.00046026971540413797
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual water native own diffuse uses SM307 B once with shared support/surface guard",
+          "details": {
+            "tested": 3417,
+            "positivePixels": 1538,
+            "maxError": 2.3558735847469675e-07,
+            "tolerance": 2e-05
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual foliage readback applies native SM307 ambient B once",
+          "details": {
+            "tested": 3,
+            "maxError": 2.8453450750046128e-11
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual explicitly clear glass receives zero diffuse GI"
+        },
+        {
+          "ok": true,
+          "label": "actual explicitly frosted glass receives positive diffuse GI",
+          "details": {
+            "value": [
+              0.00041675567626953125,
+              0.0002498626708984375,
+              0.0002655982971191406,
+              0.449951171875
+            ]
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual tagged glass canonical RGB/G and ambient B once",
+          "details": {
+            "expected": [
+              0.12317093796618286,
+              0.17880146241188055,
+              0.21229551148172468
+            ],
+            "actual": [
+              0.1231689453125,
+              0.1788330078125,
+              0.2122802734375
+            ],
+            "maxError": 3.1545400619448216e-05,
+            "ambientB": 0.7998046875,
+            "directG": 0
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual world-additive pixels byte unchanged"
+        },
+        {
+          "ok": true,
+          "label": "actual top-alpha pixels byte unchanged"
+        },
+        {
+          "ok": true,
+          "label": "actual post-effects pixels byte unchanged"
+        },
+        {
+          "ok": true,
+          "label": "actual objective pixels byte unchanged"
+        },
+        {
+          "ok": true,
+          "label": "actual guide pixels byte unchanged"
+        },
+        {
+          "ok": true,
+          "label": "water native pseudo-depth guard exposes visible floor and hidden actor/donor pixels",
+          "details": {
+            "visible": 1894,
+            "hidden": 1523
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual refraction samples reject native ownership-depth boundaries",
+          "details": {
+            "tested": 2174,
+            "rejected": 36,
+            "maxError": 0
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 0"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 0",
+          "details": {
+            "maxError": 3.114998936648572e-05,
+            "directG": 0,
+            "surfaceVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 45"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 45",
+          "details": {
+            "maxError": 2.7986699342674726e-05,
+            "directG": 0,
+            "surfaceVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 90"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 90",
+          "details": {
+            "maxError": 7.002978723497089e-05,
+            "directG": 1,
+            "surfaceVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 135"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 135",
+          "details": {
+            "maxError": 3.114998936648572e-05,
+            "directG": 0,
+            "surfaceVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 180"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 180",
+          "details": {
+            "maxError": 5.2763137221356615e-05,
+            "directG": 0,
+            "surfaceVisible": true
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 225"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 225",
+          "details": {
+            "maxError": 0,
+            "directG": 1,
+            "surfaceVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 270"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 270",
+          "details": {
+            "maxError": 0,
+            "directG": 1,
+            "surfaceVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "label": "moving actor/light bounded actual mixed output 315"
+        },
+        {
+          "ok": true,
+          "label": "actual moving light glass RGB/G/B oracle 315",
+          "details": {
+            "maxError": 0,
+            "directG": 0,
+            "surfaceVisible": false
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual translated actor/light produce causal mixed response"
+        },
+        {
+          "ok": true,
+          "label": "actual tagged glass positive direct contribution and hard DSO G0 remain causal across light motion"
+        },
+        {
+          "ok": true,
+          "label": "dim-warm actual unsaturated canonical RGB direct contribution",
+          "details": {
+            "directG": 1,
+            "directRGB": [
+              0.054091724184592946,
+              0.053347570568273696,
+              0.05034471689916798
+            ],
+            "maxError": 3.2773487927934e-05
+          }
+        },
+        {
+          "ok": true,
+          "label": "dim-blue actual unsaturated canonical RGB direct contribution",
+          "details": {
+            "directG": 1,
+            "directRGB": [
+              0.002036982527343835,
+              0.013146792664141314,
+              0.06669444179214458
+            ],
+            "maxError": 5.947194216016083e-05
+          }
+        },
+        {
+          "ok": true,
+          "label": "actual unsaturated tagged glass follows changed canonical light RGB"
+        },
+        {
+          "ok": true,
+          "label": "actual changed donor ownership uses current bounded irradiance"
+        },
+        {
+          "ok": true,
+          "label": "actual changed donor ownership uses current bounded irradiance"
+        },
+        {
+          "ok": true,
+          "label": "actual changed donor ownership uses current bounded irradiance"
+        },
+        {
+          "ok": true,
+          "label": "actual changed donor ownership uses current bounded irradiance"
+        },
+        {
+          "ok": true,
+          "label": "actual partial deletion/reveal rejects changed history"
+        },
+        {
+          "ok": true,
+          "label": "stale actual SSGI producer cannot feed advanced forward passes"
+        },
+        {
+          "ok": true,
+          "label": "actual room reset clears borrowed indirect"
+        },
+        {
+          "ok": true,
+          "label": "actual camera reset clears borrowed indirect"
+        },
+        {
+          "ok": true,
+          "label": "actual light reset clears borrowed indirect"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 0"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 1"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 2"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 3"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 4"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 5"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 6"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 7"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 8"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 9"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 10"
+        },
+        {
+          "ok": true,
+          "label": "actual repeated HDR and energy clamp frame 11"
+        },
+        {
+          "ok": true,
+          "label": "HDR clamp witness has positive current donor work"
+        },
+        {
+          "ok": true,
+          "label": "actual own SSGI composed output cannot feed prior direct radiance"
+        },
+        {
+          "ok": true,
+          "label": "new odd producer starts with neutral prior colour"
+        },
+        {
+          "ok": true,
+          "label": "actually resized forward water rejects stale native extent"
+        },
+        {
+          "ok": true,
+          "label": "actual resized odd water/foliage outputs finite"
+        },
+        {
+          "ok": true,
+          "label": "WebGPU validation and uncaptured errors empty"
+        }
+      ],
+      "validationErrors": [],
+      "uncapturedErrors": [],
+      "compilation": [
+        {
+          "label": "baseline water",
+          "messages": []
+        },
+        {
+          "label": "baseline foliage",
+          "messages": []
+        },
+        {
+          "label": "baseline transparent",
+          "messages": []
+        },
+        {
+          "label": "baseline procedural",
+          "messages": []
+        },
+        {
+          "label": "candidate water",
+          "messages": []
+        },
+        {
+          "label": "candidate foliage",
+          "messages": []
+        },
+        {
+          "label": "candidate transparent",
+          "messages": []
+        },
+        {
+          "label": "candidate procedural",
+          "messages": []
+        },
+        {
+          "label": "water-advanced",
+          "messages": []
+        },
+        {
+          "label": "foliage-advanced",
+          "messages": []
+        },
+        {
+          "label": "transparent-advanced",
+          "messages": []
+        },
+        {
+          "label": "fixture-water-composition",
+          "messages": []
+        },
+        {
+          "label": "fixture-foliage-composition",
+          "messages": []
+        }
+      ],
+      "captureMetadata": {
+        "baseline-mixed": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Frozen cb06832 production forward passes with matched actual upstream",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "candidate-mixed": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Candidate production forward passes with native-depth guard and bounded incident diffuse",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "actor-before": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Actor canonical ownership at x18 before motion",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "indirect": {
+          "kind": "linear",
+          "exposure": 8,
+          "units": "linear incident diffuse irradiance",
+          "testCase": "Actual SM603 quarter incident irradiance",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "visibility": {
+          "kind": "debug",
+          "exposure": 1,
+          "units": "normalized visibility channels",
+          "testCase": "Actual SM307 channels: combined/direct/ambient/DSO",
+          "transform": "direct normalized channels",
+          "channelRanges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "water-indirect": {
+          "kind": "linear",
+          "exposure": 16,
+          "units": "linear native water diffuse GI radiance",
+          "testCase": "Actual native water own diffuse GI; B once, quarter support and own surface visibility",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        },
+        "guard": {
+          "kind": "debug",
+          "exposure": 1,
+          "units": "normalized visibility selector",
+          "testCase": "Actual candidate water surface-visibility selector:1 visible/0 rejected",
+          "transform": "direct normalized channels",
+          "channelRanges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "actor-after": {
+          "kind": "linear",
+          "exposure": 1,
+          "units": "linear HDR radiance",
+          "testCase": "Actual actor x32 and canonical light315 degrees after eight-angle sweep",
+          "transform": "exposure -> v/(1+v) -> IEC sRGB"
+        }
+      },
+      "configuration": {
+        "scene": "representative",
+        "width": 1920,
+        "height": 1080,
+        "pixelScale": 3,
+        "dpr": 1,
+        "rotationOffset": 0,
+        "warmup": 1,
+        "samples": 1
+      },
+      "timing": {
+        "requested": false,
+        "available": false,
+        "boundary": "Timing not requested."
+      },
+      "error": null,
+      "baseline": {
+        "commit": "cb068323a7a93e6273d879126fe261f951d589f7",
+        "lfNormalized": true,
+        "files": {
+          "water": {
+            "path": "tools/experiments/sm702_water_baseline.js",
+            "sha256": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d"
+          },
+          "foliage": {
+            "path": "tools/experiments/sm702_foliage_baseline.js",
+            "sha256": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a"
+          },
+          "transparent": {
+            "path": "tools/experiments/sm702_transparent_fx_baseline.js",
+            "sha256": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7"
+          }
+        }
+      },
+      "gpu": {
+        "realWebGPU": true,
+        "isFallbackAdapter": true,
+        "devicePixelRatio": 1,
+        "adapterInfo": {
+          "vendor": "google",
+          "architecture": "swiftshader",
+          "device": "",
+          "description": ""
+        },
+        "adapterFeatures": [
+          "depth32float-stencil8",
+          "rg11b10ufloat-renderable",
+          "bgra8unorm-storage",
+          "texture-compression-bc",
+          "chromium-experimental-sampling-resource-table",
+          "core-features-and-limits",
+          "chromium-experimental-timestamp-query-inside-passes",
+          "float32-filterable",
+          "indirect-first-instance",
+          "texture-compression-astc-sliced-3d",
+          "float32-blendable",
+          "subgroup-size-control",
+          "texture-compression-unaligned",
+          "texture-compression-astc",
+          "texture-compression-etc2",
+          "depth-clip-control",
+          "texture-compression-bc-sliced-3d",
+          "clip-distances",
+          "timestamp-query",
+          "texture-component-swizzle",
+          "subgroups"
+        ],
+        "deviceFeatures": [
+          "core-features-and-limits"
+        ],
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.59 Safari/537.36"
+      },
+      "shaderIdentity": {
+        "baseline": {
+          "water": "d98477316366d4f3e430287f4b5a2ddef7c4d6fc1cf36f1f6ceb5b9b14cc5849",
+          "foliage": "3f28fecfa44a55efde84672197ac1199ce4bec3cfb3cdf6b9f5b65309f8057f1",
+          "transparent": "276f4569e936d1d055813a5f1a653663e9fa277151ec3f156dd888527040e207",
+          "procedural": "9fca7b2b17712c7fdd82a8b49f29c55774402707adf72c275e48d9f890976cbf"
+        },
+        "candidate": {
+          "water": "67a207a5b20d5d6880341734e4172a8bcb13d37c796c59565d3bbd66f1324dba",
+          "foliage": "54d14e4ded8c760c6ab3289a63faffd50b59eaa08abef7c249637da5c4bb4455",
+          "transparent": "276f4569e936d1d055813a5f1a653663e9fa277151ec3f156dd888527040e207",
+          "procedural": "9fca7b2b17712c7fdd82a8b49f29c55774402707adf72c275e48d9f890976cbf",
+          "water-advanced": "4cc86d3fc94125d591e5e4ab7d59b7de5bedae731f7458eb984ff5797e615e36",
+          "foliage-advanced": "b0bc69298041f50fc343cd369f89f141611a1b89fa962d29b1baffc8a5716389",
+          "transparent-advanced": "f61cc7df5063773819acd86153ddad83349d37e79c96208198a5077436c134ab"
+        }
+      },
+      "atlasProbe": {
+        "g0": [
+          255,
+          18,
+          2,
+          255
+        ],
+        "g1": [
+          0.501953125,
+          0.501953125,
+          1,
+          0.7451171875
+        ],
+        "g2": [
+          0.501953125,
+          0,
+          0.7998046875,
+          0
+        ],
+        "objectId": 25200950,
+        "depth": 0.5887450575828552
+      },
+      "support": {
+        "indirectMax": 0.00649261474609375,
+        "dsoMax": 1,
+        "gtaoMin": 0.9799804091453552,
+        "ambientMin": 0.7998046875,
+        "ssgiHistoryValid": true
+      },
+      "fixture": {
+        "settings": {
+          "lighting": {
+            "lighting": true,
+            "ambient": 0.2,
+            "emissive": 1,
+            "lightRadius": 1,
+            "normalStrength": 1,
+            "heightStrength": 1,
+            "roughnessScale": 1,
+            "metalnessScale": 1,
+            "materialAOStrength": 0.62,
+            "pbrSpecularStrength": 0.7
+          },
+          "visibility": {
+            "dso": true,
+            "selfShadow": false,
+            "contactShadow": false,
+            "darkBloom": false,
+            "materialAO": true,
+            "gtao": true,
+            "materialAOStrength": 1,
+            "gtaoStrength": 1,
+            "ambientFloor": 0
+          },
+          "gtao": {
+            "directions": 6,
+            "steps": 4,
+            "radius": 24,
+            "intensity": 1
+          },
+          "ssgi": {
+            "enabled": true,
+            "quality": "Medium"
+          },
+          "water": {
+            "waterQuality": 3,
+            "waterStrength": 1.2,
+            "waterWaveScale": 1.3,
+            "waterWaveSpeed": 0.8,
+            "waterNormalStrength": 1.45,
+            "waterDetailStrength": 1.25,
+            "waterHighlightStrength": 1.55,
+            "waterRefractionStrength": 1.4,
+            "waterDepthReject": 0.004,
+            "indirectWeight": 0.6
+          },
+          "foliage": {
+            "lighting": true,
+            "ambient": 0.2,
+            "foliageQuality": 3,
+            "foliageWindStrength": 0.78,
+            "foliageWindSpeed": 0.82,
+            "foliageShadingStrength": 0.9,
+            "foliageBendAmount": 1,
+            "indirectWeight": 0.6
+          },
+          "caps": {
+            "ripples": 12,
+            "foliage": 208,
+            "transparent": 640,
+            "lights": 17,
+            "opaque": 256
+          }
+        },
+        "metadata": {
+          "kind": "representative",
+          "width": 67,
+          "height": 51,
+          "pixelScale": 1,
+          "synthetic": true,
+          "boundary": "Explicitly generated Material-v2 lab atlas and synthetic canonical scene. Direct pixels come from production SM204 shading; no uploaded fake resolved colour."
+        },
+        "extent": {
+          "width": 67,
+          "height": 51
+        },
+        "sceneCounts": {
+          "ripples": 2,
+          "foliage": 6,
+          "transparent": 5,
+          "lights": 2
+        },
+        "boundary": "Actual production input chain. Explicitly generated atlas is synthetic. The staged GPU foliage consumer is bounded fixture composition, not a normal-game renderer promotion."
+      },
+      "ordering": {
+        "plan": {
+          "schema": "steelmoth-webgpu-ordering/v1",
+          "mode": "raw",
+          "stages": [
+            {
+              "id": "opaque-resolved",
+              "code": 1,
+              "domain": "world",
+              "source": "SM-204/SM-307 resolved opaque scene",
+              "depth": "canonical-owner",
+              "blend": "replace",
+              "post": "pre",
+              "reason": "Canonical opaque/material ownership is the stable scene input for every later forward pass.",
+              "ordinal": 0,
+              "enabled": true,
+              "count": 1,
+              "operation": "opaque-resolved",
+              "bypassed": false
+            },
+            {
+              "id": "water",
+              "code": 2,
+              "domain": "world",
+              "source": "SM-400 water",
+              "depth": "canonical-test+sample",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Water refracts the resolved opaque scene and must reject fragments hidden by nearer canonical ownership.",
+              "ordinal": 1,
+              "enabled": true,
+              "count": 1,
+              "operation": "water",
+              "bypassed": false
+            },
+            {
+              "id": "fine-grass",
+              "code": 3,
+              "domain": "world",
+              "source": "SM-401 Fine Grass",
+              "depth": "canonical-test+sample",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Receiver-only Fine Grass stays in the lit world and cannot become a post/UI overlay.",
+              "ordinal": 2,
+              "enabled": true,
+              "count": 2,
+              "operation": "fine-grass",
+              "bypassed": false
+            },
+            {
+              "id": "foliage-background",
+              "code": 4,
+              "domain": "world",
+              "source": "SM-401 foliage",
+              "depth": "canonical-test+actor-relative",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Background-classified rooted foliage stays behind representative actors/props using canonical depth plus the SM-401 classifier.",
+              "ordinal": 3,
+              "enabled": true,
+              "count": 3,
+              "operation": "foliage-background",
+              "bypassed": false
+            },
+            {
+              "id": "world-alpha",
+              "code": 5,
+              "domain": "world",
+              "source": "SM-206 transparent sprites",
+              "depth": "canonical-less-equal-no-write",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Ordinary transparent world sprites are rejected behind opaque ownership without stealing depth.",
+              "ordinal": 4,
+              "enabled": true,
+              "count": 3,
+              "operation": "world-alpha",
+              "bypassed": false
+            },
+            {
+              "id": "world-additive",
+              "code": 6,
+              "domain": "world",
+              "source": "SM-206 transparent sprites",
+              "depth": "canonical-less-equal-no-write",
+              "blend": "additive",
+              "post": "pre",
+              "reason": "World glow sprites share canonical depth policy but retain additive compatibility blending.",
+              "ordinal": 5,
+              "enabled": true,
+              "count": 1,
+              "operation": "world-additive",
+              "bypassed": false
+            },
+            {
+              "id": "foliage-foreground",
+              "code": 7,
+              "domain": "world",
+              "source": "SM-401 foliage",
+              "depth": "actor-relative-front",
+              "blend": "alpha",
+              "post": "pre",
+              "reason": "Only foliage explicitly classified in front may cross the actor/prop surface; the ordering decision is data, not submission order.",
+              "ordinal": 6,
+              "enabled": true,
+              "count": 1,
+              "operation": "foliage-foreground",
+              "bypassed": false
+            },
+            {
+              "id": "post",
+              "code": 8,
+              "domain": "output",
+              "source": "SM-207 post/raw/debug",
+              "depth": "none",
+              "blend": "replace",
+              "post": "transform",
+              "reason": "Bloom/grade or raw/debug copy transforms the complete lit world once; bypass changes the operation, not layer semantics.",
+              "ordinal": 7,
+              "enabled": true,
+              "count": 1,
+              "operation": "raw-copy",
+              "bypassed": true
+            },
+            {
+              "id": "post-effects",
+              "code": 9,
+              "domain": "readability",
+              "source": "SM-206 procedural gameplay FX",
+              "depth": "none",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Compatibility shader FX intentionally remain after final world post so feedback intensity/readability is not regraded.",
+              "ordinal": 8,
+              "enabled": true,
+              "count": 1,
+              "operation": "post-effects",
+              "bypassed": false
+            },
+            {
+              "id": "top-additive",
+              "code": 10,
+              "domain": "readability",
+              "source": "SM-206 top sprites",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Top glow feedback bypasses world depth and remains above post-effects.",
+              "ordinal": 9,
+              "enabled": false,
+              "count": 0,
+              "operation": "top-additive",
+              "bypassed": false
+            },
+            {
+              "id": "top-alpha",
+              "code": 11,
+              "domain": "readability",
+              "source": "SM-206 top sprites",
+              "depth": "always-top",
+              "blend": "alpha",
+              "post": "after",
+              "reason": "Top alpha sprites preserve the compatibility ordering after top glows.",
+              "ordinal": 10,
+              "enabled": true,
+              "count": 1,
+              "operation": "top-alpha",
+              "bypassed": false
+            },
+            {
+              "id": "objective",
+              "code": 12,
+              "domain": "readability",
+              "source": "SM-206 objective marker",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "The active objective marker remains readable above top sprites.",
+              "ordinal": 11,
+              "enabled": true,
+              "count": 1,
+              "operation": "objective",
+              "bypassed": false
+            },
+            {
+              "id": "guide",
+              "code": 13,
+              "domain": "readability",
+              "source": "SM-206 guide",
+              "depth": "always-top",
+              "blend": "additive",
+              "post": "after",
+              "reason": "Guide feedback is the final gameplay readability layer, matching the accepted compatibility path.",
+              "ordinal": 12,
+              "enabled": true,
+              "count": 1,
+              "operation": "guide",
+              "bypassed": false
+            },
+            {
+              "id": "debug-ui-present",
+              "code": 14,
+              "domain": "present",
+              "source": "diagnostics/UI/present",
+              "depth": "none",
+              "blend": "explicit",
+              "post": "after",
+              "reason": "Debug ordering visualization and external UI/present happen after gameplay layers and are never implicit renderer ordering.",
+              "ordinal": 13,
+              "enabled": true,
+              "count": 1,
+              "operation": "debug-ui-present",
+              "bypassed": false
+            }
+          ],
+          "order": [
+            "opaque-resolved",
+            "water",
+            "fine-grass",
+            "foliage-background",
+            "world-alpha",
+            "world-additive",
+            "foliage-foreground",
+            "post",
+            "post-effects",
+            "top-additive",
+            "top-alpha",
+            "objective",
+            "guide",
+            "debug-ui-present"
+          ],
+          "postIndex": 7,
+          "diagnostics": {
+            "waterSceneSource": "opaque-resolved",
+            "worldDepthAuthority": "SM-201/SM-202 canonical depth",
+            "foliageAuthority": "SM-401 frontBlend/depth classifier",
+            "postAuthority": "SM-207",
+            "transparentAuthority": "SM-206",
+            "hiddenBackendOrdering": false
+          }
+        },
+        "actualStages": [
+          "opaque-resolved",
+          "water",
+          "fine-grass",
+          "foliage-background",
+          "world-alpha",
+          "world-additive",
+          "foliage-foreground",
+          "post",
+          "post-effects",
+          "top-additive",
+          "top-alpha",
+          "objective",
+          "guide",
+          "debug-ui-present"
+        ],
+        "rawPost": "Actual rgba16float copy before readability stages",
+        "foliageConsumer": "GPU instanced quads read the actual SM401 80-byte instance and48-byte output storage buffers; root bend/front classifier data are preserved."
+      },
+      "forward": {
+        "macroIndirectMax": 0.00046026971540413797,
+        "tinyMediumByteUnchanged": true,
+        "water": {
+          "indirectMaximum": 0.0009679794311523438,
+          "ambientOnce": {
+            "tested": 3417,
+            "positivePixels": 1538,
+            "maxError": 2.3558735847469675e-07,
+            "tolerance": 2e-05,
+            "rows": [
+              {
+                "native": [
+                  0,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  8.881092071533203e-05,
+                  0.0001118779182434082,
+                  0.00013017654418945312
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  8.523766882717608e-06,
+                  2.6844145031645892e-05,
+                  4.9975588917732236e-05
+                ],
+                "actual": [
+                  8.52346420288086e-06,
+                  2.682209014892578e-05,
+                  4.9948692321777344e-05
+                ]
+              },
+              {
+                "native": [
+                  1,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  8.881092071533203e-05,
+                  0.0001118779182434082,
+                  0.00013017654418945312
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  8.523766882717608e-06,
+                  2.6844145031645892e-05,
+                  4.9975588917732236e-05
+                ],
+                "actual": [
+                  8.52346420288086e-06,
+                  2.682209014892578e-05,
+                  4.9948692321777344e-05
+                ]
+              },
+              {
+                "native": [
+                  2,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  8.881092071533203e-05,
+                  0.0001118779182434082,
+                  0.00013017654418945312
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  8.523766882717608e-06,
+                  2.6844145031645892e-05,
+                  4.9975588917732236e-05
+                ],
+                "actual": [
+                  8.52346420288086e-06,
+                  2.682209014892578e-05,
+                  4.9948692321777344e-05
+                ]
+              },
+              {
+                "native": [
+                  3,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  8.881092071533203e-05,
+                  0.0001118779182434082,
+                  0.00013017654418945312
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  8.523766882717608e-06,
+                  2.6844145031645892e-05,
+                  4.9975588917732236e-05
+                ],
+                "actual": [
+                  8.52346420288086e-06,
+                  2.682209014892578e-05,
+                  4.9948692321777344e-05
+                ]
+              },
+              {
+                "native": [
+                  4,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  9.429454803466797e-05,
+                  0.00011867284774780273,
+                  0.00013828277587890625
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  9.050066582858564e-06,
+                  2.847452997229993e-05,
+                  5.3087621927261354e-05
+                ],
+                "actual": [
+                  9.059906005859375e-06,
+                  2.849102020263672e-05,
+                  5.310773849487305e-05
+                ]
+              },
+              {
+                "native": [
+                  5,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  9.429454803466797e-05,
+                  0.00011867284774780273,
+                  0.00013828277587890625
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  9.050066582858564e-06,
+                  2.847452997229993e-05,
+                  5.3087621927261354e-05
+                ],
+                "actual": [
+                  9.059906005859375e-06,
+                  2.849102020263672e-05,
+                  5.310773849487305e-05
+                ]
+              },
+              {
+                "native": [
+                  6,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  9.429454803466797e-05,
+                  0.00011867284774780273,
+                  0.00013828277587890625
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  9.050066582858564e-06,
+                  2.847452997229993e-05,
+                  5.3087621927261354e-05
+                ],
+                "actual": [
+                  9.059906005859375e-06,
+                  2.849102020263672e-05,
+                  5.310773849487305e-05
+                ]
+              },
+              {
+                "native": [
+                  7,
+                  5
+                ],
+                "ambientB": 0.7998046875,
+                "incident": [
+                  9.429454803466797e-05,
+                  0.00011867284774780273,
+                  0.00013828277587890625
+                ],
+                "ownDiffuse": [
+                  0.2,
+                  0.5,
+                  0.8
+                ],
+                "reason": 0,
+                "surfaceVisible": true,
+                "expected": [
+                  9.050066582858564e-06,
+                  2.847452997229993e-05,
+                  5.3087621927261354e-05
+                ],
+                "actual": [
+                  9.059906005859375e-06,
+                  2.849102020263672e-05,
+                  5.310773849487305e-05
+                ]
+              }
+            ]
+          },
+          "boundary": "Actual water indirect texture readback compared with native ownership/depth/normal,actual quarter incident and SM307 B. Positive witnesses are visible floor receivers."
+        },
+        "ambientOnce": {
+          "tested": 3,
+          "maxError": 2.8453450750046128e-11,
+          "rows": [
+            {
+              "index": 2,
+              "native": [
+                30,
+                25
+              ],
+              "ambientB": 0.7998046875,
+              "incident": [
+                0.00641632080078125,
+                0.002796173095703125,
+                0.0025043487548828125
+              ],
+              "ownDiffuse": [
+                0.07500000298023224,
+                0.2849999964237213,
+                0.23499999940395355
+              ],
+              "reason": 0,
+              "surfaceVisible": true,
+              "expected": [
+                0.00023093116455996654,
+                0.0003824230868810341,
+                0.0002824215714175737
+              ],
+              "actual": [
+                0.00023093116760719568,
+                0.0003824230807367712,
+                0.00028242156258784235
+              ]
+            },
+            {
+              "index": 3,
+              "native": [
+                29,
+                39
+              ],
+              "ambientB": 0.7998046875,
+              "incident": [
+                0.006404876708984375,
+                0.0028209686279296875,
+                0.002452850341796875
+              ],
+              "ownDiffuse": [
+                0.10499999672174454,
+                0.3400000035762787,
+                0.2750000059604645
+              ],
+              "reason": 0,
+              "surfaceVisible": true,
+              "expected": [
+                0.0003227269660504184,
+                0.0004602696869506872,
+                0.00032369720519829224
+              ],
+              "actual": [
+                0.00032272699172608554,
+                0.00046026971540413797,
+                0.0003236971970181912
+              ]
+            },
+            {
+              "index": 5,
+              "native": [
+                57,
+                43
+              ],
+              "ambientB": 0.7998046875,
+              "incident": [
+                0.0025539398193359375,
+                0.0011615753173828125,
+                0.0009722709655761719
+              ],
+              "ownDiffuse": [
+                0.07500000298023224,
+                0.2849999964237213,
+                0.23499999940395355
+              ],
+              "reason": 0,
+              "surfaceVisible": true,
+              "expected": [
+                9.191939041194863e-05,
+                0.0001588647066238402,
+                0.0001096453892080032
+              ],
+              "actual": [
+                9.191939170705155e-05,
+                0.00015886471373960376,
+                0.00010964539978886023
+              ]
+            }
+          ],
+          "producer": "engine/webgpu_visibility.js"
+        },
+        "glass": {
+          "clear": [
+            0,
+            0,
+            0,
+            0.449951171875
+          ],
+          "frosted": [
+            0.00041675567626953125,
+            0.0002498626708984375,
+            0.0002655982971191406,
+            0.449951171875
+          ],
+          "explicitMaterial": true,
+          "final": {
+            "expected": [
+              0.12317093796618286,
+              0.17880146241188055,
+              0.21229551148172468
+            ],
+            "actual": [
+              0.1231689453125,
+              0.1788330078125,
+              0.2122802734375
+            ],
+            "maxError": 3.1545400619448216e-05,
+            "ambientB": 0.7998046875,
+            "directG": 0,
+            "colourSpace": "linear",
+            "units": "linear blended HDR radiance"
+          },
+          "direct": {
+            "positiveWitnesses": [
+              {
+                "angle": 90,
+                "native": [
+                  30,
+                  16
+                ],
+                "directG": 1,
+                "expected": [
+                  0.15584637487091127,
+                  0.22632482340753085,
+                  0.26872879833776503
+                ],
+                "actual": [
+                  0.1558837890625,
+                  0.226318359375,
+                  0.268798828125
+                ],
+                "maxError": 7.002978723497089e-05,
+                "directContribution": 0.05642999999999998,
+                "surfaceVisible": true,
+                "incident": [
+                  0.005924224853515625,
+                  0.0024433135986328125,
+                  0.0021839141845703125
+                ],
+                "supportReason": 0,
+                "canonicalLights": [
+                  {
+                    "id": "light:sm702:0",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      30,
+                      44,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      1,
+                      0.8900054069935289,
+                      0.692071056865372
+                    ],
+                    "intensity": 2.4,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  },
+                  {
+                    "id": "light:sm702:1",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      29.999999999999996,
+                      4,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      0.07323895587840543,
+                      0.44798841244188325,
+                      1
+                    ],
+                    "intensity": 0.45,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  }
+                ]
+              }
+            ],
+            "hardZero": {
+              "angle": 0,
+              "native": [
+                30,
+                16
+              ],
+              "directG": 0,
+              "expected": [
+                0.1231714816566557,
+                0.17880185782313351,
+                0.21229574625715614
+              ],
+              "actual": [
+                0.1231689453125,
+                0.1788330078125,
+                0.2122802734375
+              ],
+              "maxError": 3.114998936648572e-05,
+              "directContribution": 0,
+              "surfaceVisible": true,
+              "incident": [
+                0.005855560302734375,
+                0.002414703369140625,
+                0.00215911865234375
+              ],
+              "supportReason": 0,
+              "canonicalLights": [
+                {
+                  "id": "light:sm702:0",
+                  "type": "point",
+                  "typeValue": 0,
+                  "flags": 0,
+                  "group": "sm702",
+                  "position": [
+                    52,
+                    24,
+                    40
+                  ],
+                  "radius": 113.89999999999999,
+                  "color": [
+                    1,
+                    0.8900054069935289,
+                    0.692071056865372
+                  ],
+                  "intensity": 2.4,
+                  "direction": [
+                    1,
+                    0
+                  ],
+                  "innerCos": 1,
+                  "outerCos": -1
+                },
+                {
+                  "id": "light:sm702:1",
+                  "type": "point",
+                  "typeValue": 0,
+                  "flags": 0,
+                  "group": "sm702",
+                  "position": [
+                    8,
+                    24.000000000000004,
+                    40
+                  ],
+                  "radius": 113.89999999999999,
+                  "color": [
+                    0.07323895587840543,
+                    0.44798841244188325,
+                    1
+                  ],
+                  "intensity": 0.45,
+                  "direction": [
+                    1,
+                    0
+                  ],
+                  "innerCos": 1,
+                  "outerCos": -1
+                }
+              ]
+            },
+            "movingLightChanged": true,
+            "maximumError": 7.002978723497089e-05,
+            "tolerance": 0.0003,
+            "dimmerControls": [
+              {
+                "label": "dim-warm",
+                "native": [
+                  30,
+                  16
+                ],
+                "state": {
+                  "angle": 90,
+                  "actorX": 22,
+                  "intensity": 0.04,
+                  "lightColour": [
+                    1,
+                    0.95,
+                    0.85
+                  ]
+                },
+                "directG": 1,
+                "ambientB": 0.7998046875,
+                "directRGB": [
+                  0.054091724184592946,
+                  0.053347570568273696,
+                  0.05034471689916798
+                ],
+                "incident": [
+                  0.0031909942626953125,
+                  0.001377105712890625,
+                  0.0011758804321289062
+                ],
+                "supportReason": 0,
+                "expected": [
+                  0.13101421880042793,
+                  0.19021738120507128,
+                  0.22508813940687813
+                ],
+                "actual": [
+                  0.1309814453125,
+                  0.190185546875,
+                  0.22509765625
+                ],
+                "maxError": 3.2773487927934e-05,
+                "canonicalLights": [
+                  {
+                    "id": "light:sm702:0",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      30,
+                      44,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      1,
+                      0.8900054069935289,
+                      0.692071056865372
+                    ],
+                    "intensity": 0.096,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  },
+                  {
+                    "id": "light:sm702:1",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      29.999999999999996,
+                      4,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      0.07323895587840543,
+                      0.44798841244188325,
+                      1
+                    ],
+                    "intensity": 0.018000000000000002,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  }
+                ]
+              },
+              {
+                "label": "dim-blue",
+                "native": [
+                  30,
+                  16
+                ],
+                "state": {
+                  "angle": 90,
+                  "actorX": 22,
+                  "intensity": 0.04,
+                  "lightColour": [
+                    0.15,
+                    0.4,
+                    1
+                  ]
+                },
+                "directG": 1,
+                "ambientB": 0.7998046875,
+                "directRGB": [
+                  0.002036982527343835,
+                  0.013146792664141314,
+                  0.06669444179214458
+                ],
+                "incident": [
+                  0.00150299072265625,
+                  0.0006542205810546875,
+                  0.0006151199340820312
+                ],
+                "supportReason": 0,
+                "expected": [
+                  0.12316379814721029,
+                  0.18145908274533984,
+                  0.22921281986507905
+                ],
+                "actual": [
+                  0.1231689453125,
+                  0.1815185546875,
+                  0.229248046875
+                ],
+                "maxError": 5.947194216016083e-05,
+                "canonicalLights": [
+                  {
+                    "id": "light:sm702:0",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      30,
+                      44,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      0.01960664851623822,
+                      0.13286832155381798,
+                      1
+                    ],
+                    "intensity": 0.096,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  },
+                  {
+                    "id": "light:sm702:1",
+                    "type": "point",
+                    "typeValue": 0,
+                    "flags": 0,
+                    "group": "sm702",
+                    "position": [
+                      29.999999999999996,
+                      4,
+                      40
+                    ],
+                    "radius": 113.89999999999999,
+                    "color": [
+                      0.07323895587840543,
+                      0.44798841244188325,
+                      1
+                    ],
+                    "intensity": 0.018000000000000002,
+                    "direction": [
+                      1,
+                      0
+                    ],
+                    "innerCos": 1,
+                    "outerCos": -1
+                  }
+                ]
+              }
+            ],
+            "unsaturatedCanonicalRGBChanged": true
+          }
+        },
+        "exemptStages": [
+          {
+            "stage": "world-additive",
+            "exact": true
+          },
+          {
+            "stage": "top-alpha",
+            "exact": true
+          },
+          {
+            "stage": "post-effects",
+            "exact": true
+          },
+          {
+            "stage": "objective",
+            "exact": true
+          },
+          {
+            "stage": "guide",
+            "exact": true
+          }
+        ],
+        "refraction": {
+          "tested": 2174,
+          "rejected": 36,
+          "maxError": 0,
+          "actualSettings": {
+            "waterQuality": 3,
+            "waterStrength": 3,
+            "waterWaveScale": 5,
+            "waterWaveSpeed": 0.8,
+            "shoreFoamStrength": 1.05,
+            "waterRippleStrength": 1,
+            "waterNormalStrength": 3,
+            "waterDetailStrength": 3,
+            "waterHighlightStrength": 1.55,
+            "waterEdgeStrength": 1.42,
+            "waterRefractionStrength": 3,
+            "waterDepthReject": 0.001,
+            "baseColor": [
+              0.2,
+              0.5,
+              0.8
+            ],
+            "foamColor": [
+              0.72,
+              0.88,
+              0.98
+            ],
+            "highlightColor": [
+              0.78,
+              0.92,
+              1
+            ],
+            "advancedLighting": true,
+            "indirectWeight": 0.6,
+            "surface": {
+              "worldZ": 64,
+              "category": "dynamic",
+              "layer": 0,
+              "bias": 0
+            },
+            "worldScale": 1
+          },
+          "boundary": "Bounded control stress; actual production depth readbacks and WGSL refraction output. Offset-rounding cases near half-integer skipped explicitly."
+        },
+        "feedbackRejected": true,
+        "resize": {
+          "extent": {
+            "width": 71,
+            "height": 55
+          },
+          "oldExtentRejected": true,
+          "coldIndirectNeutral": true,
+          "actualWater": true,
+          "actualFoliage": true
+        }
+      },
+      "motion": [
+        {
+          "angle": 0,
+          "actorX": 18,
+          "indirectMax": 0.006500244140625,
+          "dsoMax": 1,
+          "gtaoMin": 0.9799804091453552,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 2.24609375,
+          "glassRGB": [
+            0.1231689453125,
+            0.1788330078125,
+            0.2122802734375
+          ],
+          "glassDirectG": 0,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 0,
+            "expected": [
+              0.1231714816566557,
+              0.17880185782313351,
+              0.21229574625715614
+            ],
+            "actual": [
+              0.1231689453125,
+              0.1788330078125,
+              0.2122802734375
+            ],
+            "maxError": 3.114998936648572e-05,
+            "directContribution": 0,
+            "surfaceVisible": true,
+            "incident": [
+              0.005855560302734375,
+              0.002414703369140625,
+              0.00215911865234375
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  52,
+                  24,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  8,
+                  24.000000000000004,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 45,
+          "actorX": 20,
+          "indirectMax": 0.006427764892578125,
+          "dsoMax": 1,
+          "gtaoMin": 0.9798648357391357,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.8447265625,
+          "glassRGB": [
+            0.1231689453125,
+            0.1788330078125,
+            0.2122802734375
+          ],
+          "glassDirectG": 0,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 0,
+            "expected": [
+              0.12317664671614768,
+              0.17880502111315733,
+              0.21229903311319648
+            ],
+            "actual": [
+              0.1231689453125,
+              0.1788330078125,
+              0.2122802734375
+            ],
+            "maxError": 2.7986699342674726e-05,
+            "directContribution": 0,
+            "surfaceVisible": true,
+            "incident": [
+              0.00592803955078125,
+              0.002445220947265625,
+              0.002185821533203125
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  45.55634918610404,
+                  38.14213562373095,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  14.443650813895951,
+                  9.85786437626905,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 90,
+          "actorX": 22,
+          "indirectMax": 0.006435394287109375,
+          "dsoMax": 1,
+          "gtaoMin": 0.977820098400116,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.66796875,
+          "glassRGB": [
+            0.1558837890625,
+            0.226318359375,
+            0.268798828125
+          ],
+          "glassDirectG": 1,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 1,
+            "expected": [
+              0.15584637487091127,
+              0.22632482340753085,
+              0.26872879833776503
+            ],
+            "actual": [
+              0.1558837890625,
+              0.226318359375,
+              0.268798828125
+            ],
+            "maxError": 7.002978723497089e-05,
+            "directContribution": 0.05642999999999998,
+            "surfaceVisible": true,
+            "incident": [
+              0.005924224853515625,
+              0.0024433135986328125,
+              0.0021839141845703125
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  30,
+                  44,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  29.999999999999996,
+                  4,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 135,
+          "actorX": 24,
+          "indirectMax": 0.006378173828125,
+          "dsoMax": 1,
+          "gtaoMin": 0.9755858182907104,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.6552734375,
+          "glassRGB": [
+            0.1231689453125,
+            0.1788330078125,
+            0.2122802734375
+          ],
+          "glassDirectG": 0,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 0,
+            "expected": [
+              0.1231701224304736,
+              0.17880185782313351,
+              0.21229574625715614
+            ],
+            "actual": [
+              0.1231689453125,
+              0.1788330078125,
+              0.2122802734375
+            ],
+            "maxError": 3.114998936648572e-05,
+            "directContribution": 0,
+            "surfaceVisible": true,
+            "incident": [
+              0.00583648681640625,
+              0.002414703369140625,
+              0.00215911865234375
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  14.443650813895957,
+                  38.14213562373095,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  45.55634918610404,
+                  9.857864376269045,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 180,
+          "actorX": 26,
+          "indirectMax": 0.00595855712890625,
+          "dsoMax": 1,
+          "gtaoMin": 0.9770186543464661,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.65234375,
+          "glassRGB": [
+            0.12310791015625,
+            0.1787109375,
+            0.2122802734375
+          ],
+          "glassDirectG": 0,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 0,
+            "expected": [
+              0.12312091844268147,
+              0.17876370063722136,
+              0.2122523128023371
+            ],
+            "actual": [
+              0.12310791015625,
+              0.1787109375,
+              0.2122802734375
+            ],
+            "maxError": 5.2763137221356615e-05,
+            "directContribution": 0,
+            "surfaceVisible": true,
+            "incident": [
+              0.005146026611328125,
+              0.0020465850830078125,
+              0.0018062591552734375
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  8,
+                  24.000000000000004,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  52,
+                  23.999999999999996,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 225,
+          "actorX": 28,
+          "indirectMax": 0.004917144775390625,
+          "dsoMax": 1,
+          "gtaoMin": 0.9746092557907104,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.66015625,
+          "glassRGB": [
+            0,
+            0,
+            0
+          ],
+          "glassDirectG": 1,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 1,
+            "expected": [
+              0,
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0,
+              0
+            ],
+            "maxError": 0,
+            "directContribution": 0,
+            "surfaceVisible": false,
+            "incident": [
+              0,
+              0,
+              0
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  14.443650813895951,
+                  9.85786437626905,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  45.55634918610405,
+                  38.14213562373095,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 270,
+          "actorX": 30,
+          "indirectMax": 0.00547027587890625,
+          "dsoMax": 1,
+          "gtaoMin": 0.9782654643058777,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 1.95703125,
+          "glassRGB": [
+            0,
+            0,
+            0
+          ],
+          "glassDirectG": 1,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 1,
+            "expected": [
+              0,
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0,
+              0
+            ],
+            "maxError": 0,
+            "directContribution": 0,
+            "surfaceVisible": false,
+            "incident": [
+              0,
+              0,
+              0
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  29.999999999999996,
+                  4,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  30.000000000000007,
+                  44,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        },
+        {
+          "angle": 315,
+          "actorX": 32,
+          "indirectMax": 0.006229400634765625,
+          "dsoMax": 1,
+          "gtaoMin": 0.9803956151008606,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true,
+          "mixedMax": 2.3515625,
+          "glassRGB": [
+            0,
+            0,
+            0
+          ],
+          "glassDirectG": 0,
+          "glassAmbientB": 0.7998046875,
+          "glassOracle": {
+            "native": [
+              30,
+              16
+            ],
+            "directG": 0,
+            "expected": [
+              0,
+              0,
+              0
+            ],
+            "actual": [
+              0,
+              0,
+              0
+            ],
+            "maxError": 0,
+            "directContribution": 0,
+            "surfaceVisible": false,
+            "incident": [
+              0,
+              0,
+              0
+            ],
+            "supportReason": 0,
+            "canonicalLights": [
+              {
+                "id": "light:sm702:0",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  45.55634918610404,
+                  9.857864376269045,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  1,
+                  0.8900054069935289,
+                  0.692071056865372
+                ],
+                "intensity": 2.4,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              },
+              {
+                "id": "light:sm702:1",
+                "type": "point",
+                "typeValue": 0,
+                "flags": 0,
+                "group": "sm702",
+                "position": [
+                  14.443650813895973,
+                  38.142135623730965,
+                  40
+                ],
+                "radius": 113.89999999999999,
+                "color": [
+                  0.07323895587840543,
+                  0.44798841244188325,
+                  1
+                ],
+                "intensity": 0.45,
+                "direction": [
+                  1,
+                  0
+                ],
+                "innerCos": 1,
+                "outerCos": -1
+              }
+            ]
+          }
+        }
+      ],
+      "disocclusion": [
+        {
+          "state": {
+            "deletedColumns": 4
+          },
+          "rejectedQuarterPixels": 36,
+          "currentIrradianceExact": true,
+          "maximum": 0.0012941360473632812
+        },
+        {
+          "state": {
+            "deletedColumns": 8
+          },
+          "rejectedQuarterPixels": 50,
+          "currentIrradianceExact": true,
+          "maximum": 0.006618499755859375
+        },
+        {
+          "state": {
+            "donor": false
+          },
+          "rejectedQuarterPixels": 61,
+          "currentIrradianceExact": true,
+          "maximum": 0.00028896331787109375
+        },
+        {
+          "state": {
+            "revealed": true
+          },
+          "rejectedQuarterPixels": 52,
+          "currentIrradianceExact": true,
+          "maximum": 0.00028896331787109375
+        }
+      ],
+      "resets": [
+        {
+          "name": "room",
+          "indirectNeutral": true
+        },
+        {
+          "name": "camera",
+          "indirectNeutral": true
+        },
+        {
+          "name": "light",
+          "indirectNeutral": true
+        }
+      ],
+      "pathological": [
+        {
+          "frame": 0,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0,
+          "resolvedMax": 0,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 1,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.0029239654541015625,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 2,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.002925872802734375,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 3,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.0029277801513671875,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 4,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.0029296875,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 5,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.0029315948486328125,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 6,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.002933502197265625,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 7,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.0029354095458984375,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 8,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.00293731689453125,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 9,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.00293731689453125,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 10,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.00293731689453125,
+          "mixedMax": 3.91796875
+        },
+        {
+          "frame": 11,
+          "inputLightMultiplier": 8,
+          "energyMax": 0.003,
+          "rawMax": 0.002956390380859375,
+          "resolvedMax": 0.00293731689453125,
+          "mixedMax": 3.91796875
+        }
+      ],
+      "captureReadbacks": {
+        "baseline-mixed": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "9527157717f81e70b9dbbc69faa5e9b59373ac0207143eba325fc6d6942f0bdb"
+        },
+        "candidate-mixed": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "4c940af15b47e7a23b124eafb2e30e31a3ca176d2bfc7091427c5799b4f571ae"
+        },
+        "actor-before": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "4c940af15b47e7a23b124eafb2e30e31a3ca176d2bfc7091427c5799b4f571ae"
+        },
+        "indirect": {
+          "width": 17,
+          "height": 13,
+          "components": 884,
+          "float32LEsha256": "02642e5dde6df1ef0b8dfd2719ec8ee6d741f601a2ceed8916ddd30d97d7f476"
+        },
+        "visibility": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "5c463670745d725bc9522675b048a275b9d7111a96f72c5e86b3b7fe660815bc"
+        },
+        "water-indirect": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "502e3c15070a603d12f1ab0a705e677497be193c834e1059c8780f4d6e6be8bb"
+        },
+        "guard": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "8f2a0961030afae21edabc90a4c7c0f706991c2eebbb2762aa0ece9d002e2ec0"
+        },
+        "actor-after": {
+          "width": 67,
+          "height": 51,
+          "components": 13668,
+          "float32LEsha256": "d436b42672c63a46564d94348f1341610086328ab140e95c5dd81a8548365fc8"
+        }
+      },
+      "rawReportSha256": "32bdc32dbaccdfb64710be2667fca8888706dfd4740d941ab3a145e9b48de81e",
+      "actualFixturePngSha256": "d70a340bfb46ed06ff7f4424a89f8ecb3ec325253641556fcb4f93df25bad0dc"
+    }
+  },
+  "sourcePatches": {
+    "engine/webgpu_foliage.js": "47db71c382079c4cd10c9c1c7ec0ec8d5f9fde3e",
+    "webgpu-forward-lighting-smoke.html": "0ca1fd94fdca339648c48a42ce0c5902dada5f27"
+  },
+  "sourceByteIdentity": "Borrowed files match the b071 base exactly, including the visibility module without a trailing newline. The observer HTML patch is identical in both cases; only foliage shader source differs between before and after."
+}

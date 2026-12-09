@@ -1,0 +1,5048 @@
+{
+  "archives": {
+    "campaign-auto": {
+      "artifactId": 16237143518,
+      "bytes": 1407635,
+      "gitBlobSha1": "d67850fbec92a3ede69e182a766e373dc0da0ea4",
+      "members": [
+        {
+          "bytes": 46484,
+          "file": "00-controls-and-movement-webgl2.png",
+          "sha256": "e595a02d56050cf6db1416f2994cb1bac3ca5bf6f7b8ca6a8657c8d7ae0e2b22"
+        },
+        {
+          "bytes": 44542,
+          "file": "00-ordinary-startup-webgl2.png",
+          "sha256": "f7e4bad47aa745a63511924beee5acd334197eda9e397d1d4ff06d640a1e6f8b"
+        },
+        {
+          "bytes": 69615,
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "95125e515c9f9f9ad30a5154ee9e0bb8d2b6e5f8860e26bd0afaf27435abba08"
+        },
+        {
+          "bytes": 107489,
+          "file": "01-signal_orchard.png",
+          "sha256": "ea302ccd3310b1bed2fec2d9cdaeddee6ccc2af82df05207d625cc71960e0d67"
+        },
+        {
+          "bytes": 109178,
+          "file": "02-wet_relay.png",
+          "sha256": "2ddb2a4953efce92d98154cb2eef0b9ffaf4edf21a34d182bd43a2f85b4315b5"
+        },
+        {
+          "bytes": 113916,
+          "file": "03-greenhouse_below.png",
+          "sha256": "646f53d87913cfbd2f3a0722dc4dab46e1fb3f5ba5341aedd37986e98bf645bc"
+        },
+        {
+          "bytes": 113974,
+          "file": "04-pump_choir.png",
+          "sha256": "44dfba02a299c0efe574dd156bd0f6eba0707227a1c07321c039647b19edc98a"
+        },
+        {
+          "bytes": 110780,
+          "file": "05-sleeper_gantry.png",
+          "sha256": "5fe68b238be10042fe570b0bb971fcb1533935afc7e425c896a86099f2616ba4"
+        },
+        {
+          "bytes": 115347,
+          "file": "06-field_of_small_machines.png",
+          "sha256": "9fe82ca26290c632c0aab065bacc49a0043c7f85411ee790531b7a46ba868c34"
+        },
+        {
+          "bytes": 110852,
+          "file": "07-dusk_switchyard.png",
+          "sha256": "a9e8dcd0859ef9c7aad807c66bfa3993baa67f18c46a3028ae3357636a8b4dd1"
+        },
+        {
+          "bytes": 114759,
+          "file": "08-edge_station.png",
+          "sha256": "cc57db7785eefc76316e3369f8e8b890413f6d4d7197b92cd2911f3a877233fb"
+        },
+        {
+          "bytes": 141631,
+          "file": "09-edge_of_night.png",
+          "sha256": "f49e9ba3f4181dca7d390e4d74615af91e564f978fa9ba346ee2515df8637466"
+        },
+        {
+          "bytes": 144585,
+          "file": "10-editor-restored.png",
+          "sha256": "edba1ca7a2a68ceebdfff8aad96ed2584240f8a36735a01b3bbd5d6908533c77"
+        },
+        {
+          "bytes": 2214,
+          "file": "SHA256SUMS.txt",
+          "sha256": "e4cb044b614a8fbc58e4d21fbba9c4bb9b4314f572b92a6d1ed3370021c82360"
+        },
+        {
+          "bytes": 4523,
+          "file": "browser.log",
+          "sha256": "516911204336b954dae3f88ba93b7d1fd65108a837d5c83000c0ea14c4084cdc"
+        },
+        {
+          "bytes": 21916,
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "bytes": 1114,
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "bytes": 11931,
+          "file": "room-00.json",
+          "sha256": "98a1f79c215c9948aa3b3440e7ffd404b74b7fad1ebee5ccfc2730b869f10db0"
+        },
+        {
+          "bytes": 708532,
+          "file": "report.json",
+          "sha256": "ace0f0822c52d8b8cd099ba698945f016905c46b97cfa2798dce55e342a8a081"
+        },
+        {
+          "bytes": 12207,
+          "file": "room-01.json",
+          "sha256": "52ca455dc77a4b9b2ff3b3bd53dde12917bb3fcf79e5f526593eb1ee700eb51b"
+        },
+        {
+          "bytes": 12591,
+          "file": "room-02.json",
+          "sha256": "6af2f4583f057aa0f97c6fc2ce75525ed4ff4279e6e242e9a599b1c5fa4a5a5a"
+        },
+        {
+          "bytes": 12868,
+          "file": "room-03.json",
+          "sha256": "a28f6a62611b6fd6d9e44fe3e1324236c02f1aa13aa20dab15d7b500a9eb78e5"
+        },
+        {
+          "bytes": 13222,
+          "file": "room-04.json",
+          "sha256": "e0247e3c5c9408b2f2cfea40900eb487103c15b66013e63d7c53159f334e6b0b"
+        },
+        {
+          "bytes": 13696,
+          "file": "room-05.json",
+          "sha256": "3d9a1622c09ca9c82380516a22ae7f7c6db23df38f2395e6f063911d42a3f90a"
+        },
+        {
+          "bytes": 14068,
+          "file": "room-06.json",
+          "sha256": "f8c5d81d45deb4dabfe6aed85ec6acd72392cd406a52103202ca2912dfa12f1b"
+        },
+        {
+          "bytes": 14398,
+          "file": "room-07.json",
+          "sha256": "dc5691dba737312358e5d37efd74a5d34842fe03c8210874bfcb30d13df34754"
+        },
+        {
+          "bytes": 14724,
+          "file": "room-08.json",
+          "sha256": "6940854ddd582d733a983af8f383117e43fea074adc58f7fdc24828edb1b3e81"
+        }
+      ],
+      "sha256": "dfb17ae9cae440d7c6907013bd7137a2840ebfa05e7105111a24f747aad8cde6"
+    },
+    "campaign-webgl2": {
+      "artifactId": 16237012081,
+      "bytes": 1386944,
+      "gitBlobSha1": "7abc71ec711f2d17d50ddbf41f1222f20aeac9ef",
+      "members": [
+        {
+          "bytes": 44074,
+          "file": "00-controls-and-movement-webgl2.png",
+          "sha256": "3dd6feaa7d759e27fef0ee952a81b18dda6524439b5ad56998ce5be4c39ff5f3"
+        },
+        {
+          "bytes": 42280,
+          "file": "00-ordinary-startup-webgl2.png",
+          "sha256": "9ec0195b45a3b2f2151481ec4feb487ac6a45ec204cae9368e782c3294d167ad"
+        },
+        {
+          "bytes": 65229,
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "a8e5260280269ad5c302d07f4f31e4edb65069d36b6f15376255726d428efcaa"
+        },
+        {
+          "bytes": 105613,
+          "file": "01-signal_orchard.png",
+          "sha256": "81d66df360fab42b7462e644646d3b6032e5535989701e79bde553a1cae962e1"
+        },
+        {
+          "bytes": 106745,
+          "file": "02-wet_relay.png",
+          "sha256": "6059b2000f7e5ef4789ebe8acb0c01b57fb065365dc0b852c1bef3050efad556"
+        },
+        {
+          "bytes": 113829,
+          "file": "03-greenhouse_below.png",
+          "sha256": "867c884438c888044836106d16eb497c246d6fe756a2e5f39d817d932330ba22"
+        },
+        {
+          "bytes": 112623,
+          "file": "04-pump_choir.png",
+          "sha256": "05ab688c202fd7af7ef780f2f58727e79793d6aa2769614e908e65b2d6100bfd"
+        },
+        {
+          "bytes": 109238,
+          "file": "05-sleeper_gantry.png",
+          "sha256": "f2d6ad3bdebf7b38e0df8dd46b0758841c9e4fc162f6593a37245e8ab7d07e00"
+        },
+        {
+          "bytes": 113955,
+          "file": "06-field_of_small_machines.png",
+          "sha256": "a51c299c1211d80dea5bf14335f151b98fa7519fe964fbc1d876efcbdc6d0a91"
+        },
+        {
+          "bytes": 112350,
+          "file": "07-dusk_switchyard.png",
+          "sha256": "c90186d492ddaf397e5db2dfc0e6646324c4848b4407577305f6383a90e87d9c"
+        },
+        {
+          "bytes": 113526,
+          "file": "08-edge_station.png",
+          "sha256": "cf283c0f15a3b82f98c3a634f9164707d77e5224371afef67aeef949c070e767"
+        },
+        {
+          "bytes": 140294,
+          "file": "09-edge_of_night.png",
+          "sha256": "bee126e770a98ea03c5e6cacf61b02002e816873864585c1c39cf74b0a071476"
+        },
+        {
+          "bytes": 142846,
+          "file": "10-editor-restored.png",
+          "sha256": "e02e4b1d05bc15f422e1ae777bc64eae74ceac354c00deb7d443f766c9958982"
+        },
+        {
+          "bytes": 2214,
+          "file": "SHA256SUMS.txt",
+          "sha256": "3c2063a606155749b45c3459d543ff9b2a31dd97d7a713393e52ff5c0361cab7"
+        },
+        {
+          "bytes": 4523,
+          "file": "browser.log",
+          "sha256": "201551e9b63be07a57beaa251b69dabebe04f786299af01c71cfbdac5a6fd2d1"
+        },
+        {
+          "bytes": 21916,
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "bytes": 1114,
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "bytes": 709554,
+          "file": "report.json",
+          "sha256": "67f85559ef36a68c5b9704a29e1b60d5c67ad138f663163d90cb2e44cbba1649"
+        },
+        {
+          "bytes": 11949,
+          "file": "room-00.json",
+          "sha256": "c2aaee173a0137b2c2a9c35b537aae0a0ff391b207613223beba51baf3b93fb5"
+        },
+        {
+          "bytes": 12215,
+          "file": "room-01.json",
+          "sha256": "053818283f7af023038379ebd3db6555eae0cec72b7535917f952741fb41001a"
+        },
+        {
+          "bytes": 12601,
+          "file": "room-02.json",
+          "sha256": "66aad7dd631adc3819f59e9035d526753cff45336a38c1dc1467406cd198adad"
+        },
+        {
+          "bytes": 12875,
+          "file": "room-03.json",
+          "sha256": "3f56af2e418fe15be4dfb24916cc329901b513bc7f5f8d2653dc0ec6e506bf73"
+        },
+        {
+          "bytes": 13231,
+          "file": "room-04.json",
+          "sha256": "a2db695de17a9a5befd4ab8f91c81f50b2167dc5b4cd7d7db9259fe7d39281ec"
+        },
+        {
+          "bytes": 13703,
+          "file": "room-05.json",
+          "sha256": "a8c200899bd9e7facf2ceff956431e39bc35544e30980e2c695297dcf12f2d6a"
+        },
+        {
+          "bytes": 14080,
+          "file": "room-06.json",
+          "sha256": "6e8d758c12d6d7bb42f962d557cfcc1a430d0613faba4673060804676d2c58ab"
+        },
+        {
+          "bytes": 14401,
+          "file": "room-07.json",
+          "sha256": "c6ca5207e98fd8287b7aca726851ad829ba4ec661beae1faae2f19229db070ed"
+        },
+        {
+          "bytes": 14734,
+          "file": "room-08.json",
+          "sha256": "a5de93a41d1540b31b1bc9be830a5e58b013646cf217c8120b71cee7d1bfaaa2"
+        }
+      ],
+      "sha256": "69b3972f10e222e281f48d05476d60bfe634585c5684ab7499238eb1ae4f1da2"
+    },
+    "campaign-webgpu": {
+      "artifactId": 16239510005,
+      "bytes": 8999145,
+      "gitBlobSha1": "e02ebb756d47c5ed96998584b2874d3ce44aa90c",
+      "members": [
+        {
+          "bytes": 572694,
+          "file": "00-controls-and-movement-webgpu.png",
+          "sha256": "6b478935098453ef3249939fdddac2d0bd450cc503363e831e5970000dc13de7"
+        },
+        {
+          "bytes": 400094,
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "aef56c5eabc50a7566fe81f08521dbbea5b3fe981c520d15d855a3bd225150f9"
+        },
+        {
+          "bytes": 572738,
+          "file": "00-ordinary-startup-webgpu.png",
+          "sha256": "3073d50b66fcc1aed22fcf925c3abcde9bac93c162fc77eb4501a3ca120564dc"
+        },
+        {
+          "bytes": 592371,
+          "file": "01-signal_orchard.png",
+          "sha256": "20da3d6435d7902bd1acfd32c90e85f3954cd7a11e9ff37e384e85f08c22b59e"
+        },
+        {
+          "bytes": 603982,
+          "file": "02-wet_relay.png",
+          "sha256": "4822bce3fbbf19a9083c9b2d849f6ee3e3228b5b02397d8a7e39ee73b3eef3e8"
+        },
+        {
+          "bytes": 606717,
+          "file": "03-greenhouse_below.png",
+          "sha256": "cbb7e29a7ff7e094bce825c2d6bfea77a62f8293051d889cf7bd4ffabac1b4ca"
+        },
+        {
+          "bytes": 617621,
+          "file": "04-pump_choir.png",
+          "sha256": "3a4deecf70b9a9bef7a3a3793bd625669be837345ad70df0640b885aec07ce27"
+        },
+        {
+          "bytes": 610164,
+          "file": "05-sleeper_gantry.png",
+          "sha256": "5a3cb46aa781c1ee686f3efa0a1e578468e72461a9c035708e202a33951ce7be"
+        },
+        {
+          "bytes": 621318,
+          "file": "06-field_of_small_machines.png",
+          "sha256": "7e0b7f0f0cd872984af47300578b630446add306eeb89d6751683def9d9c3a91"
+        },
+        {
+          "bytes": 616427,
+          "file": "07-dusk_switchyard.png",
+          "sha256": "9cb228d7b864d88ac67194c1c143155c171d34b462fdcba251e3ae22f4e0ba32"
+        },
+        {
+          "bytes": 619502,
+          "file": "08-edge_station.png",
+          "sha256": "141a0d593d0717c8f6bf038b477b0b43d58310637779ddb8a0de6e8a14838e4b"
+        },
+        {
+          "bytes": 636008,
+          "file": "09-edge_of_night.png",
+          "sha256": "1b9d103c3d0a3ce52ba601b8f7b6d5b47985908b0de11d9e0a0eb9b2464a466b"
+        },
+        {
+          "bytes": 633441,
+          "file": "10-editor-restored.png",
+          "sha256": "f10d58c9bb398bf75eb8e9529f4fe3bca594f89b9deb8a259bc972bd4b7277b6"
+        },
+        {
+          "bytes": 142816,
+          "file": "11-explicit-webgl2-fallback.png",
+          "sha256": "738115a27a868269224ca153cdb4e869ad48c25265bd633b52aa70528ea76f51"
+        },
+        {
+          "bytes": 633393,
+          "file": "12-restored-webgpu.png",
+          "sha256": "8cbd326e8ff00077ace82e9d1ed44edae681d0c8244df49b159a044dec2075ac"
+        },
+        {
+          "bytes": 142815,
+          "file": "13-actual-device-loss-fallback.png",
+          "sha256": "4b196e79e0a18a609ffe1a96c7cadc90b7da4d773eac93217e0a07bb1544f191"
+        },
+        {
+          "bytes": 2502,
+          "file": "SHA256SUMS.txt",
+          "sha256": "5dfc30daa622279c94103f0460d0434816aee430c128849dcd438eded6dafd93"
+        },
+        {
+          "bytes": 4523,
+          "file": "browser.log",
+          "sha256": "1f2ce07e8ca66041176f5b82882339d79b2853a0eda9f3fe2beecc2f11e2c6fd"
+        },
+        {
+          "bytes": 21916,
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "bytes": 1114,
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "bytes": 2763498,
+          "file": "report.json",
+          "sha256": "78b4511172d61100a566e36e749a694227c15faaa7846421eedf03497e13c287"
+        },
+        {
+          "bytes": 46522,
+          "file": "room-00.json",
+          "sha256": "deab61c772a269547d7714af4e59bc59ecf16e8ec09b7746e9f1561645e008b9"
+        },
+        {
+          "bytes": 46909,
+          "file": "room-01.json",
+          "sha256": "6d765b0f5bfbb9f2c12487d6709d0921c6db0fb5047741492a361b49082d52fd"
+        },
+        {
+          "bytes": 47467,
+          "file": "room-02.json",
+          "sha256": "085763b04d2c302fb8295edb6e7ea8fc7922f614cd754faa812b17a2b442e1c5"
+        },
+        {
+          "bytes": 47837,
+          "file": "room-03.json",
+          "sha256": "aba5d42251cdebafd3eb58f4c57f644a88147f0b93eb78445013a11afaa6db36"
+        },
+        {
+          "bytes": 48353,
+          "file": "room-04.json",
+          "sha256": "9a1a1ba2b8152c2e30119e03822fbd93fa5bb1e42fc9c5adbc910cd67afce01d"
+        },
+        {
+          "bytes": 48891,
+          "file": "room-05.json",
+          "sha256": "15c9156abe91381266fb5b2fe88ca3828eafb2673733d0413d03cb0a2f8061f4"
+        },
+        {
+          "bytes": 49386,
+          "file": "room-06.json",
+          "sha256": "92600b7d155249c76e1d72016d8bf63f03b3d89defe727899928de7186c836b2"
+        },
+        {
+          "bytes": 49543,
+          "file": "room-07.json",
+          "sha256": "737a40076ce41cba5b2ee582073f27917cc71e94e9953fe906abab12b6344afa"
+        },
+        {
+          "bytes": 49996,
+          "file": "room-08.json",
+          "sha256": "6abdb228c70d09cccc2514b9446f91d267d1af87388c88935eb2f7cd80e506db"
+        }
+      ],
+      "sha256": "9250fa79f7a029af174bb0e4ff61ae6ed8cebd94d8880c2b4c89d41c82dcecae"
+    },
+    "core-verification": {
+      "artifactId": 16237461544,
+      "bytes": 20519,
+      "gitBlobSha1": "cbfa9255f0e1fbf3ad54bac99fdc50f0326d655e",
+      "members": [
+        {
+          "bytes": 95959,
+          "file": "core-checks.json",
+          "sha256": "807d92d4e4d8f75bcc006e88cc6b8bb3e61316be245785758c93f981dd76da05"
+        },
+        {
+          "bytes": 503,
+          "file": "failure-probe.json",
+          "sha256": "b507287b734aeeee4de7a24822abac1e9e4807f80e4daece15c3d009ea2c622c"
+        },
+        {
+          "bytes": 5378,
+          "file": "pseudo-depth-debug.json",
+          "sha256": "225ee0780fddeff8e0944eb9c52423c513e760480388ff1552d15a53f692405e"
+        },
+        {
+          "bytes": 4774,
+          "file": "pseudo-depth-fixtures.svg",
+          "sha256": "ebd7d4cf1897ad968b490fe08226a8672fc710a005b4ba511f6b0418140dc424"
+        }
+      ],
+      "sha256": "7493ac60e6e752b493409f23fdd10defbf5eac7e5ef0a2113a4deb9b1d94578c"
+    },
+    "glsl-verification": {
+      "artifactId": 16237147716,
+      "bytes": 557,
+      "gitBlobSha1": "d87c43cfb689b6c8c4f51354eeeb4dc3462a04af",
+      "members": [
+        {
+          "bytes": 660,
+          "file": "glsl-checks.json",
+          "sha256": "a653c6994a8ae38030c49c2a0c536a3c5ac9a4b48b72fd00279b48064179a100"
+        }
+      ],
+      "sha256": "4daae2ea1143b89acce74e33dadfb88be4d2a74044c01c2af919763407e394b2"
+    },
+    "native-presentation": {
+      "artifactId": 16237590489,
+      "bytes": 2282579,
+      "gitBlobSha1": "7beb338e970b4f2779bde021056eb0275e1c28e2",
+      "members": [
+        {
+          "bytes": 572175,
+          "file": "00-controls-and-movement-webgpu.png",
+          "sha256": "6a65aece8d9168aac3d29107c53f895ddf92d31d3c0a9d60bc07d309691b13cf"
+        },
+        {
+          "bytes": 399994,
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "827d6671799f34ef6806273c6e48b086da148479f6e9c64edab7d4b9bc49b816"
+        },
+        {
+          "bytes": 571931,
+          "file": "00-ordinary-startup-webgpu.png",
+          "sha256": "5f7b9478c0c1e74cddf815c05f678f6965367a5d80eb7dff50b3fed67ed9bd01"
+        },
+        {
+          "bytes": 45404,
+          "file": "11-explicit-webgl2-fallback.png",
+          "sha256": "652729d7d08918d00d984ef7e5b1b4abaf5ee24c636f36bdf86115e362e393ae"
+        },
+        {
+          "bytes": 572043,
+          "file": "12-restored-webgpu.png",
+          "sha256": "fcfad5dfaa7f796d631274dbb25df3d7aa0fea39fd0745f2ba131b7a66935ad8"
+        },
+        {
+          "bytes": 45401,
+          "file": "13-actual-device-loss-fallback.png",
+          "sha256": "97f3023edf2e7d04cc0417eac9d399d2457b5ef26d847ee384c296b48b392dee"
+        },
+        {
+          "bytes": 910,
+          "file": "SHA256SUMS.txt",
+          "sha256": "23465d9fa6a1079870db6b6655ca119ae55975b3f4fbb2075382ffff6676ce5e"
+        },
+        {
+          "bytes": 4523,
+          "file": "browser.log",
+          "sha256": "53acfed7f98a7f43e97c4a3453bb60bf818a3d665aca21ce2e218325369577b0"
+        },
+        {
+          "bytes": 21916,
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "bytes": 1114,
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "bytes": 515037,
+          "file": "report.json",
+          "sha256": "39359496020e19f8d1fc4481e5728d7045c5c6116f90d6bb83fe8c35d785d722"
+        }
+      ],
+      "sha256": "01e67d4a7bfe53c06a25fee3000a64069095b661aafcbc28ec8155cee1fe70ba"
+    },
+    "package-verification": {
+      "artifactId": 16235293916,
+      "bytes": 11238,
+      "gitBlobSha1": "5930248a8e4ac3e53bb9710d96641ebe471029f5",
+      "members": [
+        {
+          "bytes": 49843,
+          "file": "clean-package.json",
+          "sha256": "df58a6fbef65d412ebf2d3bb0481d0bcec6e6da58c90998d256ebece9ac58bf8"
+        }
+      ],
+      "sha256": "4b5101a0cb0765750548bdd99c06e02e5346310c69019cb309cea7752815430f"
+    },
+    "render-transform-browser": {
+      "artifactId": 16235949652,
+      "bytes": 323505,
+      "gitBlobSha1": "fc8b241dca7850058e543bb0dccc1565054c6d0d",
+      "members": [
+        {
+          "bytes": 1685,
+          "file": "render-transform-browser.json",
+          "sha256": "114030f590e482a95e5ed4d1f55726e6a882e4c0427983cd0cd17ddfbc7df0b3"
+        },
+        {
+          "bytes": 13620,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/capture.png",
+          "sha256": "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+        },
+        {
+          "bytes": 24432,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/canvas.png",
+          "sha256": "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/capture.sha256",
+          "sha256": "2ea057af8078892eb06bb945c28359a2a4e3d83cad78716ddab0bee9623dad82"
+        },
+        {
+          "bytes": 3788,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/diagnostics.json",
+          "sha256": "08ddc3af28b1f8e09d5be9e282bb6c21847fe386b62b53b8c03f2e79c731f7a6"
+        },
+        {
+          "bytes": 5294,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/chrome.log",
+          "sha256": "aa7b9dbadbe58cbf8aa3681a0cf95d984cf98a2d034eb8d886cec1f4ed40a9dc"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/box-pair-45/baseline/run-01/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 24432,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/canvas.png",
+          "sha256": "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+        },
+        {
+          "bytes": 13620,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/capture.png",
+          "sha256": "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/capture.sha256",
+          "sha256": "2ea057af8078892eb06bb945c28359a2a4e3d83cad78716ddab0bee9623dad82"
+        },
+        {
+          "bytes": 5294,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/chrome.log",
+          "sha256": "2abbd3d5e0f89bf66e7e889a6da690414edd106433790520499cdc67515d714d"
+        },
+        {
+          "bytes": 3788,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/diagnostics.json",
+          "sha256": "08ddc3af28b1f8e09d5be9e282bb6c21847fe386b62b53b8c03f2e79c731f7a6"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/box-pair-45/baseline/run-02/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 521,
+          "file": "render-transform-browser/box-pair-45/baseline/summary.json",
+          "sha256": "7638196faf69bf66213da1ea93ad8ca57d9f3c65e0acb5e1733a160b871b05a4"
+        },
+        {
+          "bytes": 24432,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/canvas.png",
+          "sha256": "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+        },
+        {
+          "bytes": 13620,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/capture.png",
+          "sha256": "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/capture.sha256",
+          "sha256": "2ea057af8078892eb06bb945c28359a2a4e3d83cad78716ddab0bee9623dad82"
+        },
+        {
+          "bytes": 5290,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/chrome.log",
+          "sha256": "351350a5fd769a250ba95d00c4623f8c9ecad341877d689466aea1792ee65719"
+        },
+        {
+          "bytes": 3788,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/diagnostics.json",
+          "sha256": "08ddc3af28b1f8e09d5be9e282bb6c21847fe386b62b53b8c03f2e79c731f7a6"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/box-pair-45/shared/run-01/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 24432,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/canvas.png",
+          "sha256": "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+        },
+        {
+          "bytes": 13620,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/capture.png",
+          "sha256": "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/capture.sha256",
+          "sha256": "2ea057af8078892eb06bb945c28359a2a4e3d83cad78716ddab0bee9623dad82"
+        },
+        {
+          "bytes": 5290,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/chrome.log",
+          "sha256": "f4c184580ba4d203ddaa93af0387be7b61976a3eb31e3e12b0d565f640fae358"
+        },
+        {
+          "bytes": 3788,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/diagnostics.json",
+          "sha256": "08ddc3af28b1f8e09d5be9e282bb6c21847fe386b62b53b8c03f2e79c731f7a6"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/box-pair-45/shared/run-02/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 519,
+          "file": "render-transform-browser/box-pair-45/shared/summary.json",
+          "sha256": "8a22adad25637931f58654e0ef856a9f5cc585d774d888bf77ba62a0d86d56ea"
+        },
+        {
+          "bytes": 22561,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/canvas.png",
+          "sha256": "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+        },
+        {
+          "bytes": 15886,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/capture.png",
+          "sha256": "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/capture.sha256",
+          "sha256": "dcb02107e0ef6f4b651c92991efe9e49f2a27fbd5e7e89daeec2d58d927ba2e7"
+        },
+        {
+          "bytes": 5290,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/chrome.log",
+          "sha256": "54aa3c1b4e04cbc32264db39286b109bd66688ee93779d9a4e4ca54b1e5f70be"
+        },
+        {
+          "bytes": 3799,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/diagnostics.json",
+          "sha256": "a93d061a2447e8ddd4c0600535d69c12b28c4240e968d8667eab0ef777abaf18"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-01/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 22561,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/canvas.png",
+          "sha256": "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+        },
+        {
+          "bytes": 15886,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/capture.png",
+          "sha256": "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/capture.sha256",
+          "sha256": "dcb02107e0ef6f4b651c92991efe9e49f2a27fbd5e7e89daeec2d58d927ba2e7"
+        },
+        {
+          "bytes": 5286,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/chrome.log",
+          "sha256": "6bf8d3bcc05320d2f19031c75873f28eb9eb5fad188c01e8e41a398a803d44fc"
+        },
+        {
+          "bytes": 3799,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/diagnostics.json",
+          "sha256": "a93d061a2447e8ddd4c0600535d69c12b28c4240e968d8667eab0ef777abaf18"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/dense-mixed-225/baseline/run-02/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 521,
+          "file": "render-transform-browser/dense-mixed-225/baseline/summary.json",
+          "sha256": "fad3f8f1781431fe0a753be72fdae6295357998bbeae7a26f2da9c3d08f957ee"
+        },
+        {
+          "bytes": 22561,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/canvas.png",
+          "sha256": "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+        },
+        {
+          "bytes": 15886,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/capture.png",
+          "sha256": "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/capture.sha256",
+          "sha256": "dcb02107e0ef6f4b651c92991efe9e49f2a27fbd5e7e89daeec2d58d927ba2e7"
+        },
+        {
+          "bytes": 5294,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/chrome.log",
+          "sha256": "e3538b864d3b89ae68bdbd20ab3a11b70891a10e815ee7245827897587d6d7f5"
+        },
+        {
+          "bytes": 3799,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/diagnostics.json",
+          "sha256": "a93d061a2447e8ddd4c0600535d69c12b28c4240e968d8667eab0ef777abaf18"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-01/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 22561,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/canvas.png",
+          "sha256": "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+        },
+        {
+          "bytes": 15886,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/capture.png",
+          "sha256": "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+        },
+        {
+          "bytes": 78,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/capture.sha256",
+          "sha256": "dcb02107e0ef6f4b651c92991efe9e49f2a27fbd5e7e89daeec2d58d927ba2e7"
+        },
+        {
+          "bytes": 5294,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/chrome.log",
+          "sha256": "8122f37d7eb7a16e1501520cb1418aa6b5731e2107e638c0c2a847d7e2f0e8dc"
+        },
+        {
+          "bytes": 3799,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/diagnostics.json",
+          "sha256": "a93d061a2447e8ddd4c0600535d69c12b28c4240e968d8667eab0ef777abaf18"
+        },
+        {
+          "bytes": 402,
+          "file": "render-transform-browser/dense-mixed-225/shared/run-02/performance.json",
+          "sha256": "65fdc991b940c96ab96bdbe493063552ec53c2dae18e846593c3018c74db3f08"
+        },
+        {
+          "bytes": 519,
+          "file": "render-transform-browser/dense-mixed-225/shared/summary.json",
+          "sha256": "4b0b2a326a1863fca356f3c8695d91dd2763075cb7c05060976e1008a80ef9ad"
+        }
+      ],
+      "sha256": "2be7c0ddf034fa27c37186975d06d4f2bbdc6e705ba2984058d34632802f1b49"
+    },
+    "webgpu-browser-smoke": {
+      "artifactId": 16236807336,
+      "bytes": 1713348,
+      "gitBlobSha1": "95e7d1bda7f9cb17d84fda45cf0e2927e2e958b1",
+      "members": [
+        {
+          "bytes": 1292,
+          "file": "webgpu-browser-smoke.json",
+          "sha256": "4394e4a70d4f5bdb6e5b75429192f226f23ca707b32065a4c6315fba8af0679c"
+        },
+        {
+          "bytes": 19195,
+          "file": "webgpu-validation-browser.json",
+          "sha256": "c993fe5dd235f0da929a383128388e7fcbc54c046ba8d887afac1270e8fe2af7"
+        },
+        {
+          "bytes": 45980,
+          "file": "webgpu-resource-browser-smoke.json",
+          "sha256": "4d69101fccc5a1d030cb23917c244333aa86268343f941b49808c3077d9e994e"
+        },
+        {
+          "bytes": 19932,
+          "file": "webgpu-gbuffer-browser.json",
+          "sha256": "8f5f87dc27f799ce00ee4896e24ef3706a1b35cea387a90a7b6a529ef092c672"
+        },
+        {
+          "bytes": 25052,
+          "file": "webgpu-ownership-browser.json",
+          "sha256": "3afedea88c3c4461f7c25e4ae1caff9a2c17a0fd5495b882b7f5fbdfe6999f71"
+        },
+        {
+          "bytes": 11006,
+          "file": "webgpu-depth-hierarchy-browser.json",
+          "sha256": "9a9e406c1c2e5fb7872027846416faafe5e27225762f4177f28390b8ff9bc11f"
+        },
+        {
+          "bytes": 73988,
+          "file": "webgpu-lighting-browser.json",
+          "sha256": "e10f93afadec3f80e665857034676ef787762d50fb0139e6379a6a712fe51a63"
+        },
+        {
+          "bytes": 18989,
+          "file": "webgpu-local-shadows-browser.json",
+          "sha256": "902f537eb69956d1e30e19200a4bcf5b96a345a1f614367d785db546059e7599"
+        },
+        {
+          "bytes": 9144,
+          "file": "webgpu-transparent-fx-browser.json",
+          "sha256": "05711d5dc6a26007c926167cb65a9b17b5c6ffe5ca4c624aadfa9358d3bfdd0a"
+        },
+        {
+          "bytes": 1332533,
+          "file": "webgpu-ssgi-browser.json",
+          "sha256": "b7e0b9525994a7350614da30d2acd53020bae811d5ca21cdf92d403900296db5"
+        },
+        {
+          "bytes": 726262,
+          "file": "webgpu-ssgi/acceptance.html",
+          "sha256": "5912060dca8c8bf2256f89269bdd8fcd8851c64c90c2b72479c5a321df7dad4e"
+        },
+        {
+          "bytes": 133223,
+          "file": "webgpu-ssgi/acceptance.png",
+          "sha256": "a659520fe5b614702ba9ea5a83c42cf8624edc102ef39dd0249ee4f7b655ab95"
+        },
+        {
+          "bytes": 1053856,
+          "file": "webgpu-ssgi/readbacks.json",
+          "sha256": "2150b00fa2eccb408020b54cb98b9975f220ce53efbb075c580fff70ed75944e"
+        },
+        {
+          "bytes": 697834,
+          "file": "sm603-ssgi-browser.json",
+          "sha256": "5ae7fdbc8bfa90406c89196becd29a7e382e708ba82bfd4fa0682ae554f0ec07"
+        },
+        {
+          "bytes": 679269,
+          "file": "sm603-ssgi/acceptance.html",
+          "sha256": "dc17102cd531636350a7a28636e3cb7526f4e32b9dcb224fccdb3af44dbe36e7"
+        },
+        {
+          "bytes": 131775,
+          "file": "sm603-ssgi/acceptance.png",
+          "sha256": "d8d4b7c2d8e481c9b608103c59ecdc809af31203fe4b250d26e100ee35b91dd1"
+        },
+        {
+          "bytes": 671161,
+          "file": "sm603-ssgi/readbacks.json",
+          "sha256": "36d42ef296a12be40546bc968b1c4786193ffe9066d571a467e197f01cf2914e"
+        },
+        {
+          "bytes": 1085500,
+          "file": "sm702-forward-browser.json",
+          "sha256": "2d3d0a2abfbe58fee8a49765c339d6cba537d45e1b708e7e41f3b63323501fe6"
+        },
+        {
+          "bytes": 1031910,
+          "file": "sm702-forward/acceptance.html",
+          "sha256": "a96bea695918b50f642a92705201213c2ae0d6f293ebfb02e9ef85daa0e9431a"
+        },
+        {
+          "bytes": 735173,
+          "file": "sm702-forward/acceptance.png",
+          "sha256": "ffc05e38e002a11f8cb71c63590cd39e42754743026a100860af842e683d6872"
+        },
+        {
+          "bytes": 1025029,
+          "file": "sm702-forward/readbacks.json",
+          "sha256": "1224efa55cea54e99580c2b03b1a2b313f177cc9921bad143ddd2974394b3257"
+        },
+        {
+          "bytes": 271874,
+          "file": "sm505-presentation-browser.json",
+          "sha256": "4af600a7bd616cac545f620f965b11698060bd3b6cbf10b1e480c54eb674d0e5"
+        },
+        {
+          "bytes": 43214,
+          "file": "sm505-presentation-browser.png",
+          "sha256": "2c6a8cce8309e2d9b5c43e922fd9093edd9d16f6a40135a28628ab2fe740ca3b"
+        },
+        {
+          "bytes": 162678,
+          "file": "sm505-presentation-browser.webgpu.png",
+          "sha256": "0639369baa4f52c16625f7e283dc3056c75113e67303017aca70c3ea425202ca"
+        },
+        {
+          "bytes": 4523,
+          "file": "sm505-presentation-browser.browser.log",
+          "sha256": "6bdec86be2adaaa07456481ca254d52d0499c28a3be6aca6d3e206324b3098f8"
+        }
+      ],
+      "sha256": "d4b1a31715462aa88174e37d3c25c78a8da73fe875e7c44118ed338eaf114e43"
+    }
+  },
+  "auditorNegativeControls": [
+    {
+      "case": "different runtime bytes",
+      "reason": "runtime unchanged",
+      "rejected": true
+    },
+    {
+      "case": "different source commit",
+      "reason": "report exact source identity",
+      "rejected": true
+    },
+    {
+      "case": "different controller source",
+      "reason": "observer bytes",
+      "rejected": true
+    },
+    {
+      "case": "source changed during run",
+      "reason": "runtime unchanged",
+      "rejected": true
+    }
+  ],
+  "autoPromotion": false,
+  "boundary": "Independent artifact-integrity, authored campaign, source-identity and gate audit on exact668. Automated fixed-step gameplay with selected real rendered frames is not human playtesting or real-time frame-budget evidence. All browser adapters are hosted software. This is pre-water-mask-correction evidence; a later runtime must be qualified under its own identity.",
+  "campaigns": [
+    {
+      "adapter": {
+        "isFallbackAdapter": true,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": {
+          "architecture": "swiftshader",
+          "subgroupMaxSize": 4,
+          "subgroupMinSize": 4,
+          "vendor": "google"
+        }
+      },
+      "boundary": "Ordinary index.html, authored campaign and unmodified game update/render methods. DOM keyboard events drive collision-constrained movement at fixed 1/60 second steps; no teleport or direct progress writes. Selected simulation steps are presented. This is deterministic gameplay regression, not real-time pacing or human playtesting.",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserEvents": [
+        {
+          "method": "Log.entryAdded",
+          "params": {
+            "entry": {
+              "level": "warning",
+              "lineNumber": 267,
+              "source": "rendering",
+              "stackTrace": {
+                "callFrames": [
+                  {
+                    "columnNumber": 63,
+                    "functionName": "_updateWaterField",
+                    "lineNumber": 267,
+                    "scriptId": "47",
+                    "url": "http://127.0.0.1:39297/engine/webgpu_scene_presenter.js?v=renaissance-001-3"
+                  },
+                  {
+                    "columnNumber": 47,
+                    "functionName": "_render",
+                    "lineNumber": 326,
+                    "scriptId": "47",
+                    "url": "http://127.0.0.1:39297/engine/webgpu_scene_presenter.js?v=renaissance-001-3"
+                  }
+                ]
+              },
+              "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+              "timestamp": 1796779724692.51,
+              "url": "http://127.0.0.1:39297/engine/webgpu_scene_presenter.js?v=renaissance-001-3"
+            }
+          }
+        }
+      ],
+      "captures": [
+        {
+          "bytes": 572738,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 1,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgpu.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "3073d50b66fcc1aed22fcf925c3abcde9bac93c162fc77eb4501a3ca120564dc"
+        },
+        {
+          "bytes": 572694,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 2,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgpu.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "6b478935098453ef3249939fdddac2d0bd450cc503363e831e5970000dc13de7"
+        },
+        {
+          "bytes": 400094,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": 3,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "aef56c5eabc50a7566fe81f08521dbbea5b3fe981c520d15d855a3bd225150f9"
+        },
+        {
+          "bytes": 592371,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": 13,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            295.9514718625755,
+            83.95147186257515
+          ],
+          "presentationBackend": "webgpu",
+          "room": "signal_orchard",
+          "sha256": "20da3d6435d7902bd1acfd32c90e85f3954cd7a11e9ff37e384e85f08c22b59e"
+        },
+        {
+          "bytes": 603982,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": 25,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgpu",
+          "room": "wet_relay",
+          "sha256": "4822bce3fbbf19a9083c9b2d849f6ee3e3228b5b02397d8a7e39ee73b3eef3e8"
+        },
+        {
+          "bytes": 606717,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": 37,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgpu",
+          "room": "greenhouse_below",
+          "sha256": "cbb7e29a7ff7e094bce825c2d6bfea77a62f8293051d889cf7bd4ffabac1b4ca"
+        },
+        {
+          "bytes": 617621,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": 50,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgpu",
+          "room": "pump_choir",
+          "sha256": "3a4deecf70b9a9bef7a3a3793bd625669be837345ad70df0640b885aec07ce27"
+        },
+        {
+          "bytes": 610164,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": 62,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgpu",
+          "room": "sleeper_gantry",
+          "sha256": "5a3cb46aa781c1ee686f3efa0a1e578468e72461a9c035708e202a33951ce7be"
+        },
+        {
+          "bytes": 621318,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": 75,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgpu",
+          "room": "field_of_small_machines",
+          "sha256": "7e0b7f0f0cd872984af47300578b630446add306eeb89d6751683def9d9c3a91"
+        },
+        {
+          "bytes": 616427,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": 87,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            339.52381979804017,
+            72.93494932118723
+          ],
+          "presentationBackend": "webgpu",
+          "room": "dusk_switchyard",
+          "sha256": "9cb228d7b864d88ac67194c1c143155c171d34b462fdcba251e3ae22f4e0ba32"
+        },
+        {
+          "bytes": 619502,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": 100,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            344.0000000001533,
+            99.902943725424
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_station",
+          "sha256": "141a0d593d0717c8f6bf038b477b0b43d58310637779ddb8a0de6e8a14838e4b"
+        },
+        {
+          "bytes": 636008,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 111,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "1b9d103c3d0a3ce52ba601b8f7b6d5b47985908b0de11d9e0a0eb9b2464a466b"
+        },
+        {
+          "bytes": 633441,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 115,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "f10d58c9bb398bf75eb8e9529f4fe3bca594f89b9deb8a259bc972bd4b7277b6"
+        },
+        {
+          "bytes": 142816,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "11-explicit-webgl2-fallback.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "738115a27a868269224ca153cdb4e869ad48c25265bd633b52aa70528ea76f51"
+        },
+        {
+          "bytes": 633393,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": 1,
+          "dpr": 1,
+          "file": "12-restored-webgpu.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgpu",
+          "room": "edge_of_night",
+          "sha256": "8cbd326e8ff00077ace82e9d1ed44edae681d0c8244df49b159a044dec2075ac"
+        },
+        {
+          "bytes": 142815,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "13-actual-device-loss-fallback.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "4b196e79e0a18a609ffe1a96c7cadc90b7da4d773eac93217e0a07bb1544f191"
+        }
+      ],
+      "checks": [
+        "ordinary game bootstrap",
+        "fresh campaign",
+        "nine authored rooms and 27 objectives",
+        "story dismissal reaches gameplay",
+        "graphics remains accessible",
+        "graphics modal blocks player movement",
+        "graphics closes back to game",
+        "pause control works",
+        "movement resumes from pause",
+        "pointer controls flashlight independently",
+        "ordinary movement has a collision-clear adjacent tile",
+        "ordinary keyboard movement advances player",
+        "graphics capture starts in ordinary gameplay",
+        "G opens actual graphics menu",
+        "seven independent native graphics controls reflect selection",
+        "graphics capture closes to ordinary gameplay",
+        "sequential room entry 0",
+        "room story dismissed 0",
+        "next area locked before objectives 0",
+        "pulse completes next authored objective signal_orchard_1",
+        "pulse completes next authored objective signal_orchard_2",
+        "pulse completes next authored objective signal_orchard_3",
+        "room completion signal_orchard",
+        "authored fragment reachable fragment_signal_orchard",
+        "real next door exists",
+        "door performs next room transition signal_orchard",
+        "sequential room entry 1",
+        "room story dismissed 1",
+        "out-of-range pulse cannot complete 1",
+        "next area locked before objectives 1",
+        "pulse completes next authored objective wet_relay_1",
+        "pulse completes next authored objective wet_relay_2",
+        "pulse completes next authored objective wet_relay_3",
+        "room completion wet_relay",
+        "authored fragment reachable fragment_wet_relay",
+        "real next door exists",
+        "door performs next room transition wet_relay",
+        "sequential room entry 2",
+        "room story dismissed 2",
+        "out-of-range pulse cannot complete 2",
+        "next area locked before objectives 2",
+        "pulse completes next authored objective greenhouse_below_1",
+        "pulse completes next authored objective greenhouse_below_2",
+        "pulse completes next authored objective greenhouse_below_3",
+        "room completion greenhouse_below",
+        "authored fragment reachable fragment_greenhouse_below",
+        "real next door exists",
+        "door performs next room transition greenhouse_below",
+        "sequential room entry 3",
+        "room story dismissed 3",
+        "out-of-range pulse cannot complete 3",
+        "next area locked before objectives 3",
+        "pulse completes next authored objective pump_choir_1",
+        "pulse completes next authored objective pump_choir_2",
+        "pulse completes next authored objective pump_choir_3",
+        "room completion pump_choir",
+        "authored fragment reachable fragment_pump_choir",
+        "real next door exists",
+        "door performs next room transition pump_choir",
+        "sequential room entry 4",
+        "room story dismissed 4",
+        "out-of-range pulse cannot complete 4",
+        "next area locked before objectives 4",
+        "pulse completes next authored objective sleeper_gantry_1",
+        "pulse completes next authored objective sleeper_gantry_2",
+        "pulse completes next authored objective sleeper_gantry_3",
+        "room completion sleeper_gantry",
+        "authored fragment reachable fragment_sleeper_gantry",
+        "real next door exists",
+        "door performs next room transition sleeper_gantry",
+        "sequential room entry 5",
+        "room story dismissed 5",
+        "out-of-range pulse cannot complete 5",
+        "next area locked before objectives 5",
+        "pulse completes next authored objective field_of_small_machines_1",
+        "pulse completes next authored objective field_of_small_machines_2",
+        "pulse completes next authored objective field_of_small_machines_3",
+        "room completion field_of_small_machines",
+        "authored fragment reachable fragment_field_of_small_machines",
+        "real next door exists",
+        "door performs next room transition field_of_small_machines",
+        "sequential room entry 6",
+        "room story dismissed 6",
+        "out-of-range pulse cannot complete 6",
+        "next area locked before objectives 6",
+        "pulse completes next authored objective dusk_switchyard_1",
+        "pulse completes next authored objective dusk_switchyard_2",
+        "pulse completes next authored objective dusk_switchyard_3",
+        "room completion dusk_switchyard",
+        "authored fragment reachable fragment_dusk_switchyard",
+        "companion recruited mote",
+        "real next door exists",
+        "door performs next room transition dusk_switchyard",
+        "sequential room entry 7",
+        "room story dismissed 7",
+        "out-of-range pulse cannot complete 7",
+        "next area locked before objectives 7",
+        "pulse completes next authored objective edge_station_1",
+        "pulse completes next authored objective edge_station_2",
+        "pulse completes next authored objective edge_station_3",
+        "room completion edge_station",
+        "authored fragment reachable fragment_edge_station",
+        "Mote release follows objective",
+        "real next door exists",
+        "door performs next room transition edge_station",
+        "sequential room entry 8",
+        "room story dismissed 8",
+        "out-of-range pulse cannot complete 8",
+        "next area locked before objectives 8",
+        "pulse completes next authored objective edge_of_night_1",
+        "pulse completes next authored objective edge_of_night_2",
+        "pulse completes next authored objective edge_of_night_3",
+        "room completion edge_of_night",
+        "authored fragment reachable fragment_edge_of_night",
+        "ordinary editor available",
+        "F2 opens ordinary editor",
+        "editor transaction changes authored room",
+        "editor undo restores room exactly",
+        "editor redo restores edit exactly",
+        "editor final restore preserves gameplay",
+        "all nine authored rooms completed",
+        "all 27 objective events retained",
+        "all eight real door transitions retained",
+        "all nine fragments collected",
+        "Mote recruited then released",
+        "progress is persisted"
+      ],
+      "checksumEntries": [
+        {
+          "file": "00-controls-and-movement-webgpu.png",
+          "sha256": "6b478935098453ef3249939fdddac2d0bd450cc503363e831e5970000dc13de7"
+        },
+        {
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "aef56c5eabc50a7566fe81f08521dbbea5b3fe981c520d15d855a3bd225150f9"
+        },
+        {
+          "file": "00-ordinary-startup-webgpu.png",
+          "sha256": "3073d50b66fcc1aed22fcf925c3abcde9bac93c162fc77eb4501a3ca120564dc"
+        },
+        {
+          "file": "01-signal_orchard.png",
+          "sha256": "20da3d6435d7902bd1acfd32c90e85f3954cd7a11e9ff37e384e85f08c22b59e"
+        },
+        {
+          "file": "02-wet_relay.png",
+          "sha256": "4822bce3fbbf19a9083c9b2d849f6ee3e3228b5b02397d8a7e39ee73b3eef3e8"
+        },
+        {
+          "file": "03-greenhouse_below.png",
+          "sha256": "cbb7e29a7ff7e094bce825c2d6bfea77a62f8293051d889cf7bd4ffabac1b4ca"
+        },
+        {
+          "file": "04-pump_choir.png",
+          "sha256": "3a4deecf70b9a9bef7a3a3793bd625669be837345ad70df0640b885aec07ce27"
+        },
+        {
+          "file": "05-sleeper_gantry.png",
+          "sha256": "5a3cb46aa781c1ee686f3efa0a1e578468e72461a9c035708e202a33951ce7be"
+        },
+        {
+          "file": "06-field_of_small_machines.png",
+          "sha256": "7e0b7f0f0cd872984af47300578b630446add306eeb89d6751683def9d9c3a91"
+        },
+        {
+          "file": "07-dusk_switchyard.png",
+          "sha256": "9cb228d7b864d88ac67194c1c143155c171d34b462fdcba251e3ae22f4e0ba32"
+        },
+        {
+          "file": "08-edge_station.png",
+          "sha256": "141a0d593d0717c8f6bf038b477b0b43d58310637779ddb8a0de6e8a14838e4b"
+        },
+        {
+          "file": "09-edge_of_night.png",
+          "sha256": "1b9d103c3d0a3ce52ba601b8f7b6d5b47985908b0de11d9e0a0eb9b2464a466b"
+        },
+        {
+          "file": "10-editor-restored.png",
+          "sha256": "f10d58c9bb398bf75eb8e9529f4fe3bca594f89b9deb8a259bc972bd4b7277b6"
+        },
+        {
+          "file": "11-explicit-webgl2-fallback.png",
+          "sha256": "738115a27a868269224ca153cdb4e869ad48c25265bd633b52aa70528ea76f51"
+        },
+        {
+          "file": "12-restored-webgpu.png",
+          "sha256": "8cbd326e8ff00077ace82e9d1ed44edae681d0c8244df49b159a044dec2075ac"
+        },
+        {
+          "file": "13-actual-device-loss-fallback.png",
+          "sha256": "4b196e79e0a18a609ffe1a96c7cadc90b7da4d773eac93217e0a07bb1544f191"
+        },
+        {
+          "file": "browser.log",
+          "sha256": "1f2ce07e8ca66041176f5b82882339d79b2853a0eda9f3fe2beecc2f11e2c6fd"
+        },
+        {
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "file": "report.json",
+          "sha256": "78b4511172d61100a566e36e749a694227c15faaa7846421eedf03497e13c287"
+        },
+        {
+          "file": "room-00.json",
+          "sha256": "deab61c772a269547d7714af4e59bc59ecf16e8ec09b7746e9f1561645e008b9"
+        },
+        {
+          "file": "room-01.json",
+          "sha256": "6d765b0f5bfbb9f2c12487d6709d0921c6db0fb5047741492a361b49082d52fd"
+        },
+        {
+          "file": "room-02.json",
+          "sha256": "085763b04d2c302fb8295edb6e7ea8fc7922f614cd754faa812b17a2b442e1c5"
+        },
+        {
+          "file": "room-03.json",
+          "sha256": "aba5d42251cdebafd3eb58f4c57f644a88147f0b93eb78445013a11afaa6db36"
+        },
+        {
+          "file": "room-04.json",
+          "sha256": "9a1a1ba2b8152c2e30119e03822fbd93fa5bb1e42fc9c5adbc910cd67afce01d"
+        },
+        {
+          "file": "room-05.json",
+          "sha256": "15c9156abe91381266fb5b2fe88ca3828eafb2673733d0413d03cb0a2f8061f4"
+        },
+        {
+          "file": "room-06.json",
+          "sha256": "92600b7d155249c76e1d72016d8bf63f03b3d89defe727899928de7186c836b2"
+        },
+        {
+          "file": "room-07.json",
+          "sha256": "737a40076ce41cba5b2ee582073f27917cc71e94e9953fe906abab12b6344afa"
+        },
+        {
+          "file": "room-08.json",
+          "sha256": "6abdb228c70d09cccc2514b9446f91d267d1af87388c88935eb2f7cd80e506db"
+        }
+      ],
+      "collectibles": [
+        {
+          "id": "fragment_signal_orchard",
+          "room": "signal_orchard"
+        },
+        {
+          "id": "fragment_wet_relay",
+          "room": "wet_relay"
+        },
+        {
+          "id": "fragment_greenhouse_below",
+          "room": "greenhouse_below"
+        },
+        {
+          "id": "fragment_pump_choir",
+          "room": "pump_choir"
+        },
+        {
+          "id": "fragment_sleeper_gantry",
+          "room": "sleeper_gantry"
+        },
+        {
+          "id": "fragment_field_of_small_machines",
+          "room": "field_of_small_machines"
+        },
+        {
+          "id": "fragment_dusk_switchyard",
+          "room": "dusk_switchyard"
+        },
+        {
+          "id": "fragment_edge_station",
+          "room": "edge_station"
+        },
+        {
+          "id": "fragment_edge_of_night",
+          "room": "edge_of_night"
+        }
+      ],
+      "companions": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgpu",
+        "gameQuery": {
+          "rendererBackend": "webgpu",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "observerStageDiagnostics": false,
+        "requestedBackend": "webgpu",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "path": {
+            "after": [
+              615.9999999999811,
+              135.1999999999997
+            ],
+            "before": [
+              295.9514718625755,
+              83.95147186257515
+            ],
+            "steps": 309
+          },
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "path": {
+            "after": [
+              615.6970562748301,
+              134.70294372515198
+            ],
+            "before": [
+              312.0970562748473,
+              99.90294372515149
+            ],
+            "steps": 282
+          },
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "path": {
+            "after": [
+              609.8426406871022,
+              135.55147186257582
+            ],
+            "before": [
+              328.1941125496942,
+              115.50294372515171
+            ],
+            "steps": 251
+          },
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "path": {
+            "after": [
+              615.69705627483,
+              135.19999999999968
+            ],
+            "before": [
+              343.99999999999767,
+              83.10294372515125
+            ],
+            "steps": 269
+          },
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "path": {
+            "after": [
+              615.6970562748302,
+              134.70294372515198
+            ],
+            "before": [
+              296.49705627484826,
+              99.90294372515149
+            ],
+            "steps": 295
+          },
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "path": {
+            "after": [
+              609.3455844122541,
+              135.55147186257582
+            ],
+            "before": [
+              312.44852813742335,
+              115.85441558772783
+            ],
+            "steps": 263
+          },
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "path": {
+            "after": [
+              615.4118127567873,
+              134.42487392743092
+            ],
+            "before": [
+              339.52381979804017,
+              72.93494932118723
+            ],
+            "steps": 282
+          },
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "path": {
+            "after": [
+              616.0485281375617,
+              134.3514718628483
+            ],
+            "before": [
+              344.0000000001533,
+              99.902943725424
+            ],
+            "steps": 255
+          },
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "finalProgress": {
+        "collectibles": [
+          "fragment_dusk_switchyard",
+          "fragment_edge_of_night",
+          "fragment_edge_station",
+          "fragment_field_of_small_machines",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_signal_orchard",
+          "fragment_sleeper_gantry",
+          "fragment_wet_relay"
+        ],
+        "companions": [],
+        "completed": [
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3"
+        ],
+        "frameErrorCount": 0,
+        "position": [
+          456.0970562748392,
+          146.70294372515215
+        ],
+        "released": [
+          "mote"
+        ],
+        "room": 8,
+        "roomKey": "edge_of_night"
+      },
+      "graphicsControls": [
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "gtao",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "ssgi",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "atmosphere",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "waterLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "foliageLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "shadowEdges",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Soft"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "presentationGrade",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Night"
+        }
+      ],
+      "nativeLifecycle": {
+        "backendRoundTrip": [
+          "webgpu",
+          "webgl2",
+          "webgpu"
+        ],
+        "deviceLossBoundary": "Actual browser GPUDevice.destroy() resolves device.lost; this is not a spontaneous hardware/driver reset.",
+        "deviceLossFallback": "webgl2",
+        "optionalEffectsDuringThisCampaign": "Off; separate13-case effects artifact tests all-on lifecycle",
+        "resizeRestored": [
+          960,
+          540
+        ],
+        "resizeSmall": [
+          480,
+          270
+        ],
+        "retirementChecks": [
+          {
+            "before": {
+              "atmosphere": null,
+              "closed": false,
+              "effective": {
+                "atmosphere": false,
+                "gtao": false,
+                "ssgi": false
+              },
+              "extent": {
+                "height": 540,
+                "width": 960
+              },
+              "frameCount": 115,
+              "generation": 1,
+              "gtao": null,
+              "historyPolicy": "Room/device/backend/camera changes reject history. Light topology, colour/energy/range discontinuities, movement over 6 authored units or cone turns over 6 degrees reject SSGI history. Small continuous light motion retains bounded one-frame colour donors.",
+              "invalidationCount": 8,
+              "lastInvalidationReason": "room-change",
+              "lastLightDiscontinuity": {
+                "reason": "light-position-jump",
+                "reject": true
+              },
+              "meta": {
+                "backendGeneration": "1",
+                "cameraRevision": "[\"fixed-room\",[960,540],1.5]",
+                "deviceGeneration": "2",
+                "lightRevision": "runtime:165",
+                "roomId": "edge_of_night"
+              },
+              "options": {
+                "atmosphere": "Off",
+                "foliageLighting": false,
+                "gtao": "Off",
+                "presentationGrade": "Night",
+                "shadowEdges": "Soft",
+                "ssgi": "Off",
+                "waterLighting": false
+              },
+              "policy": "Independent opt-in effects; canonical native ownership and lights; one ambient composition; direct-only SSGI colour history; no Auto admission change.",
+              "schema": "steelmoth-webgpu-scene-effects/v1",
+              "ssgi": null,
+              "targetHardwareEvidence": false,
+              "temporal": null
+            },
+            "coordinatorClosed": true,
+            "name": "backend switch closes native effect resources",
+            "ok": true,
+            "producers": {
+              "atmosphere": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "gtao": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "ssgi": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "temporal": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              }
+            }
+          },
+          {
+            "before": {
+              "atmosphere": null,
+              "closed": false,
+              "effective": {
+                "atmosphere": false,
+                "gtao": false,
+                "ssgi": false
+              },
+              "extent": {
+                "height": 540,
+                "width": 960
+              },
+              "frameCount": 1,
+              "generation": 1,
+              "gtao": null,
+              "historyPolicy": "Room/device/backend/camera changes reject history. Light topology, colour/energy/range discontinuities, movement over 6 authored units or cone turns over 6 degrees reject SSGI history. Small continuous light motion retains bounded one-frame colour donors.",
+              "invalidationCount": 0,
+              "lastInvalidationReason": "uninitialized",
+              "lastLightDiscontinuity": {
+                "reason": "light-history-uninitialized",
+                "reject": true
+              },
+              "meta": {
+                "backendGeneration": "3",
+                "cameraRevision": "[\"fixed-room\",[960,540],1.5]",
+                "deviceGeneration": "2",
+                "lightRevision": "runtime:2",
+                "roomId": "edge_of_night"
+              },
+              "options": {
+                "atmosphere": "Off",
+                "foliageLighting": false,
+                "gtao": "Off",
+                "presentationGrade": "Night",
+                "shadowEdges": "Soft",
+                "ssgi": "Off",
+                "waterLighting": false
+              },
+              "policy": "Independent opt-in effects; canonical native ownership and lights; one ambient composition; direct-only SSGI colour history; no Auto admission change.",
+              "schema": "steelmoth-webgpu-scene-effects/v1",
+              "ssgi": null,
+              "targetHardwareEvidence": false,
+              "temporal": null
+            },
+            "coordinatorClosed": true,
+            "name": "device.destroy closes native effect resources",
+            "ok": true,
+            "producers": {
+              "atmosphere": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "gtao": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "ssgi": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              },
+              "temporal": {
+                "closed": null,
+                "slotCleared": true,
+                "wasAllocated": false
+              }
+            }
+          }
+        ]
+      },
+      "objectiveOrder": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "ok": true,
+      "performanceAcceptance": false,
+      "physicalAcceptance": false,
+      "presentedBackendDuringCampaign": "webgpu",
+      "reloadedProgress": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedFrames": 115,
+      "reportSha256": "78b4511172d61100a566e36e749a694227c15faaa7846421eedf03497e13c287",
+      "requestedBackend": "webgpu",
+      "roomOrder": [
+        "signal_orchard",
+        "wet_relay",
+        "greenhouse_below",
+        "pump_choir",
+        "sleeper_gantry",
+        "field_of_small_machines",
+        "dusk_switchyard",
+        "edge_station",
+        "edge_of_night"
+      ],
+      "simulationSteps": 7470,
+      "source": {
+        "commit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+        "observerSource": {
+          "native_gameplay_campaign.js": {
+            "gitBlobSha1": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+            "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+          },
+          "run_native_gameplay_campaign.py": {
+            "gitBlobSha1": "eee0a34e7a87d51dea8b06e56e7cefddcff2c058",
+            "sha256": "0be7ddf5bcc0174a3e653f3a7b3b3843977723ad863793654452af267d114e7e"
+          }
+        },
+        "reportedWorkingTreeStatus": "?? tools/__pycache__/diagnose_sm505_presentation.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_ssgi_browser.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_target_report.cpython-311.pyc\n?? tools/__pycache__/validate_webgpu_ssgi_browser.cpython-311.pyc",
+        "runtimeFileCount": 76,
+        "runtimeFileSha256": {
+          "DEPLOYMENT_MANIFEST.json": "1ac2a5f0177838f39b923399c08ca83495d57f6b17dc22c24f0ea25963d2181b",
+          "WEBAPP_VERSION.txt": "959da7cf47d2d717f7c1128ee839459c0bf9d65e6b2c731a34f8ab7a12596f44",
+          "assets/generated/atlas.json": "60743b23f87ccaa050037d7dc2533240a8126fc4a2aab157ef4b67c10dcefbc7",
+          "assets/generated/material_v2_report.json": "99cc68bc5771ce9b4991fb59d98bd836da49dc698056ea73d1917496c4e0189c",
+          "assets/generated/sprite_bumpmap.png": "b2a34765341bbebb1e074b67eac90dcd3c494a40ba3029bc68439cf321ce968f",
+          "assets/generated/sprite_material_height_material.png": "4dd0759319df60991d5e570e1990066d34e1203e035224c35a5bd8f68838e38e",
+          "assets/generated/sprite_material_normal_roughness.png": "687f421fafe22c9629e20ab133ae2076f8b543e280236b034bbc556e4023be70",
+          "assets/generated/sprite_runtime_atlas.png": "8abdecb45e251a181ad0bf080366e64fb5b0d0cfc6571f170463061a32c6d812",
+          "assets/generated/sprite_specularmap.png": "a1d54a6c29fee63a9d7d1e5ddb54bdbc7870de526ecf2f24065c9e70f6cef66c",
+          "assets/generated/terrain_shadow_profiles_v1.1.0.json": "61db31bc81af46b5daf26e3d3501c5ae2b254577b05e79b0fc4ee13150b6f102",
+          "assets/generated/terrain_shadow_profiles_v1.1.1.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "assets/generated/terrain_shadow_profiles_v1.1.2.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "engine/backend_runtime.js": "b564fe2bef50c53f5cf98f5a97dc24e4dae9854652daf15f8f13504ba27aabab",
+          "engine/editor.js": "7b7abfb85e7832ab1679aeae2872a9e91697eb583be63fc6fdce957a8bbac638",
+          "engine/foliagefx.js": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+          "engine/game.js": "8bdf07a0c1e97631ea35826b6092df6f7d4f242227566aeb8b84f1466ebafbf7",
+          "engine/pseudo_depth.js": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+          "engine/render_fixture_adapter.js": "e92d19b4e698ab7a54106634ef6f4e418a9ef6fbdd407bfee83306880fb34962",
+          "engine/render_harness.js": "90199a2395f8f34addd5c932060f9affee7d863f66458b039eec597afdf05acb",
+          "engine/render_scene.js": "78b095573bf228475d096b013522f66ec297f2265613a659461a92e001c7f0eb",
+          "engine/render_transform.js": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8",
+          "engine/render_transform_integration.js": "c72168f35773b8097ebd7460cf40ff7695f5a37606cb4ab4ca4ef44f399c2195",
+          "engine/render_transform_scene_adapter.js": "2829040f43e3acc2af04c262b6b3eff60acafc7a961fbc5a18546cca603d04b9",
+          "engine/surfacefx.js": "664b0b044a65da4069ca8c51215032b261eca47e4a0c79254530400d8ec40113",
+          "engine/webgl2_scene_adapter.js": "4e32e6b9a479d039c459784b2a1be891e36787fe4582693949433b83d51d6a45",
+          "engine/webgpu_atmosphere.js": "c66f24201a04bb22ac85f6927dbce4e32da9374d6f905d4fd94169f72092d254",
+          "engine/webgpu_clusters.js": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+          "engine/webgpu_dark_bloom.js": "923314f74409b98bb3c97265c7b7436adc6d6b09d68ba33a51ec388e7b649278",
+          "engine/webgpu_dark_bloom_temporal.js": "219e6e1a3ce39140172a2c1134ebee7d74ee827aaecd040f583b2cecc4abd4fe",
+          "engine/webgpu_depth_hierarchy.js": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+          "engine/webgpu_device.js": "4d0595555b0f4da060e27f5be8f72c9fafbd7ab6d4402e7f48c470cf838cd880",
+          "engine/webgpu_dominance.js": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+          "engine/webgpu_dso.js": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+          "engine/webgpu_dso_hierarchy.js": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+          "engine/webgpu_editor_state.js": "7f985895ab0a7ffefbbd2ec070d8ce2552a851cf61eb3bfbbf37b791cbd85e14",
+          "engine/webgpu_foliage.js": "762be88fc065b4ce2a9e8e67206a1580f7a6055977d99c882efd96c5153f5f00",
+          "engine/webgpu_forward_lighting.js": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+          "engine/webgpu_gbuffer.js": "226dac0483a2fdde83dd9dc7b246e21678137f57bcf515f37086f51414486a7b",
+          "engine/webgpu_gtao.js": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+          "engine/webgpu_gtao_native.js": "25c8770df95b994367d00a9e58cd3129e7c8e746a93f789c49a6d6d72abaee77",
+          "engine/webgpu_gtao_readback.js": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+          "engine/webgpu_gtao_stabilization.js": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+          "engine/webgpu_lighting.js": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+          "engine/webgpu_local_shadows.js": "b791102b86a040d5430c59d68409fbf73c6f41a6d1af1a3d43cf4f249277c1b6",
+          "engine/webgpu_night_grade.js": "e32e3b52d685409d17672a9ccf819e2a53cb615b128620dadeab2cb02aa4e172",
+          "engine/webgpu_occluders.js": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+          "engine/webgpu_ordering.js": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+          "engine/webgpu_ownership.js": "7ba05669365f0a41e7cc99320d93bc1f452b726e870ddc3e35af7dd06ce42d3a",
+          "engine/webgpu_performance.js": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+          "engine/webgpu_post.js": "66a9a7abe4c998c5c9b8aaab68f0ede8d7f8adda3031e9e4a35e03fd438aa259",
+          "engine/webgpu_quality.js": "1fc691cb53f3a4f6a72ceffd27016bd7ac82ad9c62eedd0fc128eacd0034e4b4",
+          "engine/webgpu_resources.js": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+          "engine/webgpu_scene_effects.js": "66b915495432196ced4698c34d8758394c906316339c566ba08e239555d8da0e",
+          "engine/webgpu_scene_presenter.js": "be490e98f732292f22374c76791ccb0d8854dda26849e9cfab828b531e59c748",
+          "engine/webgpu_soak.js": "b4854fa211dba882487cb5088012626e2cf0f3a3cff77f976e77266a55d5bedf",
+          "engine/webgpu_ssgi.js": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+          "engine/webgpu_tile_culling.js": "3c9a8f478526724a6faed1119558d21a68dd2c19ed958599391dec18deec1d0f",
+          "engine/webgpu_transition_state.js": "e8e75abe527be497ed4746d15d4ea37b27928d94977885d38bdc7995d2b76a0d",
+          "engine/webgpu_transparent_fx.js": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7",
+          "engine/webgpu_validation.js": "3168a6ae5e502189e80c4828e0a41b705d6ce58ce0fb29b5b02bd4845cdb8bbf",
+          "engine/webgpu_visibility.js": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+          "engine/webgpu_volumetrics.js": "fc767cbb0e0e93753c8b2104d1dc97343d7e1d48fe3c6f4b68a94e41c5a70e14",
+          "engine/webgpu_water.js": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+          "game_data/effects.json": "b8e4e1809c6901b2326b5669fb3eef4f6aeb6bb5c77477d20ab2a113fd023c72",
+          "game_data/luts.json": "c94729d23a7c9c02b06484adea80a67ffdf1e3c4f7a55af32c5ad0c0b7e73904",
+          "game_data/maps.json": "7124659dd3486f892838672a6ef2b3f5fc7f1747dd0946807c9ba2149427adf6",
+          "game_data/sprites.json": "90b4755371b6457176dedf6052c5e429ed1654801ffb19cfc1e4cf8422c2c5a2",
+          "game_data/story.json": "449045d832af1fa75173234c7e19ebffad9e4ce5b6e331248c16ce24922e65f4",
+          "game_manifest.json": "510e2fec6db1b99e1305398ac72913f0e82494a109023d18ad8581d61ae73115",
+          "icons/icon-192.png": "c548078dec229c93285b135d993d0b1eecfb5219cc9857d30f4efd9f15f3fe18",
+          "icons/icon-512.png": "b9bfc9af1cd64ac2ce4ffbf92129a092eb27be84c3e34d0d7e9569ae2d588a34",
+          "index.html": "ebf718e0fad17c3852ae0e51da0d2a345003f5c01aa0235884c9793a11a7707a",
+          "manifest.webmanifest": "9c24da4e016ffd440bbefee5e867d56e36414129d6222832387a4576f6716680",
+          "style.css": "18a51c8b8f7c6a625167fe15c4bfb5255a5703933d7829c7495b7ca14689827b",
+          "sw.js": "d0baf4a8115732a9e5c85144fb5036d0613872721d086952da6932a1653b836b",
+          "webapp.js": "84282278693197d8df6e3527eee179faa5e103d0addca729838c23395a19fb3d"
+        },
+        "sourceUnchanged": true,
+        "tree": "8c7d2992febfb624f2490cedf84bba321fa5530d"
+      },
+      "visualAcceptance": false
+    },
+    {
+      "adapter": {
+        "isFallbackAdapter": null,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": null
+      },
+      "boundary": "Ordinary index.html, authored campaign and unmodified game update/render methods. DOM keyboard events drive collision-constrained movement at fixed 1/60 second steps; no teleport or direct progress writes. Selected simulation steps are presented. This is deterministic gameplay regression, not real-time pacing or human playtesting.",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserEvents": [],
+      "captures": [
+        {
+          "bytes": 44542,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgl2.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "f7e4bad47aa745a63511924beee5acd334197eda9e397d1d4ff06d640a1e6f8b"
+        },
+        {
+          "bytes": 46484,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgl2.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "e595a02d56050cf6db1416f2994cb1bac3ca5bf6f7b8ca6a8657c8d7ae0e2b22"
+        },
+        {
+          "bytes": 69615,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "95125e515c9f9f9ad30a5154ee9e0bb8d2b6e5f8860e26bd0afaf27435abba08"
+        },
+        {
+          "bytes": 107489,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            295.9514718625755,
+            83.95147186257515
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "ea302ccd3310b1bed2fec2d9cdaeddee6ccc2af82df05207d625cc71960e0d67"
+        },
+        {
+          "bytes": 109178,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "wet_relay",
+          "sha256": "2ddb2a4953efce92d98154cb2eef0b9ffaf4edf21a34d182bd43a2f85b4315b5"
+        },
+        {
+          "bytes": 113916,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgl2",
+          "room": "greenhouse_below",
+          "sha256": "646f53d87913cfbd2f3a0722dc4dab46e1fb3f5ba5341aedd37986e98bf645bc"
+        },
+        {
+          "bytes": 113974,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgl2",
+          "room": "pump_choir",
+          "sha256": "44dfba02a299c0efe574dd156bd0f6eba0707227a1c07321c039647b19edc98a"
+        },
+        {
+          "bytes": 110780,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "sleeper_gantry",
+          "sha256": "5fe68b238be10042fe570b0bb971fcb1533935afc7e425c896a86099f2616ba4"
+        },
+        {
+          "bytes": 115347,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgl2",
+          "room": "field_of_small_machines",
+          "sha256": "9fe82ca26290c632c0aab065bacc49a0043c7f85411ee790531b7a46ba868c34"
+        },
+        {
+          "bytes": 110852,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            338.99411254969357,
+            72.30294372515114
+          ],
+          "presentationBackend": "webgl2",
+          "room": "dusk_switchyard",
+          "sha256": "a9e8dcd0859ef9c7aad807c66bfa3993baa67f18c46a3028ae3357636a8b4dd1"
+        },
+        {
+          "bytes": 114759,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            343.99999999999767,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_station",
+          "sha256": "cc57db7785eefc76316e3369f8e8b890413f6d4d7197b92cd2911f3a877233fb"
+        },
+        {
+          "bytes": 141631,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            455.3750368214838,
+            145.12549758001376
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "f49e9ba3f4181dca7d390e4d74615af91e564f978fa9ba346ee2515df8637466"
+        },
+        {
+          "bytes": 144585,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            455.3750368214838,
+            145.12549758001376
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "edba1ca7a2a68ceebdfff8aad96ed2584240f8a36735a01b3bbd5d6908533c77"
+        }
+      ],
+      "checks": [
+        "ordinary game bootstrap",
+        "fresh campaign",
+        "nine authored rooms and 27 objectives",
+        "story dismissal reaches gameplay",
+        "graphics remains accessible",
+        "graphics modal blocks player movement",
+        "graphics closes back to game",
+        "pause control works",
+        "movement resumes from pause",
+        "pointer controls flashlight independently",
+        "ordinary movement has a collision-clear adjacent tile",
+        "ordinary keyboard movement advances player",
+        "graphics capture starts in ordinary gameplay",
+        "G opens actual graphics menu",
+        "seven independent native graphics controls reflect selection",
+        "graphics capture closes to ordinary gameplay",
+        "sequential room entry 0",
+        "room story dismissed 0",
+        "next area locked before objectives 0",
+        "pulse completes next authored objective signal_orchard_1",
+        "pulse completes next authored objective signal_orchard_2",
+        "pulse completes next authored objective signal_orchard_3",
+        "room completion signal_orchard",
+        "authored fragment reachable fragment_signal_orchard",
+        "real next door exists",
+        "door performs next room transition signal_orchard",
+        "sequential room entry 1",
+        "room story dismissed 1",
+        "out-of-range pulse cannot complete 1",
+        "next area locked before objectives 1",
+        "pulse completes next authored objective wet_relay_1",
+        "pulse completes next authored objective wet_relay_2",
+        "pulse completes next authored objective wet_relay_3",
+        "room completion wet_relay",
+        "authored fragment reachable fragment_wet_relay",
+        "real next door exists",
+        "door performs next room transition wet_relay",
+        "sequential room entry 2",
+        "room story dismissed 2",
+        "out-of-range pulse cannot complete 2",
+        "next area locked before objectives 2",
+        "pulse completes next authored objective greenhouse_below_1",
+        "pulse completes next authored objective greenhouse_below_2",
+        "pulse completes next authored objective greenhouse_below_3",
+        "room completion greenhouse_below",
+        "authored fragment reachable fragment_greenhouse_below",
+        "real next door exists",
+        "door performs next room transition greenhouse_below",
+        "sequential room entry 3",
+        "room story dismissed 3",
+        "out-of-range pulse cannot complete 3",
+        "next area locked before objectives 3",
+        "pulse completes next authored objective pump_choir_1",
+        "pulse completes next authored objective pump_choir_2",
+        "pulse completes next authored objective pump_choir_3",
+        "room completion pump_choir",
+        "authored fragment reachable fragment_pump_choir",
+        "real next door exists",
+        "door performs next room transition pump_choir",
+        "sequential room entry 4",
+        "room story dismissed 4",
+        "out-of-range pulse cannot complete 4",
+        "next area locked before objectives 4",
+        "pulse completes next authored objective sleeper_gantry_1",
+        "pulse completes next authored objective sleeper_gantry_2",
+        "pulse completes next authored objective sleeper_gantry_3",
+        "room completion sleeper_gantry",
+        "authored fragment reachable fragment_sleeper_gantry",
+        "real next door exists",
+        "door performs next room transition sleeper_gantry",
+        "sequential room entry 5",
+        "room story dismissed 5",
+        "out-of-range pulse cannot complete 5",
+        "next area locked before objectives 5",
+        "pulse completes next authored objective field_of_small_machines_1",
+        "pulse completes next authored objective field_of_small_machines_2",
+        "pulse completes next authored objective field_of_small_machines_3",
+        "room completion field_of_small_machines",
+        "authored fragment reachable fragment_field_of_small_machines",
+        "real next door exists",
+        "door performs next room transition field_of_small_machines",
+        "sequential room entry 6",
+        "room story dismissed 6",
+        "out-of-range pulse cannot complete 6",
+        "next area locked before objectives 6",
+        "pulse completes next authored objective dusk_switchyard_1",
+        "pulse completes next authored objective dusk_switchyard_2",
+        "pulse completes next authored objective dusk_switchyard_3",
+        "room completion dusk_switchyard",
+        "authored fragment reachable fragment_dusk_switchyard",
+        "companion recruited mote",
+        "real next door exists",
+        "door performs next room transition dusk_switchyard",
+        "sequential room entry 7",
+        "room story dismissed 7",
+        "out-of-range pulse cannot complete 7",
+        "next area locked before objectives 7",
+        "pulse completes next authored objective edge_station_1",
+        "pulse completes next authored objective edge_station_2",
+        "pulse completes next authored objective edge_station_3",
+        "room completion edge_station",
+        "authored fragment reachable fragment_edge_station",
+        "Mote release follows objective",
+        "real next door exists",
+        "door performs next room transition edge_station",
+        "sequential room entry 8",
+        "room story dismissed 8",
+        "out-of-range pulse cannot complete 8",
+        "next area locked before objectives 8",
+        "pulse completes next authored objective edge_of_night_1",
+        "pulse completes next authored objective edge_of_night_2",
+        "pulse completes next authored objective edge_of_night_3",
+        "room completion edge_of_night",
+        "authored fragment reachable fragment_edge_of_night",
+        "ordinary editor available",
+        "F2 opens ordinary editor",
+        "editor transaction changes authored room",
+        "editor undo restores room exactly",
+        "editor redo restores edit exactly",
+        "editor final restore preserves gameplay",
+        "all nine authored rooms completed",
+        "all 27 objective events retained",
+        "all eight real door transitions retained",
+        "all nine fragments collected",
+        "Mote recruited then released",
+        "progress is persisted"
+      ],
+      "checksumEntries": [
+        {
+          "file": "00-controls-and-movement-webgl2.png",
+          "sha256": "e595a02d56050cf6db1416f2994cb1bac3ca5bf6f7b8ca6a8657c8d7ae0e2b22"
+        },
+        {
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "95125e515c9f9f9ad30a5154ee9e0bb8d2b6e5f8860e26bd0afaf27435abba08"
+        },
+        {
+          "file": "00-ordinary-startup-webgl2.png",
+          "sha256": "f7e4bad47aa745a63511924beee5acd334197eda9e397d1d4ff06d640a1e6f8b"
+        },
+        {
+          "file": "01-signal_orchard.png",
+          "sha256": "ea302ccd3310b1bed2fec2d9cdaeddee6ccc2af82df05207d625cc71960e0d67"
+        },
+        {
+          "file": "02-wet_relay.png",
+          "sha256": "2ddb2a4953efce92d98154cb2eef0b9ffaf4edf21a34d182bd43a2f85b4315b5"
+        },
+        {
+          "file": "03-greenhouse_below.png",
+          "sha256": "646f53d87913cfbd2f3a0722dc4dab46e1fb3f5ba5341aedd37986e98bf645bc"
+        },
+        {
+          "file": "04-pump_choir.png",
+          "sha256": "44dfba02a299c0efe574dd156bd0f6eba0707227a1c07321c039647b19edc98a"
+        },
+        {
+          "file": "05-sleeper_gantry.png",
+          "sha256": "5fe68b238be10042fe570b0bb971fcb1533935afc7e425c896a86099f2616ba4"
+        },
+        {
+          "file": "06-field_of_small_machines.png",
+          "sha256": "9fe82ca26290c632c0aab065bacc49a0043c7f85411ee790531b7a46ba868c34"
+        },
+        {
+          "file": "07-dusk_switchyard.png",
+          "sha256": "a9e8dcd0859ef9c7aad807c66bfa3993baa67f18c46a3028ae3357636a8b4dd1"
+        },
+        {
+          "file": "08-edge_station.png",
+          "sha256": "cc57db7785eefc76316e3369f8e8b890413f6d4d7197b92cd2911f3a877233fb"
+        },
+        {
+          "file": "09-edge_of_night.png",
+          "sha256": "f49e9ba3f4181dca7d390e4d74615af91e564f978fa9ba346ee2515df8637466"
+        },
+        {
+          "file": "10-editor-restored.png",
+          "sha256": "edba1ca7a2a68ceebdfff8aad96ed2584240f8a36735a01b3bbd5d6908533c77"
+        },
+        {
+          "file": "browser.log",
+          "sha256": "516911204336b954dae3f88ba93b7d1fd65108a837d5c83000c0ea14c4084cdc"
+        },
+        {
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "file": "report.json",
+          "sha256": "ace0f0822c52d8b8cd099ba698945f016905c46b97cfa2798dce55e342a8a081"
+        },
+        {
+          "file": "room-00.json",
+          "sha256": "98a1f79c215c9948aa3b3440e7ffd404b74b7fad1ebee5ccfc2730b869f10db0"
+        },
+        {
+          "file": "room-01.json",
+          "sha256": "52ca455dc77a4b9b2ff3b3bd53dde12917bb3fcf79e5f526593eb1ee700eb51b"
+        },
+        {
+          "file": "room-02.json",
+          "sha256": "6af2f4583f057aa0f97c6fc2ce75525ed4ff4279e6e242e9a599b1c5fa4a5a5a"
+        },
+        {
+          "file": "room-03.json",
+          "sha256": "a28f6a62611b6fd6d9e44fe3e1324236c02f1aa13aa20dab15d7b500a9eb78e5"
+        },
+        {
+          "file": "room-04.json",
+          "sha256": "e0247e3c5c9408b2f2cfea40900eb487103c15b66013e63d7c53159f334e6b0b"
+        },
+        {
+          "file": "room-05.json",
+          "sha256": "3d9a1622c09ca9c82380516a22ae7f7c6db23df38f2395e6f063911d42a3f90a"
+        },
+        {
+          "file": "room-06.json",
+          "sha256": "f8c5d81d45deb4dabfe6aed85ec6acd72392cd406a52103202ca2912dfa12f1b"
+        },
+        {
+          "file": "room-07.json",
+          "sha256": "dc5691dba737312358e5d37efd74a5d34842fe03c8210874bfcb30d13df34754"
+        },
+        {
+          "file": "room-08.json",
+          "sha256": "6940854ddd582d733a983af8f383117e43fea074adc58f7fdc24828edb1b3e81"
+        }
+      ],
+      "collectibles": [
+        {
+          "id": "fragment_signal_orchard",
+          "room": "signal_orchard"
+        },
+        {
+          "id": "fragment_wet_relay",
+          "room": "wet_relay"
+        },
+        {
+          "id": "fragment_greenhouse_below",
+          "room": "greenhouse_below"
+        },
+        {
+          "id": "fragment_pump_choir",
+          "room": "pump_choir"
+        },
+        {
+          "id": "fragment_sleeper_gantry",
+          "room": "sleeper_gantry"
+        },
+        {
+          "id": "fragment_field_of_small_machines",
+          "room": "field_of_small_machines"
+        },
+        {
+          "id": "fragment_dusk_switchyard",
+          "room": "dusk_switchyard"
+        },
+        {
+          "id": "fragment_edge_station",
+          "room": "edge_station"
+        },
+        {
+          "id": "fragment_edge_of_night",
+          "room": "edge_of_night"
+        }
+      ],
+      "companions": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgl2",
+        "gameQuery": {
+          "rendererBackend": "auto",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "observerStageDiagnostics": false,
+        "requestedBackend": "auto",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "path": {
+            "after": [
+              615.9999999999811,
+              135.1999999999997
+            ],
+            "before": [
+              295.9514718625755,
+              83.95147186257515
+            ],
+            "steps": 309
+          },
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "path": {
+            "after": [
+              615.6970562748301,
+              134.70294372515198
+            ],
+            "before": [
+              312.0970562748473,
+              99.90294372515149
+            ],
+            "steps": 282
+          },
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "path": {
+            "after": [
+              609.8426406871022,
+              135.55147186257582
+            ],
+            "before": [
+              328.1941125496942,
+              115.50294372515171
+            ],
+            "steps": 251
+          },
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "path": {
+            "after": [
+              615.69705627483,
+              135.19999999999968
+            ],
+            "before": [
+              343.99999999999767,
+              83.10294372515125
+            ],
+            "steps": 269
+          },
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "path": {
+            "after": [
+              615.6970562748302,
+              134.70294372515198
+            ],
+            "before": [
+              296.49705627484826,
+              99.90294372515149
+            ],
+            "steps": 295
+          },
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "path": {
+            "after": [
+              609.3455844122541,
+              135.55147186257582
+            ],
+            "before": [
+              312.44852813742335,
+              115.85441558772783
+            ],
+            "steps": 263
+          },
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "path": {
+            "after": [
+              615.8426406871016,
+              134.35147186257586
+            ],
+            "before": [
+              338.99411254969357,
+              72.30294372515114
+            ],
+            "steps": 282
+          },
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "path": {
+            "after": [
+              616.048528137406,
+              134.3514718625758
+            ],
+            "before": [
+              343.99999999999767,
+              99.90294372515149
+            ],
+            "steps": 255
+          },
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "finalProgress": {
+        "collectibles": [
+          "fragment_dusk_switchyard",
+          "fragment_edge_of_night",
+          "fragment_edge_station",
+          "fragment_field_of_small_machines",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_signal_orchard",
+          "fragment_sleeper_gantry",
+          "fragment_wet_relay"
+        ],
+        "companions": [],
+        "completed": [
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3"
+        ],
+        "frameErrorCount": 0,
+        "position": [
+          455.3750368214838,
+          145.12549758001376
+        ],
+        "released": [
+          "mote"
+        ],
+        "room": 8,
+        "roomKey": "edge_of_night"
+      },
+      "graphicsControls": [
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "gtao",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "ssgi",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "atmosphere",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "waterLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "foliageLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "shadowEdges",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Soft"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "presentationGrade",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Night"
+        }
+      ],
+      "nativeLifecycle": null,
+      "objectiveOrder": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "ok": true,
+      "performanceAcceptance": false,
+      "physicalAcceptance": false,
+      "presentedBackendDuringCampaign": "webgl2",
+      "reloadedProgress": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedFrames": 115,
+      "reportSha256": "ace0f0822c52d8b8cd099ba698945f016905c46b97cfa2798dce55e342a8a081",
+      "requestedBackend": "auto",
+      "roomOrder": [
+        "signal_orchard",
+        "wet_relay",
+        "greenhouse_below",
+        "pump_choir",
+        "sleeper_gantry",
+        "field_of_small_machines",
+        "dusk_switchyard",
+        "edge_station",
+        "edge_of_night"
+      ],
+      "simulationSteps": 7467,
+      "source": {
+        "commit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+        "observerSource": {
+          "native_gameplay_campaign.js": {
+            "gitBlobSha1": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+            "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+          },
+          "run_native_gameplay_campaign.py": {
+            "gitBlobSha1": "eee0a34e7a87d51dea8b06e56e7cefddcff2c058",
+            "sha256": "0be7ddf5bcc0174a3e653f3a7b3b3843977723ad863793654452af267d114e7e"
+          }
+        },
+        "reportedWorkingTreeStatus": "?? tools/__pycache__/diagnose_sm505_presentation.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_ssgi_browser.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_target_report.cpython-311.pyc\n?? tools/__pycache__/validate_webgpu_ssgi_browser.cpython-311.pyc",
+        "runtimeFileCount": 76,
+        "runtimeFileSha256": {
+          "DEPLOYMENT_MANIFEST.json": "1ac2a5f0177838f39b923399c08ca83495d57f6b17dc22c24f0ea25963d2181b",
+          "WEBAPP_VERSION.txt": "959da7cf47d2d717f7c1128ee839459c0bf9d65e6b2c731a34f8ab7a12596f44",
+          "assets/generated/atlas.json": "60743b23f87ccaa050037d7dc2533240a8126fc4a2aab157ef4b67c10dcefbc7",
+          "assets/generated/material_v2_report.json": "99cc68bc5771ce9b4991fb59d98bd836da49dc698056ea73d1917496c4e0189c",
+          "assets/generated/sprite_bumpmap.png": "b2a34765341bbebb1e074b67eac90dcd3c494a40ba3029bc68439cf321ce968f",
+          "assets/generated/sprite_material_height_material.png": "4dd0759319df60991d5e570e1990066d34e1203e035224c35a5bd8f68838e38e",
+          "assets/generated/sprite_material_normal_roughness.png": "687f421fafe22c9629e20ab133ae2076f8b543e280236b034bbc556e4023be70",
+          "assets/generated/sprite_runtime_atlas.png": "8abdecb45e251a181ad0bf080366e64fb5b0d0cfc6571f170463061a32c6d812",
+          "assets/generated/sprite_specularmap.png": "a1d54a6c29fee63a9d7d1e5ddb54bdbc7870de526ecf2f24065c9e70f6cef66c",
+          "assets/generated/terrain_shadow_profiles_v1.1.0.json": "61db31bc81af46b5daf26e3d3501c5ae2b254577b05e79b0fc4ee13150b6f102",
+          "assets/generated/terrain_shadow_profiles_v1.1.1.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "assets/generated/terrain_shadow_profiles_v1.1.2.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "engine/backend_runtime.js": "b564fe2bef50c53f5cf98f5a97dc24e4dae9854652daf15f8f13504ba27aabab",
+          "engine/editor.js": "7b7abfb85e7832ab1679aeae2872a9e91697eb583be63fc6fdce957a8bbac638",
+          "engine/foliagefx.js": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+          "engine/game.js": "8bdf07a0c1e97631ea35826b6092df6f7d4f242227566aeb8b84f1466ebafbf7",
+          "engine/pseudo_depth.js": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+          "engine/render_fixture_adapter.js": "e92d19b4e698ab7a54106634ef6f4e418a9ef6fbdd407bfee83306880fb34962",
+          "engine/render_harness.js": "90199a2395f8f34addd5c932060f9affee7d863f66458b039eec597afdf05acb",
+          "engine/render_scene.js": "78b095573bf228475d096b013522f66ec297f2265613a659461a92e001c7f0eb",
+          "engine/render_transform.js": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8",
+          "engine/render_transform_integration.js": "c72168f35773b8097ebd7460cf40ff7695f5a37606cb4ab4ca4ef44f399c2195",
+          "engine/render_transform_scene_adapter.js": "2829040f43e3acc2af04c262b6b3eff60acafc7a961fbc5a18546cca603d04b9",
+          "engine/surfacefx.js": "664b0b044a65da4069ca8c51215032b261eca47e4a0c79254530400d8ec40113",
+          "engine/webgl2_scene_adapter.js": "4e32e6b9a479d039c459784b2a1be891e36787fe4582693949433b83d51d6a45",
+          "engine/webgpu_atmosphere.js": "c66f24201a04bb22ac85f6927dbce4e32da9374d6f905d4fd94169f72092d254",
+          "engine/webgpu_clusters.js": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+          "engine/webgpu_dark_bloom.js": "923314f74409b98bb3c97265c7b7436adc6d6b09d68ba33a51ec388e7b649278",
+          "engine/webgpu_dark_bloom_temporal.js": "219e6e1a3ce39140172a2c1134ebee7d74ee827aaecd040f583b2cecc4abd4fe",
+          "engine/webgpu_depth_hierarchy.js": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+          "engine/webgpu_device.js": "4d0595555b0f4da060e27f5be8f72c9fafbd7ab6d4402e7f48c470cf838cd880",
+          "engine/webgpu_dominance.js": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+          "engine/webgpu_dso.js": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+          "engine/webgpu_dso_hierarchy.js": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+          "engine/webgpu_editor_state.js": "7f985895ab0a7ffefbbd2ec070d8ce2552a851cf61eb3bfbbf37b791cbd85e14",
+          "engine/webgpu_foliage.js": "762be88fc065b4ce2a9e8e67206a1580f7a6055977d99c882efd96c5153f5f00",
+          "engine/webgpu_forward_lighting.js": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+          "engine/webgpu_gbuffer.js": "226dac0483a2fdde83dd9dc7b246e21678137f57bcf515f37086f51414486a7b",
+          "engine/webgpu_gtao.js": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+          "engine/webgpu_gtao_native.js": "25c8770df95b994367d00a9e58cd3129e7c8e746a93f789c49a6d6d72abaee77",
+          "engine/webgpu_gtao_readback.js": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+          "engine/webgpu_gtao_stabilization.js": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+          "engine/webgpu_lighting.js": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+          "engine/webgpu_local_shadows.js": "b791102b86a040d5430c59d68409fbf73c6f41a6d1af1a3d43cf4f249277c1b6",
+          "engine/webgpu_night_grade.js": "e32e3b52d685409d17672a9ccf819e2a53cb615b128620dadeab2cb02aa4e172",
+          "engine/webgpu_occluders.js": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+          "engine/webgpu_ordering.js": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+          "engine/webgpu_ownership.js": "7ba05669365f0a41e7cc99320d93bc1f452b726e870ddc3e35af7dd06ce42d3a",
+          "engine/webgpu_performance.js": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+          "engine/webgpu_post.js": "66a9a7abe4c998c5c9b8aaab68f0ede8d7f8adda3031e9e4a35e03fd438aa259",
+          "engine/webgpu_quality.js": "1fc691cb53f3a4f6a72ceffd27016bd7ac82ad9c62eedd0fc128eacd0034e4b4",
+          "engine/webgpu_resources.js": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+          "engine/webgpu_scene_effects.js": "66b915495432196ced4698c34d8758394c906316339c566ba08e239555d8da0e",
+          "engine/webgpu_scene_presenter.js": "be490e98f732292f22374c76791ccb0d8854dda26849e9cfab828b531e59c748",
+          "engine/webgpu_soak.js": "b4854fa211dba882487cb5088012626e2cf0f3a3cff77f976e77266a55d5bedf",
+          "engine/webgpu_ssgi.js": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+          "engine/webgpu_tile_culling.js": "3c9a8f478526724a6faed1119558d21a68dd2c19ed958599391dec18deec1d0f",
+          "engine/webgpu_transition_state.js": "e8e75abe527be497ed4746d15d4ea37b27928d94977885d38bdc7995d2b76a0d",
+          "engine/webgpu_transparent_fx.js": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7",
+          "engine/webgpu_validation.js": "3168a6ae5e502189e80c4828e0a41b705d6ce58ce0fb29b5b02bd4845cdb8bbf",
+          "engine/webgpu_visibility.js": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+          "engine/webgpu_volumetrics.js": "fc767cbb0e0e93753c8b2104d1dc97343d7e1d48fe3c6f4b68a94e41c5a70e14",
+          "engine/webgpu_water.js": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+          "game_data/effects.json": "b8e4e1809c6901b2326b5669fb3eef4f6aeb6bb5c77477d20ab2a113fd023c72",
+          "game_data/luts.json": "c94729d23a7c9c02b06484adea80a67ffdf1e3c4f7a55af32c5ad0c0b7e73904",
+          "game_data/maps.json": "7124659dd3486f892838672a6ef2b3f5fc7f1747dd0946807c9ba2149427adf6",
+          "game_data/sprites.json": "90b4755371b6457176dedf6052c5e429ed1654801ffb19cfc1e4cf8422c2c5a2",
+          "game_data/story.json": "449045d832af1fa75173234c7e19ebffad9e4ce5b6e331248c16ce24922e65f4",
+          "game_manifest.json": "510e2fec6db1b99e1305398ac72913f0e82494a109023d18ad8581d61ae73115",
+          "icons/icon-192.png": "c548078dec229c93285b135d993d0b1eecfb5219cc9857d30f4efd9f15f3fe18",
+          "icons/icon-512.png": "b9bfc9af1cd64ac2ce4ffbf92129a092eb27be84c3e34d0d7e9569ae2d588a34",
+          "index.html": "ebf718e0fad17c3852ae0e51da0d2a345003f5c01aa0235884c9793a11a7707a",
+          "manifest.webmanifest": "9c24da4e016ffd440bbefee5e867d56e36414129d6222832387a4576f6716680",
+          "style.css": "18a51c8b8f7c6a625167fe15c4bfb5255a5703933d7829c7495b7ca14689827b",
+          "sw.js": "d0baf4a8115732a9e5c85144fb5036d0613872721d086952da6932a1653b836b",
+          "webapp.js": "84282278693197d8df6e3527eee179faa5e103d0addca729838c23395a19fb3d"
+        },
+        "sourceUnchanged": true,
+        "tree": "8c7d2992febfb624f2490cedf84bba321fa5530d"
+      },
+      "visualAcceptance": false
+    },
+    {
+      "adapter": {
+        "isFallbackAdapter": null,
+        "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "webgpu": null
+      },
+      "boundary": "Ordinary index.html, authored campaign and unmodified game update/render methods. DOM keyboard events drive collision-constrained movement at fixed 1/60 second steps; no teleport or direct progress writes. Selected simulation steps are presented. This is deterministic gameplay regression, not real-time pacing or human playtesting.",
+      "browser": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserEvents": [],
+      "captures": [
+        {
+          "bytes": 42280,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-ordinary-startup-webgl2.png",
+          "position": [
+            136,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "9ec0195b45a3b2f2151481ec4feb487ac6a45ec204cae9368e782c3294d167ad"
+        },
+        {
+          "bytes": 44074,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-controls-and-movement-webgl2.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "3dd6feaa7d759e27fef0ee952a81b18dda6524439b5ad56998ce5be4c39ff5f3"
+        },
+        {
+          "bytes": 65229,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "00-independent-graphics-controls.png",
+          "position": [
+            149.2000000000002,
+            152
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "a8e5260280269ad5c302d07f4f31e4edb65069d36b6f15376255726d428efcaa"
+        },
+        {
+          "bytes": 105613,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "01-signal_orchard.png",
+          "position": [
+            295.9514718625755,
+            83.95147186257515
+          ],
+          "presentationBackend": "webgl2",
+          "room": "signal_orchard",
+          "sha256": "81d66df360fab42b7462e644646d3b6032e5535989701e79bde553a1cae962e1"
+        },
+        {
+          "bytes": 106745,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "02-wet_relay.png",
+          "position": [
+            312.0970562748473,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "wet_relay",
+          "sha256": "6059b2000f7e5ef4789ebe8acb0c01b57fb065365dc0b852c1bef3050efad556"
+        },
+        {
+          "bytes": 113829,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "03-greenhouse_below.png",
+          "position": [
+            328.1941125496942,
+            115.50294372515171
+          ],
+          "presentationBackend": "webgl2",
+          "room": "greenhouse_below",
+          "sha256": "867c884438c888044836106d16eb497c246d6fe756a2e5f39d817d932330ba22"
+        },
+        {
+          "bytes": 112623,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "04-pump_choir.png",
+          "position": [
+            343.99999999999767,
+            83.10294372515125
+          ],
+          "presentationBackend": "webgl2",
+          "room": "pump_choir",
+          "sha256": "05ab688c202fd7af7ef780f2f58727e79793d6aa2769614e908e65b2d6100bfd"
+        },
+        {
+          "bytes": 109238,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "05-sleeper_gantry.png",
+          "position": [
+            296.49705627484826,
+            99.90294372515149
+          ],
+          "presentationBackend": "webgl2",
+          "room": "sleeper_gantry",
+          "sha256": "f2d6ad3bdebf7b38e0df8dd46b0758841c9e4fc162f6593a37245e8ab7d07e00"
+        },
+        {
+          "bytes": 113955,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "06-field_of_small_machines.png",
+          "position": [
+            312.44852813742335,
+            115.85441558772783
+          ],
+          "presentationBackend": "webgl2",
+          "room": "field_of_small_machines",
+          "sha256": "a51c299c1211d80dea5bf14335f151b98fa7519fe964fbc1d876efcbdc6d0a91"
+        },
+        {
+          "bytes": 112350,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "07-dusk_switchyard.png",
+          "position": [
+            339.36486109480416,
+            72.32467607069484
+          ],
+          "presentationBackend": "webgl2",
+          "room": "dusk_switchyard",
+          "sha256": "c90186d492ddaf397e5db2dfc0e6646324c4848b4407577305f6383a90e87d9c"
+        },
+        {
+          "bytes": 113526,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "08-edge_station.png",
+          "position": [
+            344.0000000001273,
+            99.90294372535519
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_station",
+          "sha256": "cf283c0f15a3b82f98c3a634f9164707d77e5224371afef67aeef949c070e767"
+        },
+        {
+          "bytes": 140294,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "09-edge_of_night.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "bee126e770a98ea03c5e6cacf61b02002e816873864585c1c39cf74b0a071476"
+        },
+        {
+          "bytes": 142846,
+          "canvas": [
+            960,
+            540
+          ],
+          "completed": [
+            "signal_orchard_1",
+            "signal_orchard_2",
+            "signal_orchard_3",
+            "wet_relay_1",
+            "wet_relay_2",
+            "wet_relay_3",
+            "greenhouse_below_1",
+            "greenhouse_below_2",
+            "greenhouse_below_3",
+            "pump_choir_1",
+            "pump_choir_2",
+            "pump_choir_3",
+            "sleeper_gantry_1",
+            "sleeper_gantry_2",
+            "sleeper_gantry_3",
+            "field_of_small_machines_1",
+            "field_of_small_machines_2",
+            "field_of_small_machines_3",
+            "dusk_switchyard_1",
+            "dusk_switchyard_2",
+            "dusk_switchyard_3",
+            "edge_station_1",
+            "edge_station_2",
+            "edge_station_3",
+            "edge_of_night_1",
+            "edge_of_night_2",
+            "edge_of_night_3"
+          ],
+          "completedFrames": null,
+          "dpr": 1,
+          "file": "10-editor-restored.png",
+          "position": [
+            456.0970562748392,
+            146.70294372515215
+          ],
+          "presentationBackend": "webgl2",
+          "room": "edge_of_night",
+          "sha256": "e02e4b1d05bc15f422e1ae777bc64eae74ceac354c00deb7d443f766c9958982"
+        }
+      ],
+      "checks": [
+        "ordinary game bootstrap",
+        "fresh campaign",
+        "nine authored rooms and 27 objectives",
+        "story dismissal reaches gameplay",
+        "graphics remains accessible",
+        "graphics modal blocks player movement",
+        "graphics closes back to game",
+        "pause control works",
+        "movement resumes from pause",
+        "pointer controls flashlight independently",
+        "ordinary movement has a collision-clear adjacent tile",
+        "ordinary keyboard movement advances player",
+        "graphics capture starts in ordinary gameplay",
+        "G opens actual graphics menu",
+        "seven independent native graphics controls reflect selection",
+        "graphics capture closes to ordinary gameplay",
+        "sequential room entry 0",
+        "room story dismissed 0",
+        "next area locked before objectives 0",
+        "pulse completes next authored objective signal_orchard_1",
+        "pulse completes next authored objective signal_orchard_2",
+        "pulse completes next authored objective signal_orchard_3",
+        "room completion signal_orchard",
+        "authored fragment reachable fragment_signal_orchard",
+        "real next door exists",
+        "door performs next room transition signal_orchard",
+        "sequential room entry 1",
+        "room story dismissed 1",
+        "out-of-range pulse cannot complete 1",
+        "next area locked before objectives 1",
+        "pulse completes next authored objective wet_relay_1",
+        "pulse completes next authored objective wet_relay_2",
+        "pulse completes next authored objective wet_relay_3",
+        "room completion wet_relay",
+        "authored fragment reachable fragment_wet_relay",
+        "real next door exists",
+        "door performs next room transition wet_relay",
+        "sequential room entry 2",
+        "room story dismissed 2",
+        "out-of-range pulse cannot complete 2",
+        "next area locked before objectives 2",
+        "pulse completes next authored objective greenhouse_below_1",
+        "pulse completes next authored objective greenhouse_below_2",
+        "pulse completes next authored objective greenhouse_below_3",
+        "room completion greenhouse_below",
+        "authored fragment reachable fragment_greenhouse_below",
+        "real next door exists",
+        "door performs next room transition greenhouse_below",
+        "sequential room entry 3",
+        "room story dismissed 3",
+        "out-of-range pulse cannot complete 3",
+        "next area locked before objectives 3",
+        "pulse completes next authored objective pump_choir_1",
+        "pulse completes next authored objective pump_choir_2",
+        "pulse completes next authored objective pump_choir_3",
+        "room completion pump_choir",
+        "authored fragment reachable fragment_pump_choir",
+        "real next door exists",
+        "door performs next room transition pump_choir",
+        "sequential room entry 4",
+        "room story dismissed 4",
+        "out-of-range pulse cannot complete 4",
+        "next area locked before objectives 4",
+        "pulse completes next authored objective sleeper_gantry_1",
+        "pulse completes next authored objective sleeper_gantry_2",
+        "pulse completes next authored objective sleeper_gantry_3",
+        "room completion sleeper_gantry",
+        "authored fragment reachable fragment_sleeper_gantry",
+        "real next door exists",
+        "door performs next room transition sleeper_gantry",
+        "sequential room entry 5",
+        "room story dismissed 5",
+        "out-of-range pulse cannot complete 5",
+        "next area locked before objectives 5",
+        "pulse completes next authored objective field_of_small_machines_1",
+        "pulse completes next authored objective field_of_small_machines_2",
+        "pulse completes next authored objective field_of_small_machines_3",
+        "room completion field_of_small_machines",
+        "authored fragment reachable fragment_field_of_small_machines",
+        "real next door exists",
+        "door performs next room transition field_of_small_machines",
+        "sequential room entry 6",
+        "room story dismissed 6",
+        "out-of-range pulse cannot complete 6",
+        "next area locked before objectives 6",
+        "pulse completes next authored objective dusk_switchyard_1",
+        "pulse completes next authored objective dusk_switchyard_2",
+        "pulse completes next authored objective dusk_switchyard_3",
+        "room completion dusk_switchyard",
+        "authored fragment reachable fragment_dusk_switchyard",
+        "companion recruited mote",
+        "real next door exists",
+        "door performs next room transition dusk_switchyard",
+        "sequential room entry 7",
+        "room story dismissed 7",
+        "out-of-range pulse cannot complete 7",
+        "next area locked before objectives 7",
+        "pulse completes next authored objective edge_station_1",
+        "pulse completes next authored objective edge_station_2",
+        "pulse completes next authored objective edge_station_3",
+        "room completion edge_station",
+        "authored fragment reachable fragment_edge_station",
+        "Mote release follows objective",
+        "real next door exists",
+        "door performs next room transition edge_station",
+        "sequential room entry 8",
+        "room story dismissed 8",
+        "out-of-range pulse cannot complete 8",
+        "next area locked before objectives 8",
+        "pulse completes next authored objective edge_of_night_1",
+        "pulse completes next authored objective edge_of_night_2",
+        "pulse completes next authored objective edge_of_night_3",
+        "room completion edge_of_night",
+        "authored fragment reachable fragment_edge_of_night",
+        "ordinary editor available",
+        "F2 opens ordinary editor",
+        "editor transaction changes authored room",
+        "editor undo restores room exactly",
+        "editor redo restores edit exactly",
+        "editor final restore preserves gameplay",
+        "all nine authored rooms completed",
+        "all 27 objective events retained",
+        "all eight real door transitions retained",
+        "all nine fragments collected",
+        "Mote recruited then released",
+        "progress is persisted"
+      ],
+      "checksumEntries": [
+        {
+          "file": "00-controls-and-movement-webgl2.png",
+          "sha256": "3dd6feaa7d759e27fef0ee952a81b18dda6524439b5ad56998ce5be4c39ff5f3"
+        },
+        {
+          "file": "00-independent-graphics-controls.png",
+          "sha256": "a8e5260280269ad5c302d07f4f31e4edb65069d36b6f15376255726d428efcaa"
+        },
+        {
+          "file": "00-ordinary-startup-webgl2.png",
+          "sha256": "9ec0195b45a3b2f2151481ec4feb487ac6a45ec204cae9368e782c3294d167ad"
+        },
+        {
+          "file": "01-signal_orchard.png",
+          "sha256": "81d66df360fab42b7462e644646d3b6032e5535989701e79bde553a1cae962e1"
+        },
+        {
+          "file": "02-wet_relay.png",
+          "sha256": "6059b2000f7e5ef4789ebe8acb0c01b57fb065365dc0b852c1bef3050efad556"
+        },
+        {
+          "file": "03-greenhouse_below.png",
+          "sha256": "867c884438c888044836106d16eb497c246d6fe756a2e5f39d817d932330ba22"
+        },
+        {
+          "file": "04-pump_choir.png",
+          "sha256": "05ab688c202fd7af7ef780f2f58727e79793d6aa2769614e908e65b2d6100bfd"
+        },
+        {
+          "file": "05-sleeper_gantry.png",
+          "sha256": "f2d6ad3bdebf7b38e0df8dd46b0758841c9e4fc162f6593a37245e8ab7d07e00"
+        },
+        {
+          "file": "06-field_of_small_machines.png",
+          "sha256": "a51c299c1211d80dea5bf14335f151b98fa7519fe964fbc1d876efcbdc6d0a91"
+        },
+        {
+          "file": "07-dusk_switchyard.png",
+          "sha256": "c90186d492ddaf397e5db2dfc0e6646324c4848b4407577305f6383a90e87d9c"
+        },
+        {
+          "file": "08-edge_station.png",
+          "sha256": "cf283c0f15a3b82f98c3a634f9164707d77e5224371afef67aeef949c070e767"
+        },
+        {
+          "file": "09-edge_of_night.png",
+          "sha256": "bee126e770a98ea03c5e6cacf61b02002e816873864585c1c39cf74b0a071476"
+        },
+        {
+          "file": "10-editor-restored.png",
+          "sha256": "e02e4b1d05bc15f422e1ae777bc64eae74ceac354c00deb7d443f766c9958982"
+        },
+        {
+          "file": "browser.log",
+          "sha256": "201551e9b63be07a57beaa251b69dabebe04f786299af01c71cfbdac5a6fd2d1"
+        },
+        {
+          "file": "injected-campaign.js",
+          "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+        },
+        {
+          "file": "preload.js",
+          "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+        },
+        {
+          "file": "report.json",
+          "sha256": "67f85559ef36a68c5b9704a29e1b60d5c67ad138f663163d90cb2e44cbba1649"
+        },
+        {
+          "file": "room-00.json",
+          "sha256": "c2aaee173a0137b2c2a9c35b537aae0a0ff391b207613223beba51baf3b93fb5"
+        },
+        {
+          "file": "room-01.json",
+          "sha256": "053818283f7af023038379ebd3db6555eae0cec72b7535917f952741fb41001a"
+        },
+        {
+          "file": "room-02.json",
+          "sha256": "66aad7dd631adc3819f59e9035d526753cff45336a38c1dc1467406cd198adad"
+        },
+        {
+          "file": "room-03.json",
+          "sha256": "3f56af2e418fe15be4dfb24916cc329901b513bc7f5f8d2653dc0ec6e506bf73"
+        },
+        {
+          "file": "room-04.json",
+          "sha256": "a2db695de17a9a5befd4ab8f91c81f50b2167dc5b4cd7d7db9259fe7d39281ec"
+        },
+        {
+          "file": "room-05.json",
+          "sha256": "a8c200899bd9e7facf2ceff956431e39bc35544e30980e2c695297dcf12f2d6a"
+        },
+        {
+          "file": "room-06.json",
+          "sha256": "6e8d758c12d6d7bb42f962d557cfcc1a430d0613faba4673060804676d2c58ab"
+        },
+        {
+          "file": "room-07.json",
+          "sha256": "c6ca5207e98fd8287b7aca726851ad829ba4ec661beae1faae2f19229db070ed"
+        },
+        {
+          "file": "room-08.json",
+          "sha256": "a5de93a41d1540b31b1bc9be830a5e58b013646cf217c8120b71cee7d1bfaaa2"
+        }
+      ],
+      "collectibles": [
+        {
+          "id": "fragment_signal_orchard",
+          "room": "signal_orchard"
+        },
+        {
+          "id": "fragment_wet_relay",
+          "room": "wet_relay"
+        },
+        {
+          "id": "fragment_greenhouse_below",
+          "room": "greenhouse_below"
+        },
+        {
+          "id": "fragment_pump_choir",
+          "room": "pump_choir"
+        },
+        {
+          "id": "fragment_sleeper_gantry",
+          "room": "sleeper_gantry"
+        },
+        {
+          "id": "fragment_field_of_small_machines",
+          "room": "field_of_small_machines"
+        },
+        {
+          "id": "fragment_dusk_switchyard",
+          "room": "dusk_switchyard"
+        },
+        {
+          "id": "fragment_edge_station",
+          "room": "edge_station"
+        },
+        {
+          "id": "fragment_edge_of_night",
+          "room": "edge_of_night"
+        }
+      ],
+      "companions": [
+        {
+          "id": "mote",
+          "room": "dusk_switchyard"
+        }
+      ],
+      "configuration": {
+        "adapterRequest": "software",
+        "dpr": 1,
+        "effectRoom": null,
+        "expectedPresentation": "webgl2",
+        "gameQuery": {
+          "rendererBackend": "webgl2",
+          "webgpuQuality": "Medium"
+        },
+        "height": 540,
+        "mode": "campaign",
+        "nativeEffectProfile": "default",
+        "observerStageDiagnostics": false,
+        "requestedBackend": "webgl2",
+        "seed": 1397572098,
+        "softwareProfile": "swiftshader-vulkan",
+        "stageCompletionProbe": false,
+        "width": 960
+      },
+      "doorTransitions": [
+        {
+          "from": 0,
+          "fromKey": "signal_orchard",
+          "path": {
+            "after": [
+              615.9999999999811,
+              135.1999999999997
+            ],
+            "before": [
+              295.9514718625755,
+              83.95147186257515
+            ],
+            "steps": 309
+          },
+          "to": 1,
+          "toKey": "wet_relay"
+        },
+        {
+          "from": 1,
+          "fromKey": "wet_relay",
+          "path": {
+            "after": [
+              615.6970562748301,
+              134.70294372515198
+            ],
+            "before": [
+              312.0970562748473,
+              99.90294372515149
+            ],
+            "steps": 282
+          },
+          "to": 2,
+          "toKey": "greenhouse_below"
+        },
+        {
+          "from": 2,
+          "fromKey": "greenhouse_below",
+          "path": {
+            "after": [
+              609.8426406871022,
+              135.55147186257582
+            ],
+            "before": [
+              328.1941125496942,
+              115.50294372515171
+            ],
+            "steps": 251
+          },
+          "to": 3,
+          "toKey": "pump_choir"
+        },
+        {
+          "from": 3,
+          "fromKey": "pump_choir",
+          "path": {
+            "after": [
+              615.69705627483,
+              135.19999999999968
+            ],
+            "before": [
+              343.99999999999767,
+              83.10294372515125
+            ],
+            "steps": 269
+          },
+          "to": 4,
+          "toKey": "sleeper_gantry"
+        },
+        {
+          "from": 4,
+          "fromKey": "sleeper_gantry",
+          "path": {
+            "after": [
+              615.6970562748302,
+              134.70294372515198
+            ],
+            "before": [
+              296.49705627484826,
+              99.90294372515149
+            ],
+            "steps": 295
+          },
+          "to": 5,
+          "toKey": "field_of_small_machines"
+        },
+        {
+          "from": 5,
+          "fromKey": "field_of_small_machines",
+          "path": {
+            "after": [
+              609.3455844122541,
+              135.55147186257582
+            ],
+            "before": [
+              312.44852813742335,
+              115.85441558772783
+            ],
+            "steps": 263
+          },
+          "to": 6,
+          "toKey": "dusk_switchyard"
+        },
+        {
+          "from": 6,
+          "fromKey": "dusk_switchyard",
+          "path": {
+            "after": [
+              615.4476349307668,
+              134.2527557797679
+            ],
+            "before": [
+              339.36486109480416,
+              72.32467607069484
+            ],
+            "steps": 282
+          },
+          "to": 7,
+          "toKey": "edge_station"
+        },
+        {
+          "from": 7,
+          "fromKey": "edge_station",
+          "path": {
+            "after": [
+              616.0485281375356,
+              134.3514718627795
+            ],
+            "before": [
+              344.0000000001273,
+              99.90294372535519
+            ],
+            "steps": 255
+          },
+          "to": 8,
+          "toKey": "edge_of_night"
+        }
+      ],
+      "finalProgress": {
+        "collectibles": [
+          "fragment_dusk_switchyard",
+          "fragment_edge_of_night",
+          "fragment_edge_station",
+          "fragment_field_of_small_machines",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_signal_orchard",
+          "fragment_sleeper_gantry",
+          "fragment_wet_relay"
+        ],
+        "companions": [],
+        "completed": [
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3"
+        ],
+        "frameErrorCount": 0,
+        "position": [
+          456.0970562748392,
+          146.70294372515215
+        ],
+        "released": [
+          "mote"
+        ],
+        "room": 8,
+        "roomKey": "edge_of_night"
+      },
+      "graphicsControls": [
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "gtao",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "ssgi",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "atmosphere",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Off"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "waterLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "foliageLighting",
+          "tag": "INPUT",
+          "type": "checkbox",
+          "value": false
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "shadowEdges",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Soft"
+        },
+        {
+          "count": 1,
+          "disabled": false,
+          "name": "presentationGrade",
+          "tag": "SELECT",
+          "type": "select-one",
+          "value": "Night"
+        }
+      ],
+      "nativeLifecycle": null,
+      "objectiveOrder": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3",
+        "wet_relay_1",
+        "wet_relay_2",
+        "wet_relay_3",
+        "greenhouse_below_1",
+        "greenhouse_below_2",
+        "greenhouse_below_3",
+        "pump_choir_1",
+        "pump_choir_2",
+        "pump_choir_3",
+        "sleeper_gantry_1",
+        "sleeper_gantry_2",
+        "sleeper_gantry_3",
+        "field_of_small_machines_1",
+        "field_of_small_machines_2",
+        "field_of_small_machines_3",
+        "dusk_switchyard_1",
+        "dusk_switchyard_2",
+        "dusk_switchyard_3",
+        "edge_station_1",
+        "edge_station_2",
+        "edge_station_3",
+        "edge_of_night_1",
+        "edge_of_night_2",
+        "edge_of_night_3"
+      ],
+      "ok": true,
+      "performanceAcceptance": false,
+      "physicalAcceptance": false,
+      "presentedBackendDuringCampaign": "webgl2",
+      "reloadedProgress": {
+        "collectibles": [
+          "fragment_signal_orchard",
+          "fragment_wet_relay",
+          "fragment_greenhouse_below",
+          "fragment_pump_choir",
+          "fragment_sleeper_gantry",
+          "fragment_field_of_small_machines",
+          "fragment_dusk_switchyard",
+          "fragment_edge_station",
+          "fragment_edge_of_night"
+        ],
+        "companions": [],
+        "completed": [
+          "signal_orchard_1",
+          "signal_orchard_2",
+          "signal_orchard_3",
+          "wet_relay_1",
+          "wet_relay_2",
+          "wet_relay_3",
+          "greenhouse_below_1",
+          "greenhouse_below_2",
+          "greenhouse_below_3",
+          "pump_choir_1",
+          "pump_choir_2",
+          "pump_choir_3",
+          "sleeper_gantry_1",
+          "sleeper_gantry_2",
+          "sleeper_gantry_3",
+          "field_of_small_machines_1",
+          "field_of_small_machines_2",
+          "field_of_small_machines_3",
+          "dusk_switchyard_1",
+          "dusk_switchyard_2",
+          "dusk_switchyard_3",
+          "edge_station_1",
+          "edge_station_2",
+          "edge_station_3",
+          "edge_of_night_1",
+          "edge_of_night_2",
+          "edge_of_night_3"
+        ],
+        "errors": 0,
+        "released": [
+          "mote"
+        ],
+        "room": 8
+      },
+      "renderedFrames": 115,
+      "reportSha256": "67f85559ef36a68c5b9704a29e1b60d5c67ad138f663163d90cb2e44cbba1649",
+      "requestedBackend": "webgl2",
+      "roomOrder": [
+        "signal_orchard",
+        "wet_relay",
+        "greenhouse_below",
+        "pump_choir",
+        "sleeper_gantry",
+        "field_of_small_machines",
+        "dusk_switchyard",
+        "edge_station",
+        "edge_of_night"
+      ],
+      "simulationSteps": 7470,
+      "source": {
+        "commit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+        "observerSource": {
+          "native_gameplay_campaign.js": {
+            "gitBlobSha1": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+            "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+          },
+          "run_native_gameplay_campaign.py": {
+            "gitBlobSha1": "eee0a34e7a87d51dea8b06e56e7cefddcff2c058",
+            "sha256": "0be7ddf5bcc0174a3e653f3a7b3b3843977723ad863793654452af267d114e7e"
+          }
+        },
+        "reportedWorkingTreeStatus": "?? tools/__pycache__/diagnose_sm505_presentation.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_ssgi_browser.cpython-311.pyc\n?? tools/__pycache__/validate_sm603_target_report.cpython-311.pyc\n?? tools/__pycache__/validate_webgpu_ssgi_browser.cpython-311.pyc",
+        "runtimeFileCount": 76,
+        "runtimeFileSha256": {
+          "DEPLOYMENT_MANIFEST.json": "1ac2a5f0177838f39b923399c08ca83495d57f6b17dc22c24f0ea25963d2181b",
+          "WEBAPP_VERSION.txt": "959da7cf47d2d717f7c1128ee839459c0bf9d65e6b2c731a34f8ab7a12596f44",
+          "assets/generated/atlas.json": "60743b23f87ccaa050037d7dc2533240a8126fc4a2aab157ef4b67c10dcefbc7",
+          "assets/generated/material_v2_report.json": "99cc68bc5771ce9b4991fb59d98bd836da49dc698056ea73d1917496c4e0189c",
+          "assets/generated/sprite_bumpmap.png": "b2a34765341bbebb1e074b67eac90dcd3c494a40ba3029bc68439cf321ce968f",
+          "assets/generated/sprite_material_height_material.png": "4dd0759319df60991d5e570e1990066d34e1203e035224c35a5bd8f68838e38e",
+          "assets/generated/sprite_material_normal_roughness.png": "687f421fafe22c9629e20ab133ae2076f8b543e280236b034bbc556e4023be70",
+          "assets/generated/sprite_runtime_atlas.png": "8abdecb45e251a181ad0bf080366e64fb5b0d0cfc6571f170463061a32c6d812",
+          "assets/generated/sprite_specularmap.png": "a1d54a6c29fee63a9d7d1e5ddb54bdbc7870de526ecf2f24065c9e70f6cef66c",
+          "assets/generated/terrain_shadow_profiles_v1.1.0.json": "61db31bc81af46b5daf26e3d3501c5ae2b254577b05e79b0fc4ee13150b6f102",
+          "assets/generated/terrain_shadow_profiles_v1.1.1.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "assets/generated/terrain_shadow_profiles_v1.1.2.json": "8317d272bb6bd9bad7e7c6cf80d42ce06b1a5e61906782ad8e5b3a5d7ff789f5",
+          "engine/backend_runtime.js": "b564fe2bef50c53f5cf98f5a97dc24e4dae9854652daf15f8f13504ba27aabab",
+          "engine/editor.js": "7b7abfb85e7832ab1679aeae2872a9e91697eb583be63fc6fdce957a8bbac638",
+          "engine/foliagefx.js": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+          "engine/game.js": "8bdf07a0c1e97631ea35826b6092df6f7d4f242227566aeb8b84f1466ebafbf7",
+          "engine/pseudo_depth.js": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+          "engine/render_fixture_adapter.js": "e92d19b4e698ab7a54106634ef6f4e418a9ef6fbdd407bfee83306880fb34962",
+          "engine/render_harness.js": "90199a2395f8f34addd5c932060f9affee7d863f66458b039eec597afdf05acb",
+          "engine/render_scene.js": "78b095573bf228475d096b013522f66ec297f2265613a659461a92e001c7f0eb",
+          "engine/render_transform.js": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8",
+          "engine/render_transform_integration.js": "c72168f35773b8097ebd7460cf40ff7695f5a37606cb4ab4ca4ef44f399c2195",
+          "engine/render_transform_scene_adapter.js": "2829040f43e3acc2af04c262b6b3eff60acafc7a961fbc5a18546cca603d04b9",
+          "engine/surfacefx.js": "664b0b044a65da4069ca8c51215032b261eca47e4a0c79254530400d8ec40113",
+          "engine/webgl2_scene_adapter.js": "4e32e6b9a479d039c459784b2a1be891e36787fe4582693949433b83d51d6a45",
+          "engine/webgpu_atmosphere.js": "c66f24201a04bb22ac85f6927dbce4e32da9374d6f905d4fd94169f72092d254",
+          "engine/webgpu_clusters.js": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+          "engine/webgpu_dark_bloom.js": "923314f74409b98bb3c97265c7b7436adc6d6b09d68ba33a51ec388e7b649278",
+          "engine/webgpu_dark_bloom_temporal.js": "219e6e1a3ce39140172a2c1134ebee7d74ee827aaecd040f583b2cecc4abd4fe",
+          "engine/webgpu_depth_hierarchy.js": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+          "engine/webgpu_device.js": "4d0595555b0f4da060e27f5be8f72c9fafbd7ab6d4402e7f48c470cf838cd880",
+          "engine/webgpu_dominance.js": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+          "engine/webgpu_dso.js": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+          "engine/webgpu_dso_hierarchy.js": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+          "engine/webgpu_editor_state.js": "7f985895ab0a7ffefbbd2ec070d8ce2552a851cf61eb3bfbbf37b791cbd85e14",
+          "engine/webgpu_foliage.js": "762be88fc065b4ce2a9e8e67206a1580f7a6055977d99c882efd96c5153f5f00",
+          "engine/webgpu_forward_lighting.js": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+          "engine/webgpu_gbuffer.js": "226dac0483a2fdde83dd9dc7b246e21678137f57bcf515f37086f51414486a7b",
+          "engine/webgpu_gtao.js": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+          "engine/webgpu_gtao_native.js": "25c8770df95b994367d00a9e58cd3129e7c8e746a93f789c49a6d6d72abaee77",
+          "engine/webgpu_gtao_readback.js": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+          "engine/webgpu_gtao_stabilization.js": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+          "engine/webgpu_lighting.js": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+          "engine/webgpu_local_shadows.js": "b791102b86a040d5430c59d68409fbf73c6f41a6d1af1a3d43cf4f249277c1b6",
+          "engine/webgpu_night_grade.js": "e32e3b52d685409d17672a9ccf819e2a53cb615b128620dadeab2cb02aa4e172",
+          "engine/webgpu_occluders.js": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+          "engine/webgpu_ordering.js": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+          "engine/webgpu_ownership.js": "7ba05669365f0a41e7cc99320d93bc1f452b726e870ddc3e35af7dd06ce42d3a",
+          "engine/webgpu_performance.js": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+          "engine/webgpu_post.js": "66a9a7abe4c998c5c9b8aaab68f0ede8d7f8adda3031e9e4a35e03fd438aa259",
+          "engine/webgpu_quality.js": "1fc691cb53f3a4f6a72ceffd27016bd7ac82ad9c62eedd0fc128eacd0034e4b4",
+          "engine/webgpu_resources.js": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+          "engine/webgpu_scene_effects.js": "66b915495432196ced4698c34d8758394c906316339c566ba08e239555d8da0e",
+          "engine/webgpu_scene_presenter.js": "be490e98f732292f22374c76791ccb0d8854dda26849e9cfab828b531e59c748",
+          "engine/webgpu_soak.js": "b4854fa211dba882487cb5088012626e2cf0f3a3cff77f976e77266a55d5bedf",
+          "engine/webgpu_ssgi.js": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+          "engine/webgpu_tile_culling.js": "3c9a8f478526724a6faed1119558d21a68dd2c19ed958599391dec18deec1d0f",
+          "engine/webgpu_transition_state.js": "e8e75abe527be497ed4746d15d4ea37b27928d94977885d38bdc7995d2b76a0d",
+          "engine/webgpu_transparent_fx.js": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7",
+          "engine/webgpu_validation.js": "3168a6ae5e502189e80c4828e0a41b705d6ce58ce0fb29b5b02bd4845cdb8bbf",
+          "engine/webgpu_visibility.js": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+          "engine/webgpu_volumetrics.js": "fc767cbb0e0e93753c8b2104d1dc97343d7e1d48fe3c6f4b68a94e41c5a70e14",
+          "engine/webgpu_water.js": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+          "game_data/effects.json": "b8e4e1809c6901b2326b5669fb3eef4f6aeb6bb5c77477d20ab2a113fd023c72",
+          "game_data/luts.json": "c94729d23a7c9c02b06484adea80a67ffdf1e3c4f7a55af32c5ad0c0b7e73904",
+          "game_data/maps.json": "7124659dd3486f892838672a6ef2b3f5fc7f1747dd0946807c9ba2149427adf6",
+          "game_data/sprites.json": "90b4755371b6457176dedf6052c5e429ed1654801ffb19cfc1e4cf8422c2c5a2",
+          "game_data/story.json": "449045d832af1fa75173234c7e19ebffad9e4ce5b6e331248c16ce24922e65f4",
+          "game_manifest.json": "510e2fec6db1b99e1305398ac72913f0e82494a109023d18ad8581d61ae73115",
+          "icons/icon-192.png": "c548078dec229c93285b135d993d0b1eecfb5219cc9857d30f4efd9f15f3fe18",
+          "icons/icon-512.png": "b9bfc9af1cd64ac2ce4ffbf92129a092eb27be84c3e34d0d7e9569ae2d588a34",
+          "index.html": "ebf718e0fad17c3852ae0e51da0d2a345003f5c01aa0235884c9793a11a7707a",
+          "manifest.webmanifest": "9c24da4e016ffd440bbefee5e867d56e36414129d6222832387a4576f6716680",
+          "style.css": "18a51c8b8f7c6a625167fe15c4bfb5255a5703933d7829c7495b7ca14689827b",
+          "sw.js": "d0baf4a8115732a9e5c85144fb5036d0613872721d086952da6932a1653b836b",
+          "webapp.js": "84282278693197d8df6e3527eee179faa5e103d0addca729838c23395a19fb3d"
+        },
+        "sourceUnchanged": true,
+        "tree": "8c7d2992febfb624f2490cedf84bba321fa5530d"
+      },
+      "visualAcceptance": false
+    }
+  ],
+  "candidateCommit": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+  "candidateTree": "8c7d2992febfb624f2490cedf84bba321fa5530d",
+  "candidateWorkflowRun": 48200935247,
+  "disposition": "Draft/HOLD",
+  "firefox": {
+    "independentAudit": "668-firefox-independent-verification.json",
+    "nativeWebGPU": "Unavailable on the tested Windows software adapter; requested native run exits2 and exercises retained WebGL2 controls.",
+    "softwareContextWebGL2": "All9 rooms/27 objectives/8 doors/9 fragments/Mote release/save-reload passed on exact668 runtime with separately recorded corrected969 observer.",
+    "stockContext": "Hosted Windows context rejected AllowWebgl2:false; original failure artifacts are retained."
+  },
+  "manualImageInspection": {
+    "files": [
+      "campaign-webgpu/04-pump_choir.png",
+      "campaign-webgpu/09-edge_of_night.png"
+    ],
+    "observed": "Actual ordinary native scenes show readable floor, machinery, vegetation, objective UI and the final NIGHT EDGE RESTORED state. The HUD explicitly labels SIM FPS; this is not an actual display frame-rate measurement. No physical or owner visual approval is inferred."
+  },
+  "ok": true,
+  "ownerAcceptance": false,
+  "physicalAcceptance": false,
+  "portableManifestSha256": "79765380b39addf30e5884bd59951b71c6bd6ae7f79e6d0460a2fc73405866f2",
+  "portableSourceFilesVerified": 84,
+  "schema": "steelmoth-668-campaign-independent-verification/v1",
+  "verification": {
+    "browserComponentReports": [
+      {
+        "boundary": "Hosted/software WebGPU validates normal-application RenderScene consumption, truthful presentation ownership and compatibility fallback. It is not GTX 1650 SUPER timing or physical browser acceptance.",
+        "file": "sm505-presentation-browser.json",
+        "ok": true,
+        "schema": "steelmoth-sm505-presentation-browser/v1",
+        "sha256": "4af600a7bd616cac545f620f965b11698060bd3b6cbf10b1e480c54eb674d0e5"
+      },
+      {
+        "boundary": "Synthetic SSGI correctness and paired complete-pass GPU cost/memory only. Shared inputs, uploads/hierarchy, diagnostic query/readback and full renderer are excluded. No default enablement or human art-direction approval.",
+        "file": "sm603-ssgi-browser.json",
+        "ok": true,
+        "schema": "steelmoth-sm603-browser-report/v1",
+        "sha256": "5ae7fdbc8bfa90406c89196becd29a7e382e708ba82bfd4fa0682ae554f0ec07"
+      },
+      {
+        "boundary": "Synthetic Forward correctness and paired complete forward-submission GPU cost/memory only. Shared canonical upstream ownership/light/DSO/GTAO/visibility/SSGI generation, uploads/hierarchy, diagnostic query/readback and full renderer are excluded; shared fixture GPU composition is included in both variants. No default enablement or human art-direction approval.",
+        "file": "sm702-forward-browser.json",
+        "ok": true,
+        "schema": "steelmoth-sm702-forward-browser-report/v1",
+        "sha256": "2d3d0a2abfbe58fee8a49765c339d6cba537d45e1b708e7e41f3b63323501fe6"
+      },
+      {
+        "boundary": "Hosted browser API/fallback correctness only; navigator.gpu or a usable adapter may be absent. This is not target-GPU compatibility or performance evidence.",
+        "file": "webgpu-browser-smoke.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-browser-validation/v1",
+        "sha256": "4394e4a70d4f5bdb6e5b75429192f226f23ca707b32065a4c6315fba8af0679c"
+      },
+      {
+        "boundary": "Real hosted WebGPU min/max hierarchy construction, odd-edge reduction, readback, invalidation and debug correctness. Not target-GPU performance or downstream DSO/GTAO quality.",
+        "file": "webgpu-depth-hierarchy-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-depth-hierarchy-browser-report/v1",
+        "sha256": "9a9e406c1c2e5fb7872027846416faafe5e27225762f4177f28390b8ff9bc11f"
+      },
+      {
+        "boundary": "Production WebGPU G-buffer format/WGSL/readback correctness on the reported hosted browser adapter; not target-GPU performance or final SM-201/SM-202 ownership depth.",
+        "file": "webgpu-gbuffer-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-gbuffer-browser-report/v1",
+        "sha256": "8f5f87dc27f799ce00ee4896e24ef3706a1b35cea387a90a7b6a529ef092c672"
+      },
+      {
+        "boundary": "Real hosted WebGPU Material-v2 direct-light correctness and v1.2.3 formula parity across five production controls and eight angles. Not target-GPU performance, SM-205 shadows, DSO, post-processing, or final human visual approval.",
+        "file": "webgpu-lighting-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-lighting-browser-report/v1",
+        "sha256": "e10f93afadec3f80e665857034676ef787762d50fb0139e6379a6a712fe51a63"
+      },
+      {
+        "boundary": "Real hosted WebGPU local Material-v2 self/contact visibility correctness, production-control angle coverage and deterministic short-range contact fixture. CPU submit/wait wall time is not GPU timing; no DSO, Dark Bloom, AO, final composition, target-GPU performance or human visual approval is claimed.",
+        "file": "webgpu-local-shadows-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-local-shadows-browser-report/v1",
+        "sha256": "902f537eb69956d1e30e19200a4bcf5b96a345a1f614367d785db546059e7599"
+      },
+      {
+        "boundary": "Real hosted WebGPU fragment-depth/object-ID correctness, light independence and perturbation stability. Not target-GPU performance, deferred lighting parity, or DSO quality.",
+        "file": "webgpu-ownership-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-ownership-browser-report/v1",
+        "sha256": "3afedea88c3c4461f7c25e4ae1caff9a2c17a0fd5495b882b7f5fbdfe6999f71"
+      },
+      {
+        "boundary": "Hosted browser API/resource lifecycle correctness only; this is not target-GPU compatibility, visual parity, VRAM residency or performance evidence.",
+        "file": "webgpu-resource-browser-smoke.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-resource-browser-validation/v1",
+        "sha256": "4d69101fccc5a1d030cb23917c244333aa86268343f941b49808c3077d9e994e"
+      },
+      {
+        "boundary": "Synthetic fixture correctness and optional initial compute/composition GPU timings only. This does not promote SSGI, prove full-game performance, or record a human visual judgment.",
+        "file": "webgpu-ssgi-browser.json",
+        "ok": true,
+        "schema": "steelmoth-sm602-browser-report/v1",
+        "sha256": "b7e0b9525994a7350614da30d2acd53020bae811d5ca21cdf92d403900296db5"
+      },
+      {
+        "boundary": "Real hosted WebGPU validates bounded transparent atlas batches, explicit alpha/additive blending, canonical depth composition hooks, compatibility stage ordering and procedural pulse/objective/guide positioning. It does not claim SM-207 bloom/post parity, SM-402 water/foliage ordering, target-GPU performance, or human visual approval.",
+        "file": "webgpu-transparent-fx-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-transparent-fx-browser-report/v1",
+        "sha256": "05711d5dc6a26007c926167cb65a9b17b5c6ffe5ca4c624aadfa9358d3bfdd0a"
+      },
+      {
+        "boundary": "API/WGSL/pipeline/resource/failure-path correctness in the reported hosted browser/adapter only; never target-GPU performance or visual acceptance.",
+        "file": "webgpu-validation-browser.json",
+        "ok": true,
+        "schema": "steelmoth-webgpu-validation-browser-report/v1",
+        "sha256": "c993fe5dd235f0da929a383128388e7fcbc54c046ba8d887afac1270e8fe2af7"
+      }
+    ],
+    "cleanPackage": {
+      "archive_bytes": 411162519,
+      "archive_sha256": "b14b598f5219969712e850023b8782a3eef8e57d894d39d3e075754001d376ad",
+      "baseline_content_entries_checked": 16,
+      "baseline_crlf_entries_normalized": 0,
+      "baseline_evolving_entries_skipped": 77,
+      "baseline_sha256_entries_total": 93,
+      "baseline_sha256_errors": [],
+      "baseline_sm503_evolving_paths": [
+        "assets/generated/atlas.json",
+        "assets/generated/material_v2_report.json",
+        "assets/generated/sprite_material_height_material.png",
+        "assets/generated/sprite_material_normal_roughness.png"
+      ],
+      "file_count": 1415,
+      "ok": true,
+      "schema": "steelmoth-clean-package-report/v1"
+    },
+    "cleanPackageChecks": 79,
+    "failureProbeExitCode": 17,
+    "glsl": {
+      "checks": [
+        {
+          "command": [
+            "/opt/hostedtoolcache/Python/3.11.18/x64/bin/python",
+            "tools/validate_glsl_v120.py"
+          ],
+          "duration_s": 5.414,
+          "group": "glsl",
+          "name": "glsl-software",
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "GL: OpenGL ES 3.2 Mesa 26.2.4-1ubuntu1~26.04.1 / llvmpipe (LLVM 22.1.2, 256 bits)\ngame.js: 21 programs\nsurfacefx.js: 2 programs\nfoliagefx.js: 3 programs\nPASS: 26 production GLSL programs compile+link; float MRT and RGBA8 fallback framebuffers complete\n"
+        }
+      ],
+      "failed": [],
+      "groups": [
+        "glsl"
+      ],
+      "ok": true,
+      "schema": "steelmoth-ci-report/v1"
+    },
+    "retainedWebGL2TransformParity": {
+      "cases": [
+        {
+          "angleDeg": 45,
+          "baselineCanvasSha256": [
+            "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+          ],
+          "baselineMode": "baseline-sm100",
+          "baselineViewportSha256": [
+            "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+          ],
+          "browser": "/usr/bin/chromium",
+          "canvasPixelEqual": true,
+          "fixture": "box-pair",
+          "ok": true,
+          "sharedCanvasSha256": [
+            "24a3859659d1fc66c89849cc1307eb74c708f8612bc5f78103243110468eaa9e"
+          ],
+          "sharedMode": "shared-sm101",
+          "sharedViewportSha256": [
+            "150069032cc5add3994de17c077f970246855a6fef9951a19309a68860404331"
+          ],
+          "viewportPixelEqual": true
+        },
+        {
+          "angleDeg": 225,
+          "baselineCanvasSha256": [
+            "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+          ],
+          "baselineMode": "baseline-sm100",
+          "baselineViewportSha256": [
+            "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+          ],
+          "browser": "/usr/bin/chromium",
+          "canvasPixelEqual": true,
+          "fixture": "dense-mixed",
+          "ok": true,
+          "sharedCanvasSha256": [
+            "60c0d4f539da47bba97fc04575f5a1e3821af992456b7ba0194956864e507893"
+          ],
+          "sharedMode": "shared-sm101",
+          "sharedViewportSha256": [
+            "67f87321354faa3d79568364c7a5623459359cf0d7087b94ed0206d603a7670b"
+          ],
+          "viewportPixelEqual": true
+        }
+      ],
+      "evidenceBoundary": "Same hosted Chrome/WebGL2 environment before-vs-after pixel equality only; not target-GPU performance evidence.",
+      "ok": true,
+      "schema": "steelmoth-render-transform-browser-parity/v1"
+    },
+    "sourceChecks": 160,
+    "sourceChecksAllPass": true
+  },
+  "verificationWorkflowRun": 48200935339
+}

@@ -135,6 +135,17 @@ The v1 RSD carries water, grass, foliage and effect descriptors while declaring 
 
 The renderer boundary stores no objectives, collision state, AI decisions or save progression. Game update remains independent of scene success. Initialization/capture failure leaves direct WebGL2 available and records diagnostics rather than silently producing a black canvas.
 
+For the native presentation candidate, a static-capture, dynamic-capture or
+frame-finalization failure also calls `BackendRuntime.sceneCaptureFailed` before
+replaying pending WebGL2 submissions. The runtime retires the active or partially
+initialized WebGPU presenter, including its separate opaque canvas. Otherwise
+that canvas would cover the resumed WebGL2 game with a stale frame. The disabled
+bridge remains in direct WebGL2 mode for the session; selecting WebGPU again
+reports that a reload is required rather than creating an unconsumed overlay.
+`tools/validate_native_scene_fallback.js` covers these boundaries with CPU fakes,
+unchanged gameplay/save sentinels and next-frame replay. Browser device-loss
+qualification remains separate from these scene-capture tests.
+
 ## Verification
 
 SM-100's existing `validate_render_scene.js` and `validate_render_scene_contract.py` remain required. SM-101 adds `validate_render_transform.js` and `validate_render_transform_contract.py`, covering exact old/new numeric root parity, centre/bottom/top equivalence, scaling, subrects, flip/rotation behavior, editor placement, shadow footprint input, static/dynamic/foreground root parity, runtime load ordering and offline registration.

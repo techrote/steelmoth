@@ -1,0 +1,789 @@
+{
+  "browserCommand": [
+    "/usr/bin/google-chrome",
+    "--headless=new",
+    "--no-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-background-networking",
+    "--disable-component-update",
+    "--disable-default-apps",
+    "--disable-sync",
+    "--metrics-recording-only",
+    "--no-first-run",
+    "--enable-webgl",
+    "--enable-unsafe-webgpu",
+    "--remote-allow-origins=*",
+    "--remote-debugging-port=37257",
+    "--user-data-dir=/tmp/steelmoth-sm401-chrome-swgj37tx",
+    "<local-sm401-url>"
+  ],
+  "browserExecutable": "/usr/bin/google-chrome",
+  "browserVersion": {
+    "jsVersion": "15.8.62.31",
+    "product": "Chrome/158.0.8127.88",
+    "protocolVersion": "1.3",
+    "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "evidenceBoundary": "Hosted real WebGPU validates SM-401 canonical light/depth/visibility consumption, dark-teal non-emissive Fine Grass, bounded foliage classification, root/depth partitioning, and renderer-independent interaction data. Screenshot retained for later human review; no target-GPU timing claim is made.",
+  "ok": true,
+  "requireWebGPU": true,
+  "schema": "steelmoth-webgpu-foliage-browser-report/v1",
+  "screenshot": "artifacts/webgpu-foliage-browser.png",
+  "screenshotBytes": 134335,
+  "smoke": {
+    "captures": [
+      {
+        "bent": [
+          {
+            "bend": 1.2999999523162842,
+            "color": [
+              0.02803771384060383,
+              0.10999410599470139,
+              0.09705362468957901,
+              0.9200000166893005
+            ],
+            "state": [
+              0.4313494563102722,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05529943108558655,
+              0.19047582149505615,
+              0.15668171644210815,
+              0.9200000166893005
+            ],
+            "state": [
+              0.6144381165504456,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05810314044356346,
+              0.22079192101955414,
+              0.1820565015077591,
+              0.9200000166893005
+            ],
+            "state": [
+              0.7747085094451904,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ],
+        "label": "actor-bend-recovery",
+        "recoveryEarly": [
+          {
+            "bend": 0.5006087422370911,
+            "color": [
+              0.029072919860482216,
+              0.11405529826879501,
+              0.1006370261311531,
+              0.9200000166893005
+            ],
+            "state": [
+              0.44727569818496704,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05529943108558655,
+              0.19047582149505615,
+              0.15668171644210815,
+              0.9200000166893005
+            ],
+            "state": [
+              0.6144381165504456,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05810314044356346,
+              0.22079192101955414,
+              0.1820565015077591,
+              0.9200000166893005
+            ],
+            "state": [
+              0.7747085094451904,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ],
+        "recoveryLate": [
+          {
+            "bend": 0.13010278344154358,
+            "color": [
+              0.029544319957494736,
+              0.11590463668107986,
+              0.10226880013942719,
+              0.9200000166893005
+            ],
+            "state": [
+              0.45452800393104553,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05529943108558655,
+              0.19047582149505615,
+              0.15668171644210815,
+              0.9200000166893005
+            ],
+            "state": [
+              0.6144381165504456,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05810314044356346,
+              0.22079192101955414,
+              0.1820565015077591,
+              0.9200000166893005
+            ],
+            "state": [
+              0.7747085094451904,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ],
+        "still": [
+          {
+            "bend": 0,
+            "color": [
+              0.02970859408378601,
+              0.11654909700155258,
+              0.1028374433517456,
+              0.9200000166893005
+            ],
+            "state": [
+              0.45705530047416687,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05529943108558655,
+              0.19047582149505615,
+              0.15668171644210815,
+              0.9200000166893005
+            ],
+            "state": [
+              0.6144381165504456,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05810314044356346,
+              0.22079192101955414,
+              0.1820565015077591,
+              0.9200000166893005
+            ],
+            "state": [
+              0.7747085094451904,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ]
+      },
+      {
+        "away": [
+          {
+            "bend": 0,
+            "color": [
+              0,
+              0,
+              0,
+              0.9200000166893005
+            ],
+            "state": [
+              0,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0,
+              0,
+              0,
+              0.9200000166893005
+            ],
+            "state": [
+              0,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0,
+              0,
+              0,
+              0.9200000166893005
+            ],
+            "state": [
+              0,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ],
+        "label": "canonical-cone",
+        "toward": [
+          {
+            "bend": 0,
+            "color": [
+              0.05666055902838707,
+              0.222283735871315,
+              0.19613270461559296,
+              0.9200000166893005
+            ],
+            "state": [
+              0.8717009425163269,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.05511801317334175,
+              0.18985092639923096,
+              0.15616770088672638,
+              0.9200000166893005
+            ],
+            "state": [
+              0.6124223470687866,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          },
+          {
+            "bend": 0,
+            "color": [
+              0.03159520402550697,
+              0.12006177008152008,
+              0.0989983081817627,
+              0.9200000166893005
+            ],
+            "state": [
+              0.42126938700675964,
+              1,
+              1,
+              0.6200000047683716
+            ]
+          }
+        ]
+      },
+      {
+        "label": "eight-angle",
+        "rows": [
+          {
+            "angle": 0,
+            "grass": [
+              0.026064062491059303,
+              0.1022513285279274,
+              0.09022175520658493
+            ],
+            "illum": 0.40098559856414795
+          },
+          {
+            "angle": 45,
+            "grass": [
+              0.02840757742524147,
+              0.1114451140165329,
+              0.0983339250087738
+            ],
+            "illum": 0.43703967332839966
+          },
+          {
+            "angle": 90,
+            "grass": [
+              0.036009177565574646,
+              0.14126677811145782,
+              0.12464715540409088
+            ],
+            "illum": 0.5539873838424683
+          },
+          {
+            "angle": 135,
+            "grass": [
+              0.04901484400033951,
+              0.19228900969028473,
+              0.16966676712036133
+            ],
+            "illum": 0.7540745735168457
+          },
+          {
+            "angle": 180,
+            "grass": [
+              0.05822307989001274,
+              0.2284136265516281,
+              0.20154143869876862
+            ],
+            "illum": 0.895739734172821
+          },
+          {
+            "angle": 225,
+            "grass": [
+              0.04901484400033951,
+              0.19228900969028473,
+              0.16966676712036133
+            ],
+            "illum": 0.7540745735168457
+          },
+          {
+            "angle": 270,
+            "grass": [
+              0.036009177565574646,
+              0.14126677811145782,
+              0.12464715540409088
+            ],
+            "illum": 0.5539873838424683
+          },
+          {
+            "angle": 315,
+            "grass": [
+              0.02840757742524147,
+              0.1114451140165329,
+              0.0983339250087738
+            ],
+            "illum": 0.43703967332839966
+          }
+        ],
+        "spread": 0.4947541356086731
+      },
+      {
+        "label": "visibility",
+        "lit": {
+          "bend": 1.0165843963623047,
+          "color": [
+            0.02840757742524147,
+            0.1114451140165329,
+            0.0983339250087738,
+            0.9200000166893005
+          ],
+          "state": [
+            0.43703967332839966,
+            1,
+            1,
+            0.6200000047683716
+          ]
+        },
+        "shadow": {
+          "bend": 1.0165843963623047,
+          "color": [
+            0.001631372608244419,
+            0.006400000303983688,
+            0.005647059064358473,
+            0.9200000166893005
+          ],
+          "state": [
+            0.0250980406999588,
+            0,
+            0.250980406999588,
+            0.6200000047683716
+          ]
+        }
+      },
+      {
+        "classes": [
+          {
+            "contactEligible": false,
+            "flags": 9,
+            "macroEligible": false,
+            "role": "receiver-only"
+          },
+          {
+            "contactEligible": true,
+            "flags": 3,
+            "macroEligible": false,
+            "role": "contact-receiver"
+          },
+          {
+            "contactEligible": true,
+            "flags": 7,
+            "macroEligible": true,
+            "role": "macro-eligible"
+          }
+        ],
+        "label": "classification"
+      },
+      {
+        "authority": {
+          "classes": {
+            "contact": 6,
+            "macro": 0,
+            "receiverOnly": 0
+          },
+          "foregroundCount": 0,
+          "instanceCount": 6,
+          "schema": "steelmoth-webgpu-foliage-snapshot/v1",
+          "signature": "browser-sm401|q:3"
+        },
+        "label": "root-depth"
+      },
+      {
+        "label": "dark-grass",
+        "sample": {
+          "alpha": 0.8326,
+          "ambientVisibility": 0,
+          "bend": 0.5606363416033716,
+          "color": [
+            0,
+            0,
+            0
+          ],
+          "directVisibility": 1,
+          "emissive": 0,
+          "illumination": 0,
+          "indirect": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "diag": {
+          "advancedDefaults": {
+            "enabled": false,
+            "energyMax": 0.08,
+            "indirectWeightMax": 1
+          },
+          "cachedBaseBindGroups": 4,
+          "canonicalLightBuffer": "sm204:lights",
+          "capacity": 208,
+          "count": 3,
+          "forwardResources": null,
+          "generation": 1,
+          "instanceBytes": 16640,
+          "instanceStride": 80,
+          "lastSnapshot": {
+            "advancedLighting": false,
+            "canonicalLightBuffer": "sm204:lights",
+            "count": 3,
+            "debugMode": "final",
+            "inputs": {
+              "canonicalDepth": true,
+              "incidentDiffuse": false,
+              "shadowVisibility": true
+            },
+            "schema": "steelmoth-webgpu-foliage-snapshot/v1"
+          },
+          "outputBytes": 9984,
+          "outputStride": 48,
+          "palette": "dark-teal/non-emissive",
+          "parameterBytes": 64,
+          "resourceDiagnostics": {
+            "estimatedBytes": 26688,
+            "resources": [
+              {
+                "estimatedBytes": 16640,
+                "kind": "buffer",
+                "name": "sm401:instances",
+                "size": 16640
+              },
+              {
+                "estimatedBytes": 9984,
+                "kind": "buffer",
+                "name": "sm401:output",
+                "size": 9984
+              },
+              {
+                "estimatedBytes": 64,
+                "kind": "buffer",
+                "name": "sm401:params",
+                "size": 64
+              }
+            ]
+          },
+          "schema": "steelmoth-webgpu-foliage/v1",
+          "valid": true
+        },
+        "label": "diagnostics"
+      }
+    ],
+    "checks": [
+      {
+        "detail": "",
+        "label": "finite angle 0",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 45",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 90",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 135",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 180",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 225",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 270",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "finite angle 315",
+        "ok": true
+      },
+      {
+        "detail": "0.4947541356086731",
+        "label": "canonical light direction affects foliage",
+        "ok": true
+      },
+      {
+        "detail": "0.0250980406999588 < 0.43703967332839966",
+        "label": "SM-307 direct visibility suppresses light",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "visibility readback direct channel",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "canonical depth sampled",
+        "ok": true
+      },
+      {
+        "detail": "[0.02840757742524147,0.1114451140165329,0.0983339250087738,0.9200000166893005]",
+        "label": "Fine Grass stays dark teal",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "Fine Grass alpha bounded",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "receiver-only grass class",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "medium fern contact class",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "substantial bush macro class",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "root lock exact",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "tip deformable",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "gameplay actors unchanged",
+        "ok": true
+      },
+      {
+        "detail": "6",
+        "label": "bounded generated foliage",
+        "ok": true
+      },
+      {
+        "detail": "{\"schema\":\"steelmoth-webgpu-foliage-snapshot/v1\",\"signature\":\"browser-sm401|q:3\",\"instanceCount\":6,\"foregroundCount\":0,\"classes\":{\"receiverOnly\":0,\"contact\":6,\"macro\":0}}",
+        "label": "depth partition accounting",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "interaction sources are plain data",
+        "ok": true
+      },
+      {
+        "detail": "{\"color\":[0.02803771384060383,0.10999410599470139,0.09705362468957901,0.9200000166893005],\"state\":[0.4313494563102722,1,1,0.6200000047683716],\"bend\":1.2999999523162842}",
+        "label": "GPU consumes stationary actor bend",
+        "ok": true
+      },
+      {
+        "detail": "{\"early\":0.5006087422370911,\"late\":0.13010278344154358}",
+        "label": "GPU actor wake recovers after departure",
+        "ok": true
+      },
+      {
+        "detail": "[{\"color\":[0.02970859408378601,0.11654909700155258,0.1028374433517456,0.9200000166893005],\"state\":[0.45705530047416687,1,1,0.6200000047683716],\"bend\":0},{\"color\":[0.05529943108558655,0.19047582149505615,0.15668171644210815,0.9200000166893005],\"state\":[0.6144381165504456,1,1,0.6200000047683716],\"bend\":0},{\"color\":[0.05810314044356346,0.22079192101955414,0.1820565015077591,0.9200000166893005],\"state\":[0.7747085094451904,1,1,0.6200000047683716],\"bend\":0}]",
+        "label": "GPU Animation Off suppresses actor bend",
+        "ok": true
+      },
+      {
+        "detail": "{\"color\":[0,0,0],\"indirect\":[0,0,0],\"alpha\":0.8326,\"illumination\":0,\"directVisibility\":1,\"ambientVisibility\":0,\"bend\":0.5606363416033716,\"emissive\":0}",
+        "label": "no emissive grass in darkness",
+        "ok": true
+      },
+      {
+        "detail": "{\"toward\":{\"color\":[0.05666055902838707,0.222283735871315,0.19613270461559296,0.9200000166893005],\"state\":[0.8717009425163269,1,1,0.6200000047683716],\"bend\":0},\"away\":{\"color\":[0,0,0,0.9200000166893005],\"state\":[0,1,1,0.6200000047683716],\"bend\":0}}",
+        "label": "GPU foliage receives canonical cone only inside its angles",
+        "ok": true
+      },
+      {
+        "detail": "sm204:lights",
+        "label": "diagnostics name canonical light ABI",
+        "ok": true
+      },
+      {
+        "detail": "",
+        "label": "diagnostics identify dark teal non-emissive palette",
+        "ok": true
+      },
+      {
+        "detail": "208",
+        "label": "GPU capacity is bounded",
+        "ok": true
+      },
+      {
+        "detail": "48",
+        "label": "output stride stable",
+        "ok": true
+      }
+    ],
+    "diagnostics": {
+      "advancedDefaults": {
+        "enabled": false,
+        "energyMax": 0.08,
+        "indirectWeightMax": 1
+      },
+      "cachedBaseBindGroups": 4,
+      "canonicalLightBuffer": "sm204:lights",
+      "capacity": 208,
+      "count": 3,
+      "forwardResources": null,
+      "generation": 1,
+      "instanceBytes": 16640,
+      "instanceStride": 80,
+      "lastSnapshot": {
+        "advancedLighting": false,
+        "canonicalLightBuffer": "sm204:lights",
+        "count": 3,
+        "debugMode": "final",
+        "inputs": {
+          "canonicalDepth": true,
+          "incidentDiffuse": false,
+          "shadowVisibility": true
+        },
+        "schema": "steelmoth-webgpu-foliage-snapshot/v1"
+      },
+      "outputBytes": 9984,
+      "outputStride": 48,
+      "palette": "dark-teal/non-emissive",
+      "parameterBytes": 64,
+      "resourceDiagnostics": {
+        "estimatedBytes": 26688,
+        "resources": [
+          {
+            "estimatedBytes": 16640,
+            "kind": "buffer",
+            "name": "sm401:instances",
+            "size": 16640
+          },
+          {
+            "estimatedBytes": 9984,
+            "kind": "buffer",
+            "name": "sm401:output",
+            "size": 9984
+          },
+          {
+            "estimatedBytes": 64,
+            "kind": "buffer",
+            "name": "sm401:params",
+            "size": 64
+          }
+        ]
+      },
+      "schema": "steelmoth-webgpu-foliage/v1",
+      "valid": true
+    },
+    "ok": true,
+    "readback": {
+      "actorBendRecovery": true,
+      "canonicalCone": true,
+      "classification": true,
+      "darkNoGlow": true,
+      "depth": true,
+      "eightAngles": true,
+      "interactionAuthority": true,
+      "realWebGPU": true,
+      "rootDepth": true,
+      "visibility": true
+    },
+    "schema": "steelmoth-webgpu-foliage-browser/v1",
+    "timing": {
+      "gpuTimingClaimed": false
+    }
+  }
+}

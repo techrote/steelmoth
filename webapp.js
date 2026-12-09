@@ -18,7 +18,7 @@
       .then(() => import('./engine/render_transform_integration.js?v=sm101-1'))
       .then(() => import('./engine/render_scene.js?v=sm100-1'))
       .then(() => import('./engine/render_transform_scene_adapter.js?v=sm101-1')))
-    .then(() => import('./engine/webgl2_scene_adapter.js?v=sm100-1'))
+    .then(() => import('./engine/webgl2_scene_adapter.js?v=definitive-002-2'))
     .then(() => globalThis.SteelMothWebGL2SceneAdapter?.installWhenGameAvailable?.(globalThis) || null)
     .catch(err => {
       globalThis.steelMothRenderSceneBridgeError = String(err?.stack || err);
@@ -39,17 +39,22 @@
   // Fine Grass staging, SM-402 explicit transparent/procedural/post ordering,
   // SM-403 editor invalidation, SM-404 room/resize/backend invalidation, and
   // SM-501 static bounded quality policy against the same production render
-  // state. Auto remains WebGL2 until SM-505; staged WebGPU modules do not
-  // change presentation.
-  const backendReady = import('./engine/webgpu_device.js?v=sm102-1')
+  // state, then the SM-505 normal-game presentation consumer. Auto remains
+  // WebGL2 until exact-candidate physical acceptance; explicit WebGPU selection
+  // may exercise the bounded release candidate.
+  const backendReady = import('./engine/webgpu_device.js?v=definitive-002-2')
     .then(() => import('./engine/webgpu_resources.js?v=sm103-1'))
     .then(() => import('./engine/pseudo_depth.js?v=sm201-1'))
-    .then(() => import('./engine/webgpu_gbuffer.js?v=sm200-1'))
-    .then(() => import('./engine/webgpu_ownership.js?v=sm202-1'))
+    .then(() => import('./engine/webgpu_gbuffer.js?v=definitive-002-2'))
+    .then(() => import('./engine/webgpu_ownership.js?v=definitive-002-2'))
     .then(() => import('./engine/webgpu_depth_hierarchy.js?v=sm203-1'))
     .then(() => import('./engine/webgpu_lighting.js?v=sm204-1'))
     .then(() => import('./engine/webgpu_local_shadows.js?v=sm205-1'))
+    .then(() => import('./engine/webgpu_gtao.js?v=sm600-1'))
     .then(() => import('./engine/webgpu_gtao_stabilization.js?v=sm601-1'))
+    .then(() => import('./engine/webgpu_gtao_native.js?v=definitive-002-2'))
+    .then(() => import('./engine/webgpu_gtao_readback.js?v=sm601-1'))
+    .then(() => import('./engine/webgpu_ssgi.js?v=sm603-1'))
     .then(() => import('./engine/webgpu_forward_lighting.js?v=sm702-1'))
     .then(() => import('./engine/webgpu_transparent_fx.js?v=sm702-1'))
     .then(() => import('./engine/webgpu_post.js?v=sm207-1'))
@@ -58,23 +63,28 @@
     .then(() => import('./engine/webgpu_dominance.js?v=sm302-1'))
     .then(() => import('./engine/webgpu_dso.js?v=sm303-1'))
     .then(() => import('./engine/webgpu_dso_hierarchy.js?v=sm304-1'))
-    .then(() => import('./engine/webgpu_dark_bloom.js?v=sm305-2'))
+    .then(() => import('./engine/webgpu_dark_bloom.js?v=definitive-002-2'))
     .then(() => import('./engine/webgpu_dark_bloom_temporal.js?v=sm306-1'))
     .then(() => import('./engine/webgpu_visibility.js?v=sm307-1'))
-    .then(() => import('./engine/webgpu_water.js?v=sm702-1'))
-    .then(() => import('./engine/webgpu_foliage.js?v=sm702-1'))
+    .then(() => import('./engine/webgpu_water.js?v=definitive-002-2'))
+    .then(() => import('./engine/webgpu_foliage.js?v=definitive-002-2'))
     .then(() => import('./engine/webgpu_ordering.js?v=sm402-1'))
     .then(() => import('./engine/webgpu_quality.js?v=sm501-1'))
     .then(() => globalThis.SteelMothWebGPUQuality?.installRuntimeIntegration?.(globalThis) || null)
+    .then(() => import('./engine/webgpu_night_grade.js?v=definitive-002-2'))
+    .then(() => import('./engine/webgpu_atmosphere.js?v=definitive-002-2'))
+    .then(() => import('./engine/webgpu_scene_effects.js?v=definitive-002-2'))
+    .then(() => globalThis.SteelMothWebGPUSceneEffects?.installRuntimeIntegration?.(globalThis) || null)
     .then(() => import('./engine/webgpu_editor_state.js?v=sm403-1'))
     .then(() => globalThis.SteelMothWebGPUEditorState?.installWhenEditorAvailable?.(globalThis) || null)
-    .then(() => import('./engine/backend_runtime.js?v=sm102-1'))
+    .then(() => import('./engine/webgpu_scene_presenter.js?v=definitive-002-2'))
+    .then(() => import('./engine/backend_runtime.js?v=definitive-002-2'))
     .then(() => globalThis.SteelMothBackendRuntime?.install?.(globalThis) || null)
     .then(() => import('./engine/webgpu_transition_state.js?v=sm404-1'))
     .then(() => globalThis.SteelMothWebGPUTransitionState?.installRuntimeIntegration?.(globalThis) || null)
     .catch(err => {
       globalThis.steelMothBackendRuntimeError = String(err?.stack || err);
-      console.warn('WebGPU staged renderer lifecycle through post/occluder/cluster/dominance/DSO hierarchy/Dark Bloom/temporal/bounded visibility/canonical water/foliage/ordering/editor/transition-state/quality preparation unavailable; continuing with WebGL2.', err);
+      console.warn('WebGPU staged renderer lifecycle through SM-505 normal-game presentation is unavailable; continuing with WebGL2.', err);
       return null;
     });
   globalThis.steelMothBackendReady = backendReady;
@@ -111,3 +121,4 @@
     }, {once:true});
   }
 })();
+

@@ -1,0 +1,1837 @@
+{
+  "schema": "steelmoth-native-webgpu-definitive-intake/v1",
+  "observedAt": "2026-12-09T20:59:13.349Z",
+  "repository": "techrote/steelmoth",
+  "principalPR": 126,
+  "baseline": {
+    "commit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+    "tree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+    "branch": "renaissance/native-webgpu-001"
+  },
+  "pr126": {
+    "url": "https://github.com/techrote/steelmoth/pull/126",
+    "number": 126,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "body": "## Result and disposition\n\n**Ordinary-game native WebGPU presentation is integrated. This cumulative candidate remains Draft / HOLD; Auto still selects WebGL2.**\n\nCurrent source: `a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a` · tree `f463d8f7641166b88cae8b08be10b2379ad53e1d` · distribution r34 / assets `renaissance-001-4`. Main remains `19701149dfbfa7378b853f0d365ca24b8402b399`.\n\nParent supervision and exactly three specialists covered native presentation/ownership/lifecycle, lighting/environmental effects, and performance/compatibility/gameplay/delivery. Physical GPU qualification and owner acceptance remain outstanding.\n\n## What changed\n\nThe inherited candidate could acquire WebGPU resources without reliably presenting the ordinary game. This change establishes normal `index.html` presentation using raw WebGPU/WGSL, canonical ownership/depth, opaque ground/grass material coverage, rooted four-band HD geometry, exact subrect UVs and native HD sampling. Ordinary native presentation was established on `600c6e2f` before visual expansion.\n\nThe original simulation remains authoritative. Backend switches, resizing, capture failure, partial initialization and actual device destruction retire native resources before fallback. Dark Bloom consumes the actual uploaded current/stale dispatch list. Partial atlas and diagnostic-readback failures clean up every allocated resource.\n\nIndependent controls cover GTAO, SSGI, water lighting, foliage indirect light, flashlight atmosphere, Raw/Detail/Soft shadow edges and Original/Night grading. Defaults are **Night, additional effects Off and Soft shadows**. Night adjusts cloned native post settings while preserving authored lights/exposure and the WebGL2 path. The reference Dark Bloom kernel remains the default; the bounded kernel is retained for exact matched-quality comparison.\n\nTwo integration corrections followed investigation of neutral captures:\n\n- Convert the authored RGBA water canvas into the scalar coverage expected by the shore-field producer, using the existing red/alpha predicate. Wet Relay now has its exact 3,328 authored wet logical pixels instead of zero.\n- Capture the original gameplay foliage authority, including geometry, UVs, interaction-driven foreground blend and wind time. The snapshot survives GPU awaits without a second simulation update. Animation Off suppresses rendering parameters while preserving authored geometry.\n\nThe latest commit changes **only four observer/test/gate files**. SM505 reselection now starts one real selection with a primitive acknowledgement, then polls actual fulfillment, ready/open presenter, a completed frame and exactly one canvas under the existing 240-second workload deadline. The 30-second CDP cap is unchanged. Fourteen tests cover failures, missing completion, duplicate/closed presenters and late responses; both specialists independently reviewed the change.\n\n## Current verification\n\nFresh exact-head runs are active:\n\n- [Playable candidate 48216291486](https://github.com/techrote/steelmoth/actions/runs/48216291486): ordinary presentation/lifecycle, 13-case graphics matrix, default/all-on native campaigns, WebGL2/Auto campaigns, three matched timing profiles, Windows/Linux evaluators and explicitly labeled Firefox capability rows.\n- [Verification 48216291535](https://github.com/techrote/steelmoth/actions/runs/48216291535): source regression, extracted package, production GLSL/MRT, native GPU fixtures and fallback pixel parity.\n\nAll 84 portable source files and 76 runtime files are unchanged from `d81d1acf`. Earlier observed results retain that original source identity.\n\n### Completed d81 runtime evidence\n\n| Campaign | Result |\n| --- | --- |\n| Native default | 126/126 checks; 9 rooms; 27 objectives; 16 captures |\n| Native all effects | 126/126 checks; 9 rooms; 27 objectives; 16 captures |\n| Explicit WebGL2 | 126/126 checks; 9 rooms; 27 objectives; 13 captures |\n| Auto → WebGL2 | 126/126 checks; 9 rooms; 27 objectives; 13 captures |\n| Firefox, explicit software WebGL configuration | 122 checks; 9 rooms; 27 objectives; 12 captures |\n\nEach complete campaign covers eight actual doors, nine fragments, Mote recruitment/release and save reload through original input/collision-constrained updates. It does not assign player coordinates or progress. Native all-on also verifies all four optional producers per room, history identity, independent settings, resource closure and progress through resize/backend/device-loss changes. Fixed-step automation with selected actual renders is not a real-time performance test.\n\nThe separate ordinary presentation/lifecycle run and all 13 graphics cases passed. Actual water masks/readbacks show no wet-pixel mismatch, leakage or nonfinite values. The same-HDR Night grade restores readable terrain. Optional effects are not overstated: this frozen Wet Relay scene produced only 31 changed water pixels (maximum 2 RGB8 levels), 25 SSGI pixels (maximum 1), and zero foliage-receiver image change. Eight inspected foliage roots had zero usable incident light.\n\nIndependent d81 timing verification covers **540 retained frames and 15,840 actual production submissions**, all 57 artifact checksum entries, 76 runtime files and identical paired HDR/residual/final PNG bytes. Three alternating repeats of 10 warm-up/30 retained samples per kernel were measured at 960×540 on Chrome158/SwiftShader. Mean command-time reductions were 16.15–16.90% in Signal Orchard Off, 18.42–20.43% in Wet Relay Off, and 15.41–16.90% in Wet Relay All. Absolute software command times are approximately 1.2–2.6 seconds per retained frame; this establishes neither real-time hardware performance nor the physical frame budget. CPU scene construction, host gaps and separate queue uploads are outside the summed command spans.\n\nBoth d81 portable executables passed source/integrity checks, actual launcher verification and Linux HTTP/tamper/shutdown checks. Exact-a95 packages are being rebuilt.\n\n### Preserved failures\n\nd81 source checks (166) and extracted-package checks (85) passed. Its Verification GPU job passed the 86-check SM702 suite but failed the subsequent SM505 reselection observation twice: initialization was awaited inside a 30-second CDP call. Both original failure artifacts remain preserved. The observer correction addresses that concrete ambiguity without treating either failure as a native presentation pass.\n\nStock hosted Firefox refused WebGL2 bootstrap. Explicit software WebGL settings permitted the fallback campaign, but both native adapter requests returned null. The software-native wrapper's expected-unavailable exit is **not** a native Firefox pass.\n\n[Preserved d81 and earlier evidence](https://github.com/techrote/steelmoth/tree/9ba2d4f3f394e56aaff617554421257095c64521/benchmarks/native-webgpu-renaissance-001) · [d81 campaign audit](https://github.com/techrote/steelmoth/blob/9ba2d4f3f394e56aaff617554421257095c64521/benchmarks/native-webgpu-renaissance-001/d81-campaign-firefox-independent-verification.json) · [d81 raw timing audit](https://github.com/techrote/steelmoth/blob/9ba2d4f3f394e56aaff617554421257095c64521/benchmarks/native-webgpu-renaissance-001/d81-timing-independent-verification.json)\n\n## Remaining acceptance\n\nNative foliage still lacks actor bend/recovery deformation. Canonical owned coverage constrains GTAO/SSGI; floor ownership is not invented to amplify effects. Atmosphere thin-occluder and temporal/visual acceptance remains subject to SM700/701. Integration work from #119–125 has been reconciled; those acceptance gates remain open.\n\nPhysical admission remains **GTX 1650 SUPER 4GB, 1920×1080, 300 warm-up/600 retained samples, three repeats across eight canonical scenes, mean ≤12ms and p95 ≤14.5ms**, with physical browser/driver identity and owner visual acceptance. Software evidence does not satisfy these gates.\n\n[Engineering record](https://github.com/techrote/steelmoth/blob/a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a/docs/NATIVE_WEBGPU_RENAISSANCE_001.md) · [Effects and limits](https://github.com/techrote/steelmoth/blob/a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a/docs/NATIVE_WEBGPU_EFFECTS_001.md) · [Measurement boundary](https://github.com/techrote/steelmoth/blob/a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a/docs/NATIVE_WEBGPU_MATCHED_BENCHMARK.md) · [Evaluator instructions](https://github.com/techrote/steelmoth/blob/a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a/docs/NATIVE_WEBGPU_EVALUATOR.md)\n",
+    "title": "Native WebGPU Renaissance 001 — playable cumulative candidate [Draft/HOLD]",
+    "base": "main",
+    "base_sha": "19701149dfbfa7378b853f0d365ca24b8402b399",
+    "head": "renaissance/native-webgpu-001",
+    "head_sha": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+    "head_repo_id": 1373688531,
+    "head_repo_full_name": "techrote/steelmoth",
+    "merge_commit_sha": "5402c8d7016a1530ce55112564161cf1393d66fb",
+    "user": {
+      "login": "techrote",
+      "name": "techrote",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+      "id": 261801702
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-08T23:08:15Z",
+    "updated_at": "2026-12-09T02:52:04Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 39,
+    "changed_files": 375,
+    "additions": 427275,
+    "deletions": 241,
+    "display_url": "https://github.com/techrote/steelmoth/pull/126",
+    "display_title": "Native WebGPU Renaissance 001 — playable cumulative candidate [Draft/HOLD]"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "id": 148004860204,
+        "name": "Nine-room fallback campaign (auto)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_gameplay_campaign.py --adapter software --backend auto --out artifacts/campaign-auto --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148004860432,
+        "name": "Ordinary Firefox software webgl2 campaign",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt \"selenium>=4.25,<5\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_gameplay_firefox.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Serve exact committed bytes from the disposable Firefox checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise the ordinary game with explicit Firefox capability evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 148004860462,
+        "name": "Ordinary Firefox stock webgl2 campaign",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt \"selenium>=4.25,<5\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_gameplay_firefox.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Serve exact committed bytes from the disposable Firefox checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise the ordinary game with explicit Firefox capability evidence",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 148004860463,
+        "name": "Ordinary Firefox software webgpu presentation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt \"selenium>=4.25,<5\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_gameplay_firefox.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Serve exact committed bytes from the disposable Firefox checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise the ordinary game with explicit Firefox capability evidence",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 148004860464,
+        "name": "Nine-room fallback campaign (webgl2)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_gameplay_campaign.py --adapter software --backend webgl2 --out artifacts/campaign-webgl2 --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148004860467,
+        "name": "Ordinary Firefox stock webgpu presentation",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt \"selenium>=4.25,<5\"",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_gameplay_firefox.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Serve exact committed bytes from the disposable Firefox checkout",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Exercise the ordinary game with explicit Firefox capability evidence",
+            "status": "completed",
+            "conclusion": "failure",
+            "number": 7
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "skipped",
+            "number": 15
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          }
+        ]
+      },
+      {
+        "id": 148004860515,
+        "name": "Source-matched portable evaluator (linux-amd64)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_evaluator.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run go test ./tools/native_evaluator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Build the exact checked-out candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify the compiled launcher against extracted source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      {
+        "id": 148004860553,
+        "name": "Source-matched portable evaluator (windows-amd64)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/validate_native_evaluator.py",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run go test ./tools/native_evaluator",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Build the exact checked-out candidate",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Verify the compiled launcher against extracted source",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-go@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      },
+      {
+        "id": 148004860662,
+        "name": "Qualify hosted canvas interoperability",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Test actual native canvas and retained WebGL2 compositor pixels",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Select an explicitly verified software profile",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15
+          }
+        ]
+      },
+      {
+        "id": 148005136524,
+        "name": "Ordinary WebGPU presentation and actual device-loss fallback",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Present the ordinary game and exercise lifecycle",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477422,
+        "name": "Matched GPU command timing (room 0, effects off)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_frame_benchmark.py --room 0 --effect-profile off --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-0-off --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477426,
+        "name": "Nine-room native WebGPU campaign (default)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_gameplay_campaign.py --mode campaign --native-effect-profile default --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/campaign-webgpu-default --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477516,
+        "name": "Nine-room native WebGPU campaign (all)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_gameplay_campaign.py --mode campaign --native-effect-profile all --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/campaign-webgpu-all --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477530,
+        "name": "Matched GPU command timing (room 1, effects all)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_frame_benchmark.py --room 1 --effect-profile all --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-1-all --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477760,
+        "name": "Matched GPU command timing (room 1, effects off)",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_frame_benchmark.py --room 1 --effect-profile off --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-1-off --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006477844,
+        "name": "Matched ordinary-game graphics captures",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run python -m pip install -r tools/requirements-ci.txt",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Run python tools/run_native_gameplay_campaign.py --mode effects --diagnostic-stages --native-effect-profile all --effect-room 1 --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/native-effects --timeout 1800",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/setup-python@v5",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 148006480280,
+        "name": "Isolate ordinary-game producer completion on failure",
+        "status": "completed",
+        "conclusion": "skipped",
+        "run_id": 48216291486,
+        "logs_url": null,
+        "steps": null
+      }
+    ]
+  },
+  "workflowRuns": {
+    "workflow_runs": [
+      {
+        "id": 48216291486,
+        "name": "Native WebGPU playable candidate",
+        "status": "completed",
+        "conclusion": "failure",
+        "run_number": 9,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291486/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291486/logs",
+        "workflow_id": 446209717
+      },
+      {
+        "id": 48216291767,
+        "name": "SM-503 Material-v2 semantic calibration",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 22,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291767/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291767/logs",
+        "workflow_id": 361837276
+      },
+      {
+        "id": 48216291535,
+        "name": "Verification",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 341,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291535/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291535/logs",
+        "workflow_id": 360887766
+      },
+      {
+        "id": 48216291583,
+        "name": "SM-405 Windows cross-browser functional parity",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 112,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291583/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291583/logs",
+        "workflow_id": 361694339
+      },
+      {
+        "id": 48216291649,
+        "name": "SM-500 timing boundary",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 69,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291649/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291649/logs",
+        "workflow_id": 373395137
+      },
+      {
+        "id": 48216291634,
+        "name": "SM-403 WebGPU editor integration",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 44,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291634/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291634/logs",
+        "workflow_id": 361630936
+      },
+      {
+        "id": 48216291523,
+        "name": "SM-601 WebGPU GTAO stabilization",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 33,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291523/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291523/logs",
+        "workflow_id": 361992422
+      },
+      {
+        "id": 48216291609,
+        "name": "SM-307 WebGPU visibility composition",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 75,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291609/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291609/logs",
+        "workflow_id": 361516576
+      },
+      {
+        "id": 48216291477,
+        "name": "SM-600 WebGPU half-resolution GTAO",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 74,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291477/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291477/logs",
+        "workflow_id": 361868420
+      },
+      {
+        "id": 48216291633,
+        "name": "SM-304 WebGPU DSO hierarchy",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 115,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291633/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291633/logs",
+        "workflow_id": 361379206
+      },
+      {
+        "id": 48216291529,
+        "name": "SM-305 WebGPU Dark Bloom",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 111,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291529/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291529/logs",
+        "workflow_id": 361425602
+      },
+      {
+        "id": 48216291572,
+        "name": "SM-302 WebGPU dominant occluder",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 144,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291572/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291572/logs",
+        "workflow_id": 361301000
+      },
+      {
+        "id": 48216291467,
+        "name": "SM-401 WebGPU foliage and Fine Grass",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 112,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291467/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291467/logs",
+        "workflow_id": 361569715
+      },
+      {
+        "id": 48216291818,
+        "name": "SM-207 WebGPU post",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 103,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291818/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291818/logs",
+        "workflow_id": 361227563
+      },
+      {
+        "id": 48216291618,
+        "name": "SM-306 WebGPU Dark Bloom temporal",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 61,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291618/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291618/logs",
+        "workflow_id": 361469452
+      },
+      {
+        "id": 48216291864,
+        "name": "SM-404 WebGPU room transition invalidation",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 39,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291864/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291864/logs",
+        "workflow_id": 361662207
+      },
+      {
+        "id": 48216291471,
+        "name": "SM-502 WebGPU colour pipeline",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 33,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291471/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291471/logs",
+        "workflow_id": 361828538
+      },
+      {
+        "id": 48216291547,
+        "name": "SM-501 WebGPU quality presets",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 33,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291547/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291547/logs",
+        "workflow_id": 361808531
+      },
+      {
+        "id": 48216291483,
+        "name": "SM-400 WebGPU canonical water",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 115,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291483/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291483/logs",
+        "workflow_id": 361556086
+      },
+      {
+        "id": 48216291738,
+        "name": "SM-303 WebGPU DSO hard core",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 122,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291738/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291738/logs",
+        "workflow_id": 361341325
+      },
+      {
+        "id": 48216291536,
+        "name": "SM-300 WebGPU occluders",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 82,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291536/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291536/logs",
+        "workflow_id": 361240669
+      },
+      {
+        "id": 48216291447,
+        "name": "SM-803 WebGPU soak and resource stability",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 16,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291447/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291447/logs",
+        "workflow_id": 361889329
+      },
+      {
+        "id": 48216291631,
+        "name": "SM-402 WebGPU transparent/procedural ordering",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 63,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291631/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291631/logs",
+        "workflow_id": 361593035
+      },
+      {
+        "id": 48216291442,
+        "name": "SM-301 WebGPU stable clusters",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 129,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291442/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291442/logs",
+        "workflow_id": 361261259
+      },
+      {
+        "id": 48216291675,
+        "name": "SM-504 WebGPU shared tile/light culling",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 19,
+        "jobs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291675/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/steelmoth/actions/runs/48216291675/logs",
+        "workflow_id": 361849611
+      }
+    ]
+  },
+  "donors": [
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/119",
+      "number": 119,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Partial progress for #39 (SM-700) — **DRAFT, no runtime effect**\n\nAdd a bounded CPU-only visibility/scattering oracle to make forthcoming WGSL/debug-readback tests auditable rather than relying on visual impression. It consumes existing **SM-204 normalized cone**, **SM-203 level-zero range pairs**, explicit macro-occluder classification, and per-cone DSO visibility. No independent light/depth authority is created. Disabled by default, not loaded by normal game, no WebGPU pipeline, no temporal path or quality-tier change.\n\nIncludes deterministic supercover occluder traversal (separate from bounded 12–20 midpoint density steps), ceil quarter-resolution samples, explicit cap/neutrality and input refusal. Regression tests cover clear beam, thick and one-pixel diagonal/corner blockers, empty/unclassified geometry, DSO zero/fractional, rotation, disabled, invalid geometry and deterministic/non-mutating output.\n\n**Local isolated verification:** Node 22.16.0 syntax checks on engine module and regression file passed; `node tools/validate_webgpu_volumetrics.js` PASS **30 assertions**. This isolated workspace had no network checkout; **full repository `tools/run_checks.py` and `validate_clean_package.py` were not run locally**. Both are now registered in their existing repository gates for GitHub-hosted execution, which must qualify the exact published head.\n\n**Strict evidence boundary:** CPU fixtures only. No GPU/WGSL pipeline or browser execution, no actual-game presentation, no visual acceptance, no GTX 1650 SUPER GPU/VRAM cost, no proven combined post-SM-603 headroom; no suggestion to enable Medium or promote WebGPU Auto. Per-light DSO and macro-occluder runtime mappings remain to be verified. See `docs/WEBGPU_VOLUMETRIC_SM700.md`.\n\n**Isolation:** Base `main` `19701149dfbfa7378b853f0d365ca24b8402b399`. Does not touch SM-505 PR #118 or release gate #50. #39 intentionally remains open. **Do not merge without independent source review, successful exact-head CI and explicit authorization.**\n\n### Next work\nReview exact-head CI and oracle/source semantics, then implement a separate optional quarter-res WGSL pass with real readbacks and source-matched post-SM-603 target-budget characterization. Preserve authoritative DSO/light/depth semantics and visual/hardware acceptance gates.",
+      "title": "SM-700: establish disabled non-temporal volumetric visibility reference",
+      "base": "main",
+      "base_sha": "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "head": "automation/sm700-scattering-oracle-20261105",
+      "head_sha": "9248aaf156115a7623870577adad23b99d4e71e5",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "38b155b11775f2895b0c7acea427cd7c36d3a693",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-05T03:35:09Z",
+      "updated_at": "2026-11-05T03:35:09Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 7,
+      "changed_files": 7,
+      "additions": 226,
+      "deletions": 0,
+      "display_url": "https://github.com/techrote/steelmoth/pull/119",
+      "display_title": "SM-700: establish disabled non-temporal volumetric visibility reference"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/120",
+      "number": 120,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Purpose — dependent on #119, references #39\n\nIndependent bounded source review of the new SM-700 reference oracle found a contradiction with its fail-closed ray contract: `rayBlocked(input, -1, -1, -1, -1)` reported **clear**, because the zero-length fast path ran before source bounds checking. Non-finite coordinates similarly could bypass the traversal. The documented fixture bound was also described as at most 512×512, but an area-only guard admitted 262144×1 inputs.\n\n## Changes\n\n- Reject non-finite ray coordinates by returning blocked; reject out-of-bounds ray origins *before* the zero-length shortcut.\n- Bound **each** fixture axis to 512, not just the total area; prevents extremely thin, long fixtures from bypassing the intended CPU-oracle limit.\n- Add fourteen deterministic regression checks: two out-of-bounds zero-length sources, two non-finite endpoints, zero-length clear/occupied controls, two excessive-axis fixture inputs, and six horizontal/vertical grid-edge supercover tests (both traversal directions plus off-edge controls).\n- Correct a further independently reproduced leakage: nonzero rays lying exactly on an integer pixel-row/column boundary previously inspected only the floored row/column. Both adjoining cells must be examined along every such segment, without expanding non-edge rays.\n- Clarify the reference-only documentation.\n\n## Scope and dependency\n\nBase: **PR #119's branch** `automation/sm700-scattering-oracle-20261105`, baseline commit `9248aaf156115a7623870577adad23b99d4e71e5`. This PR must **not** be merged independently before #119. It changes no normal-game renderer, WGSL, quality policy, cache, gameplay or WebGL2 fallback. It is only an oracle correctness hardening; **#39 remains open** and no production volumetric pass or GPU measurement is claimed.\n\n## Verification / release boundary\n\nRequest full exact-head CI including source/regression and clean-package jobs. No full-repository local checkout was available in this isolated session (container network cannot resolve GitHub), and no physical browser, visual or GTX 1650 SUPER tests were executed locally. Retain as Draft pending exact-head evidence and independent review. Do not merge or promote default WebGPU.\n\n### 2026-11-05 bounded continuation — grid-edge correctness\n\nReproduction on a standalone Node mirror of the original traversal: a horizontal ray `(8.5,18) → (30.5,18)` crossed the edge of macro-occluder cell `(21,17)` but returned CLEAR, whereas the corresponding near-edge ray was BLOCKED. Reverse traversal also leaked. The vertical analogue had the same defect. The narrowly scoped fix checks the second adjoining row/column only for nonzero exactly grid-aligned rays; ordinary off-edge rays retain their previous classification. In the isolated Node probe, six directional/control cases passed after the fix. This probe is **not** the full repository suite. Three additional source/test/docs commits published on head `bbea4ee90140e9a10c5ca06142fc797f33dc9f5b` and new hosted exact-head CI was triggered; do not extrapolate earlier CI to this revision. The candidate remains Draft and dependent on #119. No GPU, browser visuals or target performance measured by this continuation.\n",
+      "title": "SM-700: fail-closed CPU oracle ray bounds and fixture limits",
+      "base": "automation/sm700-scattering-oracle-20261105",
+      "base_sha": "9248aaf156115a7623870577adad23b99d4e71e5",
+      "head": "fix/sm700-reference-ray-bounds-20261105",
+      "head_sha": "eab4092f3155d605e5bae8a5bf0c4264df941bca",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "b59ea34091e52e322d5046ce767ff4cf84470ead",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-05T04:29:59Z",
+      "updated_at": "2026-11-06T12:53:51Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 11,
+      "changed_files": 3,
+      "additions": 255,
+      "deletions": 13,
+      "display_url": "https://github.com/techrote/steelmoth/pull/120",
+      "display_title": "SM-700: fail-closed CPU oracle ray bounds and fixture limits"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/121",
+      "number": 121,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Latest candidate — 6 November 2026, structured archive-publication failure reporting\n\n**Exact head:** `33565c0edb8692f7301eb04c7adb5740ec6e9e9e` (tree `5db80a14fc5b178ea1677d4cccfa2037565a70e1`); unchanged `main` `19701149dfbfa7378b853f0d365ca24b8402b399`. Synthetic test merge `348cdb69ff7503046a8f10f32f0e2fec2144f406` has the same tree.\n\n**Change:** On top of the previous portable source/output archive protections, fail-closed ZIP publication now converts I/O or staged checksum exceptions to `ok:false` plus an explicit `--report` error, rather than aborting with an unstructured traceback. Two regression tests cover interrupted and silent-corrupt copies. No runtime/rendering changes.\n\n**Exact-head verification:** [Run 42174729027](https://github.com/techrote/steelmoth/actions/runs/42174729027) 5/5 jobs PASS: source/regression 100/100; package safety 55/55; fresh 1,153-file clean ZIP, 16 historical baseline content hashes; GLSL/MRT; hosted real-WebGPU; WebGL2 byte-identical 2/2 browser fixtures. Nine other subsystem workflows 9/9 PASS. See [full evidence](https://github.com/techrote/steelmoth/pull/121#issuecomment-6678792822).\n\n**KEEP DRAFT / NO MERGE:** Independent cumulative review and explicit authorization are outstanding. No human/physical acceptance, GTX 1650 SUPER timing, deployed PWA acceptance, WebGPU `Auto` promotion, issue closure, release or merge.\n\n---\n\n## Latest candidate — 6 November 2026, portable Win32 output-path alias protection\n\n**Exact published head:** `377403ca81cdd396d92cdd52d52b20fd556a4393`, based on unchanged `main` `19701149dfbfa7378b853f0d365ca24b8402b399`. Previous head `857a15568bc47b903a2e7d23fe9c414437b2dc56`. Synthetic PR test-merge `2c682797a848d8cd93a103fec9731f73c32fe61f` has **zero changed files** compared with the published head.\n\n**Reproduced defect:** The prior `--report`/`--archive` collision preflight rejected case/Unicode aliases but accepted `release.zip` vs `release.zip.`, `Release.zip` vs `release.zip `, and trailing-period/space directory-prefix aliases. Win32 interfaces may trim these components; the report could replace a ZIP despite apparently distinct names. A Linux isolated before/after comparison reproduced four accepted aliases. The correction compares NFC/case-folded path components after conservative Win32 trailing ASCII dot/space normalization, without touching archive member semantics. Two new deterministic regression methods cover four otherwise-uncreated aliases plus preservation of an existing ZIP under conflicting outputs. Canonical CI docs updated (three files changed). Microsoft naming guidance: https://learn.microsoft.com/en-us/windows/desktop/fileio/naming-a-file.\n\n**Exact-head qualification:** [Verification 42168818686](https://github.com/techrote/steelmoth/actions/runs/42168818686) **5/5 PASS without retry** — source/regression `python tools/run_checks.py` **100/100**, clean ZIP/extraction `python tools/validate_clean_package.py --report artifacts/clean-package.json` package-safety **53/53**, **1,153** files and **16/93** historical baseline hashes, GLSL/MRT PASS, hosted WebGPU correctness PASS, WebGL2 baseline/shared pixel parity **2/2 PASS** (canvas and viewport byte-identical). Nine additional exact-head subsystem workflows **9/9 PASS**. Full repository commands executed on GitHub-hosted runners; local GitHub DNS prevents full checkout. An isolated Linux before/after alias comparison and corrected-key oracle executed locally; no actual Windows extraction or physical GTX 1650 SUPER hardware testing occurred.\n\n**KEEP DRAFT / NO MERGE.** This is conservative source-package/output-path integrity, not complete Win32 namespace or power-loss/race-freedom. Independent cumulative review and explicit integration authorization are outstanding. No WebGPU `Auto` promotion, gameplay/rendering change, physical GPU claim, release publication, #50 closure or modification of SM-505/#118 or SM-700/#119–120.\n\n---\n\n## Prior candidate — 6 November 2026, backslash ZIP member alias repair (superseded)\n\n**Exact published head:** `857a15568bc47b903a2e7d23fe9c414437b2dc56` (tree `36ff69b1229cf7f5ed48a2f550da473216096686`), based on unchanged `main` `19701149dfbfa7378b853f0d365ca24b8402b399`. Synthetic test-merge `c76cd114aa87a92f64e8c7506f00122c9dc12595` has the identical source tree.\n\nA focused source audit found that canonicalizing literal backslashes during member validation made `steelmoth/assets/foo\\\\bar.png` and `steelmoth/assets/foo/bar.png` appear identical *without* triggering the collision guard. Linux can keep these as distinct source paths; Windows ZIP extraction may alias them. The new guard rejects literal backslashes as noncanonical ZIP member names **before archive creation**, with direct and structured end-to-end regression coverage and updated `docs/CI_AND_VERIFICATION.md`.\n\n[Exact-head Verification](https://github.com/techrote/steelmoth/actions/runs/42162889440) **5/5 PASS without retry**: source/regression **100/100**, clean ZIP/extraction with package safety **51/51**, GLSL/MRT, hosted real-WebGPU and WebGL2 pixel parity **2/2**. Nine additional exact-head subsystem workflows **9/9 PASS**. Full repository execution was on hosted runners; local GitHub DNS still prevents a complete checkout (local focused before/after oracle passed). This does not establish physical GTX1650S, human visual, Firefox or deployed-PWA acceptance.\n\n**KEEP DRAFT / NO MERGE** pending independent cumulative admission review and explicit integration authorization. SM-505/#118 and `Auto` policy remain unchanged.\n\n---\n\n## Prior candidate checkpoint (historical; superseded by latest head)\n\nRelease-package integrity correction supporting #50, **not** SM-505's renderer/default-backend implementation. Cumulative guards: source symlink/hardlink/special-node/unreadable-directory refusal; Win32-unsafe names; Unicode-normalization/case-alias collisions; safe output alias preflight; atomic ZIP publication; staged ZIP SHA-256 validation.\n\n**New correction:** distinct-looking `--archive`/`--report` names (including *uncreated* files or case-/Unicode-variant directory prefixes) can refer to one target on case-insensitive or normalization-insensitive Windows/macOS filesystems. Output preflight now refuses those portable aliases even when the Linux test filesystem accepts both names, preventing the JSON report from replacing a validated ZIP.\n\n- Main: `19701149dfbfa7378b853f0d365ca24b8402b399` (unchanged).\n- Candidate: `55d7db20c43fe7febafb1983eceae356701b533a` (tree `78e8fea47430fa7cdbfcab0a89b3181858c385b4`).\n- Synthetic test merge: `f387941da1dcb7379039986741e421157da7b729` (same source tree).\n- [Exact-head Verification](https://github.com/techrote/steelmoth/actions/runs/42157093998): **5/5 PASS** after **one controlled same-head retry** of WebGL2 browser parity; original failed job remains preserved. Source **100/100**, extracted package safety **49/49**, GLSL/MRT PASS, hosted WebGPU validation PASS, WebGL2 pixel parity **2/2 PASS on retry**; clean package 1,153 files and 16/93 immutable baseline hashes.\n- Nine additional exact-head subsystem workflows: **9/9 PASS**.\n- The five new regression methods cover uncreated case/Unicode/directory-prefix aliases, refusal preserving an existing ZIP, and a distinct-name control. Existing safety checks and canonical CI documentation updated.\n\n**DRAFT / NO MERGE:** independent cumulative source review and explicit authorization outstanding. The first Chrome capture still intermittently times out on hosted CI (#122 tracks separate diagnostics); successful retry does not prove root cause. Human visual review, exact-candidate physical GTX 1650 SUPER evidence, deployed PWA verification, and WebGPU Auto acceptance remain #50 blockers. No race-free filesystem or power-loss durability claim.\n---\n\n## Scope — independent packaging integrity correction supporting #50\n\nThe source-package builder currently walks `ROOT.rglob('*')` and uses `p.is_file()` to select inputs. `Path.is_file()` dereferences symlinks: a linked file inside the tree can silently include external content in the generated release ZIP, despite the archive's member-name checks. A linked directory or dangling link is also not an acceptable self-contained archive input. This branch fails closed on all non-excluded symlink sources and records a structured error instead of silently packaging them.\n\n### Changes\n- New `collect_source_files` preflight checks all non-excluded source paths before archive creation, rejects regular/directory/dangling symlinks, and reports offending relative paths. The existing exclusions are preserved.\n- `safe_member` now rejects Windows-style separators/traversal and drive-qualified archive members on POSIX hosts, not just POSIX absolute/traversal names.\n- Five deterministic isolated regression tests cover accepted regular files/exclusions, external symlink leakage, directory symlinks, dangling symlinks, and cross-platform archive names.\n- Register tests in `tools/run_checks.py` and extracted-package checks; document the strict integrity contract in `docs/CI_AND_VERIFICATION.md`.\n\n### Evidence boundary\n- Baseline main: `19701149dfbfa7378b853f0d365ca24b8402b399`.\n- Published source head at submission: `e6ad961dfb951929aa7867cce3af5f22737877ef`.\n- Standalone Python probe of the same guards: 5/5 tests pass on Linux. The old `Path.is_file()` behavior was separately reproduced with a symlink pointing at a file outside the packaging root.\n- The isolated container cannot resolve github.com for a full checkout, so **full local repository Python/Node, WebGPU and clean-package extraction have not been executed**. Hosted exact-head CI must qualify this PR before any readiness decision.\n\n### Boundaries\nDoes not alter gameplay, renderer, cache identifiers, WebGL2 fallback, WebGPU Auto selection, SM-505's separate PR #118, or SM-700's #119/#120. Not a release/visual/hardware qualification claim.\n\n**KEEP DRAFT / NO MERGE** pending exact-head CI and independent review. If any legitimate committed symlinks are found, decide an explicit allowlist/representation rule through review rather than silently dereference them.",
+      "title": "Release gate: harden clean-package input and atomic ZIP integrity",
+      "base": "main",
+      "base_sha": "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "head": "fix/clean-package-symlink-integrity-20261105",
+      "head_sha": "33565c0edb8692f7301eb04c7adb5740ec6e9e9e",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "348cdb69ff7503046a8f10f32f0e2fec2144f406",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-05T10:30:08Z",
+      "updated_at": "2026-11-07T08:23:38Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 40,
+      "changed_files": 4,
+      "additions": 960,
+      "deletions": 8,
+      "display_url": "https://github.com/techrote/steelmoth/pull/121",
+      "display_title": "Release gate: harden clean-package input and atomic ZIP integrity"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/122",
+      "number": 122,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Scope and trigger\nIndependent CI-diagnostics follow-up to completed #49 (SM-005); helps investigate the **unresolved** WebGL2 parity timeout on [Draft #121, Verification 42075195176](https://github.com/techrote/steelmoth/actions/runs/42075195176) without writing to #121 or modifying its release-packaging code.\n\nThe latest #121 exact-source WebGL2 baseline capture failed twice on `box-pair@45`, before receiving a ready signal. Earlier #121 candidates passed WebGL2 on the same Chrome 156 version, so neither a renderer regression nor runner flakiness has been causally proven.\n\n## Changes\n- Record bounded `failure-diagnostics.json` for failed browser captures alongside existing Chrome stderr: stage, count of CDP readiness probes, last observed document/body/harness-result state, elapsed seconds, browser exit code and truncated Chrome stderr tail.\n- Preserve the original failure exit status, 60-second timeout, test fixture, screenshot/canvas equality policy and existing upload path. No retries, no gate weakening and no renderer/gameplay/backend changes.\n- Add a no-browser deterministic regression test (three cases), wire it into source/regression checks, and document what the failure artifact does and does not establish.\n\n## Source/evidence\n- Base `main` at assignment: `19701149dfbfa7378b853f0d365ca24b8402b399`.\n- Only connector-backed repository editing was available: local environment cannot resolve github.com for a full checkout. **Full local `python tools/run_checks.py` and `python tools/validate_clean_package.py --report artifacts/clean-package.json` not executed.** Fresh exact-head hosted source, clean extraction and WebGL2 parity workflows must qualify this branch.\n- This is observability, not a claim that #121's timeout is fixed or that #121 has passed.\n\n## Admission boundary\nKeep DRAFT / NO MERGE until exact-head CI and independent review. This cannot satisfy #50/#51's human visual, physical Chrome/Firefox on GTX 1650 SUPER, deployed PWA or `Auto` promotion gates. No edits to SM-505 #118 or SM-700 #119/#120; #39 → #40 → #44 remains serialized.",
+      "title": "SM-005: retain CDP readiness forensics on WebGL2 capture failures",
+      "base": "main",
+      "base_sha": "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "head": "fix/sm005-capture-timeout-forensics-20261105",
+      "head_sha": "c2508c087b67fa7f8f5d10e2e1ff9063097e7f65",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "bc99ccfbbed148594e96c7f35fdcb05798116e7e",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-05T18:30:46Z",
+      "updated_at": "2026-11-06T11:26:55Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 6,
+      "changed_files": 6,
+      "additions": 190,
+      "deletions": 9,
+      "display_url": "https://github.com/techrote/steelmoth/pull/122",
+      "display_title": "SM-005: retain CDP readiness forensics on WebGL2 capture failures"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/123",
+      "number": 123,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Observed defect (2026-11-05)\n\n[SM-303 job 42084950174](https://github.com/techrote/steelmoth/actions/runs/42084950174) failed after the real WebGPU DSO smoke did not publish within its unchanged 220-second deadline. The job retained a structured error and Chrome stderr, but not the last browser page/stage state; therefore requestAdapter/device acquisition, module loading and GPU mask readback cannot be distinguished from the preserved report. Its deterministic CPU/structural validation passed, while the real browser step failed.\n\nIndependent SM-101 WebGL2 browser parity also intermittently timed out on #121; #122 added separate WebGL2 capture diagnostics. This PR touches **only SM-303's** WebGPU smoke/runner diagnostics and normal regression documentation; it does not depend on or duplicate the #122 browser-capture implementation.\n\n## Changes\n\n- Mark explicit SM-303 page initialization phases (adapter, device, module imports, GPU readback sweep, moving-light owner stability, publication/error).\n- Capture bounded CDP status during the original readiness wait (last document/DOM state, page stage, counts, elapsed seconds, Chrome process status, recent runtime errors/console messages), into the existing uploaded JSON report on failure. Retain existing Chrome stderr tail.\n- Add no-GPU deterministic regression with mocked CDP responses and in-page stage coverage, register in `tools/run_checks.py`, and document evidence boundaries.\n\n## Exact-source and acceptance boundary\n\nBase `main` `19701149dfbfa7378b853f0d365ca24b8402b399`; initial branch head `cf4914968be336baf9559480370e249cc5e64ee1`, tree `2b26c8ac76a9d7602da7fb16ed1f44476a4465cf`. Full local checkout is unavailable because the container cannot resolve github.com; GitHub Actions is expected to execute the full source/regression, clean package and focused SM-303 browser suites against the published exact head. Do not equate hosted WebGPU correctness with target GPU/visual performance.\n\nDo not weaken the 220-second timeout, smoke assertions, PNG captures or GPU mask equality, enable WebGPU Auto, alter renderer/gameplay, merge or release without independent admission and authorization. Keep Draft and preserve the original failure. Related SM-005 #49 (closed) and #50/#51; #118–#122 unchanged.",
+      "title": "SM-005 / SM-303: retain browser readiness stages and failure evidence",
+      "base": "main",
+      "base_sha": "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "head": "fix/sm303-browser-readiness-evidence-20261105",
+      "head_sha": "cf4914968be336baf9559480370e249cc5e64ee1",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "622431410ba77de94ebc6a5d49ec93347950f3f6",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-05T19:30:39Z",
+      "updated_at": "2026-11-06T10:31:35Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 1,
+      "changed_files": 5,
+      "additions": 114,
+      "deletions": 10,
+      "display_url": "https://github.com/techrote/steelmoth/pull/123",
+      "display_title": "SM-005 / SM-303: retain browser readiness stages and failure evidence"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/124",
+      "number": 124,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Objective\nFix a reproducible test-harness deadlock risk in the SM-303 real-WebGPU browser smoke, without touching production rendering, acceptance criteria or the original #123 writer branch.\n\n**Depends on Draft #123** (base `fix/sm303-browser-readiness-evidence-20261105`, exact base `cf4914968be336baf9559480370e249cc5e64ee1`). **Do not merge this dependent PR before #123 is explicitly reviewed and integrated.**\n\n## Reproduced defect\nThe existing `tools/validate_webgpu_dso_browser.py` starts Chrome with `stderr=subprocess.PIPE` and does not read from that pipe until *after* Chrome terminates. If Chrome/driver diagnostics exceed kernel pipe capacity, Chrome blocks on `write(2)`, potentially leaving the real-WebGPU DSO page stalled until the 220-second deadline.\n\nIndependent Linux executable reproduction:\n- Child writes 1 MiB to inherited stderr; `stderr=PIPE` with no concurrent reader **blocks** (1-second bounded observation; killed safely).\n- The same child writing to `tempfile.TemporaryFile('w+b')` **exits 0**, with all 1,048,576 bytes preserved and a 6,000-byte bounded tail available.\n\nThis proves the *mechanism*, not that historical SM-303 or SM-101 browser failures were caused by pipe backpressure. In particular #122's WebGL2 capture writes to an independent file and is not fixed here.\n\n## Changes\n- Spool Chrome stderr directly to a temporary binary file, not an unconsumed pipe.\n- Decode only the last 6,000 bytes (with replacement for invalid UTF-8) after child shutdown; preserve existing `browserStderrTail` schema and failure-only emission.\n- Extend the existing registered `tools/test_webgpu_dso_browser_diagnostics.py` with an actual 1 MiB child-process regression, bounded-tail, malformed UTF-8 and empty-tail cases.\n- Reconcile `docs/CI_AND_VERIFICATION.md`.\n\n**Source custody:** `main` at selection `19701149dfbfa7378b853f0d365ca24b8402b399`; #123 base `cf4914968be336baf9559480370e249cc5e64ee1`; current dependent head `5ac17e20eda4b41e942d7cbbdb97fe789cff4d8c`. Exactly 3 files changed, no renderer/shader/gameplay/backend/default change.\n\n## Qualification\nLocal isolated reproduction performed as above. Full-repository local checkout unavailable because the container cannot resolve `github.com`. Require *exact published head* GitHub-hosted `python tools/run_checks.py`, `python tools/validate_clean_package.py --report artifacts/clean-package.json`, SM-303 real-WebGPU browser suite and inherited verification jobs. No source-identity claim until those results are checked.\n\n**KEEP DRAFT / NO MERGE.** No `Auto` WebGPU promotion, physical GTX 1650 SUPER measurement, human visual acceptance, deployed-PWA acceptance, release or #50 closure. SM-700 #39 → SM-701 #40 → SM-802 #44 ordering unchanged.",
+      "title": "SM-303: prevent Chrome stderr backpressure from stalling WebGPU smoke",
+      "base": "fix/sm303-browser-readiness-evidence-20261105",
+      "base_sha": "cf4914968be336baf9559480370e249cc5e64ee1",
+      "head": "fix/sm303-chrome-stderr-backpressure-20261106",
+      "head_sha": "5ac17e20eda4b41e942d7cbbdb97fe789cff4d8c",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "eb8f124e3a570d0bfaf527177ca56c50b42c36c4",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-06T08:33:22Z",
+      "updated_at": "2026-11-07T07:25:56Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 3,
+      "changed_files": 3,
+      "additions": 58,
+      "deletions": 7,
+      "display_url": "https://github.com/techrote/steelmoth/pull/124",
+      "display_title": "SM-303: prevent Chrome stderr backpressure from stalling WebGPU smoke"
+    },
+    {
+      "url": "https://github.com/techrote/steelmoth/pull/125",
+      "number": 125,
+      "state": "open",
+      "merged": false,
+      "mergeable": true,
+      "draft": true,
+      "body": "## Purpose / ownership\nDependent correction to **Draft PR #120** (itself dependent on **#119**) for issue **#39 SM-700**. The independent exact-source review on #120 found forward-only false-clear rays whose endpoint lies a few floating-point ulps beyond a grid corner. This PR preserves the original owner's #120 branch and does not modify main, gameplay, WebGPU/GLSL, WebGL2 fallback or the SM-505 release lane.\n\n## Reproduced defect\nAt #120 head `eab4092f3155d605e5bae8a5bf0c4264df941bca`, 16×16 fixture, one classified macro occluder at (1,2) or (2,1), ray `(0.5,0.5) → (2+1e-14,2+1e-14)`: forward result falsely CLEAR; reverse BLOCKED; exact-corner BLOCKED; just-before-corner CLEAR. The `t >= 1 - 16*EPSILON*(count+1)` early return shortened the actual segment.\n\n## Scoped fix\n- Decide next cell crossing by comparing the actual integer grid boundary **strictly** with the endpoint coordinates; exact-boundary endpoint cells are already tested by `pointBlocked()`.\n- Keep DDA corner-event rounding tolerance only where **both** candidate boundaries lie strictly within the segment.\n- Add 12 explicitly labelled corner/clear control regressions at `2±1e-14` for both tangent-adjacent occluders and reverse rays.\n- Update `docs/WEBGPU_VOLUMETRIC_SM700.md` to describe the corrected endpoint contract.\n\n## Executed evidence (before publication)\nExact fetched production source and validation suite executed in isolated V8 with assert/Buffer shims after applying this exact patch: **86/86 labelled assertions PASS**, including inherited deterministic independent closed-cell/seeded and subpixel geometry sweeps. An additional adversarial near-corner campaign passed **96/96** direction/boundary/blocker cases. A separate prepatch probe reproduced forward misses. These are isolated code-execution results, **not** full repository `python tools/run_checks.py`, Godot, browser, WebGPU or GTX1650S measurements.\n\n## Integration/acceptance boundaries\n**HOLD DRAFT.** Parent #120 must pass independent admission and be integrated in dependency order after #119. Run fresh CI on this **exact new head**, inspect both source/regression and clean-package extraction, and obtain independent source review. No merge without explicit current authorization. #39 remains open: no production WGSL scattering pass, source-matched physical GPU budget, or visual acceptance is claimed. SM-505/#50 and WebGPU Auto stay unchanged.",
+      "title": "SM-700: fix near-endpoint supercover corner omission",
+      "base": "fix/sm700-reference-ray-bounds-20261105",
+      "base_sha": "eab4092f3155d605e5bae8a5bf0c4264df941bca",
+      "head": "fix/sm700-exact-segment-termination-20261106",
+      "head_sha": "03659fbff75276985785a65ca440875ad464bca2",
+      "head_repo_id": 1373688531,
+      "head_repo_full_name": "techrote/steelmoth",
+      "merge_commit_sha": "b1f8184698fbfb7f84f90bf8f680d7a796c668be",
+      "user": {
+        "login": "techrote",
+        "name": "techrote",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+        "id": 261801702
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": null,
+      "comments": null,
+      "created_at": "2026-11-06T12:52:35Z",
+      "updated_at": "2026-11-07T06:24:49Z",
+      "closed_at": null,
+      "merged_at": null,
+      "commits": 3,
+      "changed_files": 3,
+      "additions": 33,
+      "deletions": 12,
+      "display_url": "https://github.com/techrote/steelmoth/pull/125",
+      "display_title": "SM-700: fix near-endpoint supercover corner omission"
+    }
+  ],
+  "contracts": [
+    {
+      "issue": {
+        "id": 5480668792,
+        "url": "https://github.com/techrote/steelmoth/issues/50",
+        "title": "[M5][SM-505] Final WebGPU default-backend promotion and release acceptance",
+        "issue_number": 50,
+        "body": "## Objective\nMake the evidence-based final decision to promote WebGPU as Steel Moth's default `Auto` renderer and package the first release that satisfies functional, visual, performance, fallback, and deployment gates.\n\n## Scope\nReconcile SM-405 functional parity with SM-500/501 target-hardware performance evidence; verify packaging/static/PWA cache identity; clean-extraction checks; review unresolved renderer blockers; update backend default only if gates pass; produce final validation/performance/memory/release reports.\n\n## Non-goals\n- No new fidelity feature work.\n- No opportunistic algorithm rewrite unless required to close a release-blocking defect.\n- Do not weaken performance/visual gates silently to obtain a release.\n\n## Dependencies / concurrency\nDepends on SM-405 functional parity, SM-500 instrumentation, SM-501 target-hardware quality/performance acceptance, and all implementation issues required by the intended first WebGPU release. This is the final promotion gate; later GTAO/SSGI/volumetric milestones do not block the initial WebGPU-primary release unless explicitly pulled into its scope.\n\n## Canonical context\nRead `docs/WEBGPU_VALIDATION_PLAN.md` release gates, `docs/MASTER_WEBGPU_PROGRAMME.md`, `docs/DEPENDENCY_AND_CONCURRENCY.md`, and `AGENTS.md`.\n\n## Implementation prompt\nAssemble existing evidence rather than generating optimistic summaries. Confirm Gates A–F, WebGL2 fallback, deterministic fixtures, editor/room invalidation, Chrome/Firefox correctness, GTX 1650 Super timing, version/cache/deployment identity, and clean-package extraction. If all required evidence passes, change `Auto` to prefer WebGPU and produce a release candidate; otherwise leave the default unchanged and record the blockers.\n\n## Acceptance criteria\n- SM-405 functional parity is complete.\n- Target-hardware benchmark satisfies the documented timing targets or a separately reviewed architecture decision has revised them with evidence.\n- No open release-blocking WebGPU validation/ownership/editor/fallback defect remains.\n- WebGL2 compatibility fallback remains runnable.\n- Static/PWA deployment cannot silently serve stale renderer/material assets.\n- Clean extracted package reruns required tests successfully.\n- `Auto` is promoted to WebGPU only when all required gates pass.\n\n## Verification\nFresh Chrome/Firefox profiles where practical; full deterministic fixture/cross-browser matrix; three-run target benchmark dataset; inherited and WebGPU suites; clean-build/package/extract/retest; version/cache audit.\n\n## Expected artifacts\n`docs/WEBGPU_RELEASE_VALIDATION.md`, `docs/PERFORMANCE_REPORT_WEBGPU_PRIMARY.md`, renderer-memory report, final captures, changelog/migration notes, release/package artifacts and checksums as repository workflow supports.\n\n## Blocking / stopping conditions\nAny unresolved Gate A–F failure, missing target-hardware evidence, stale-asset/deployment defect, fallback failure, or ambiguous package validation keeps `Auto` unchanged and this issue open.",
+        "state": "open",
+        "user": {
+          "login": "techrote",
+          "name": "techrote",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "id": 261801702
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": "reopened",
+        "comments": 5,
+        "created_at": "2026-09-16T22:40:15Z",
+        "updated_at": "2026-10-31T02:22:20Z",
+        "closed_at": null,
+        "display_url": "https://github.com/techrote/steelmoth/issues/50",
+        "display_title": "[M5][SM-505] Final WebGPU default-backend promotion and release acceptance"
+      },
+      "url": "https://github.com/techrote/steelmoth/issues/50",
+      "title": "[M5][SM-505] Final WebGPU default-backend promotion and release acceptance",
+      "display_url": "https://github.com/techrote/steelmoth/issues/50",
+      "display_title": "[M5][SM-505] Final WebGPU default-backend promotion and release acceptance"
+    },
+    {
+      "issue": {
+        "id": 5480645800,
+        "url": "https://github.com/techrote/steelmoth/issues/39",
+        "title": "[M7][SM-700] Prototype depth-aware volumetric flashlight scattering",
+        "issue_number": 39,
+        "body": "## Objective\nPrototype faint, atmospheric player-flashlight scattering only after the direct/shadow/GTAO/SSGI lighting stack and its performance budget are stable.\n\n## Scope\nQuarter-resolution scattering buffer; 12–20 bounded cone steps initially; canonical player cone/light; depth/DSO occlusion; low-frequency dust/moisture density; debug view and quality/off controls; non-temporal correctness first.\n\n## Non-goals\nNo thick fog cone, no general volumetric world simulation, no physically exhaustive participating media.\n\n## Dependencies / concurrency\nDepends on stable M3 depth/DSO infrastructure **and SM-603 stabilized SSGI/performance state** so volumetrics are designed against the real remaining frame budget and shared temporal/depth infrastructure. Do not begin as an early parallel visual experiment.\n\n## Canonical context\n`docs/LIGHTING_FIDELITY_ROADMAP.md` volumetric section and the roadmap order Material/DSO → GTAO → SSGI → volumetrics.\n\n## Implementation prompt\nAim for barely visible atmospheric beam structure that catches moisture/dust and is convincingly interrupted by props. Reuse canonical cone/depth/DSO and shared validity infrastructure; do not invent a separate flashlight or private depth representation. Start non-temporal so occlusion correctness is visible.\n\n## Acceptance criteria\n- Beam follows exact player cone orientation/angles/range.\n- Props/DSO visibly interrupt scattering.\n- No light leaks through major occluders in canonical fixtures.\n- Effect remains subtle and can be disabled independently.\n- Prototype cost is reported relative to the post-SM-603 frame budget.\n\n## Verification\nEmpty-air/occluder/corner/bin/foliage fixtures, moving cone captures, debug scattering mask and initial timing.\n\n## Expected artifacts\nVolumetric prototype pass/shaders, debug/controls, fixtures/captures/report.\n\n## Blocking / stopping conditions\nIf SM-603 is not stable or the remaining Medium frame budget is unknown, do not proceed as if volumetrics have a free budget. If useful quality requires excessive full-resolution work, retain the prototype as experimental and investigate hierarchy/temporal reuse rather than compromising core frame budget.",
+        "state": "open",
+        "user": {
+          "login": "techrote",
+          "name": "techrote",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "id": 261801702
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-09-16T22:36:34Z",
+        "updated_at": "2026-09-16T22:43:04Z",
+        "closed_at": null,
+        "display_url": "https://github.com/techrote/steelmoth/issues/39",
+        "display_title": "[M7][SM-700] Prototype depth-aware volumetric flashlight scattering"
+      },
+      "url": "https://github.com/techrote/steelmoth/issues/39",
+      "title": "[M7][SM-700] Prototype depth-aware volumetric flashlight scattering",
+      "display_url": "https://github.com/techrote/steelmoth/issues/39",
+      "display_title": "[M7][SM-700] Prototype depth-aware volumetric flashlight scattering"
+    },
+    {
+      "issue": {
+        "id": 5480647025,
+        "url": "https://github.com/techrote/steelmoth/issues/40",
+        "title": "[M7][SM-701] Stabilize volumetric occlusion, temporal history, and performance",
+        "issue_number": 40,
+        "body": "## Objective\nTurn the flashlight-scattering prototype into a stable quality-tiered feature with correct history rejection and measured target-hardware cost.\n\n## Scope\nTemporal accumulation, depth/object/light rejection, DSO occlusion refinement, noise stability, quarter/alternate resolution tiers, step counts, pathological scenes, GTX1650S timing/memory report.\n\n## Non-goals\nNo general fog/weather simulation and no unrelated SSGI changes.\n\n## Dependencies / concurrency\nDepends on SM-700 and SM-500 instrumentation; should account for final M6 budget before defaulting on Medium.\n\n## Canonical context\n`docs/LIGHTING_FIDELITY_ROADMAP.md` volumetric/performance sections.\n\n## Implementation prompt\nStabilize the soft scattering field without trailing moving objects or flashlight direction. Reuse shared temporal validity and DSO/depth. Keep the artistic effect faint; optimize resolution/steps/history rather than enlarging fog density to hide noise.\n\n## Acceptance criteria\n- No persistent beam trails after fast light/object/room changes.\n- Major occluders interrupt scattering consistently.\n- Quality tiers are explicit and bounded.\n- GTX1650S GPU/memory cost is documented.\n- Default enablement is based on measured total frame budget.\n\n## Verification\nMoving-light/object sequences, room changes, three-run target benchmarks, Chrome/Firefox correctness captures.\n\n## Expected artifacts\nProduction volumetric settings/history, tests, performance/memory report and captures.\n\n## Blocking / stopping conditions\nIf the effect does not fit Medium budget at useful quality, keep it High/Ultra or optional rather than degrading core lighting/ownership.",
+        "state": "open",
+        "user": {
+          "login": "techrote",
+          "name": "techrote",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "id": 261801702
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": 0,
+        "created_at": "2026-09-16T22:36:44Z",
+        "updated_at": "2026-09-16T22:36:44Z",
+        "closed_at": null,
+        "display_url": "https://github.com/techrote/steelmoth/issues/40",
+        "display_title": "[M7][SM-701] Stabilize volumetric occlusion, temporal history, and performance"
+      },
+      "url": "https://github.com/techrote/steelmoth/issues/40",
+      "title": "[M7][SM-701] Stabilize volumetric occlusion, temporal history, and performance",
+      "display_url": "https://github.com/techrote/steelmoth/issues/40",
+      "display_title": "[M7][SM-701] Stabilize volumetric occlusion, temporal history, and performance"
+    },
+    {
+      "issue": {
+        "id": 5480648548,
+        "url": "https://github.com/techrote/steelmoth/issues/41",
+        "title": "[M7][SM-702] Integrate advanced transparent lighting with depth, AO, and indirect diffuse",
+        "issue_number": 41,
+        "body": "## Objective\nLet appropriate transparent/forward materials consume the mature WebGPU lighting stack without forcing them into the opaque G-buffer.\n\n## Scope\nWater/glass/large foliage interfaces for canonical depth, DSO, GTAO, diffuse indirect and light buffers; depth-aware composition/refraction; material-specific participation rules; performance caps and debug views.\n\n## Non-goals\nNo generic order-independent transparency project and no transmission/subsurface rewrite.\n\n## Dependencies / concurrency\nDepends on stable SM-400/401/402 plus GTAO/SSGI interfaces (SM-601/603). Can overlap late volumetric polish if interfaces are stable.\n\n## Canonical context\n`docs/LIGHTING_FIDELITY_ROADMAP.md` transparent integration; `docs/WEBGPU_ARCHITECTURE.md` procedural policy.\n\n## Implementation prompt\nImprove coherence, not complexity for its own sake. Forward transparent systems should sample the same depth/light/occlusion/indirect state as opaque materials where physically/visually appropriate. Keep fine grass cheap and avoid making every transparent pixel an expensive lighting problem.\n\n## Acceptance criteria\n- Water/large foliage react coherently to GTAO/indirect/DSO without double-darkening.\n- Refraction/transparent depth relationships remain stable around objects.\n- Participation/classification is explicit by material/system.\n- Performance delta is measured on mixed transparent scenes.\n\n## Verification\nWater/foliage/glass fixtures, moving lights/actors, overlap captures, pass timing and WebGPU validation.\n\n## Expected artifacts\nTransparent lighting interfaces/shaders, classification docs/tests, visual/performance report.\n\n## Blocking / stopping conditions\nIf a material needs fundamentally different transmission physics, defer it rather than expanding this integration issue into a new renderer subsystem.",
+        "state": "closed",
+        "user": {
+          "login": "techrote",
+          "name": "techrote",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/261801702?v=4",
+          "id": 261801702
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 4,
+        "created_at": "2026-09-16T22:36:58Z",
+        "updated_at": "2026-10-04T03:07:01Z",
+        "closed_at": "2026-10-04T03:07:01Z",
+        "display_url": "https://github.com/techrote/steelmoth/issues/41",
+        "display_title": "[M7][SM-702] Integrate advanced transparent lighting with depth, AO, and indirect diffuse"
+      },
+      "url": "https://github.com/techrote/steelmoth/issues/41",
+      "title": "[M7][SM-702] Integrate advanced transparent lighting with depth, AO, and indirect diffuse",
+      "display_url": "https://github.com/techrote/steelmoth/issues/41",
+      "display_title": "[M7][SM-702] Integrate advanced transparent lighting with depth, AO, and indirect diffuse"
+    }
+  ],
+  "disposition": "Experimental / Draft / HOLD; no merge/release/Auto promotion; physical and owner acceptance remain mandatory."
+}

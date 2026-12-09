@@ -1,5 +1,92 @@
 # SM-505 WebGPU release validation
 
+## 2026-12-09 completion 002 — playable candidate, Draft/HOLD
+
+The cumulative candidate is [PR #126](https://github.com/techrote/steelmoth/pull/126),
+branch `renaissance/native-webgpu-001`. Ordinary native presentation is
+implemented and exercised through the original game. The October entries below
+are retained adverse history; their missing-consumer statements do not describe
+the current implementation.
+
+The frozen intake is `a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a`, tree
+`f463d8f7641166b88cae8b08be10b2379ad53e1d`. Its native default and all-effects
+nine-room campaigns each passed 126 checks. Completion checkpoint
+`bdbcf656b20bb23c513b297e4d17bc36cb89e0f0`, tree
+`f90344d47c2e46f5b26d9c2b034b80beefdce51f`, is independently identified in
+[run 48407103542](https://github.com/techrote/steelmoth/actions/runs/48407103542).
+Evidence from that checkpoint must not qualify subsequent source automatically.
+
+| Obligation | Evidence and current boundary |
+| --- | --- |
+| Ordinary native canvas and real device loss | Passed at bdbcf on declared hosted software; candidate changes require exact-source rerun. |
+| Firefox mandatory application behavior | Five ordinary startup/fallback fault cases passed; configured Firefox WebGL2 completed nine rooms and 27 objectives. |
+| Firefox stock context/native capability | Stock runner context policy prevented WebGL2 bootstrap; configured native adapter was null. Exit 2 and requested-backend non-passes are retained. No native Firefox presentation acceptance. |
+| Native atmosphere/foliage mechanisms | Actual production GPU probes passed 40 atmosphere and 32 foliage checks at bdbcf. These are mechanism fixtures, separate from graphical acceptance of the ordinary game. |
+| Complete-frame timing | New ordinary-render boundary rejected bdbcf's changing light workload. The render-only wall-clock defect is corrected in subsequent source; failed raw evidence remains. No retained result from that failed comparison is usable. |
+| Windows/Linux portable source and host | Both exact bdbcf archives/hosts verified; Linux executable also downloaded and run independently. Final source and extracted gameplay require their own complete records. |
+| Environmental graphical effectiveness | Causal actor-source, cone, duplicate-albedo, water snapshot and thin-occluder corrections are implemented. Matched moving/stationary captures and independent effect controls must show their actual consequences; Original legibility and valid indirect donors remain explicit visual questions. |
+| Physical acceptance | Unmet for this candidate: GTX 1650 SUPER 4 GB, 1920×1080, eight canonical scenes, 300 warm-up and 600 retained samples, three repeats, mean ≤12 ms and p95 ≤14.5 ms. Complete frame boundaries and GPU command spans are distinct fields. |
+| Owner acceptance and production promotion | Unmet. No merge, release, Ready promotion or Auto change is authorized by this evidence. |
+
+[Compatibility](NATIVE_WEBGPU_COMPATIBILITY_002.md),
+[environment](NATIVE_WEBGPU_ENVIRONMENT_002.md),
+[captured water and retained sources](NATIVE_WEBGPU_WATER_STATE_002.md),
+[matched motion](NATIVE_WEBGPU_MOTION_COMPARISON_002.md),
+[timing](NATIVE_WEBGPU_MATCHED_BENCHMARK.md) and
+[portable evaluation](NATIVE_WEBGPU_EVALUATOR.md) define the current procedures.
+The selected evaluator's embedded exact source, archive checksums and associated
+workflow report take precedence over a floating branch head. Auto remains WebGL2;
+all optional effects remain independently configurable and opt-in.
+
+## 2026-10-31 engineering checkpoint — still blocked
+
+The [overnight report](SM505_OVERNIGHT_2026-10-30.md) and subsequent
+[background receiver diagnostic](SM505_BACKGROUND_RECEIVER.md) preserve separate
+source/configuration evidence. Current candidate source is based on live main
+`19701149` with original SM-505 history merged, on a dedicated branch; draft
+[PR118](https://github.com/techrote/steelmoth/pull/118) remains unmerged.
+
+**Gate C remains FAIL: no visual, performance or release acceptance.**
+`AUTO_WEBGPU_ENABLED=false`; WebGL2 remains the default. No accepted physical
+normal-game presentation campaign exists, and #50 remains open.
+
+The [native-unit correction](SM505_NATIVE_UNITS.md) preserves internal material,
+ownership, trace and topology consistency across presentation extents. The
+WebGPU quality goal permits substantially different shadow proportions/output
+from WebGL2; matching WebGL2 pixels or shadow lengths is not a visual acceptance
+criterion. The b5 native diagnostic predates these corrections and cannot qualify
+the corrected source. Development-v2 brightness controls remain user-approved
+diagnostic settings and are excluded from release/performance qualification.
+
+The earlier `9b5b932` single-box diagnostic recorded99.8575605% near-black
+object-owned pixels. Source-identical CPU/GPU replay explains that output,
+but its black fraction alone is not a grading-fault threshold for this dark game.
+Production artistic defaults remain unchanged. The proven integration defect
+was missing background material: all1,952,847 unowned pixels had zero raw light.
+
+Native source `0a432bc` adds the non-owning background receiver. Its separate
+dense-mixed development-v1 diagnostic passes12/12 receiver checks, including
+unchanged ID/full depth/owned material, cone response and GPU/CPU error below
+0.003. It still exposes two visual faults: opaque composition ignores SM307
+visibility, and static material geometry is offset from background artwork in
+both backends. This diagnostic does not pass visual acceptance. Version1's
+ambient0.55/full cone150° inspection was rejected as too broad/bright; version2
+uses0.18/35°/range900/intensity6 in the paused test harness only. Inspection
+settings are excluded from all release/performance qualification.
+
+Source implementation also repairs native light units, external-copy usage,
+initialization/cancellation, exclusive ownership, stage order and nearest albedo.
+The candidate retains coherent r30 cache identity and all newer main modules.
+The [normal timing runner](SM505_NORMAL_PRESENTATION_BENCHMARK.md) is implemented
+and CPU-tested but refuses physical timing without exact-source presentation
+and visual qualification. The eight scenes × three runs ×300warm-up/600measured
+matrix, complete native lifecycle/editor/ordering matrix, soak, cross-browser
+acceptance and live PWA deployment remain unmet. Queue/command GPU targets remain
+≤12ms mean/≤14.5ms p95; no diagnostic wall time is substituted for GPU time.
+
+The dated audits below are historical and are not the current implementation
+inventory or current accepted physical evidence.
+
 Date: 2026-10-03  
 Issue: #50 / SM-505  
 Evaluated source: `19cca285fe7a3ae902626aa2e54c534dff5603ce`

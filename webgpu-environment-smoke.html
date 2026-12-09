@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Native environment correctness fixtures</title></head>
+<body data-native-environment-done="0"><pre id="result">Running the native atmospheric visibility fixture.</pre>
+<script src="engine/webgpu_resources.js"></script>
+<script src="engine/webgpu_gbuffer.js"></script>
+<script src="engine/pseudo_depth.js"></script>
+<script src="engine/webgpu_ownership.js"></script>
+<script src="engine/webgpu_lighting.js"></script>
+<script src="engine/webgpu_depth_hierarchy.js"></script>
+<script src="engine/webgpu_atmosphere.js"></script>
+<script src="tools/validate_webgpu_atmosphere_gpu.js"></script>
+<script>
+(async()=>{try{globalThis.nativeEnvironmentResult=await runNativeAtmosphereGpuProbe();}
+catch(error){globalThis.nativeEnvironmentResult={pass:false,error:String(error?.stack||error)};}
+document.getElementById('result').textContent=JSON.stringify(globalThis.nativeEnvironmentResult,null,2);
+document.body.dataset.nativeEnvironmentDone='1';})();
+</script></body></html>

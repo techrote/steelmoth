@@ -24,6 +24,7 @@
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
   const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
+  const transformApi=()=>root?.SteelMothRenderTransform||((typeof module==='object'&&module.exports)?require('./render_transform.js'):null);
   const align=(v,m=256)=>Math.ceil(Math.max(0,Number(v)||0)/m)*m;
   const srgbChannelToLinear=v=>{v=clamp(finite(v,0),0,1);return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
   const srgbToLinear=value=>{const v=Array.isArray(value)?value:[value,value,value];return [srgbChannelToLinear(v[0]),srgbChannelToLinear(v[1]),srgbChannelToLinear(v[2])]};
@@ -50,14 +51,27 @@
   }
   function materialModeValue(mode){return MATERIAL_MODE[mode]??MATERIAL_MODE.normal}
   function defaultTintStrength(mode){return mode==='flat'?.18:mode==='tint'?1:.07}
+  function materialRasterParts(sprite,atlas){
+    const t=sprite.transform||{},region=regionRect(atlas,sprite.spriteId,sprite.subrect);
+    const w=t.w==null?region.w:finite(t.w,region.w),h=t.h==null?w*region.h/region.w:finite(t.h,region.h);
+    if(sprite.primitive!=='rooted-hd-quad')return[{region,x:finite(t.x),y:finite(t.y),w,h,subrect:sprite.subrect||null}];
+    const transform=transformApi();if(!transform?.rootedRasterBands)throw new Error('rooted material sprites require the shared raster transform');
+    return transform.rootedRasterBands({x:t.x,rootY:sprite.root?.y??t.y,w,h,sway:sprite.sway,sourceHeight:region.h}).map(part=>{
+      const subrect={sx:finite(sprite.subrect?.sx),sy:finite(sprite.subrect?.sy)+region.h*part.sourceY,sw:region.w,sh:region.h*part.sourceHeight};
+      return{...part,subrect,region:regionRect(atlas,sprite.spriteId,subrect)};
+    });
+  }
   function buildSceneInstances(scene,atlas,options={}){
-    const materials=new Map((scene?.materials||[]).map(m=>[m.id,m]));const allowed=new Set(options.categories||['static','dynamic','foreground']);const out=[];
+    const materials=new Map((scene?.materials||[]).map(m=>[m.id,m]));const allowed=new Set(options.categories||['static','ground','dynamic','foreground']);const out=[];
     let seq=0;
     for(const sprite of scene?.sprites||[]){
       const style=sprite?.style||{};
       if(sprite?.atlas!=='hd'||style.glow||finite(style.alpha,1)<.5||!allowed.has(sprite?.category))continue;
-      const region=regionRect(atlas,sprite.spriteId,sprite.subrect),material=materials.get(sprite.materialId)||{},t=sprite.transform||{},w=t.w==null?region.w:finite(t.w,region.w),h=t.h==null?region.h:finite(t.h,region.h),mode=String(style.materialMode||material.overrides?.mode||'normal'),rootY=finite(sprite.root?.y,t.y==null?0:t.y);
-      out.push({id:String(sprite.id),objectId:objectIdForStableId(sprite.id),category:String(sprite.category),sequence:seq++,rootY,spriteId:String(sprite.spriteId),x:finite(t.x,0),y:finite(t.y,0),w,h,rotation:finite(t.rotation,0),flip:!!t.flip,uv:[region.u0,region.v0,region.u1,region.v1],tint:srgbToLinear(Array.isArray(style.tint)?style.tint.slice(0,3).map(v=>finite(v,1)):[1,1,1]),alpha:finite(style.alpha,1),heightFactor:compatibilityHeightFactor(atlas,sprite.spriteId,h,sprite.subrect),tintStrength:style.tintStrength==null?defaultTintStrength(mode):finite(style.tintStrength,defaultTintStrength(mode)),materialMode:mode,materialModeValue:materialModeValue(mode)});
+      const material=materials.get(sprite.materialId)||{},t=sprite.transform||{},mode=String(style.materialMode||material.overrides?.mode||'normal'),rootY=finite(sprite.root?.y,t.y==null?0:t.y);
+      for(const part of materialRasterParts(sprite,atlas)){
+        const {region,x,y,w,h,subrect}=part;
+        out.push({id:String(sprite.id),objectId:objectIdForStableId(sprite.id),category:String(sprite.category),sequence:seq++,rootY,spriteId:String(sprite.spriteId),x,y,w,h,rotation:finite(t.rotation,0),flip:!!t.flip,uv:[region.u0,region.v0,region.u1,region.v1],tint:srgbToLinear(Array.isArray(style.tint)?style.tint.slice(0,3).map(v=>finite(v,1)):[1,1,1]),alpha:finite(style.alpha,1),heightFactor:compatibilityHeightFactor(atlas,sprite.spriteId,h,subrect),tintStrength:style.tintStrength==null?defaultTintStrength(mode):finite(style.tintStrength,defaultTintStrength(mode)),materialMode:mode,materialModeValue:materialModeValue(mode)});
+      }
     }
     out.sort((a,b)=>{const ca=CATEGORY_ORDER[a.category]??2,cb=CATEGORY_ORDER[b.category]??2;if(ca!==cb)return ca-cb;if(a.category==='dynamic'||a.category==='foreground')return a.rootY-b.rootY||a.sequence-b.sequence;return a.sequence-b.sequence});return out;
   }
@@ -123,7 +137,38 @@ struct Debug { mode:u32,_pad0:vec3u };
     async _module(label,code){const module=this.device.createShaderModule({label:`${this.labelPrefix}:${label}`,code});let messages=[];if(typeof module.getCompilationInfo==='function')messages=Array.from((await module.getCompilationInfo()).messages||[]).map(m=>({type:m.type,message:m.message,lineNum:m.lineNum,linePos:m.linePos}));const errors=messages.filter(m=>m.type==='error');this.compilation.push({label,messages});if(errors.length)throw new Error(`${label} WGSL compilation failed: ${errors.map(e=>e.message).join(' | ')}`);return module}
     async initialize(){if(this.materialPipeline)return this;this.materialModule=await this._module('material-gbuffer',materialWgsl(this.normalEncoding));this.debugModule=await this._module('debug-gbuffer',DEBUG_WGSL);const f=this.formats,key=`sm200-material:${f.g1}:${f.g2}:${this.normalEncoding}`;this.materialPipeline=await this.pipelines.getRender(key,()=>this.device.createRenderPipeline({label:`${this.labelPrefix}:material`,layout:'auto',vertex:{module:this.materialModule,entryPoint:'vs_main'},fragment:{module:this.materialModule,entryPoint:'fs_main',targets:[{format:f.g0},{format:f.g1},{format:f.g2},{format:f.objectId}]},primitive:{topology:'triangle-list',cullMode:'none'},depthStencil:{format:f.depth,depthWriteEnabled:false,depthCompare:'always'}}));return this}
     _destroyAtlases(){for(const v of Object.values(this.atlas||{})){try{v?.destroy?.()}catch(_e){}}this.atlas=null;this.bindGroup=null}
-    async setAtlases({albedo,normalRoughness,heightMaterial,meta}){await this.initialize();if(!albedo||!normalRoughness||!heightMaterial)throw new Error('setAtlases requires albedo, normalRoughness and heightMaterial image sources');this._destroyAtlases();const width=Number(albedo.width||albedo.videoWidth),height=Number(albedo.height||albedo.videoHeight);if(!width||!height)throw new Error('invalid albedo atlas dimensions');for(const src of [normalRoughness,heightMaterial])if(Number(src.width||src.videoWidth)!==width||Number(src.height||src.videoHeight)!==height)throw new Error('Material-v2 atlases must be coordinate-identical');const usage=textureUsage(['COPY_DST','TEXTURE_BINDING','RENDER_ATTACHMENT']),make=(name,src,format)=>{const tex=this.device.createTexture({label:`${this.labelPrefix}:${name}`,size:{width,height,depthOrArrayLayers:1},format,usage});this.queue.copyExternalImageToTexture({source:src},{texture:tex,colorSpace:'srgb'},{width,height,depthOrArrayLayers:1});return tex};this.atlas={albedo:make('albedo',albedo,'rgba8unorm-srgb'),normalRoughness:make('normal-roughness',normalRoughness,'rgba8unorm'),heightMaterial:make('height-material',heightMaterial,'rgba8unorm'),width,height,formats:{albedo:'rgba8unorm-srgb',normalRoughness:'rgba8unorm',heightMaterial:'rgba8unorm'}};this.atlasMeta=meta||{source_size:[width,height],regions:{}};this.sampler=this.device.createSampler({label:`${this.labelPrefix}:nearest`,magFilter:'nearest',minFilter:'nearest',mipmapFilter:'nearest',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge'});this._refreshBindGroup();if(typeof this.queue.onSubmittedWorkDone==='function')await this.queue.onSubmittedWorkDone();return this}
+    async setAtlases({albedo,normalRoughness,heightMaterial,meta}){
+      await this.initialize();
+      if(!albedo||!normalRoughness||!heightMaterial)throw new Error('setAtlases requires albedo, normalRoughness and heightMaterial image sources');
+      this._destroyAtlases();
+      const width=Number(albedo.width||albedo.videoWidth),height=Number(albedo.height||albedo.videoHeight);
+      if(!width||!height)throw new Error('invalid albedo atlas dimensions');
+      for(const src of [normalRoughness,heightMaterial])if(Number(src.width||src.videoWidth)!==width||Number(src.height||src.videoHeight)!==height)throw new Error('Material-v2 atlases must be coordinate-identical');
+      const usage=textureUsage(['COPY_DST','TEXTURE_BINDING','RENDER_ATTACHMENT']),owned=[];
+      let next=null;
+      const make=(name,src,format)=>{
+        const tex=this.device.createTexture({label:`${this.labelPrefix}:${name}`,size:{width,height,depthOrArrayLayers:1},format,usage});
+        // Own each handle before upload: either creation of a later map or this
+        // copy can throw before the object-literal assignment to this.atlas.
+        owned.push(tex);
+        this.queue.copyExternalImageToTexture({source:src},{texture:tex,colorSpace:'srgb'},{width,height,depthOrArrayLayers:1});
+        return tex;
+      };
+      try{
+        next={albedo:make('albedo',albedo,'rgba8unorm-srgb'),normalRoughness:make('normal-roughness',normalRoughness,'rgba8unorm'),heightMaterial:make('height-material',heightMaterial,'rgba8unorm'),width,height,formats:{albedo:'rgba8unorm-srgb',normalRoughness:'rgba8unorm',heightMaterial:'rgba8unorm'}};
+        this.atlas=next;this.atlasMeta=meta||{source_size:[width,height],regions:{}};
+        this.sampler=this.device.createSampler({label:`${this.labelPrefix}:nearest`,magFilter:'nearest',minFilter:'nearest',mipmapFilter:'nearest',addressModeU:'clamp-to-edge',addressModeV:'clamp-to-edge'});
+        this._refreshBindGroup();
+        if(typeof this.queue.onSubmittedWorkDone==='function')await this.queue.onSubmittedWorkDone();
+        return this;
+      }catch(error){
+        for(const texture of owned)try{texture.destroy?.();}catch(_cleanupError){}
+        // Do not clear another atlas set if a caller replaced this one while
+        // its queue completion was pending. Owned handles above stay local.
+        if(this.atlas===next){this.atlas=null;this.bindGroup=null;this.sampler=null;}
+        throw error;
+      }
+    }
     _refreshBindGroup(){if(!this.materialPipeline||!this.atlas)return;this.bindGroup=this.device.createBindGroup({label:`${this.labelPrefix}:material-bind`,layout:this.materialPipeline.getBindGroupLayout(0),entries:[{binding:0,resource:this.sampler},{binding:1,resource:this.atlas.albedo.createView()},{binding:2,resource:this.atlas.normalRoughness.createView()},{binding:3,resource:this.atlas.heightMaterial.createView()},{binding:4,resource:{buffer:this._record('instances').handle}},{binding:5,resource:{buffer:this._record('frame').handle}}]})}
     resize(width,height){width=Math.max(1,Math.round(width));height=Math.max(1,Math.round(height));const changed=this.registry.resize(width,height);this.width=width;this.height=height;return changed}
     async renderInstances(instances,options={}){await this.initialize();if(!this.atlas)throw new Error('Material-v2 atlases are not configured');instances=Array.from(instances||[]);if(instances.length>this.maxInstances)throw new RangeError(`G-buffer instance count ${instances.length} exceeds ${this.maxInstances}`);const packed=packInstances(instances),frame=new Float32Array(8);frame[0]=this.width;frame[1]=this.height;frame[2]=this.atlas.width;frame[3]=this.atlas.height;frame[4]=this.alphaCutoff;this.queue.writeBuffer(this._record('instances').handle,0,packed);this.queue.writeBuffer(this._record('frame').handle,0,frame);const v=this._views(),encoder=this.device.createCommandEncoder({label:`${this.labelPrefix}:frame`}),pass=encoder.beginRenderPass({label:`${this.labelPrefix}:gbuffer-pass`,colorAttachments:[{view:v.g0,clearValue:CLEAR.g0,loadOp:'clear',storeOp:'store'},{view:v.g1,clearValue:CLEAR.g1,loadOp:'clear',storeOp:'store'},{view:v.g2,clearValue:CLEAR.g2,loadOp:'clear',storeOp:'store'},{view:v.objectId,clearValue:CLEAR.objectId,loadOp:'clear',storeOp:'store'}],depthStencilAttachment:{view:v.depth,depthClearValue:CLEAR.depth,depthLoadOp:'clear',depthStoreOp:'store'}});pass.setPipeline(this.materialPipeline);pass.setBindGroup(0,this.bindGroup);
@@ -132,7 +177,17 @@ struct Debug { mode:u32,_pad0:vec3u };
     async renderScene(scene,atlasMeta=this.atlasMeta,options={}){return this.renderInstances(buildSceneInstances(scene,atlasMeta,options),options)}
     async _debugPipeline(targetFormat){const key=String(targetFormat);if(this.debugPipelines.has(key))return this.debugPipelines.get(key);const p=await this.pipelines.getRender(`sm200-debug:${key}`,()=>this.device.createRenderPipeline({label:`${this.labelPrefix}:debug:${key}`,layout:'auto',vertex:{module:this.debugModule,entryPoint:'vs_main'},fragment:{module:this.debugModule,entryPoint:'fs_main',targets:[{format:key}]},primitive:{topology:'triangle-list'}}));this.debugPipelines.set(key,p);return p}
     async renderDebug(targetTexture,mode='albedo',targetFormat='rgba8unorm'){const index=DEBUG_MODES.indexOf(mode);if(index<0)throw new Error(`unknown G-buffer debug mode: ${mode}`);const pipeline=await this._debugPipeline(targetFormat),data=new Uint32Array(4);data[0]=index;this.queue.writeBuffer(this._record('debug').handle,0,data);const v=this._views(),bind=this.device.createBindGroup({label:`${this.labelPrefix}:debug-bind`,layout:pipeline.getBindGroupLayout(0),entries:[{binding:0,resource:v.g0},{binding:1,resource:v.g1},{binding:2,resource:v.g2},{binding:3,resource:v.objectId},{binding:4,resource:{buffer:this._record('debug').handle}}]}),encoder=this.device.createCommandEncoder({label:`${this.labelPrefix}:debug-encoder`}),pass=encoder.beginRenderPass({colorAttachments:[{view:targetTexture.createView(),clearValue:{r:0,g:0,b:0,a:1},loadOp:'clear',storeOp:'store'}]});pass.setPipeline(pipeline);pass.setBindGroup(0,bind);pass.draw(3);pass.end();this.queue.submit([encoder.finish()]);if(typeof this.queue.onSubmittedWorkDone==='function')await this.queue.onSubmittedWorkDone();return {mode,targetFormat};}
-    async _readTexturePixel(record,x,y,kind){const bytesPerPixel=kind==='rgba16float'?8:4,buffer=this.device.createBuffer({label:`${this.labelPrefix}:readback:${kind}`,size:256,usage:bufferUsage(['COPY_DST','MAP_READ'])}),encoder=this.device.createCommandEncoder();encoder.copyTextureToBuffer({texture:record.handle,origin:{x:Math.max(0,Math.min(record.width-1,Math.floor(x))),y:Math.max(0,Math.min(record.height-1,Math.floor(y))),z:0}},{buffer,bytesPerRow:256,rowsPerImage:1},{width:1,height:1,depthOrArrayLayers:1});this.queue.submit([encoder.finish()]);await buffer.mapAsync(Number(root?.GPUMapMode?.READ??MAP_MODE_READ));const raw=new Uint8Array(buffer.getMappedRange()).slice(0,bytesPerPixel);buffer.unmap();buffer.destroy();if(kind==='rgba8')return Array.from(raw);if(kind==='rgba8float')return Array.from(raw,v=>v/255);if(kind==='r32uint')return new DataView(raw.buffer,raw.byteOffset,4).getUint32(0,true);const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);return [0,2,4,6].map(o=>halfToFloat(dv.getUint16(o,true)))}
+    async _readTexturePixel(record,x,y,kind){
+      const bytesPerPixel=kind==='rgba16float'?8:4;let buffer=null;
+      try{
+        buffer=this.device.createBuffer({label:`${this.labelPrefix}:readback:${kind}`,size:256,usage:bufferUsage(['COPY_DST','MAP_READ'])});
+        const encoder=this.device.createCommandEncoder();encoder.copyTextureToBuffer({texture:record.handle,origin:{x:Math.max(0,Math.min(record.width-1,Math.floor(x))),y:Math.max(0,Math.min(record.height-1,Math.floor(y))),z:0}},{buffer,bytesPerRow:256,rowsPerImage:1},{width:1,height:1,depthOrArrayLayers:1});
+        this.queue.submit([encoder.finish()]);await buffer.mapAsync(Number(root?.GPUMapMode?.READ??MAP_MODE_READ));
+        const raw=new Uint8Array(buffer.getMappedRange()).slice(0,bytesPerPixel);
+        if(kind==='rgba8')return Array.from(raw);if(kind==='rgba8float')return Array.from(raw,v=>v/255);if(kind==='r32uint')return new DataView(raw.buffer,raw.byteOffset,4).getUint32(0,true);
+        const dv=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);return [0,2,4,6].map(o=>halfToFloat(dv.getUint16(o,true)));
+      }finally{try{buffer?.unmap?.();}catch(_cleanupError){}try{buffer?.destroy?.();}catch(_cleanupError){}}
+    }
     async readPixel(x,y){return {g0:await this._readTexturePixel(this._record('g0'),x,y,'rgba8'),g1:await this._readTexturePixel(this._record('g1'),x,y,this.formats.g1==='rgba8unorm'?'rgba8float':'rgba16float'),g2:await this._readTexturePixel(this._record('g2'),x,y,this.formats.g2==='rgba8unorm'?'rgba8float':'rgba16float'),objectId:await this._readTexturePixel(this._record('object'),x,y,'r32uint')};}
     diagnostics(){return {schema:SCHEMA,formats:{...this.formats},normalEncoding:this.normalEncoding,clear:clone(CLEAR),extent:{width:this.width,height:this.height},alphaCutoff:this.alphaCutoff,maxInstances:this.maxInstances,renderCount:this.renderCount,lastInstanceCount:this.lastInstanceCount,atlas:this.atlas?{width:this.atlas.width,height:this.atlas.height,formats:{...this.atlas.formats}}:null,colourSpace:{albedoSource:'srgb-external-image -> rgba8unorm-srgb -> sampled-linear',tints:'authored-srgb -> cpu-linear',g0:'linear-albedo-rgba8unorm',g1:'linear-normal-roughness',g2:'linear-height-metalness-ao-emissive',debug:'raw-linear/data values; presentation must display-transform'},compilation:clone(this.compilation),debugModes:[...DEBUG_MODES],resourceDiagnostics:this.registry.diagnostics(),pipelineDiagnostics:this.pipelines.diagnostics(),materialCompatibility:{alphaCutoff:.12,normalTintStrength:.07,flatDefaultTintStrength:.18,tintMode:'compatibility-luminance'},ownershipDepth:'not-implemented-sm201-sm202',depthAttachmentPolicy:'clear-only; depth compare always and writes disabled'};}
     close(){this._destroyAtlases();if(this.ownsRegistry)this.registry.close();this.debugPipelines.clear();}

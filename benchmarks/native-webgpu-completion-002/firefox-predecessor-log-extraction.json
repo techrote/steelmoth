@@ -1,0 +1,278 @@
+{
+  "schema": "steelmoth-firefox-predecessor-log-extraction/v1",
+  "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+  "sourceTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+  "workflow": 48216291486,
+  "boundary": "Exact NATIVE_FIREFOX_GAMEPLAY_JSON records extracted from decoded original GitHub job logs. No result rewritten; configured native wrapper ok:false remains native unavailability. Jobs and original logs remain retained.",
+  "entries": [
+    {
+      "job": 148004860462,
+      "label": "stock-webgl2",
+      "url": "https://github.com/techrote/steelmoth/actions/runs/48216291486/job/148004860462",
+      "reported": {
+        "ok": false,
+        "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+        "sourceUnchanged": true,
+        "browser": {
+          "kind": "firefox",
+          "version": "161.0",
+          "buildId": "20261118180411",
+          "processId": 9324,
+          "seleniumVersion": "4.54.0",
+          "preferences": {
+            "layout.css.devPixelsPerPx": "1.0",
+            "browser.cache.disk.enable": false,
+            "browser.cache.memory.enable": false,
+            "network.http.use-cache": false
+          },
+          "windowMode": "windowed",
+          "freshProfile": true,
+          "webdriverHttpRetries": false
+        },
+        "configuration": {
+          "requestedBackend": "webgl2",
+          "mode": "campaign",
+          "width": 960,
+          "height": 540,
+          "dpr": 1,
+          "webgpuPreferenceOverride": false,
+          "webglForceEnabled": false,
+          "stockGraphicsPreferences": true
+        },
+        "adapter": null,
+        "nativeCapability": null,
+        "fallbackGameplayPassed": false,
+        "rooms": 0,
+        "objectives": 0,
+        "captures": 1,
+        "error": "Firefox evaluation failed: {'error': 'Error: Ordinary game startup: The Small Machine at the Edge of Night could not start.\\n\\nGLRenderer@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:370:23\\nGame@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:794:236\\nmain@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:1042:601\\n\\n\\nThis webapp must be served over HTTP(S). Upload the folder to a static host, or use any local static server. Opening index.html directly with file:// is not supported.', 'ok': False, 'stack': '@http://127.0.0.1:60685/index.html?rendererBackend=webgl2 line 6 > eval:1:134\\n@http://127.0.0.1:60685/index.html?rendererBackend=webgl2 line 6 > eval:1:314\\n@http://127.0.0.1:60685/index.html?rendererBackend=webgl2:6:35\\n'}",
+        "bootstrapDocument": {
+          "navigatorGPU": true,
+          "ready": null,
+          "text": "The Small Machine at the Edge of Night could not start.\n\nGLRenderer@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:370:23\nGame@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:794:236\nmain@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:1042:601\n\n\nThis webapp must be served over HTTP(S). Upload the folder to a static host, or use any local static server. Opening index.html directly with file:// is not supported.",
+          "title": "The Small Machine at the Edge of Night"
+        },
+        "pageConsoleErrors": [
+          "Error: WebGL2 is required for Relay Moth Engine v1.44dev: GLRenderer@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:370:23\nGame@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:794:236\nmain@http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4:1042:601\n"
+        ],
+        "browserLogTail": "1796784733901\tgeckodriver\tINFO\tListening on 127.0.0.1:60686\n1796784737041\tmozrunner::runner\tINFO\tRunning command: \"C:\\\\Program Files\\\\Mozilla Firefox\\\\firefox.exe\" \"--marionette\" \"-profile\" \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\L ... cal\\\\Temp\\\\steelmoth-firefox-campaign-0wfnmj8h\" \"--remote-debugging-port\" \"0\" \"--remote-allow-hosts\" \"localhost\" \"-no-remote\"\nDynamically enable window occlusion 0\n1796784740302\tMarionette\tINFO\tMarionette enabled\n1796784740901\tMarionette\tINFO\tListening on port 60694\nWebDriver BiDi listening on ws://127.0.0.1:60700\nRead port: 60694\n1796784741301\tRemoteAgent\tWARN\tTLS certificate errors will be ignored for this session\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nConnectToPipe() failure: GetLastError()=00000005\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nJavaScript warning: http://127.0.0.1:60685/engine/game.js?v=renaissance-001-4, line 369: Failed to create WebGL context: WebGL creation failed: \n* AllowWebgl2:false restricts context creation on this system. ()\n1796784749798\tMarionette\tINFO\tStopped listening on port 60694\nconsole.error: RSLoader: \n  Failed to retrieve recipes from Remote Settings\n  Message: Error: Shutdown started\n  Stack:\n    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5\nlistener@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:741:35\n@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:306:31\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11\n_wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15\nwait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34\nobserve@resource://gre/modules/AsyncShutdown.sys.mjs:573:10\nquit@chrome://remote/content/shared/Browser.sys.mjs:102:22\nquit@chrome://remote/content/marionette/driver.sys.mjs:3096:44\ndispatch@chrome://remote/content/marionette/server.sys.mjs:323:49\nexecute@chrome://remote/content/marionette/server.sys.mjs:295:16\nonPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20\nonPacket@chrome://remote/content/marionette/server.sys.mjs:269:9\n_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20\n\nconsole.error: ExperimentAPI: \n  Failed to enable RemoteSettingsExperimentLoader:\n  Message: Error: Shutdown started\n  Stack:\n    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5\nlistener@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:741:35\n@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:306:31\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11\n_wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15\nwait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34\nobserve@resource://gre/modules/AsyncShutdown.sys.mjs:573:10\nquit@chrome://remote/content/shared/Browser.sys.mjs:102:22\nquit@chrome://remote/content/marionette/driver.sys.mjs:3096:44\ndispatch@chrome://remote/content/marionette/server.sys.mjs:323:49\nexecute@chrome://remote/content/marionette/server.sys.mjs:295:16\nonPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20\nonPacket@chrome://remote/content/marionette/server.sys.mjs:269:9\n_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20\n\nJavaScript warning: http://127.0.0.1:60685/engine/webgpu_dso.js?v=sm303-1, line 97: Script terminated by timeout at:\n@http://127.0.0.1:60685/engine/webgpu_dso.js?v=sm303-1:97:1\n@http://127.0.0.1:60685/engine/webgpu_dso.js?v=sm303-1:8:20\n@http://127.0.0.1:60685/engine/webgpu_dso.js?v=sm303-1:11:3\n\nJavaScript error: resource://messaging-system/lib/SpecialMessageActions.sys.mjs, line 898: TypeError: can't access property \"documentGlobal\", browser is undefined\n",
+        "recentChecks": []
+      }
+    },
+    {
+      "job": 148004860467,
+      "label": "stock-webgpu",
+      "url": "https://github.com/techrote/steelmoth/actions/runs/48216291486/job/148004860467",
+      "reported": {
+        "ok": false,
+        "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+        "sourceUnchanged": true,
+        "browser": {
+          "kind": "firefox",
+          "version": "161.0",
+          "buildId": "20261118180411",
+          "processId": 1952,
+          "seleniumVersion": "4.54.0",
+          "preferences": {
+            "layout.css.devPixelsPerPx": "1.0",
+            "browser.cache.disk.enable": false,
+            "browser.cache.memory.enable": false,
+            "network.http.use-cache": false
+          },
+          "windowMode": "windowed",
+          "freshProfile": true,
+          "webdriverHttpRetries": false
+        },
+        "configuration": {
+          "requestedBackend": "webgpu",
+          "mode": "presentation",
+          "width": 960,
+          "height": 540,
+          "dpr": 1,
+          "webgpuPreferenceOverride": false,
+          "webglForceEnabled": false,
+          "stockGraphicsPreferences": true
+        },
+        "adapter": null,
+        "nativeCapability": null,
+        "fallbackGameplayPassed": false,
+        "rooms": 0,
+        "objectives": 0,
+        "captures": 1,
+        "error": "Firefox evaluation failed: {'error': 'Error: Ordinary game startup: The Small Machine at the Edge of Night could not start.\\n\\nGLRenderer@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:370:23\\nGame@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:794:236\\nmain@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:1042:601\\n\\n\\nThis webapp must be served over HTTP(S). Upload the folder to a static host, or use any local static server. Opening index.html directly with file:// is not supported.', 'ok': False, 'stack': '@http://127.0.0.1:63684/index.html?rendererBackend=webgpu line 6 > eval:1:134\\n@http://127.0.0.1:63684/index.html?rendererBackend=webgpu line 6 > eval:1:314\\n@http://127.0.0.1:63684/index.html?rendererBackend=webgpu:6:35\\n'}",
+        "bootstrapDocument": {
+          "navigatorGPU": true,
+          "ready": null,
+          "text": "The Small Machine at the Edge of Night could not start.\n\nGLRenderer@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:370:23\nGame@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:794:236\nmain@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:1042:601\n\n\nThis webapp must be served over HTTP(S). Upload the folder to a static host, or use any local static server. Opening index.html directly with file:// is not supported.",
+          "title": "The Small Machine at the Edge of Night"
+        },
+        "pageConsoleErrors": [
+          "Error: WebGL2 is required for Relay Moth Engine v1.44dev: GLRenderer@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:370:23\nGame@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:794:236\nmain@http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4:1042:601\n"
+        ],
+        "browserLogTail": "1796784728608\tgeckodriver\tINFO\tListening on 127.0.0.1:63685\n1796784732485\tmozrunner::runner\tINFO\tRunning command: \"C:\\\\Program Files\\\\Mozilla Firefox\\\\firefox.exe\" \"--marionette\" \"-profile\" \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\L ... cal\\\\Temp\\\\steelmoth-firefox-campaign-vffjxrhz\" \"--remote-debugging-port\" \"0\" \"--remote-allow-hosts\" \"localhost\" \"-no-remote\"\nDynamically enable window occlusion 0\n1796784739836\tMarionette\tINFO\tMarionette enabled\n1796784746485\tMarionette\tINFO\tListening on port 63697\nRead port: 63697\nWebDriver BiDi listening on ws://127.0.0.1:63700\n1796784747388\tRemoteAgent\tWARN\tTLS certificate errors will be ignored for this session\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nJavaScript warning: http://127.0.0.1:63684/engine/game.js?v=renaissance-001-4, line 369: Failed to create WebGL context: WebGL creation failed: \n* AllowWebgl2:false restricts context creation on this system. ()\n1796784773288\tMarionette\tINFO\tStopped listening on port 63697\nconsole.error: RSLoader: \n  Failed to retrieve recipes from Remote Settings\n  Message: Error: Shutdown started\n  Stack:\n    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5\nlistener@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:741:35\n@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:306:31\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11\n_wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15\nwait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34\nobserve@resource://gre/modules/AsyncShutdown.sys.mjs:573:10\nquit@chrome://remote/content/shared/Browser.sys.mjs:102:22\nquit@chrome://remote/content/marionette/driver.sys.mjs:3096:44\ndispatch@chrome://remote/content/marionette/server.sys.mjs:323:49\nexecute@chrome://remote/content/marionette/server.sys.mjs:295:16\nonPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20\nonPacket@chrome://remote/content/marionette/server.sys.mjs:269:9\n_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20\n\nconsole.error: ExperimentAPI: \n  Failed to enable RemoteSettingsExperimentLoader:\n  Message: Error: Shutdown started\n  Stack:\n    ShutdownStartedError@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:1571:5\nlistener@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:741:35\n@resource://nimbus/lib/RemoteSettingsExperimentLoader.sys.mjs:306:31\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:773:23\ntrigger@resource://gre/modules/AsyncShutdown.sys.mjs:811:11\n_wait@resource://gre/modules/AsyncShutdown.sys.mjs:941:15\nwait@resource://gre/modules/AsyncShutdown.sys.mjs:922:34\nobserve@resource://gre/modules/AsyncShutdown.sys.mjs:573:10\nquit@chrome://remote/content/shared/Browser.sys.mjs:102:22\nquit@chrome://remote/content/marionette/driver.sys.mjs:3096:44\ndispatch@chrome://remote/content/marionette/server.sys.mjs:323:49\nexecute@chrome://remote/content/marionette/server.sys.mjs:295:16\nonPacket/<@chrome://remote/content/marionette/server.sys.mjs:268:20\nonPacket@chrome://remote/content/marionette/server.sys.mjs:269:9\n_onJSONObjectReady/<@chrome://remote/content/marionette/transport.sys.mjs:493:20\n\nJavaScript error: resource://messaging-system/lib/SpecialMessageActions.sys.mjs, line 898: TypeError: can't access property \"documentGlobal\", browser is undefined\nconsole.error: (new AbortError(\"IndexedDB: main/nimbus-preview getLastModified() IndexedDB:  execute() A request was aborted, for example through a call to IDBTransaction.abort.\", \"resource://services-settings/IDBHelpers.sys.mjs\", 16))\n",
+        "recentChecks": []
+      }
+    },
+    {
+      "job": 148004860432,
+      "label": "configured-webgl2",
+      "url": "https://github.com/techrote/steelmoth/actions/runs/48216291486/job/148004860432",
+      "reported": {
+        "ok": true,
+        "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+        "sourceUnchanged": true,
+        "browser": {
+          "kind": "firefox",
+          "version": "161.0",
+          "buildId": "20261118180411",
+          "processId": 6888,
+          "seleniumVersion": "4.54.0",
+          "preferences": {
+            "layout.css.devPixelsPerPx": "1.0",
+            "browser.cache.disk.enable": false,
+            "browser.cache.memory.enable": false,
+            "network.http.use-cache": false,
+            "webgl.force-enabled": true
+          },
+          "windowMode": "windowed",
+          "freshProfile": true,
+          "webdriverHttpRetries": false
+        },
+        "configuration": {
+          "requestedBackend": "webgl2",
+          "mode": "campaign",
+          "width": 960,
+          "height": 540,
+          "dpr": 1,
+          "webgpuPreferenceOverride": false,
+          "webglForceEnabled": true,
+          "stockGraphicsPreferences": false,
+          "actualCampaignBackend": "webgl2"
+        },
+        "adapter": {
+          "isFallbackAdapter": null,
+          "webgl2": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0), or similar",
+          "webgpu": null
+        },
+        "nativeCapability": {
+          "status": "not-requested",
+          "reason": "independent compatibility campaign"
+        },
+        "fallbackGameplayPassed": true,
+        "rooms": 9,
+        "objectives": 27,
+        "captures": 12,
+        "error": "",
+        "bootstrapDocument": null,
+        "pageConsoleErrors": [],
+        "browserLogTail": "1796784740724\tgeckodriver\tINFO\tListening on 127.0.0.1:55084\n1796784743868\tmozrunner::runner\tINFO\tRunning command: \"C:\\\\Program Files\\\\Mozilla Firefox\\\\firefox.exe\" \"--marionette\" \"-profile\" \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\L ... cal\\\\Temp\\\\steelmoth-firefox-campaign-zz5c51xa\" \"--remote-debugging-port\" \"0\" \"--remote-allow-hosts\" \"localhost\" \"-no-remote\"\nDynamically enable window occlusion 0\n1796784746777\tMarionette\tINFO\tMarionette enabled\n1796784747333\tMarionette\tINFO\tListening on port 55091\nWebDriver BiDi listening on ws://127.0.0.1:55092\nRead port: 55091\n1796784747643\tRemoteAgent\tWARN\tTLS certificate errors will be ignored for this session\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nconsole.error: \"Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay\"\nconsole.error: \"Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout\"\nconsole.error: \"Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore\"\nconsole.error: \"Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy\"\nconsole.error: \"Failed to open Windows registry\" [Exception... \"Component returned failure code: 0x80004005 (NS_ERROR_FAILURE) [nsIWindowsRegKey.open]\"  nsresult: \"0x80004005 (NS_ERROR_FAILURE)\"  location: \"JS frame :: resource://gre/modules/launchonlogin/WindowsLaunchOnLogin.sys.mjs :: withLaunchOnLoginRegistryKey :: line 35\"  data: no]\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: http://127.0.0.1:55083/index.html?rendererBackend=webgl2 line 6 > eval, line 1: WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nconsole.error: \"Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay\"\nconsole.error: \"Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout\"\nconsole.error: \"Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore\"\nconsole.error: \"Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy\"\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\n[WARN  glean_core::core] failed to clear internal client info storage: An Rkv error occurred: key/value pair not found\n[WARN  glean_core::core] failed to clear internal client info storage: An Rkv error occurred: key/value pair not found\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\n1796784860644\tMarionette\tINFO\tStopped listening on port 55091\nJavaScript warning: http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4, line 585: Script terminated by timeout at:\nspriteFlush@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:585:1802\nendMaterialV2@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:627:847\nend@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:630:247\nconsume@http://127.0.0.1:55083/engine/webgl2_scene_adapter.js?v=renaissance-001-4:75:29\nend@http://127.0.0.1:55083/engine/webgl2_scene_adapter.js?v=renaissance-001-4:115:174\ninstallRendererHooks/this.renderer.end@http://127.0.0.1:55083/engine/webgl2_scene_adapter.js?v=renaissance-001-4:86:164\nrender@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:980:1685\nloop@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:998:14\nloop/<@http://127.0.0.1:55083/engine/game.js?v=renaissance-001-4:993:35\n\n",
+        "recentChecks": [
+          {
+            "name": "ordinary editor available",
+            "ok": true
+          },
+          {
+            "name": "F2 opens ordinary editor",
+            "ok": true
+          },
+          {
+            "name": "editor transaction changes authored room",
+            "ok": true
+          },
+          {
+            "name": "editor undo restores room exactly",
+            "ok": true
+          },
+          {
+            "name": "editor redo restores edit exactly",
+            "ok": true
+          },
+          {
+            "name": "editor final restore preserves gameplay",
+            "ok": true
+          },
+          {
+            "name": "all nine authored rooms completed",
+            "ok": true
+          },
+          {
+            "name": "all 27 objective events retained",
+            "ok": true
+          },
+          {
+            "name": "all eight real door transitions retained",
+            "ok": true
+          },
+          {
+            "name": "all nine fragments collected",
+            "ok": true
+          },
+          {
+            "name": "Mote recruited then released",
+            "ok": true
+          },
+          {
+            "name": "progress is persisted",
+            "ok": true
+          }
+        ]
+      }
+    },
+    {
+      "job": 148004860463,
+      "label": "configured-webgpu",
+      "url": "https://github.com/techrote/steelmoth/actions/runs/48216291486/job/148004860463",
+      "reported": {
+        "ok": false,
+        "sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+        "sourceUnchanged": true,
+        "browser": {
+          "kind": "firefox",
+          "version": "161.0",
+          "buildId": "20261118180411",
+          "processId": 9948,
+          "seleniumVersion": "4.54.0",
+          "preferences": {
+            "layout.css.devPixelsPerPx": "1.0",
+            "browser.cache.disk.enable": false,
+            "browser.cache.memory.enable": false,
+            "network.http.use-cache": false,
+            "webgl.force-enabled": true
+          },
+          "windowMode": "windowed",
+          "freshProfile": true,
+          "webdriverHttpRetries": false
+        },
+        "configuration": {
+          "requestedBackend": "webgpu",
+          "mode": "presentation",
+          "width": 960,
+          "height": 540,
+          "dpr": 1,
+          "webgpuPreferenceOverride": false,
+          "webglForceEnabled": true,
+          "stockGraphicsPreferences": false,
+          "actualCampaignBackend": "webgl2"
+        },
+        "adapter": {
+          "isFallbackAdapter": null,
+          "webgl2": "ANGLE (Microsoft, Microsoft Basic Render Driver (0x0000008C) Direct3D11 vs_5_0 ps_5_0), or similar",
+          "webgpu": null
+        },
+        "nativeCapability": {
+          "status": "unavailable",
+          "reason": "native adapter unavailable: WebGPU unavailable: requestAdapter returned null (preferred and fallback) {'message': 'WebGPU unavailable: requestAdapter returned null (preferred and fallback)', 'name': 'Error'}"
+        },
+        "fallbackGameplayPassed": true,
+        "rooms": 0,
+        "objectives": 0,
+        "captures": 2,
+        "error": "native adapter unavailable: WebGPU unavailable: requestAdapter returned null (preferred and fallback) {'message': 'WebGPU unavailable: requestAdapter returned null (preferred and fallback)', 'name': 'Error'}",
+        "bootstrapDocument": null,
+        "pageConsoleErrors": [],
+        "browserLogTail": "1796784744215\tgeckodriver\tINFO\tListening on 127.0.0.1:54140\n1796784747362\tmozrunner::runner\tINFO\tRunning command: \"C:\\\\Program Files\\\\Mozilla Firefox\\\\firefox.exe\" \"--marionette\" \"-profile\" \"C:\\\\Users\\\\RUNNER~1\\\\AppData\\\\L ... cal\\\\Temp\\\\steelmoth-firefox-campaign-d58_3k27\" \"--remote-debugging-port\" \"0\" \"--remote-allow-hosts\" \"localhost\" \"-no-remote\"\nDynamically enable window occlusion 0\n1796784750564\tMarionette\tINFO\tMarionette enabled\n1796784751672\tMarionette\tINFO\tListening on port 54147\nRead port: 54147\nWebDriver BiDi listening on ws://127.0.0.1:54149\n1796784751841\tRemoteAgent\tWARN\tTLS certificate errors will be ignored for this session\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nconsole.error: \"Experiment desktop-release-rollout-show-relay-to-all-browsers-next-sign-up-modal-cta has unknown featureId: email-autocomplete-relay\"\nconsole.error: \"Experiment visual-card-updates has unknown featureId: newtabRefinedCardsLayout\"\nconsole.error: \"Experiment enable-nimbus-unenrollment-synchronization has unknown featureId: nimbusStore\"\nconsole.error: \"Experiment private-window-visual-refresh-design-change-only has unknown featureId: feltPrivacy\"\n[ERROR shell_windows::taskbar::shortcut] Error matching shortcut: Error { code: HRESULT(0x80004005), message: \"Unspecified error\" }\nJavaScript warning: , line 0: WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\nJavaScript warning: http://127.0.0.1:54139/engine/webgpu_device.js?v=sm102-1, line 103: WebGPU is disabled. Search for `WEBGPU` in `about:support` for details\nJavaScript warning: http://127.0.0.1:54139/engine/webgpu_device.js?v=sm102-1, line 107: WebGPU is disabled. Search for `WEBGPU` in `about:support` for details\nJavaScript warning: http://127.0.0.1:54139/index.html?rendererBackend=webgpu line 6 > eval, line 1: WEBGL_debug_renderer_info is deprecated in Firefox and will be removed. Please use RENDERER.\n1796784778281\tMarionette\tINFO\tStopped listening on port 54147\n",
+        "recentChecks": []
+      }
+    }
+  ]
+}
