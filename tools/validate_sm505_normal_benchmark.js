@@ -1,5 +1,6 @@
 'use strict';
 const assert=require('assert'),fs=require('fs'),vm=require('vm'),{webcrypto}=require('crypto');
+const {performance}=require('perf_hooks');
 const API=require('./sm505_normal_benchmark.js');
 const code=fs.readFileSync(require.resolve('./sm505_normal_benchmark.js'),'utf8');
 const scenario={id:'representative',fixture:'dense-mixed',profile:'representative',angle:0};
@@ -55,7 +56,7 @@ async function testBenchmarkPreparationGuard(){
   for(const enabled of [false,true]){const calls=[],ctx={config:{benchmark:false,benchmarkPrepare:enabled,benchmarkProfile:'representative'},addBenchmarkFollowers:(_g,n)=>calls.push(n),expandDenseStatic(){}};vm.createContext(ctx);vm.runInContext(fn+'\napplyBenchmarkProfile({})',ctx);assert.deepEqual(calls,enabled?[4]:[],'prepare-only executes the actual canonical profile without enabling WebGL2 timing')}
   const nodes={renderTestResult:{textContent:''}},document={readyState:'loading',body:{dataset:{}},getElementById:n=>nodes[n],addEventListener(_n,callback){this.start=callback}};
   class Storage{getItem(){return null}setItem(){}removeItem(){}}
-  const ctx={URLSearchParams,location:{search:'?renderTest=1&backend=webgl2&benchmarkPrepare=1&inspection=development'},document,Storage,setTimeout,clearTimeout};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(source,ctx);await document.start();const result=await ctx.SteelMothRenderHarness.ready;
+  const ctx={URLSearchParams,performance,location:{search:'?renderTest=1&backend=webgl2&benchmarkPrepare=1&inspection=development'},document,Storage,setTimeout,clearTimeout};ctx.window=ctx;vm.createContext(ctx);vm.runInContext(source,ctx);await document.start();const result=await ctx.SteelMothRenderHarness.ready;
   assert.equal(result.ok,false);assert.match(result.error,/development inspection is forbidden/);assert.equal(document.body.dataset.renderTestError,'1');
 }
 

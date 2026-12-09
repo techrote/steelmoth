@@ -124,11 +124,11 @@ floor ownership. Every effect remains Off by default. Raw/Detail/Soft
 shadow modes preserve independent light ownership. Original/Night grading is
 native-only and does not mutate the authored graphics or WebGL2 settings.
 
-Defaults remain the recorded baseline: optional effects Off, Soft shadows,
-Original grade. Night removes the destructive negative shadow toe and excess
-contrast while retaining exposure, palette and emissive lighting. Matched actual
-captures must establish its visual result. This is implemented candidate code;
-the following hosted run must validate GPU execution and all combined settings.
+The current provisional defaults are optional effects Off, Soft shadows and
+Night grade. Explicit Original preserves the inherited comparison. Night removes the destructive negative shadow toe and excess
+contrast while retaining exposure, palette and emissive lighting. Actual hosted all-on Night captures restore readable terrain, machinery and
+foliage in Signal Orchard and Wet Relay. The final strict grade pair must isolate
+this effect from the optional producers; owner acceptance remains open.
 
 ## Animation, atmosphere and matched measurement checkpoint
 
@@ -186,3 +186,75 @@ Its GPU process exited with code 9 repeatedly before a capture. Memory pressure
 and the older browser are possible causes, not established diagnoses. Source
 remained unchanged. It does not supersede the earlier Chrome 158 hosted native
 presentation proof, and does not establish new graphics acceptance.
+
+## b071 actual campaign, graphics and measurement checkpoint
+
+Run [48194657756](https://github.com/techrote/steelmoth/actions/runs/48194657756)
+retains exact-source native, WebGL2 and Auto campaign evidence for
+`b071bc426828c6ffbe9b346bb93861f00e812d46`. Each passed 126 checks covering all nine
+rooms, 27 ordered objectives, eight real doors, nine fragments and Mote
+recruitment/release. Native recorded 7,502 actual simulation updates, 115 campaign
+renders and 16 captures, including real device destruction followed by WebGL2.
+The three reports have all 76 runtime files byte-matched to both portable builds.
+Optional effects were Off for the complete campaign, so allocated-effects
+retirement is separately tested by the all-on workflow.
+
+The all-on hosted journey rendered ordinary Signal Orchard and Wet Relay with
+GTAO, SSGI and atmosphere Medium, water/foliage lighting enabled, Detail shadows
+and Night grading. It passed all 26 gameplay checks before the capture observer
+attempted to serialize a cyclic Game instance. That observer failure remains
+retained with its original report and actual images; it is not relabeled as a
+completed graphics matrix. The constructor now returns only a scalar and the
+next run repeats the complete matrix and all-on lifecycle.
+
+Both matched native command timing runs passed three alternating paired repeats
+at 960×540, Medium scene quality, effects Off, 10 warm-up and 30 retained samples
+per variant per repeat. Room 0 means were 2,043–2,056 ms for reference versus
+1,661–1,680 ms bounded; room 1 means were 2,067–2,078 ms versus 1,700–1,703 ms.
+Every pair retained identical HDR and Dark Bloom output hashes. The reduction
+was 17.77–18.75% across six repeats. These are actual GPU-command timestamps on
+Chrome 158 / Google SwiftShader, not physical-GPU frame-rate admission. CPU scene
+construction is excluded; queue-span and wall times remain separately reported.
+The reference kernel remains the default pending the final combined-effects
+measurement and physical qualification.
+
+Windows and Linux standalone evaluators for b071 were independently verified:
+87 ZIP members, all 84 packaged source files match exact Git blobs, and all 84
+source files agree between operating systems. The Linux host also passed 11
+actual HTTP checks and clean shutdown/reverification. A changed runtime head
+requires newly built, independently source-checked evaluators.
+
+## Qualification repairs after that checkpoint
+
+The forward-material fixture exposed a two-ULP grass bend change caused by
+reordering floating-point divisions at authored scale one. The repaired helper
+preserves literal original arithmetic at scale one while retaining native-scale
+conversion. The unpatched source reproduces the exact byte failure; the patched
+actual GPU fixture passes all 86 original checks without changing tolerances.
+The result records exact dependency bytes and browser/adapter identity.
+
+Atlas upload now owns every newly allocated texture before any copy operation.
+Failures in allocation, external copy, sampler, bind group or queue completion
+retire all partial handles and retain the original error. Fifty-one fault checks
+include the formerly leaking second-allocation failure; no image resolution,
+source ownership or production fence count was changed.
+
+Five asset-contract validators now follow the explicitly declared presentation
+revision while retaining exact import ordering, cache membership and authority
+checks. Two legacy SM-505 test mocks were reconciled with actual optional-Off
+coordinator and stage-clock interfaces; their ownership and physical guard
+assertions remain intact. The graphics-menu labels now have sufficient width
+for the real option names shown in captured menu evidence.
+
+The current r33 cache and renaissance-001-3 entry/module URLs identify this
+cumulative source; core cache installation explicitly reloads each URL so an old
+HTTP response cannot populate the new offline revision. Native Night is a
+provisional presentation default, not owner acceptance. Auto remains disabled,
+stock Firefox capability failures remain explicit, and software-enabled Firefox
+runs are separately labeled diagnostics.
+
+
+Foliage indirect light is a separately controlled SSGI receiver on eligible large
+foliage. Its contribution is compared with SSGI already enabled; a neutral
+foliage-only image is expected when SSGI is Off. The matched matrix retains both
+cases instead of claiming an image delta from a missing incident field.

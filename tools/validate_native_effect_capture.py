@@ -20,6 +20,7 @@ class MatchedCaptureTests(unittest.TestCase):
                    ('shadow-raw',{'shadowEdges':'Raw'}),('shadow-detail',{'shadowEdges':'Detail'}),
                    ('shadow-soft',{}),('gtao-only',{'gtao':'Medium'}),('ssgi-only',{'ssgi':'Medium'}),
                    ('water-only',{'waterLighting':True}),('foliage-only',{'foliageLighting':True}),
+                   ('ssgi-water',{'ssgi':'Medium','waterLighting':True}),('ssgi-foliage',{'ssgi':'Medium','foliageLighting':True}),
                    ('atmosphere-only',{'atmosphere':'Medium'}),
                    ('all-effects',{'gtao':'Medium','ssgi':'Medium','atmosphere':'Medium','waterLighting':True,'foliageLighting':True,'shadowEdges':'Detail'})]
         cases = []
@@ -27,7 +28,13 @@ class MatchedCaptureTests(unittest.TestCase):
             options = {**baseline, **change}
             cases.append({**identity, 'name':name, 'options':options, 'completedFrames':3,
                           'optionsSha256':hashlib.sha256(json.dumps(options,sort_keys=True,separators=(',',':')).encode()).hexdigest(),
-                          'capture':{'file':name+'.png','sha256':'e'*64}})
+                          'capture':{'file':name+'.png','sha256':'e'*64},
+                          'producerLifecycle':{key:{'expected':options[option]!='Off','allocated':options[option]!='Off',
+                              'valid':options[option]!='Off','closed':False,'priorAllocated':False,
+                              'retiredWhenOff':True if options[option]=='Off' else None}
+                              for key,option in [('gtao','gtao'),('temporal','gtao'),('ssgi','ssgi'),('atmosphere','atmosphere')]},
+                          'ssgiOpaqueInput':{'sha256':'1'*64,'width':960,'height':540,'bytes':960*540*16,
+                              'format':'rgba16float decoded to float32','boundary':'Untimed production opaque SSGI input; receiver toggles must not change this source.'} if options['ssgi']!='Off' else None})
         grades = [{**identity, 'name':'grade-'+mode.lower(),'kind':'frozen-HDR-production-post-and-all-overlays',
                    'options':{**baseline,'presentationGrade':mode},'queueCompleted':True,
                    'capture':{'file':'grade-'+mode+'.png','sha256':'f'*64}} for mode in ('Original','Night')]
@@ -67,6 +74,23 @@ class MatchedCaptureTests(unittest.TestCase):
         self.assertTrue(validate_effect_capture(data))
         data=self.fixture();data['cases'][3]['completedFrames']=0
         self.assertTrue(validate_effect_capture(data))
+
+    def test_dependent_receiver_requires_identical_live_indirect_source(self):
+        for name in ('ssgi-water','ssgi-foliage'):
+            for mutation in ('missing','changed','disabled'):
+                data=self.fixture();case=next(item for item in data['cases'] if item['name']==name)
+                if mutation=='missing':case['ssgiOpaqueInput']=None
+                elif mutation=='changed':case['ssgiOpaqueInput']['sha256']='2'*64
+                else:case['options']['ssgi']='Off'
+                with self.subTest(name=name,mutation=mutation):self.assertTrue(validate_effect_capture(data))
+
+    def test_optional_producer_allocation_and_retirement_are_required(self):
+        for name,producer,field,value in [('gtao-only','gtao','valid',False),
+                ('ssgi-only','ssgi','allocated',False),('atmosphere-only','atmosphere','closed',True),
+                ('night','temporal','retiredWhenOff',False)]:
+            data=self.fixture();case=next(item for item in data['cases'] if item['name']==name)
+            case['producerLifecycle'][producer][field]=value
+            with self.subTest(name=name,field=field):self.assertTrue(validate_effect_capture(data))
 
     def test_capture_cannot_be_performance_or_owner_acceptance(self):
         for key in ('physicalAcceptance','visualAcceptance','performanceAcceptance'):

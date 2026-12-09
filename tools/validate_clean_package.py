@@ -293,6 +293,7 @@ def main() -> int:
             z.extractall(extract)
         unpack=extract/'steelmoth'
         required=[
+            'tools/validate_webgpu_atlas_lifecycle.js',
             'engine/webgpu_atmosphere.js','tools/validate_webgpu_atmosphere.js','tools/validate_webgpu_atmosphere_gpu.js',
             'tools/validate_native_scene_clock.js','tools/native_effect_capture.js','tools/validate_native_effect_capture.py',
             'tools/native_frame_timing.js','tools/validate_native_frame_timing.js','tools/run_native_frame_benchmark.py','tools/validate_native_frame_benchmark.py',
@@ -375,6 +376,7 @@ def main() -> int:
                 [sys.executable,"tools/validate_native_effect_capture.py"],
                 ["node","tools/validate_native_frame_timing.js"],
                 [sys.executable,"tools/validate_native_frame_benchmark.py"],
+                ['node','tools/validate_webgpu_atlas_lifecycle.js'],
                 ['node','tools/validate_webgpu_dark_bloom_radius.js'],
                 ['node','tools/validate_native_night_grade.js'],
                 ['node','tools/validate_webgpu_scene_effects.js'],
@@ -473,3 +475,4 @@ def main() -> int:
     return 0 if report['ok'] else 1
 
 if __name__=='__main__': raise SystemExit(main())
+

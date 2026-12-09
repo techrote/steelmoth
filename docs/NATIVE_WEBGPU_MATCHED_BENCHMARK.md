@@ -18,7 +18,10 @@ presentation remain identical. The reference kernel remains the shipped
 default until independent measurements and exact output comparisons justify
 any subsequent change.
 
-Runs reach authored room 0 or 1 through the real game controller. Each repeat
+Runs reach authored room 0 or 1 through the real game controller. The workflow
+covers effects Off in both scenes and all optional effects at Medium in room 1;
+water and foliage lighting are on in the all-effects profile. Both kernels always
+use exactly the same settings. Each repeat
 has both kernels, with the order alternating between repeats. Each case has
 10 warmup frames and 30 retained frames by default; three repeats produce
 180 retained timestamp frames per scene. The frame clock, scene, camera,
@@ -58,6 +61,7 @@ profile. Then, from a clean checkout with the CI Python requirements installed:
 ~~~sh
 python tools/run_native_frame_benchmark.py --room 0 --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-0
 python tools/run_native_frame_benchmark.py --room 1 --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-1
+python tools/run_native_frame_benchmark.py --room 1 --effect-profile all --software-profile swiftshader-vulkan --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-1-all
 ~~~
 
 Each output directory is new and retained even on failure. It contains source
@@ -76,3 +80,4 @@ The instrumentation has 12 command identity/order/lifetime checks; its
 independent report validator has 16 adversarial evidence checks. These are
 source tests and do not establish GPU performance. Actual numerical results
 must be cited by exact run, source commit and retained raw report.
+

@@ -2,6 +2,10 @@
 from pathlib import Path
 import json,re
 ROOT=Path(__file__).resolve().parents[1]
+# Entry modules follow the declared candidate revision; authority/order assertions stay exact.
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 js=(ROOT/'engine/game.js').read_text(encoding='utf-8'); sf=(ROOT/'engine/surfacefx.js').read_text(encoding='utf-8'); idx=(ROOT/'index.html').read_text(encoding='utf-8'); sw=(ROOT/'sw.js').read_text(encoding='utf-8'); web=(ROOT/'webapp.js').read_text(encoding='utf-8')
 # Deployment/cache must make this visibly different from 1.2.0/1.2.1 even under a registered PWA service worker.
 assert "const BUILD_VERSION='1.2.3'" in js
@@ -10,7 +14,7 @@ assert "const BUILD_VERSION='1.2.3'" in js
 # historical revision that happened to exist when an earlier migration task landed.
 assert re.search(r"const CACHE = 'small-machine-web-v1\.2\.3-r[1-9][0-9]*'",sw)
 assert "sw.js?v=1.2.3" in web and "updateViaCache:'none'" in web
-for token in ['engine/game.js?v=sm505-7','engine/surfacefx.js?v=1.2.3','engine/foliagefx.js?v=1.2.3','webapp.js?v=sm505-7']:
+for token in [f'engine/game.js?v={ASSET_REVISION}','engine/surfacefx.js?v=1.2.3','engine/foliagefx.js?v=1.2.3',f'webapp.js?v={ASSET_REVISION}']:
     assert token in idx,token
 # Direction convention: generator stores +screen-down height derivative as +world normal Y;
 # deferred lights convert screen-down delta to world-up with -Ld.y. Do not invert G1 normal Y again.
@@ -50,3 +54,4 @@ gm=json.load(open(ROOT/'game_manifest.json',encoding='utf-8')); dm=json.load(ope
 assert gm['version']=='1.2.3' and dm['game_version']=='1.2.3'
 assert gm['graphics_namespace']=='signalOrchardGraphicsV123'
 print('V1.2.2 COHERENCE FIXES RETAINED: world-normal convention, bounded water, cool companion light, pseudo-depth flashlight shadows, semantic rough-floor/material response')
+

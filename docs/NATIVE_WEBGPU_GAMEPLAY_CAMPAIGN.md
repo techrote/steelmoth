@@ -131,8 +131,8 @@ native run exits 2 and remains a native non-pass. A renderer/shader fault is
 checks produce a native PASS. Independent WebGL2/Auto campaigns can pass on their
 own terms. No case claims physical GPU, performance or owner acceptance.
 
-Run `python tools/validate_native_gameplay_firefox.py` for the five observer and
-capability negative controls. These do not substitute for browser execution.
+Run `python tools/validate_native_gameplay_firefox.py` for the seven observer,
+capability, preference-isolation and stage-deadline negative controls. These do not substitute for browser execution.
 
 ## Matched ordinary native effect captures
 
@@ -198,3 +198,29 @@ the externally verified GitHub commit/tree and exact runtime Git blob/SHA-256
 maps. Every served runtime file must match both hashes. Reports explicitly
 distinguish this external association from a local Git checkout; a mismatched
 or incomplete manifest fails before browser execution.
+
+## Firefox context diagnostics on hosted Windows
+
+Both stock headless and stock windowed Firefox 161 attempts failed before game
+bootstrap on the recorded hosted Windows environment: the browser refused its
+retained WebGL2 context with `AllowWebgl2:false`. The windowed evidence is run
+48194657756, job 147931308266, source b071bc426828c6ffbe9b346bb93861f00e812d46.
+Those failures remain part of the qualification record.
+
+Mozilla [bug 1970486](https://bugzilla.mozilla.org/show_bug.cgi?id=1970486)
+documents the same context restriction on GPU-less Windows and a preference
+that permits software ANGLE context creation. The optional
+`--webgl-force-enabled` flag sets only that explicit preference in the disposable
+test profile. It leaves the stock default and WebGPU preference unchanged,
+records `webglForceEnabled: true` and `stockGraphicsPreferences: false`, and
+records the actual adapter/renderer once the game starts.
+
+```text
+python tools/run_native_gameplay_firefox.py --browser <firefox.exe> --geckodriver <geckodriver.exe> --window-mode windowed --webgl-force-enabled --backend webgl2 --mode campaign --out artifacts/firefox-context-diagnostic
+```
+
+A successful run with this option would qualify that recorded diagnostic browser
+configuration. It cannot convert the original stock failures into passes, prove
+native WebGPU presentation, or grant physical/owner admission. A separate native
+request still requires actual native presentation; API/adapter unavailability
+remains a native non-pass even if its natural fallback works.

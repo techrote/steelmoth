@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 CHECKS = [
+    ("native-atlas-lifecycle", "regression", ["node", "tools/validate_webgpu_atlas_lifecycle.js"]),
     ("native-scene-clock", "regression", ["node", "tools/validate_native_scene_clock.js"]),
     ("native-atmosphere", "regression", ["node", "tools/validate_webgpu_atmosphere.js"]),
     ("native-effects-capture", "regression", [PY, "tools/validate_native_effect_capture.py"]),
@@ -220,3 +221,4 @@ def main() -> int:
 
 if __name__=="__main__":
     raise SystemExit(main())
+

@@ -50,6 +50,67 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\n', encoding='utf-8')
 
 
+
+def start_stage_diagnostics(cdp, url, out, client_type):
+    """Observe protocol phases and scalar state; never fence or change GPU work."""
+    stopped, lock = threading.Event(), threading.Lock()
+    path = out / 'observer-stages.jsonl'
+    serial = 0
+    original_call = cdp.call
+    def record(value):
+        value = {'utc': dt.datetime.now(dt.timezone.utc).isoformat(), **value}
+        with lock, path.open('a', encoding='utf-8') as stream:
+            stream.write(json.dumps(value, allow_nan=False) + '\n')
+    def call(method, params=None):
+        nonlocal serial
+        params = params or {}
+        expression = str(params.get('expression', ''))
+        traced = method in ('Page.navigate', 'Page.captureScreenshot') or (
+            method == 'Runtime.evaluate' and any(token in expression for token in
+                ('nativeCampaign', 'nativeEffectCapture', 'SteelMothNativeEffectCapture')))
+        if not traced:
+            return original_call(method, params)
+        serial += 1
+        ident, began = serial, time.monotonic()
+        record({'kind':'call-enter', 'id':ident, 'method':method,
+                'expression':expression[:300], 'expressionBytes':len(expression.encode('utf-8'))})
+        try:
+            result = original_call(method, params)
+            record({'kind':'call-complete', 'id':ident, 'seconds':time.monotonic()-began})
+            return result
+        except Exception as error:
+            record({'kind':'call-error', 'id':ident, 'seconds':time.monotonic()-began,
+                    'error':str(error)[:2000]})
+            raise
+    cdp.call = call
+    snapshot = """(()=>{const r=globalThis.steelMothBackendRuntime,p=r?.presenter,c=globalThis.nativeEffectCapture;return {ready:document.body?.dataset.ready||null,backend:r?.presentationBackend||null,status:r?.status||null,room:globalThis.game?.room?.key||null,rendering:p?.rendering??null,pending:!!p?.pending,submittedFrames:p?.submittedFrames??null,completedFrames:p?.completedFrames??null,waitingForGPU:p?.waitingForGPU??null,capturePhase:c?.report?.phase||null,lastError:p?.lastError?String(p.lastError).slice(0,1000):null}})()"""
+    def heartbeat():
+        client = None
+        try:
+            while not stopped.wait(15):
+                try:
+                    if client is None:
+                        client = client_type(url, timeout=3)
+                    record({'kind':'read-only-heartbeat', 'state':client.evaluate(snapshot)})
+                except Exception as error:
+                    record({'kind':'read-only-heartbeat-error', 'error':str(error)[:1000]})
+                    if client:
+                        try: client.ws.close()
+                        except Exception: pass
+                    client = None
+        finally:
+            if client:
+                try: client.ws.close()
+                except Exception: pass
+    thread = threading.Thread(target=heartbeat, daemon=True)
+    thread.start()
+    record({'kind':'observer-start', 'boundary':'Diagnostic scalar reads and protocol phase logging only. No producer fences, scene edits, quality changes or performance acceptance.'})
+    def close():
+        stopped.set(); thread.join(timeout=4)
+        record({'kind':'observer-stop', 'heartbeatStopped':not thread.is_alive()})
+    return close
+
+
 def source_identity(root, extra_observers=()):
     def git(*args):
         result = subprocess.run(['git', '-C', str(root), *args], capture_output=True,
@@ -241,6 +302,8 @@ def validate_effect_capture(payload):
         ('shadow-raw', {'shadowEdges': 'Raw'}), ('shadow-detail', {'shadowEdges': 'Detail'}),
         ('shadow-soft', {}), ('gtao-only', {'gtao': 'Medium'}), ('ssgi-only', {'ssgi': 'Medium'}),
         ('water-only', {'waterLighting': True}), ('foliage-only', {'foliageLighting': True}),
+        ('ssgi-water', {'ssgi': 'Medium', 'waterLighting': True}),
+        ('ssgi-foliage', {'ssgi': 'Medium', 'foliageLighting': True}),
         ('atmosphere-only', {'atmosphere': 'Medium'}),
         ('all-effects', {'gtao': 'Medium', 'ssgi': 'Medium', 'atmosphere': 'Medium', 'waterLighting': True, 'foliageLighting': True, 'shadowEdges': 'Detail'}),
     ):
@@ -257,7 +320,7 @@ def validate_effect_capture(payload):
             errors.append('missing exact input hash ' + key)
     cases = payload.get('cases') or []
     if [item.get('name') for item in cases] != list(expected):
-        errors.append('all eleven independent native option cases required in order')
+        errors.append('all thirteen native option cases, including dependent receiver pairs, required in order')
     for item in cases:
         name = item.get('name')
         if item.get('options') != expected.get(name) or item.get('completedFrames') != 3:
@@ -272,6 +335,27 @@ def validate_effect_capture(payload):
             errors.append('native option fingerprint mismatch: ' + str(name))
         if not (item.get('capture') or {}).get('sha256'):
             errors.append('actual compositor capture missing: ' + str(name))
+        allocation = {'gtao': item.get('options', {}).get('gtao') != 'Off',
+                      'temporal': item.get('options', {}).get('gtao') != 'Off',
+                      'ssgi': item.get('options', {}).get('ssgi') != 'Off',
+                      'atmosphere': item.get('options', {}).get('atmosphere') != 'Off'}
+        for producer, required in allocation.items():
+            state = (item.get('producerLifecycle') or {}).get(producer) or {}
+            if state.get('expected') is not required or state.get('allocated') is not required:
+                errors.append('optional producer allocation evidence missing: ' + str(name) + '/' + producer)
+            if required and (state.get('valid') is not True or state.get('closed') is not False):
+                errors.append('enabled optional producer is not live: ' + str(name) + '/' + producer)
+            if not required and state.get('retiredWhenOff') is not True:
+                errors.append('Off optional producer retirement evidence missing: ' + str(name) + '/' + producer)
+    by_name = {item.get('name'): item for item in cases}
+    for receiver in ('ssgi-water', 'ssgi-foliage'):
+        source = (by_name.get(receiver) or {}).get('ssgiOpaqueInput') or {}
+        reference = (by_name.get('ssgi-only') or {}).get('ssgiOpaqueInput') or {}
+        value = source.get('sha256')
+        if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+            errors.append('dependent receiver lacks actual SSGI input hash: ' + receiver)
+        if source != reference:
+            errors.append('dependent receiver changed its opaque SSGI source: ' + receiver)
     grades = payload.get('gradePairs') or []
     if [item.get('name') for item in grades] != ['grade-original', 'grade-night']:
         errors.append('Original/Night optical pair missing')
@@ -295,15 +379,16 @@ def effect_image_differences(payload, out):
     def pixels(item):
         return np.asarray(Image.open(out / item['capture']['file']).convert('RGB'), dtype=np.int16)
     cases = {item['name']: item for item in payload['cases']}
-    baseline = pixels(cases['night'])
     result = {}
     for name, item in cases.items():
+        reference = 'ssgi-only' if name in ('ssgi-water', 'ssgi-foliage') else 'night'
+        baseline = pixels(cases[reference])
         current = pixels(item)
         if current.shape != baseline.shape:
             raise RuntimeError('effect screenshots have different actual extents')
         absolute = np.abs(current - baseline)
         changed = np.any(absolute != 0, axis=2)
-        result[name] = {'reference': 'night', 'pixels': int(changed.size),
+        result[name] = {'reference': reference, 'pixels': int(changed.size),
                         'changedPixels': int(changed.sum()), 'changedPercent': float(changed.mean() * 100),
                         'meanAbsoluteRGB8': float(absolute.mean()), 'p95AbsoluteRGB8': float(np.percentile(absolute, 95))}
     grades = {item['name']: item for item in payload['gradePairs']}
@@ -331,9 +416,10 @@ def run_effect_captures(cdp, out, args, report):
     source = (ROOT / 'tools/native_effect_capture.js').read_text(encoding='utf-8')
     (out / 'injected-effect-capture.js').write_text(source, encoding='utf-8')
     cdp.evaluate(source)
-    cdp.evaluate('globalThis.nativeEffectCapture=new SteelMothNativeEffectCapture.NativeEffectCapture(nativeCampaign)')
+    cdp.evaluate('globalThis.nativeEffectCapture=new SteelMothNativeEffectCapture.NativeEffectCapture(nativeCampaign); true')
     captures = {}
     result = None
+    primary_error = None
     try:
         report['effectIdentity'] = cdp.evaluate('nativeEffectCapture.initialize()')
         write_json(out / 'effects-frozen-ordinary-scene.json', cdp.evaluate('nativeEffectCapture.frozenScene'))
@@ -352,12 +438,21 @@ def run_effect_captures(cdp, out, args, report):
             print('NATIVE_EFFECT_CAPTURE_CASE_JSON ' + json.dumps({
                 'name': name, 'options': item['options'], 'completedFrames': item['completedFrames'],
                 'sceneSha256': item['sceneSha256'], 'pngSha256': shot['sha256']}), flush=True)
+    except Exception as error:
+        primary_error = error
+        raise
     finally:
-        result = cdp.evaluate('nativeEffectCapture.close()')
-        for item in result.get('cases', []) + result.get('gradePairs', []):
-            item['capture'] = captures.get(item['name'])
-        report['effectCapture'] = result
-        write_json(out / 'effects-comparison.json', result)
+        try:
+            result = cdp.evaluate('nativeEffectCapture.close()')
+        except Exception as cleanup_error:
+            report['effectCaptureCleanupError'] = str(cleanup_error)
+            if primary_error is None:
+                raise
+        else:
+            for item in result.get('cases', []) + result.get('gradePairs', []):
+                item['capture'] = captures.get(item['name'])
+            report['effectCapture'] = result
+            write_json(out / 'effects-comparison.json', result)
     failures = validate_effect_capture(result)
     if failures:
         raise RuntimeError('; '.join(failures))
@@ -378,6 +473,7 @@ def main():
     parser.add_argument('--mode', choices=('presentation', 'campaign', 'effects'), default='campaign')
     parser.add_argument('--native-effect-profile', choices=('default', 'all'), default='default', help='Explicit normal-game effect URL controls; all allocates all effects for room, resize, backend and device-loss qualification')
     parser.add_argument('--effect-room', type=int, default=1, help='Authored room index reached through real campaign controls for --mode effects')
+    parser.add_argument('--diagnostic-stages', action='store_true', help='Read-only scalar heartbeat and CDP phase journal; diagnostic observer only, not a performance run')
     parser.add_argument('--stage-probe', action='store_true', help='Diagnostic producer completion fences; serializes stages and is invalid for performance claims')
     parser.add_argument('--width', type=int, default=960)
     parser.add_argument('--height', type=int, default=540)
@@ -408,12 +504,14 @@ def main():
                                 'width': args.width, 'height': args.height,
                                 'dpr': 1, 'mode': args.mode, 'seed': 1397572098,
                                 'stageCompletionProbe': args.stage_probe,
+                                'observerStageDiagnostics': args.diagnostic_stages,
                                 'nativeEffectProfile': args.native_effect_profile,
                                 'effectRoom': args.effect_room if args.mode == 'effects' else None},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
               'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
     cdp = proc = server = None
+    stop_stage_diagnostics = None
     extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode == 'effects' else ())
     started = time.monotonic()
     try:
@@ -449,6 +547,8 @@ def main():
                 try:
                     target = wait_for_page(proc, Path(profile), deadline)
                     cdp = ObserverCDP(target['webSocketDebuggerUrl'], timeout=240, deadline=deadline)
+                    if args.diagnostic_stages:
+                        stop_stage_diagnostics = start_stage_diagnostics(cdp, target['webSocketDebuggerUrl'], out, ObserverCDP)
                     for method in ('Runtime.enable', 'Page.enable', 'Log.enable'):
                         cdp.call(method)
                     report['browser'] = cdp.call('Browser.getVersion')
@@ -540,6 +640,8 @@ def main():
                             report['failureCaptureError'] = str(capture_error)
                     raise
                 finally:
+                    if stop_stage_diagnostics:
+                        stop_stage_diagnostics(); stop_stage_diagnostics = None
                     if cdp:
                         report['javascriptExceptions'] = cdp.exceptions
                         report['browserEvents'] = cdp.events[-128:]
@@ -551,6 +653,8 @@ def main():
         report['error'] = str(error)
         report['ok'] = False
     finally:
+        if stop_stage_diagnostics:
+            stop_stage_diagnostics()
         if proc:
             stop_browser(proc, cdp)
         if server:

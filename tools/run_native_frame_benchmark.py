@@ -122,6 +122,7 @@ def main():
     parser.add_argument('--browser')
     parser.add_argument('--software-profile',choices=tuple(SOFTWARE_PROFILES),default='swiftshader-vulkan')
     parser.add_argument('--room',type=int,default=1,help='Authored room reached through actual campaign controls, 0..8')
+    parser.add_argument('--effect-profile',choices=('off','all'),default='off',help='Identical independent effect settings for both kernels; all uses Medium GTAO/SSGI/atmosphere plus water/foliage lighting')
     parser.add_argument('--warmup',type=int,default=10)
     parser.add_argument('--samples',type=int,default=30)
     parser.add_argument('--repeats',type=int,default=3)
@@ -138,7 +139,7 @@ def main():
         'startedAt':dt.datetime.now(dt.timezone.utc).isoformat(),
         'configuration':{'room':args.room,'warmup':args.warmup,'samples':args.samples,'repeats':args.repeats,
             'width':args.width,'height':args.height,'dpr':1,'quality':'Medium',
-            'softwareProfile':args.software_profile,'adapterRequest':'software'},
+            'softwareProfile':args.software_profile,'adapterRequest':'software','effectProfile':args.effect_profile},
         'host':{'platform':platform.platform(),'processor':platform.processor()},
         'cases':[],'captures':[],'physicalAcceptance':False,'performanceAcceptance':False,
         'boundary':'Exact ordinary authored scene, captured after real campaign movement and replayed through the unchanged production presenter. CPU scene preparation is excluded. Genuine command-submission GPU timestamps and broader queue spans are separate. Software timing is descriptive and never physical admission.'}
@@ -189,6 +190,8 @@ def main():
                     report['inputIdentity']=cdp.evaluate("globalThis.nativeEffectCapture=new SteelMothNativeEffectCapture.NativeEffectCapture(nativeCampaign);nativeEffectCapture.initialize()")
                     options={'gtao':'Off','ssgi':'Off','waterLighting':False,'foliageLighting':False,
                              'atmosphere':'Off','shadowEdges':'Soft','presentationGrade':'Night'}
+                    if args.effect_profile=='all':
+                        options.update(gtao='Medium',ssgi='Medium',atmosphere='Medium',waterLighting=True,foliageLighting=True)
                     cdp.evaluate('steelMothWebGPUEffectsRuntime.setOptions('+json.dumps(options)+",{persist:false,source:'matched-timestamp-profile'})")
                     for repeat in range(args.repeats):
                         order=('reference','bounded') if repeat%2==0 else ('bounded','reference')
@@ -242,3 +245,4 @@ def main():
 
 
 if __name__=='__main__': raise SystemExit(main())
+

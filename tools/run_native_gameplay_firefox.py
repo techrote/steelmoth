@@ -31,7 +31,7 @@ PRELOAD_URL = '/__native_gameplay_firefox_observer__/preload.js'
 FIREFOX_CONSOLE_OBSERVER = r"""
 globalThis.__smNativeFirefoxConsole=[];
 (()=>{const original=console.error;console.error=function(...values){
-  const text=values.map(value=>{try{return String(value?.stack||value?.message||value)}catch(_){return '<unprintable>'}}).join(' ');
+  const text=values.map(value=>{try{return String(value?.stack||value?.message?[(value?.name||'Error'),(value?.message||String(value)),(value?.stack||'')].join(': '):value)}catch(_){return '<unprintable>'}}).join(' ');
   __smNativeFirefoxConsole.push(text.slice(0,4000));if(__smNativeFirefoxConsole.length>32)__smNativeFirefoxConsole.shift();
   return original.apply(this,values);
 }})();
@@ -75,11 +75,15 @@ class ObserverHandler(http.server.SimpleHTTPRequestHandler):
             super().do_GET()
 
 
-def firefox_preferences(override=False):
+def firefox_preferences(override=False, webgl_force_enabled=False):
     values = {'layout.css.devPixelsPerPx': '1.0', 'browser.cache.disk.enable': False,
               'browser.cache.memory.enable': False, 'network.http.use-cache': False}
     if override:
         values['dom.webgpu.enabled'] = True
+    if webgl_force_enabled:
+        # Explicit diagnostic for GPU-less Windows contexts (Mozilla bug1970486).
+        # Stock behavior and the guarded physical qualification remain unchanged.
+        values['webgl.force-enabled'] = True
     return values
 
 
@@ -102,20 +106,24 @@ class FirefoxSession:
         self.call(self.driver.set_script_timeout, script_timeout)
         result = self.call(self.driver.execute_async_script, """
 const done=arguments[arguments.length-1],source=arguments[0];
-Promise.resolve().then(()=>eval(source)).then(value=>done({ok:true,value}),error=>done({ok:false,error:String(error?.stack||error)}));
+Promise.resolve().then(()=>eval(source)).then(value=>done({ok:true,value}),error=>done({ok:false,error:String(error?.name||'Error')+': '+String(error?.message||error),stack:String(error?.stack||'')}));
 """, expression)
         if not isinstance(result, dict) or result.get('ok') is not True:
             raise RuntimeError('Firefox evaluation failed: ' + str(result))
         return result.get('value')
 
     def wait(self, expression, label, seconds=180):
-        limit = min(self.deadline, time.monotonic() + seconds)
-        while time.monotonic() < limit:
-            result = self.evaluate(expression)
-            if result:
-                return result
-            time.sleep(.1)
-        raise TimeoutError(label)
+        previous_deadline = self.deadline
+        self.deadline = min(previous_deadline, time.monotonic() + seconds)
+        try:
+            while time.monotonic() < self.deadline:
+                result = self.evaluate(expression)
+                if result:
+                    return result
+                time.sleep(.1)
+            raise TimeoutError(label)
+        finally:
+            self.deadline = previous_deadline
 
 
 def prepare_viewport(session, width, height):
@@ -185,7 +193,7 @@ def run(args, out, report):
         if args.window_mode == 'headless':
             options.add_argument('-headless')
         options.add_argument('-profile'); options.add_argument(profile.name)
-        preferences = firefox_preferences(args.webgpu_preference_override)
+        preferences = firefox_preferences(args.webgpu_preference_override, args.webgl_force_enabled)
         for key, value in preferences.items():
             options.set_preference(key, value)
         service = Service(executable_path=str(gecko), log_output=str(out / 'geckodriver.log'))
@@ -317,6 +325,7 @@ def main():
     parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
     parser.add_argument('--window-mode', choices=('headless', 'windowed'), default='headless')
     parser.add_argument('--webgpu-preference-override', action='store_true')
+    parser.add_argument('--webgl-force-enabled', action='store_true', help='Explicit non-stock diagnostic preference for GPU-less context creation; never physical or stock-browser acceptance')
     parser.add_argument('--width', type=int, default=960)
     parser.add_argument('--height', type=int, default=540)
     parser.add_argument('--timeout', type=int, default=1800)
@@ -331,7 +340,9 @@ def main():
     report = {'schema': 'steelmoth-native-gameplay-firefox/v1', 'ok': False, 'captures': [],
               'configuration': {'requestedBackend': args.backend, 'mode': args.mode,
                                 'width': args.width, 'height': args.height, 'dpr': 1,
-                                'webgpuPreferenceOverride': args.webgpu_preference_override},
+                                'webgpuPreferenceOverride': args.webgpu_preference_override,
+                                'webglForceEnabled': args.webgl_force_enabled,
+                                'stockGraphicsPreferences': not (args.webgpu_preference_override or args.webgl_force_enabled)},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'physicalAcceptance': False, 'visualAcceptance': False, 'performanceAcceptance': False,
               'boundary': 'Actual installed Firefox, ordinary index and authored campaign. No forced physical claims. Native unavailability is a non-pass even if the complete fallback campaign succeeds. Guarded physical Firefox tools remain separate and unchanged.'}

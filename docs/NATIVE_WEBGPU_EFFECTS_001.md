@@ -51,13 +51,15 @@ rewrite shared graphics settings or WebGL2 preferences.
 | `ssgi` | Off, Medium, High, Ultra | Off | Bounded screen-space indirect light from direct-only colour history |
 | `atmosphere` | Off, Medium, High, Ultra | Off | Faint quarter-resolution flashlight scattering |
 | `waterLighting` | false, true | false | Canonical native direct and optional indirect light on water |
-| `foliageLighting` | false, true | false | Canonical native direct and optional indirect light on foliage |
+| `foliageLighting` | false, true | false | Bounded SSGI diffuse on eligible large foliage; existing direct shading is unchanged |
 | `shadowEdges` | Raw, Detail, Soft | Soft | Existing reconstruction at strength 0, 0.35, or 1 |
-| `presentationGrade` | Original, Night | Original | Authored post settings or a native-only readable toe |
+| `presentationGrade` | Original, Night | Night | Authored post settings or a native-only readable toe |
 
-The defaults deliberately preserve the baseline until matched actual captures
-and whole-frame measurements justify a recorded default change. Effect quality
-is independent of the scene's WebGPU quality preset.
+Night is the provisional native presentation default after review of actual
+960×540 Signal Orchard and Wet Relay captures. Original remains available for
+an exact authored comparison. All optional effects remain Off and shadow edges
+remain Soft. The final isolated grade matrix and owner acceptance are still
+required. Effect quality is independent of the scene's WebGPU quality preset.
 
 The browser API is:
 
@@ -178,11 +180,16 @@ options, effective state, source metadata and producer counts.
 
 ## Water, foliage and shadow edges
 
-Water and foliage lighting can be selected independently of GTAO and SSGI.
-They borrow the current canonical light buffer, ownership/depth, visibility and
-optional SSGI incident field through the provenance-checked SM-702 factory.
-An absent indirect producer is a neutral input. They do not reuse an incident
-view across resource rebuilds or history-view changes.
+Water and foliage have separate receiver controls. Foliage indirect light permits
+eligible large foliage to receive the current SSGI incident field; it does not
+enable SSGI automatically or alter the existing direct-light calculation. With
+SSGI Off, the incident input is neutral and foliage-only can correctly match the
+base image. Tiny grass and medium foliage keep their existing shading. Water
+lighting also enables canonical water-surface depth rejection, so it can change
+occlusion with SSGI Off; its added indirect illumination requires a supported
+SSGI field. Both paths borrow current canonical lights, ownership/depth and
+visibility through the provenance-checked SM-702 factory, without retaining
+incident views across resource or history-view changes.
 
 The existing raw self-shadow trace remains the source for all shadow modes:
 
@@ -283,7 +290,7 @@ Source-level checks available in the candidate include:
 | Validator | Scope |
 | --- | --- |
 | `validate_webgpu_effect_native_units.js` | 916 native-coordinate and API assertions |
-| `validate_webgpu_scene_effects.js` | 263 coordinator/history/material/reference assertions |
+| `validate_webgpu_scene_effects.js` | 272 coordinator/history/material/reference/default assertions |
 | `validate_webgpu_atmosphere.js` | 70 numerical, resource, provenance and lifecycle assertions |
 | `validate_webgpu_atmosphere_gpu.js` | Actual production trace/composite/readback fixture; 28 checks across nine cases |
 | `validate_native_night_grade.js` | 44 Post-reference and immutability checks |
@@ -322,3 +329,4 @@ invalidating history. Freeze simulation, source render time and camera; reset
 history explicitly between independent cases and settle multiple complete
 frames. Post-only grade replay can isolate the same pre-post HDR, but its
 limited-stage timing must not be described as a whole-game frame measurement.
+

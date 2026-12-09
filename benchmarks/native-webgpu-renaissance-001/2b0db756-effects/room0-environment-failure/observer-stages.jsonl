@@ -1,0 +1,14 @@
+{"utc": "2026-12-09T00:38:15.045855+00:00", "kind": "observer-start", "boundary": "Diagnostic scalar reads and protocol phase logging only. No producer fences, scene edits, quality changes or performance acceptance."}
+{"utc": "2026-12-09T00:38:15.059525+00:00", "kind": "call-enter", "id": 1, "method": "Page.navigate", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T00:38:15.076907+00:00", "kind": "call-complete", "id": 1, "seconds": 0.017383430000336375}
+{"utc": "2026-12-09T00:38:33.059918+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:38:51.084284+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:39:09.096165+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:39:27.146748+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:39:45.231849+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:40:03.243840+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:40:21.251791+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:40:39.270138+00:00", "kind": "read-only-heartbeat-error", "error": "Connection timed out"}
+{"utc": "2026-12-09T00:40:44.536486+00:00", "kind": "call-enter", "id": 2, "method": "Runtime.evaluate", "expression": "({ready:document.body?.dataset.ready||null,runtime:globalThis.steelMothBackendRuntime?.diagnostics?.()||null,game:globalThis.game?.diagnostics?.()||null,campaign:globalThis.nativeCampaign?.report||null,errors:globalThis.__smNativeCampaignErrors||[],stageProbe:globalThis.__smNativeStageProbe||null})", "expressionBytes": 299}
+{"utc": "2026-12-09T00:40:44.542965+00:00", "kind": "call-error", "id": 2, "seconds": 0.006473612003901508, "error": "socket is already closed."}
+{"utc": "2026-12-09T00:40:44.543686+00:00", "kind": "observer-stop", "heartbeatStopped": true}

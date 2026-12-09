@@ -6,8 +6,9 @@ import hashlib
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
-from run_native_gameplay_firefox import capability_status, firefox_preferences, observer_payload
+from run_native_gameplay_firefox import capability_status, firefox_preferences, observer_payload, FirefoxSession
 
 
 class FirefoxEvidenceTests(unittest.TestCase):
@@ -35,6 +36,7 @@ class FirefoxEvidenceTests(unittest.TestCase):
 
     def test_stock_preferences_do_not_promote_native_capability(self):
         self.assertNotIn('dom.webgpu.enabled', firefox_preferences())
+        self.assertNotIn('webgl.force-enabled', firefox_preferences())
         self.assertTrue(firefox_preferences(True)['dom.webgpu.enabled'])
         self.assertEqual(firefox_preferences()['layout.css.devPixelsPerPx'], '1.0')
 
@@ -56,6 +58,38 @@ class FirefoxEvidenceTests(unittest.TestCase):
         runtime = {'activeBackend': 'webgl2', 'presentationBackend': 'webgl2',
                    'lastError': {'message': 'WGSL pipeline validation failed'}}
         self.assertEqual(capability_status(True, runtime)['status'], 'failed')
+
+
+    def test_context_override_is_independent_and_explicit(self):
+        stock = firefox_preferences()
+        diagnostic = firefox_preferences(webgl_force_enabled=True)
+        self.assertEqual(set(diagnostic) - set(stock), {'webgl.force-enabled'})
+        self.assertTrue(diagnostic['webgl.force-enabled'])
+        self.assertNotIn('dom.webgpu.enabled', diagnostic)
+        self.assertEqual({key: value for key, value in diagnostic.items() if key != 'webgl.force-enabled'}, stock)
+
+    def test_firefox_stage_deadline_also_bounds_webdriver_calls(self):
+        class FakeSession(FirefoxSession):
+            def __init__(self, deadline, result):
+                super().__init__(None, None, deadline)
+                self.result, self.observed = result, []
+            def evaluate(self, expression):
+                self.observed.append(self.deadline)
+                if isinstance(self.result, Exception):
+                    raise self.result
+                return self.result
+        for outer, effective in ((500, 180), (100, 100)):
+            for outcome in (True, TimeoutError('bounded webdriver call')):
+                with self.subTest(outer=outer, outcome=type(outcome).__name__):
+                    session = FakeSession(outer, outcome)
+                    with mock.patch('run_native_gameplay_firefox.time.monotonic', return_value=0):
+                        if isinstance(outcome, Exception):
+                            with self.assertRaises(TimeoutError):
+                                session.wait('ordinary ready', 'startup', seconds=180)
+                        else:
+                            self.assertTrue(session.wait('ordinary ready', 'startup', seconds=180))
+                    self.assertEqual(session.observed, [effective])
+                    self.assertEqual(session.deadline, outer)
 
 
 if __name__ == '__main__':

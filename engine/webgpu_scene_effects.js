@@ -9,7 +9,7 @@
   const LEVELS=Object.freeze(['Off','Medium','High','Ultra']);
   const SHADOW_MODES=Object.freeze(['Raw','Detail','Soft']);
   const GRADES=Object.freeze(['Original','Night']);
-  const DEFAULTS=Object.freeze({gtao:'Off',ssgi:'Off',atmosphere:'Off',waterLighting:false,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Original'});
+  const DEFAULTS=Object.freeze({gtao:'Off',ssgi:'Off',atmosphere:'Off',waterLighting:false,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Night'});
   const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -173,13 +173,13 @@
         if(!section){
           section=doc.createElement('section');section.id='webgpuEffectsSettings';const title=doc.createElement('h3');title.textContent='WEBGPU EFFECTS';section.appendChild(title);
           for(const [name,label,choices]of [['gtao','Ambient occlusion',LEVELS],['ssgi','Indirect light',LEVELS],['atmosphere','Flashlight atmosphere',LEVELS],['shadowEdges','Shadow edges',SHADOW_MODES],['presentationGrade','Night visibility',GRADES]]){
-            const row=doc.createElement('label');row.textContent=label+' ';const select=doc.createElement('select');select.id='webgpuEffect_'+name;
+            const row=doc.createElement('label');row.className='webgpuEffectSelectRow';row.textContent=label+' ';const select=doc.createElement('select');select.id='webgpuEffect_'+name;
             for(const choice of choices){const option=doc.createElement('option');option.value=choice;option.textContent=choice;select.appendChild(option);}
             select.addEventListener('change',()=>runtime.setOptions({[name]:select.value},{source:'ui'}));row.appendChild(select);section.appendChild(row);
           }
-          for(const [name,label]of [['waterLighting','Water lighting'],['foliageLighting','Foliage lighting']]){
-            const row=doc.createElement('label'),input=doc.createElement('input');input.type='checkbox';input.id='webgpuEffect_'+name;
-            input.addEventListener('change',()=>runtime.setOptions({[name]:input.checked},{source:'ui'}));row.appendChild(input);row.appendChild(doc.createTextNode(' '+label));section.appendChild(row);
+          for(const [name,label]of [['waterLighting','Water lighting'],['foliageLighting','Foliage indirect light']]){
+            const row=doc.createElement('label'),caption=doc.createElement('span'),input=doc.createElement('input');row.className='toggleRow';caption.textContent=label;input.type='checkbox';input.id='webgpuEffect_'+name;
+            input.addEventListener('change',()=>runtime.setOptions({[name]:input.checked},{source:'ui'}));row.appendChild(caption);row.appendChild(input);section.appendChild(row);
           }
           const status=doc.createElement('div');status.className='settingsNote';status.id='webgpuEffectsStatus';section.appendChild(status);
           const quality=doc.querySelector('#webgpuQualitySettings');if(quality?.parentNode===grid&&quality.nextSibling)grid.insertBefore(section,quality.nextSibling);else grid.appendChild(section);

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
+import json,re
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 foliage=(ROOT/'engine/webgpu_foliage.js').read_text(encoding='utf-8')
 legacy=(ROOT/'engine/foliagefx.js').read_text(encoding='utf-8')
 webapp=(ROOT/'webapp.js').read_text(encoding='utf-8')
@@ -19,11 +23,12 @@ required={
   'bounded role classification':("receiver-only" in foliage and "contact-receiver" in foliage and "macro-eligible" in foliage and "CLASS_FLAGS" in foliage),
   'root lock preserved':("Foliage.RootedDeformation.weight" in foliage),
   'SM-402 boundary documented':("SM-402" in doc and "ordering" in doc.lower()),
-  'staged module import':("webgpu_foliage.js?v=sm702-1" in webapp),
-  'offline cache membership':("webgpu_foliage.js?v=sm702-1" in sw),
+  'staged module import':(f"webgpu_foliage.js?v={ASSET_REVISION}" in webapp),
+  'offline cache membership':(f"webgpu_foliage.js?v={ASSET_REVISION}" in sw),
   'dedicated browser gate':("validate_webgpu_foliage_browser.py --require-webgpu" in workflow),
   'normal verification membership':("js-webgpu-foliage" in checks and "webgpu-foliage-contract" in checks and "webgpu-foliage" in checks),
 }
 failed=[name for name,ok in required.items() if not ok]
 if failed:raise SystemExit('SM-401 contract validation failed: '+', '.join(failed))
 print('SM-401 foliage contract validation: PASS ('+str(len(required))+' assertions)')
+

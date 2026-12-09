@@ -1,0 +1,286 @@
+{
+  "schema": "steelmoth-native-webgpu-hosted-effects-evidence/v1",
+  "repository": "techrote/steelmoth",
+  "commit": "b071bc426828c6ffbe9b346bb93861f00e812d46",
+  "tree": "d64ebe17284eb8b5aac9761c0a82f4360b1c49a8",
+  "workflowRun": 48194657756,
+  "workflowJob": 147939750984,
+  "artifact": {
+    "id": 16234936893,
+    "name": "native-effects-48194657756",
+    "bytes": 2944475,
+    "sha256": "92cbfa355aee85e98ea9b4f95ae5ed1b1857837218bed3f31edeae80f8a3c094"
+  },
+  "result": {
+    "workflowPassed": false,
+    "reason": "Runtime.evaluate: {'code': -32000, 'message': 'Object is too large to be returned by value'}",
+    "classification": "Observer serialization failure before NativeEffectCapture.initialize; CDP returnByValue tried to serialize the constructed capture/game/resource graph.",
+    "correction": {
+      "runnerGitBlob": "98b27d03ca7c4a7bbd309e22b9e0d3f086beae48",
+      "observerGitBlob": "6b08c576e1388f75730fa46cd718fd055dd7b6f1",
+      "change": "Constructor evaluation ends with '; true' to return a bounded primitive."
+    },
+    "matchedEffectMatrixCompleted": false
+  },
+  "source": {
+    "unchanged": true,
+    "runtimeFiles": 76,
+    "runtimeByteIdenticalToCommit": "2b0db756ff16484198a9bcc796dbf93dfddd971b",
+    "observerSha256": {
+      "native_effect_capture.js": "deea6d98f00fbf78aa251a1c19d7ba070174fb783617ed582f99b697702fb5c8",
+      "native_gameplay_campaign.js": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c",
+      "run_native_gameplay_campaign.py": "e616ae0ac5c20174fc7886220bb54781b22b83d44deccbe43bc62e4c0c0ce77b"
+    }
+  },
+  "configuration": {
+    "adapterRequest": "software",
+    "dpr": 1,
+    "effectRoom": 1,
+    "expectedPresentation": "webgpu",
+    "gameQuery": {
+      "rendererBackend": "webgpu",
+      "webgpuAtmosphere": "Medium",
+      "webgpuFoliageLighting": "1",
+      "webgpuGTAO": "Medium",
+      "webgpuPresentationGrade": "Night",
+      "webgpuQuality": "Medium",
+      "webgpuSSGI": "Medium",
+      "webgpuShadowEdges": "Detail",
+      "webgpuWaterLighting": "1"
+    },
+    "height": 540,
+    "mode": "effects",
+    "nativeEffectProfile": "all",
+    "requestedBackend": "webgpu",
+    "seed": 1397572098,
+    "softwareProfile": "swiftshader-vulkan",
+    "stageCompletionProbe": false,
+    "width": 960
+  },
+  "browser": {
+    "jsVersion": "15.8.62.31",
+    "product": "Chrome/158.0.8127.88",
+    "protocolVersion": "1.3",
+    "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "campaignEvidence": {
+    "checksPassed": 26,
+    "checksTotal": 26,
+    "objectives": 3,
+    "completedRooms": 1,
+    "actualDoorTransitions": 1,
+    "originalSimulationSteps": 835,
+    "completedNativeFrames": 16,
+    "submittedNativeFrames": 16,
+    "remainingRoom": "wet_relay",
+    "campaignComplete": false
+  },
+  "runtimeAtFailure": {
+    "ready": "ready",
+    "presentationBackend": "webgpu",
+    "fallbackReason": "",
+    "lastError": null,
+    "uncapturedErrors": [],
+    "gameErrors": [],
+    "javascriptExceptions": [],
+    "options": {
+      "atmosphere": "Medium",
+      "foliageLighting": true,
+      "gtao": "Medium",
+      "presentationGrade": "Night",
+      "shadowEdges": "Detail",
+      "ssgi": "Medium",
+      "waterLighting": true
+    },
+    "effective": {
+      "atmosphere": true,
+      "gtao": true,
+      "ssgi": true
+    },
+    "gtaoValid": true,
+    "ssgiValid": true,
+    "atmosphereValid": true,
+    "lastInvalidationReason": "room-change"
+  },
+  "graphicsControls": [
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "gtao",
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "Medium"
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "ssgi",
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "Medium"
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "atmosphere",
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "Medium"
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "waterLighting",
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": true
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "foliageLighting",
+      "tag": "INPUT",
+      "type": "checkbox",
+      "value": true
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "shadowEdges",
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "Detail"
+    },
+    {
+      "count": 1,
+      "disabled": false,
+      "name": "presentationGrade",
+      "tag": "SELECT",
+      "type": "select-one",
+      "value": "Night"
+    }
+  ],
+  "captures": [
+    {
+      "bytes": 572084,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 1,
+      "dpr": 1,
+      "file": "00-ordinary-startup-webgpu.png",
+      "position": [
+        136,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "47e15e569164335f2e7c1d4d23ef018a2d7426a3976f3deb51258665d1ccf631"
+    },
+    {
+      "bytes": 570484,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 2,
+      "dpr": 1,
+      "file": "00-controls-and-movement-webgpu.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "1e4046ecbc150d709c1a2c167b2486439f28e346c9206ac4059c4b1890cb2dad"
+    },
+    {
+      "bytes": 395934,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 3,
+      "dpr": 1,
+      "file": "00-independent-graphics-controls.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "e010f10c1e5629aa560de6cafb8b3dad6fc0c12c81010bf41205f1d346dd5400"
+    },
+    {
+      "bytes": 592785,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3"
+      ],
+      "completedFrames": 13,
+      "dpr": 1,
+      "file": "effects-journey-00-signal_orchard.png",
+      "position": [
+        295.9514718625755,
+        83.95147186257515
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "47d420bab69fb729b763f394bb7d2651edffd0ea5f35ba31fd2838d8141dd1a7"
+    },
+    {
+      "bytes": 599184,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [
+        "signal_orchard_1",
+        "signal_orchard_2",
+        "signal_orchard_3"
+      ],
+      "completedFrames": 16,
+      "dpr": 1,
+      "file": "failure-preserved.png",
+      "position": [
+        56,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "wet_relay",
+      "sha256": "67eead673afc9175d3546797fc06d407997928507483b6f6bb0e16ac7174f588"
+    }
+  ],
+  "visualReview": {
+    "reviewed": [
+      "00-ordinary-startup-webgpu.png",
+      "failure-preserved.png"
+    ],
+    "observations": [
+      "Floor texture, perimeter vegetation, machinery silhouettes, emissive relays and the bounded torch volume are visible in actual native Signal Orchard gameplay.",
+      "Wet Relay preserves readable terrain and props after the real authored door transition, with bright relay points and a constrained torch/atmosphere cone.",
+      "Night remains a dark palette; details outside the cone have lower contrast."
+    ],
+    "limits": [
+      "All effects and Night were enabled together. These images are not a matched Original/Night grade comparison or isolated per-effect comparison.",
+      "This evidence does not establish high-resolution quality, frame-rate targets, a full campaign with all effects, or owner acceptance."
+    ]
+  },
+  "acceptance": {
+    "physicalGpu": false,
+    "performance": false,
+    "owner": false,
+    "autoPromotion": false,
+    "disposition": "Draft/HOLD"
+  }
+}

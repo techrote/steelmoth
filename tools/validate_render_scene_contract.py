@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 from pathlib import Path
+import json,re
 
 ROOT = Path(__file__).resolve().parents[1]
+# Entry modules follow the declared candidate revision; authority/order assertions stay exact.
+ASSET_REVISION=json.loads((ROOT/'DEPLOYMENT_MANIFEST.json').read_text(encoding='utf-8'))['renderer_presentation_asset_revision']
+assert isinstance(ASSET_REVISION,str) and re.fullmatch(r'[A-Za-z0-9._-]+',ASSET_REVISION), 'explicit safe presentation asset revision required'
+
 scene = (ROOT / 'engine' / 'render_scene.js').read_text(encoding='utf-8')
 adapter = (ROOT / 'engine' / 'webgl2_scene_adapter.js').read_text(encoding='utf-8')
 webapp = (ROOT / 'webapp.js').read_text(encoding='utf-8')
@@ -52,7 +57,7 @@ for token in [
 
 for url in [
     './engine/render_scene.js?v=sm100-1',
-    './engine/webgl2_scene_adapter.js?v=sm505-7',
+    f'./engine/webgl2_scene_adapter.js?v={ASSET_REVISION}',
 ]:
     assert url in webapp, f'webapp missing {url}'
     assert url in sw, f'service worker missing {url}'
@@ -75,3 +80,4 @@ assert 'SM-101' in doc and 'SM-201' in doc
 assert 'gameplay' in doc.lower()
 
 print('RENDER SCENE CONTRACT PASS: typed schemas, explicit categories, stable identity basis, WebGL2 compatibility bridge, offline module registration, and fail-open authority boundary are present')
+

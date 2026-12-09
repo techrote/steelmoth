@@ -6,7 +6,23 @@ function deferred(){let resolve;const promise=new Promise(r=>{resolve=r;});retur
 const lamp=(x=0,angle=0)=>({id:'cone',type:'cone',position:[x,0,22],radius:248,direction:[Math.cos(angle),Math.sin(angle)],innerCos:.95,outerCos:.85,color:[1,.9,.8],intensity:2});
 function scene(scale=1){const l=lamp();l.position=l.position.map(v=>v*scale);l.radius*=scale;return{frame:{roomId:'r',logicalSize:[640*scale,360*scale]},settings:{lighting:true,worldScale:scale},lights:[l]};}
 async function main(){
-  same(E.normalizeOptions(),E.DEFAULTS,'new effects remain opt-in with original grade');
+  const nativeDefaults={gtao:'Off',ssgi:'Off',atmosphere:'Off',waterLighting:false,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Night'};
+  same(E.DEFAULTS,nativeDefaults,'native candidate defaults to readable Night; every new effect remains Off and shadows Soft');
+  same(E.normalizeOptions(),nativeDefaults,'normalization without selection uses native candidate defaults');
+  same(E.createRuntime().settings(),nativeDefaults,'fresh ordinary runtime exposes the same native defaults');
+  same(E.normalizeOptions({presentationGrade:'original'}),{...nativeDefaults,presentationGrade:'Original'},'explicit Original remains case-insensitive and exact');
+  same(E.normalizeOptions({presentationGrade:'unrecognized'}),nativeDefaults,'invalid grade falls back to the declared native default');
+  const storedOriginal={...nativeDefaults,presentationGrade:'Original'},originalStore={getItem:()=>JSON.stringify(storedOriginal)};
+  same(E.createRuntime({storage:originalStore}).settings(),storedOriginal,'previous explicit Original selection survives the new candidate default');
+  const override=E.createRuntime({storage:{getItem:()=>JSON.stringify(nativeDefaults)},location:{search:'?webgpuPresentationGrade=Original'}});
+  same(override.settings(),storedOriginal,'explicit Original URL overrides stored Night');
+  const copiedSelection=override.settings();copiedSelection.presentationGrade='Night';
+  same(override.settings(),storedOriginal,'a returned settings copy cannot silently change the grade');
+  const legacyGraphics=Object.freeze({shadowLift:-.1,contrast:1.2,ambient:.3}),legacyState=JSON.stringify(legacyGraphics);
+  const preservedFallback=E.createRuntime({root:{game:{graphics:legacyGraphics}},location:{search:'?webgpuPresentationGrade=Night'}});
+  preservedFallback.setOptions({presentationGrade:'Original'},{persist:false});
+  same(JSON.stringify(legacyGraphics),legacyState,'native grade selection does not write shared WebGL2 graphics settings');
+  same(preservedFallback.settings(),storedOriginal,'API can restore Original without changing independent effects or shadows');
   const stored=new Map([[E.STORAGE_KEY,'{broken']]),storage={getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)};
   const runtime=E.createRuntime({storage,location:{search:'?webgpuGTAO=High&webgpuSSGI=Medium&webgpuWaterLighting=1&webgpuPresentationGrade=Night'}});
   same(runtime.settings(),{gtao:'High',ssgi:'Medium',atmosphere:'Off',waterLighting:true,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Night'},'valid query survives malformed old storage');

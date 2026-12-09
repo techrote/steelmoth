@@ -108,6 +108,41 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'not active'):
             runner.native_effect_checkpoint(cdp, 'all', 'startup')
 
+    def test_effect_cleanup_retains_primary_error_and_bounded_constructor(self):
+        class CaptureCDP:
+            def __init__(self, fail_initialize, fail_close):
+                self.fail_initialize, self.fail_close = fail_initialize, fail_close
+                self.expressions = []
+            def evaluate(self, expression):
+                self.expressions.append(expression)
+                if expression == 'nativeEffectCapture.initialize()':
+                    if self.fail_initialize:
+                        raise RuntimeError('original GPU initialization failure')
+                    return {}
+                if expression == 'nativeEffectCapture.close()':
+                    if self.fail_close:
+                        raise RuntimeError('secondary cleanup failure')
+                    return {'cases': [], 'gradePairs': [], 'ok': False}
+                return None
+        from types import SimpleNamespace
+        with tempfile.TemporaryDirectory(prefix='steelmoth-effect-cleanup-test-') as temp:
+            root = Path(temp); (root / 'tools').mkdir()
+            (root / 'tools/native_effect_capture.js').write_text('/* observer fixture */')
+            for fail_close in (False, True):
+                with self.subTest(cleanup_failure=fail_close):
+                    cdp, report = CaptureCDP(True, fail_close), {'captures': []}
+                    with mock.patch.object(runner, 'ROOT', root):
+                        with self.assertRaisesRegex(RuntimeError, '^original GPU initialization failure$'):
+                            runner.run_effect_captures(cdp, root, SimpleNamespace(effect_room=0), report)
+                    constructors = [expression for expression in cdp.expressions if 'new SteelMothNativeEffectCapture' in expression]
+                    self.assertEqual(len(constructors), 1)
+                    self.assertTrue(constructors[0].endswith('; true'))
+                    self.assertEqual(cdp.expressions[-1], 'nativeEffectCapture.close()')
+                    if fail_close:
+                        self.assertEqual(report['effectCaptureCleanupError'], 'secondary cleanup failure')
+                    else:
+                        self.assertEqual(report['effectCapture']['ok'], False)
+
     def test_external_snapshot_verifies_both_git_and_sha_bytes(self):
         with tempfile.TemporaryDirectory(prefix='steelmoth-identity-test-') as temp:
             base = Path(temp); root = base / 'runtime'; root.mkdir()

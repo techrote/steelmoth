@@ -99,7 +99,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - run: python tools/run_native_gameplay_campaign.py --mode effects --native-effect-profile all --effect-room 1 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-effects --timeout 1800
+      - run: python tools/run_native_gameplay_campaign.py --mode effects --diagnostic-stages --native-effect-profile all --effect-room 1 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-effects --timeout 1800
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -108,14 +108,20 @@ jobs:
           if-no-files-found: error
 
   matched-timing:
-    name: Matched GPU command timing (room ${{ matrix.room }})
+    name: Matched GPU command timing (room ${{ matrix.room }}, effects ${{ matrix.effects }})
     needs: [interop, presentation]
     runs-on: ubuntu-latest
     timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
-        room: [0, 1]
+        include:
+          - room: 0
+            effects: 'off'
+          - room: 1
+            effects: 'off'
+          - room: 1
+            effects: 'all'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -124,12 +130,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt
-      - run: python tools/run_native_frame_benchmark.py --room ${{ matrix.room }} --software-profile ${{ needs.interop.outputs.software_profile }} --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-${{ matrix.room }} --timeout 1800
+      - run: python tools/run_native_frame_benchmark.py --room ${{ matrix.room }} --effect-profile ${{ matrix.effects }} --software-profile ${{ needs.interop.outputs.software_profile }} --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-${{ matrix.room }}-${{ matrix.effects }} --timeout 1800
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: native-matched-timing-room-${{ matrix.room }}-${{ github.run_id }}
-          path: artifacts/native-timing-room-${{ matrix.room }}
+          name: native-matched-timing-room-${{ matrix.room }}-${{ matrix.effects }}-${{ github.run_id }}
+          path: artifacts/native-timing-room-${{ matrix.room }}-${{ matrix.effects }}
           if-no-files-found: error
 
   campaign:
@@ -224,7 +230,7 @@ jobs:
           if-no-files-found: error
 
   firefox:
-    name: Ordinary Firefox ${{ matrix.backend }} ${{ matrix.mode }}
+    name: Ordinary Firefox ${{ matrix.context }} ${{ matrix.backend }} ${{ matrix.mode }}
     runs-on: windows-latest
     timeout-minutes: 35
     strategy:
@@ -233,8 +239,16 @@ jobs:
         include:
           - backend: webgpu
             mode: presentation
+            context: stock
           - backend: webgl2
             mode: campaign
+            context: stock
+          - backend: webgpu
+            mode: presentation
+            context: software
+          - backend: webgl2
+            mode: campaign
+            context: software
     steps:
       - uses: actions/checkout@v4
         with:
@@ -244,6 +258,11 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install -r tools/requirements-ci.txt "selenium>=4.25,<5"
       - run: python tools/validate_native_gameplay_firefox.py
+      - name: Serve exact committed bytes from the disposable Firefox checkout
+        shell: python
+        run: |
+          import subprocess
+          subprocess.run(['git','-c','core.autocrlf=false','checkout-index','--force','--all'],check=True)
       - name: Exercise the ordinary game with explicit Firefox capability evidence
         shell: python
         run: |
@@ -255,7 +274,9 @@ jobs:
               raise SystemExit('Installed Firefox unavailable')
           assets=SeleniumManager().binary_paths(['--browser','firefox','--browser-path',str(browser)])
           driver=pathlib.Path(assets['driver_path'])
-          command=[sys.executable,'tools/run_native_gameplay_firefox.py','--browser',str(browser),'--geckodriver',str(driver),'--window-mode','windowed','--backend','${{ matrix.backend }}','--mode','${{ matrix.mode }}','--out','artifacts/firefox-${{ matrix.backend }}','--timeout','1800']
+          command=[sys.executable,'tools/run_native_gameplay_firefox.py','--browser',str(browser),'--geckodriver',str(driver),'--window-mode','windowed','--backend','${{ matrix.backend }}','--mode','${{ matrix.mode }}','--out','artifacts/firefox-${{ matrix.context }}-${{ matrix.backend }}','--timeout','1800']
+          if '${{ matrix.context }}' == 'software':
+              command.append('--webgl-force-enabled')
           result=subprocess.run(command,check=False)
           if result.returncode==2:
               print('FIREFOX NATIVE UNSUPPORTED: fallback evidence retained; this is not native WebGPU qualification.')
@@ -264,6 +285,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ordinary-firefox-${{ matrix.backend }}-${{ github.run_id }}
-          path: artifacts/firefox-${{ matrix.backend }}
+          name: ordinary-firefox-${{ matrix.context }}-${{ matrix.backend }}-${{ github.run_id }}
+          path: artifacts/firefox-${{ matrix.context }}-${{ matrix.backend }}
           if-no-files-found: error
+

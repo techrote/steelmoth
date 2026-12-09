@@ -87,3 +87,10 @@ body.wysiwygEdit #game{filter:saturate(.94) brightness(.92)}
 .editorPaletteHint{font-size:7.5px;line-height:1.35;color:#789b9e;border-top:1px solid #294854;padding-top:4px}
 @media(max-width:800px){#editorPalette{width:150px}.editorToolGroup button{font-size:8px;padding:3px 4px}#editorToolbar{gap:3px}.editorPaletteHint{display:none}}
 body.wysiwygChromeHidden #editorToolbar,body.wysiwygChromeHidden #editorPalette{display:none!important}
+
+/* Keep independently selectable native modes legible in the compact graphics menu. */
+#graphicsMenu #webgpuQualitySettings label,
+#graphicsMenu #webgpuEffectsSettings .webgpuEffectSelectRow{grid-template-columns:minmax(0,1fr) 108px!important}
+#graphicsMenu #webgpuQualitySettings select,
+#graphicsMenu #webgpuEffectsSettings select{box-sizing:border-box;width:100%;font-size:12px;padding:7px 6px}
+
