@@ -1,0 +1,31 @@
+name: Native Original authored-domain observation
+on:
+  push:
+    branches: [qualification/native-grade-audit-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  grade:
+    name: Same-state Original native and retained WebGL (room ${{ matrix.room }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        room: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: node tools/validate_native_grade_audit.js
+      - name: Observe both real renderers with original controls and unchanged gameplay
+        run: python tools/run_native_gameplay_campaign.py --mode grade --effect-room ${{ matrix.room }} --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/original-grade-room-${{ matrix.room }} --timeout 1000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-grade-room-${{ matrix.room }}-${{ github.run_id }}
+          path: artifacts/original-grade-room-${{ matrix.room }}
+          if-no-files-found: error

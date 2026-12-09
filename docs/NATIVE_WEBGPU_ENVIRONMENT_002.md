@@ -135,12 +135,34 @@ and must be witnessed by cumulative native captures.
 
 ## Original grade finding
 
-The a95 ordinary Wet Relay capture confirms that Original is nearly black while
-Night is readable. The source's authored `shadowLift=-0.1` and `contrast=1.12`
-operate on linear radiance under the canonical SM-502 contract. This deliberately
-clips most low-energy materials before the single display transfer. The proposed
-material correction above addresses a real redundant albedo factor but does not
-justify changing the accepted transfer or the authored grading parameters.
-Original remains available and exact; its requested visual legibility remains
-an open acceptance item unless current cumulative captures demonstrate otherwise.
-No artificial illumination or compensating gamma is added to make that gate pass.
+The a95 ordinary Wet Relay capture confirms that native Original is nearly black
+while Night is readable. **Preserving the numeric settings does not establish
+parity with the retained original WebGL2 output.** The original renderer uploads
+albedo/background as ordinary `RGBA`, stores code-valued albedo in `RGBA8`, and
+passes authored light RGB directly into its lighting shader. Its final post uses
+the same numeric artistic controls in that code-value domain and terminates with
+`pow(c, 0.96)`. Native SM-502 correctly decodes albedo and light colour to linear,
+but inherits the old numeric toe/contrast in the linear working domain before
+the IEC sRGB display transfer. Those are different grading semantics.
+
+The source's `shadowLift=-0.1` and `contrast=1.12` can therefore remove native
+linear radiance that the original code-valued lighting/grade would preserve.
+The final display transfer cannot recover already clipped information. The
+single-albedo correction above addresses a separate material error; it does not
+by itself repair the grading-domain mismatch. Original legibility and actual
+retained-renderer comparison remain open requirements, not qualified merely
+because the parameters are unchanged. No light intensity, toe or gamma is tuned
+to hide this difference.
+
+`tools/native_grade_audit.js` supplies an untimed observer for that comparison.
+It freezes the current ordinary game frame, disables only native optional
+effects, selects Original, and records native material/opaque/world pixels. The
+retained `WebGL2SceneAdapter` then consumes exactly the same current RenderScene
+through original renderer methods. It does not advance gameplay or switch the
+backend. The observer records corresponding original G0/G1/G2, pre-forward,
+pre-post and presented pixels, the actual background bytes, scene/authority
+hashes, settings and explicit colour-domain boundaries. Original foliage/water
+authorities must stay unchanged, and it restores native presentation/options.
+Its two image captures must be made between `initialize()`, `webgl()` and
+`close()`. Pixel differences may also include the renderers' retained shadow and
+material contracts; this observer does not label the comparison exact parity.

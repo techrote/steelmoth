@@ -13,6 +13,7 @@ CHECKS = [
     ("native-atmosphere", "regression", ["node", "tools/validate_webgpu_atmosphere.js"]),
     ("native-effects-capture", "regression", [PY, "tools/validate_native_effect_capture.py"]),
     ("native-frame-accounting", "regression", ["node", "tools/validate_native_frame_accounting.js"]),
+    ("native-grade-domain-audit", "regression", ["node", "tools/validate_native_grade_audit.js"]),
     ("native-frame-timing", "regression", ["node", "tools/validate_native_frame_timing.js"]),
     ("native-frame-evidence", "regression", [PY, "tools/validate_native_frame_benchmark.py"]),
     ("native-dark-bloom-radius", "regression", ["node", "tools/validate_webgpu_dark_bloom_radius.js"]),
