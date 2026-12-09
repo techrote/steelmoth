@@ -1,0 +1,1616 @@
+{
+  "actualProducerRetirement": [
+    {
+      "coordinatorClosed": true,
+      "name": "backend switch closes native effect resources",
+      "ok": true,
+      "producers": {
+        "atmosphere": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "gtao": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "ssgi": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "temporal": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        }
+      }
+    },
+    {
+      "coordinatorClosed": true,
+      "name": "device.destroy closes native effect resources",
+      "ok": true,
+      "producers": {
+        "atmosphere": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "gtao": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "ssgi": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        },
+        "temporal": {
+          "closed": true,
+          "slotCleared": true,
+          "wasAllocated": true
+        }
+      }
+    }
+  ],
+  "adapter": {
+    "isFallbackAdapter": true,
+    "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "webgpu": {
+      "architecture": "swiftshader",
+      "subgroupMaxSize": 4,
+      "subgroupMinSize": 4,
+      "vendor": "google"
+    }
+  },
+  "admission": {
+    "autoWebGPUEnabled": false,
+    "ownerAcceptance": false,
+    "performanceAcceptance": false,
+    "physicalAcceptance": false,
+    "release": "Draft/HOLD"
+  },
+  "artifact": {
+    "bytes": 11591578,
+    "gitBlobSha1": "de7add2b4e0282506f15cb1a6de17dc1af66cf7f",
+    "id": 16242270973,
+    "sha256": "689313a76df16a9b8633be167327a732407f28eddba3d24c73dff15465744186"
+  },
+  "backendAndResizeStates": [
+    {
+      "active": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "completedNativeFrames": 1,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 0
+      },
+      "name": "initial",
+      "presentation": "webgpu",
+      "presentationCanvasCount": 1,
+      "status": "ready"
+    },
+    {
+      "active": "webgl2",
+      "canvas": [
+        960,
+        540
+      ],
+      "completedNativeFrames": null,
+      "foliageFrame": null,
+      "name": "switchToWebGL2",
+      "presentation": "webgl2",
+      "presentationCanvasCount": 0,
+      "status": "ready"
+    },
+    {
+      "active": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "completedNativeFrames": 1,
+      "foliageFrame": {
+        "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "wet_relay",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 112.07680000000414
+      },
+      "name": "switchToWebGPU",
+      "presentation": "webgpu",
+      "presentationCanvasCount": 1,
+      "status": "ready"
+    },
+    {
+      "active": "webgpu",
+      "canvas": [
+        480,
+        270
+      ],
+      "completedNativeFrames": 2,
+      "foliageFrame": {
+        "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "wet_relay",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 112.07680000000414
+      },
+      "name": "resize-small",
+      "presentation": "webgpu",
+      "presentationCanvasCount": 1,
+      "status": "ready"
+    },
+    {
+      "active": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "completedNativeFrames": 3,
+      "foliageFrame": {
+        "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "wet_relay",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 112.07680000000414
+      },
+      "name": "resize-restored",
+      "presentation": "webgpu",
+      "presentationCanvasCount": 1,
+      "status": "ready"
+    },
+    {
+      "active": "webgl2",
+      "canvas": [
+        960,
+        540
+      ],
+      "completedNativeFrames": null,
+      "foliageFrame": null,
+      "name": "deviceLoss",
+      "presentation": "webgl2",
+      "presentationCanvasCount": 0,
+      "status": "fallback-device-lost"
+    }
+  ],
+  "browser": {
+    "jsVersion": "15.8.62.31",
+    "product": "Chrome/158.0.8127.88",
+    "protocolVersion": "1.3",
+    "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "candidateCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+  "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+  "comparisonSha256": "a1083f39498adf4fcb58418cbc107f2c832a1f5e29a56be537246e57dc265230",
+  "configuration": {
+    "adapterRequest": "software",
+    "dpr": 1,
+    "effectRoom": 1,
+    "expectedPresentation": "webgpu",
+    "gameQuery": {
+      "rendererBackend": "webgpu",
+      "webgpuAtmosphere": "Medium",
+      "webgpuFoliageLighting": "1",
+      "webgpuGTAO": "Medium",
+      "webgpuPresentationGrade": "Night",
+      "webgpuQuality": "Medium",
+      "webgpuSSGI": "Medium",
+      "webgpuShadowEdges": "Detail",
+      "webgpuWaterLighting": "1"
+    },
+    "height": 540,
+    "mode": "effects",
+    "nativeEffectProfile": "all",
+    "observerStageDiagnostics": true,
+    "requestedBackend": "webgpu",
+    "seed": 1397572098,
+    "softwareProfile": "swiftshader-vulkan",
+    "stageCompletionProbe": false,
+    "width": 960
+  },
+  "foliageReceiver": {
+    "actualIncidentRGBA": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "actualRejectionRecord": [
+      5,
+      0,
+      0,
+      1
+    ],
+    "allActualColourResidualsZero": true,
+    "eligibleAndInspected": 8,
+    "interpretation": "This frozen scene has no accepted donor contribution at the inspected macro roots. Code5 with donorReject0/raw donor alpha0 is not evidence of temporal failure. CPU support/surface/diffuse fields are references, not separate GPU passes. No visible foliage-indirect improvement is claimed.",
+    "opaqueInput": {
+      "boundary": "Untimed production opaque SSGI input; receiver toggles must not change this source.",
+      "bytes": 8294400,
+      "format": "rgba16float decoded to float32",
+      "height": 540,
+      "sha256": "223d2336d3cc16f310f1d827c31635a8399f1f1887d8acc8aa6b913b8dd7852f",
+      "width": 960
+    },
+    "originalGameplayInstanceCount": 20,
+    "rows": [
+      {
+        "actualOutput": {
+          "bend": -1.6617246866226196,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.01026671752333641,
+            0.03324460983276367,
+            0.026889024302363396,
+            0.9200000166893005
+          ],
+          "state": [
+            0.09777826815843582,
+            1,
+            0.931640625,
+            0.5689238905906677
+          ]
+        },
+        "authoredHeight": 19.756693167987738,
+        "authoredRoot": [
+          343.01166290711126,
+          151.91237933553106
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 0,
+        "cpuSurfaceVisible": false,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 3,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 0.5689238905906677,
+          "normal": [
+            0.501953125,
+            0.439208984375,
+            0.99609375
+          ],
+          "object": 519622197
+        },
+        "nativePixel": [
+          515,
+          228
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          514.5175170898438,
+          227.8685760498047
+        ],
+        "quarterPixel": [
+          128,
+          57
+        ],
+        "representative": {
+          "depth": 0.5688105225563049,
+          "normal": [
+            0.501953125,
+            0.439208984375,
+            0.99609375
+          ],
+          "object": 519622197
+        },
+        "representativePixel": [
+          514,
+          230
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": 2.10695743560791,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.010499999858438969,
+            0.03400000184774399,
+            0.027500001713633537,
+            0.9200000166893005
+          ],
+          "state": [
+            0.10000000149011612,
+            0.289306640625,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 12.469486056192453,
+        "authoredRoot": [
+          498.85405600529515,
+          220.76794872965453
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 5,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          748,
+          331
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          748.2810668945312,
+          331.15191650390625
+        ],
+        "quarterPixel": [
+          187,
+          82
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          750,
+          330
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": 2.144761562347412,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.00958227552473545,
+            0.031028322875499725,
+            0.025096436962485313,
+            0.9200000166893005
+          ],
+          "state": [
+            0.09125977009534836,
+            0.25244140625,
+            0.91259765625,
+            0.5562748908996582
+          ]
+        },
+        "authoredHeight": 14.004604559064239,
+        "authoredRoot": [
+          457.0633051700921,
+          223.3829936534169
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 0,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 7,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 0.5562748908996582,
+          "normal": [
+            0.498046875,
+            0.258544921875,
+            0.93798828125
+          ],
+          "object": 2432564953
+        },
+        "nativePixel": [
+          686,
+          335
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          685.594970703125,
+          335.0744934082031
+        ],
+        "quarterPixel": [
+          171,
+          83
+        ],
+        "representative": {
+          "depth": 0.5562443137168884,
+          "normal": [
+            0.498046875,
+            0.258544921875,
+            0.93798828125
+          ],
+          "object": 2432564953
+        },
+        "representativePixel": [
+          686,
+          334
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": 2.3618180751800537,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.010499999858438969,
+            0.03400000184774399,
+            0.027500001713633537,
+            0.9200000166893005
+          ],
+          "state": [
+            0.10000000149011612,
+            0.2493896484375,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 17.794849272580215,
+        "authoredRoot": [
+          466.0088061655695,
+          223.6395355627646
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 8,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          699,
+          335
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          699.01318359375,
+          335.45928955078125
+        ],
+        "quarterPixel": [
+          174,
+          83
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          698,
+          334
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": -1.0370597839355469,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.036613769829273224,
+            0.11855887621641159,
+            0.09589321166276932,
+            0.9200000166893005
+          ],
+          "state": [
+            0.3487025797367096,
+            1,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 14.974968606569526,
+        "authoredRoot": [
+          151.59391526635213,
+          228.58668088574208
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 10,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          227,
+          343
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          227.390869140625,
+          342.8800354003906
+        ],
+        "quarterPixel": [
+          56,
+          85
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          226,
+          342
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": 2.371255397796631,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.010499999858438969,
+            0.03400000184774399,
+            0.027500001713633537,
+            0.9200000166893005
+          ],
+          "state": [
+            0.10000000149011612,
+            0.329345703125,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 17.260708498797097,
+        "authoredRoot": [
+          484.9034521649885,
+          231.49284278730565
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 11,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          727,
+          347
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          727.3551635742188,
+          347.2392578125
+        ],
+        "quarterPixel": [
+          181,
+          86
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          726,
+          346
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": 1.7294354438781738,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.010499999858438969,
+            0.03400000184774399,
+            0.027500001713633537,
+            0.9200000166893005
+          ],
+          "state": [
+            0.10000000149011612,
+            0.34423828125,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 16.718502401370205,
+        "authoredRoot": [
+          505.29923954615185,
+          231.9640254629501
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 12,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          758,
+          348
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          757.9488525390625,
+          347.946044921875
+        ],
+        "quarterPixel": [
+          189,
+          87
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          758,
+          350
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "actualOutput": {
+          "bend": -0.5627933144569397,
+          "categoryId": 3,
+          "classFlags": 7,
+          "color": [
+            0.0324765220284462,
+            0.10516207665205002,
+            0.0850575640797615,
+            0.9200000166893005
+          ],
+          "state": [
+            0.3093002140522003,
+            1,
+            1,
+            1
+          ]
+        },
+        "authoredHeight": 19.861285016534517,
+        "authoredRoot": [
+          154.08170706841656,
+          247.22085072137344
+        ],
+        "category": "BROAD_LEAF",
+        "colourMinusRecordedDirectReference": [
+          0,
+          0,
+          0
+        ],
+        "cpuPredictedIndirect": [
+          0,
+          0,
+          0
+        ],
+        "cpuSupportReason": 2,
+        "cpuSurfaceVisible": true,
+        "frontBlend": 0,
+        "incidentRGBA": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "index": 17,
+        "name": "foliage_metal_succulent",
+        "native": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "nativePixel": [
+          231,
+          371
+        ],
+        "ownDiffuse": [
+          0.10499999672174454,
+          0.3400000035762787,
+          0.2750000059604645
+        ],
+        "packedRoot": [
+          231.12255859375,
+          370.8312683105469
+        ],
+        "quarterPixel": [
+          57,
+          92
+        ],
+        "representative": {
+          "depth": 1,
+          "normal": [
+            0.5,
+            0.5,
+            1
+          ],
+          "object": 0
+        },
+        "representativePixel": [
+          230,
+          370
+        ],
+        "rootAtHalfPixel": false,
+        "ssgiRejection": [
+          5,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "sourceAfter": {
+      "completed": 54,
+      "foliageGeneration": 1,
+      "foliageInvalidation": 54,
+      "giGeneration": 1,
+      "giInvalidation": 2,
+      "giUpdate": 6,
+      "ownership": 54,
+      "submitted": 54,
+      "waitingForGPU": false
+    },
+    "sourceBefore": {
+      "completed": 54,
+      "foliageGeneration": 1,
+      "foliageInvalidation": 54,
+      "giGeneration": 1,
+      "giInvalidation": 2,
+      "giUpdate": 6,
+      "ownership": 54,
+      "submitted": 54,
+      "waitingForGPU": false
+    },
+    "truncated": false
+  },
+  "images": [
+    {
+      "bytes": 570836,
+      "file": "00-controls-and-movement-webgpu.png",
+      "gitBlobSha1": "a9312dacaad97f68a5ef6cc753f0dfb2e8d29a02",
+      "sha256": "14c16139179f167ed1883664c86948c20078d9adbcbb5ac3db4119839aff90f1"
+    },
+    {
+      "bytes": 400331,
+      "file": "00-independent-graphics-controls.png",
+      "gitBlobSha1": "0614bbf77b4c1a7006d65f93119302c597e22aff",
+      "sha256": "3e4f5a9f361df88d9db1124bef8f854b59db8250b8a92d59793e5e785bd41d8c"
+    },
+    {
+      "bytes": 571427,
+      "file": "00-ordinary-startup-webgpu.png",
+      "gitBlobSha1": "9ef5643e87a23bf1e5071438997d408adb31ee8b",
+      "sha256": "111a3035665c1608730f52775940de6bd0dc43b1db237b06cda6a7083cba0d3a"
+    },
+    {
+      "bytes": 95452,
+      "file": "11-explicit-webgl2-fallback.png",
+      "gitBlobSha1": "c4125a20304308c8dec0fd6359d23077a705f65a",
+      "sha256": "92255ac690d24de6378f392d724670e83e74d61253fb9926d4f3789774633c5a"
+    },
+    {
+      "bytes": 599657,
+      "file": "12-restored-webgpu.png",
+      "gitBlobSha1": "ca8f48ea58d2c01c3185c45694be674ed9b82310",
+      "sha256": "fae3c27218b66fe4277e5a8c60e36c4406d5dad92c2aa13f25a4e3a9de671ad3"
+    },
+    {
+      "bytes": 95454,
+      "file": "13-actual-device-loss-fallback.png",
+      "gitBlobSha1": "2a3f4d0189c95607ffdf7c119ae9bbe25788feab",
+      "sha256": "f53cd2d93f8758a536b218a1320444c9325a4e76e4ecb2ee3f174b1af7f58639"
+    },
+    {
+      "bytes": 599670,
+      "file": "effects-all-effects.png",
+      "gitBlobSha1": "173b957bc85bd169b2c8f4cba3f4e3ea6e97473d",
+      "sha256": "e3c0d96bf5b9e65662518fb075a8547a097e65e10c9193eb450a7b6434d3bcf2"
+    },
+    {
+      "bytes": 599017,
+      "file": "effects-atmosphere-only.png",
+      "gitBlobSha1": "49b3461945939b1a82cf1b3abbf1c38fc7fe9657",
+      "sha256": "ec67480cab882bb1bfa4355246bb62f92e8566826ce2648afa821e6983701a02"
+    },
+    {
+      "bytes": 601186,
+      "file": "effects-foliage-only.png",
+      "gitBlobSha1": "69dafa9f12cee90f12cb06d1bc5aa505a6b315a7",
+      "sha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157"
+    },
+    {
+      "bytes": 601186,
+      "file": "effects-grade-night.png",
+      "gitBlobSha1": "69dafa9f12cee90f12cb06d1bc5aa505a6b315a7",
+      "sha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157"
+    },
+    {
+      "bytes": 190005,
+      "file": "effects-grade-original.png",
+      "gitBlobSha1": "6270f8b7a537388be0e3027111f442fd19791113",
+      "sha256": "36d4be69ea2f756111af66f7d3e66c7954a6554e9047973f631416204ecf2273"
+    },
+    {
+      "bytes": 601002,
+      "file": "effects-gtao-only.png",
+      "gitBlobSha1": "13b82a84e6dad9ecddbf4c774b75cc35a7af52ae",
+      "sha256": "8cc1e1726b3ec35fbd866f95d0842e146a410046582a8538f9f31e421159dee0"
+    },
+    {
+      "bytes": 593166,
+      "file": "effects-journey-00-signal_orchard.png",
+      "gitBlobSha1": "bd300f767a08c10870248da31c75fe0db4711526",
+      "sha256": "dadb7ebd2c2a069d4f33b68593c5d09e339496787e38129bb0bba07638379fe6"
+    },
+    {
+      "bytes": 601186,
+      "file": "effects-night.png",
+      "gitBlobSha1": "69dafa9f12cee90f12cb06d1bc5aa505a6b315a7",
+      "sha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157"
+    },
+    {
+      "bytes": 190005,
+      "file": "effects-original.png",
+      "gitBlobSha1": "6270f8b7a537388be0e3027111f442fd19791113",
+      "sha256": "36d4be69ea2f756111af66f7d3e66c7954a6554e9047973f631416204ecf2273"
+    },
+    {
+      "bytes": 601594,
+      "file": "effects-shadow-detail.png",
+      "gitBlobSha1": "ff45aefc97a42ad9c91f4ec73576d755dd0ce8d2",
+      "sha256": "7773d95c52a3b2b220b940c91cb006422b654cd9c67261fc78ab2502007f0cb6"
+    },
+    {
+      "bytes": 601557,
+      "file": "effects-shadow-raw.png",
+      "gitBlobSha1": "6b777985b22990fb3c025a1f62c61549fc5a0f9e",
+      "sha256": "0d4976806bb79c6656ce3aa4142499951252e5dbbd07d5dfa728494417f12741"
+    },
+    {
+      "bytes": 601186,
+      "file": "effects-shadow-soft.png",
+      "gitBlobSha1": "69dafa9f12cee90f12cb06d1bc5aa505a6b315a7",
+      "sha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157"
+    },
+    {
+      "bytes": 601193,
+      "file": "effects-ssgi-foliage.png",
+      "gitBlobSha1": "9331df0c4fd07c95ef561a3760736c808aa18ee6",
+      "sha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183"
+    },
+    {
+      "bytes": 601193,
+      "file": "effects-ssgi-only.png",
+      "gitBlobSha1": "9331df0c4fd07c95ef561a3760736c808aa18ee6",
+      "sha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183"
+    },
+    {
+      "bytes": 601189,
+      "file": "effects-ssgi-water.png",
+      "gitBlobSha1": "cb7512ef2a5dcacb27d3b8dda0cf547d43b7c0c6",
+      "sha256": "b00da674c7a2a75cef4c6d9301a7f786844faefb172b6cbcf80da3cff01d4858"
+    },
+    {
+      "bytes": 601181,
+      "file": "effects-water-only.png",
+      "gitBlobSha1": "0b6d7e043495445398775f846b53b3485c1f10c8",
+      "sha256": "82cc8645e2eb4a2185f6431ba8617eb2e245f81a6dcc8b5c476424d1b886004f"
+    }
+  ],
+  "limitations": [
+    "Software SwiftShader adapter only; no physical GPU qualification or frame-budget claim.",
+    "A bounded backend/resize/device-loss exercise does not establish a long-duration gameplay soak.",
+    "Actor-induced foliage bend/recovery remains absent from the native shader ABI; captured interaction-driven foreground classification and wind clock are verified.",
+    "Existing backend select value clips visually to WebG in the menu; status/HUD truthfully identify the backend.",
+    "Original CDP saved scene represents four typed ray arrays as indexed objects; separately labeled canonical sidecar restores exactly those arrays and reproduces the complete recorded in-browser scene hash."
+  ],
+  "ordinaryAllocatedEffectLifecycle": [
+    {
+      "allocated": {
+        "atmosphere": true,
+        "gtao": true,
+        "ssgi": true,
+        "temporal": true
+      },
+      "extent": {
+        "height": 540,
+        "width": 960
+      },
+      "label": "ordinary startup",
+      "settings": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      }
+    },
+    {
+      "allocated": {
+        "atmosphere": true,
+        "gtao": true,
+        "ssgi": true,
+        "temporal": true
+      },
+      "extent": {
+        "height": 540,
+        "width": 960
+      },
+      "label": "before backend retirement",
+      "settings": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      }
+    },
+    {
+      "allocated": {
+        "atmosphere": true,
+        "gtao": true,
+        "ssgi": true,
+        "temporal": true
+      },
+      "extent": {
+        "height": 540,
+        "width": 960
+      },
+      "label": "backend reselected",
+      "settings": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      }
+    },
+    {
+      "allocated": {
+        "atmosphere": true,
+        "gtao": true,
+        "ssgi": true,
+        "temporal": true
+      },
+      "extent": {
+        "height": 270,
+        "width": 480
+      },
+      "label": "resize-small",
+      "settings": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      }
+    },
+    {
+      "allocated": {
+        "atmosphere": true,
+        "gtao": true,
+        "ssgi": true,
+        "temporal": true
+      },
+      "extent": {
+        "height": 540,
+        "width": 960
+      },
+      "label": "resize-restored",
+      "settings": {
+        "atmosphere": "Medium",
+        "foliageLighting": true,
+        "gtao": "Medium",
+        "presentationGrade": "Night",
+        "shadowEdges": "Detail",
+        "ssgi": "Medium",
+        "waterLighting": true
+      }
+    }
+  ],
+  "pixelDifferences": {
+    "all-effects": {
+      "changedPercent": 12.7548225308642,
+      "changedPixels": 66121,
+      "meanAbsoluteRGB8": 0.5949607767489712,
+      "p95AbsoluteRGB8": 5.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "atmosphere-only": {
+      "changedPercent": 12.180941358024691,
+      "changedPixels": 63146,
+      "meanAbsoluteRGB8": 0.5914197530864198,
+      "p95AbsoluteRGB8": 5.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "foliage-only": {
+      "changedPercent": 0.0,
+      "changedPixels": 0,
+      "meanAbsoluteRGB8": 0.0,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "frozen-hdr-night-vs-original": {
+      "boundary": "Pixel difference quantifies changed output only; it is not an art-quality acceptance metric.",
+      "changedPercent": 99.35262345679013,
+      "changedPixels": 515044,
+      "meanAbsoluteRGB8": 15.021769547325103,
+      "pixels": 518400
+    },
+    "gtao-only": {
+      "changedPercent": 0.6359953703703703,
+      "changedPixels": 3297,
+      "meanAbsoluteRGB8": 0.00903420781893004,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "night": {
+      "changedPercent": 0.0,
+      "changedPixels": 0,
+      "meanAbsoluteRGB8": 0.0,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "original": {
+      "changedPercent": 99.35262345679013,
+      "changedPixels": 515044,
+      "meanAbsoluteRGB8": 15.021769547325103,
+      "p95AbsoluteRGB8": 40.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "shadow-detail": {
+      "changedPercent": 1.5842978395061726,
+      "changedPixels": 8213,
+      "meanAbsoluteRGB8": 0.032234439300411526,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "shadow-raw": {
+      "changedPercent": 1.6456404320987654,
+      "changedPixels": 8531,
+      "meanAbsoluteRGB8": 0.04968106995884774,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "shadow-soft": {
+      "changedPercent": 0.0,
+      "changedPixels": 0,
+      "meanAbsoluteRGB8": 0.0,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "ssgi-foliage": {
+      "changedPercent": 0.0,
+      "changedPixels": 0,
+      "meanAbsoluteRGB8": 0.0,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "ssgi-only"
+    },
+    "ssgi-only": {
+      "changedPercent": 0.004629629629629629,
+      "changedPixels": 24,
+      "meanAbsoluteRGB8": 1.54320987654321e-05,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    },
+    "ssgi-water": {
+      "changedPercent": 0.0036651234567901233,
+      "changedPixels": 19,
+      "meanAbsoluteRGB8": 1.8647119341563785e-05,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "ssgi-only"
+    },
+    "water-only": {
+      "changedPercent": 0.0036651234567901233,
+      "changedPixels": 19,
+      "meanAbsoluteRGB8": 1.8647119341563785e-05,
+      "p95AbsoluteRGB8": 0.0,
+      "pixels": 518400,
+      "reference": "night"
+    }
+  },
+  "reportSha256": "aecb2c3fe393a735b8b9c88214222c51712c64686137d97a0088d8d58aaad46c",
+  "scene": {
+    "extent": [
+      960,
+      540
+    ],
+    "foliageFrame": {
+      "count": 20,
+      "descriptorKey": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module|q:3",
+      "descriptorSignature": "wet_relay|authored:3|bridge:0|foliage-v401|exclude:objective_relay,power_box_wall,objective_module",
+      "quality": 3,
+      "roomId": "wet_relay",
+      "source": "original-gameplay-foliage",
+      "timeSeconds": 112.07680000000414
+    },
+    "foliageFrameSha256": "05374c31de62553b0d37e28d1b56aa5090ec3e8e6c8cb5435be89abeb3132997",
+    "frozenHDRSha256": "2ac9936618df718921fbdb58a7f8ee3a378635060f88d5df8742841d2e515a27",
+    "logicalExtent": [
+      640,
+      360
+    ],
+    "logicalTimeMs": 112093.4666666708,
+    "quality": "Medium",
+    "room": "wet_relay",
+    "sceneSha256": "da0b89e7975c0fcd9b0376e60feef5a0043d271bf27143e5c6e5bdc56e8e394b"
+  },
+  "schema": "steelmoth-native-ordinary-graphics-independent-audit/v1",
+  "serializationSidecar": {
+    "boundary": "The original CDP returnByValue JSON is retained byte-for-byte. Its four typed visibility ray arrays were persisted as indexed objects. This separately labeled sidecar restores only those four arrays, then uses the original canonicalizer; its complete bytes reproduce the in-browser scene hash exactly. No image, runtime state or rendered frame was edited or rerendered.",
+    "candidateCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+    "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+    "canonicalFile": "effects-frozen-ordinary-scene.canonical.json",
+    "canonicalFileSha256": "da0b89e7975c0fcd9b0376e60feef5a0043d271bf27143e5c6e5bdc56e8e394b",
+    "canonicalizationFunction": "Exact injected observer SteelMothNativeEffectCapture.stable/canonical",
+    "convertedIndexedRayObjects": [
+      {
+        "count": 193,
+        "path": "lights[6].visibility.coneRays"
+      },
+      {
+        "count": 257,
+        "path": "lights[6].visibility.omniRays"
+      },
+      {
+        "count": 193,
+        "path": "playerCone.visibility.coneRays"
+      },
+      {
+        "count": 257,
+        "path": "playerCone.visibility.omniRays"
+      }
+    ],
+    "originalFile": "effects-frozen-ordinary-scene.json",
+    "originalFileSha256": "f4b97c465c2f44e4a18cf5f66dc0f81e4ebf3c2fcb568fd0846b66203364ea4e",
+    "recordedAndRecomputedFoliageSha256": "05374c31de62553b0d37e28d1b56aa5090ec3e8e6c8cb5435be89abeb3132997",
+    "recordedInBrowserSceneSha256": "da0b89e7975c0fcd9b0376e60feef5a0043d271bf27143e5c6e5bdc56e8e394b",
+    "schema": "steelmoth-captured-scene-serialization-audit/v1"
+  },
+  "source": {
+    "allOriginalPNGsVerified": 22,
+    "beforeAfterUnchanged": true,
+    "exactGitVerifiedPortableRuntimeFiles": 76,
+    "internalManifestFilesVerified": 46,
+    "observerSha256": {
+      "native_effect_capture.js": "7d0e7166d792a1ff7d99d57dbc8fad79df4b16c8e3452bdd66a5de9867395972",
+      "native_gameplay_campaign.js": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c",
+      "run_native_gameplay_campaign.py": "90e080c3f7eb7b0dd94300b552a1099af6a866cadda9288cbb4a8a5dc97063b4"
+    },
+    "portableProofGitBlobSha1": "3bba6e96f5ce49785214cb3a16df4591c48c645e"
+  },
+  "validation": {
+    "completedFrozenFramesPerCase": 3,
+    "controlsRestored": true,
+    "fullPresenterCases": 13,
+    "javascriptExceptions": 0,
+    "originalPngComparisonsRecomputedExactly": 14,
+    "publishedStrictValidatorErrors": [],
+    "sameHDRGradeCaptures": 2
+  },
+  "visualReview": {
+    "assessment": "Night makes the authored floor, vegetation, machinery and route readable while retaining dark surroundings and emissive contrast. Optional atmosphere changes are localized around the authored cone. The water/SSGI receiver deltas are numerically small or neutral in this pose; coverage restoration and optical grade readability are the material improvements evidenced here.",
+    "ownerAcceptance": false,
+    "personallyViewed": [
+      "effects-grade-original.png",
+      "effects-grade-night.png",
+      "effects-all-effects.png",
+      "00-independent-graphics-controls.png"
+    ]
+  },
+  "waterCoverage": {
+    "authoredLogicalBounds": [
+      272,
+      176,
+      352,
+      224
+    ],
+    "checks": [
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "frozen ordinary source",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:original",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:night",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:shadow-raw",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "0330a7671c521291e150af837744909d1ff0b4bfb8a3ee1e39b79b270274c47f",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:shadow-detail",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "e0515662c08f224e258592c41cf5dfebab67caf16028bf88d96f48c953849655",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:shadow-soft",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:gtao-only",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "8d5865fdb8810ea45721b8358ad112e21548b057ca21d810e27f76347c015733",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:ssgi-only",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:water-only",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 6954,
+        "outputSha256": "4e278fcc70248031306c0e17109d8f28bd634df81cf90594c0991a02152f37b5",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:foliage-only",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:ssgi-water",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 6954,
+        "outputSha256": "4e278fcc70248031306c0e17109d8f28bd634df81cf90594c0991a02152f37b5",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:ssgi-foliage",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7479,
+        "outputSha256": "249d7dd4a53674ad567cb9d18f1b9c6ffc9ad7c8697b8a2a090883049eee2257",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:atmosphere-only",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 7482,
+        "outputSha256": "e8d5c145ed219b427602235659958e9733c31586d91341c24b50250503004f2d",
+        "outsideMaskPixels": 0
+      },
+      {
+        "boundaryRoundoffPixels": 0,
+        "label": "case:all-effects",
+        "logicalWetPixels": 3328,
+        "nativeMappedWetPixels": 7488,
+        "nativeVisibleAlphaPixels": 6954,
+        "outputSha256": "e77c75ffb2803b24a210be78945100d154e2ae35de22da28adc650bfcae3f533",
+        "outsideMaskPixels": 0
+      }
+    ],
+    "edgePolicy": "No bilinear padding. Only adjacent texels within four relative float32 epsilons of an exact texel boundary are admitted and counted separately.",
+    "interpretation": "Actual production coverage is restored and aligned. Advanced canonical depth rejection can remove owned-covered water; not every authored wet pixel is required to be visible. This is distinct from the small optional-lighting image delta.",
+    "nativeVisibleBounds": [
+      408,
+      264,
+      528,
+      336
+    ],
+    "sampling": "nearest integer textureLoad; float32 native pixel/output extent times logical field extent"
+  }
+}

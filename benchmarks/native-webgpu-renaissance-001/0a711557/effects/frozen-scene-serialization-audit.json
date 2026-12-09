@@ -1,0 +1,31 @@
+{
+  "schema": "steelmoth-captured-scene-serialization-audit/v1",
+  "candidateCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+  "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+  "originalFile": "effects-frozen-ordinary-scene.json",
+  "originalFileSha256": "f4b97c465c2f44e4a18cf5f66dc0f81e4ebf3c2fcb568fd0846b66203364ea4e",
+  "canonicalFile": "effects-frozen-ordinary-scene.canonical.json",
+  "canonicalFileSha256": "da0b89e7975c0fcd9b0376e60feef5a0043d271bf27143e5c6e5bdc56e8e394b",
+  "recordedInBrowserSceneSha256": "da0b89e7975c0fcd9b0376e60feef5a0043d271bf27143e5c6e5bdc56e8e394b",
+  "recordedAndRecomputedFoliageSha256": "05374c31de62553b0d37e28d1b56aa5090ec3e8e6c8cb5435be89abeb3132997",
+  "convertedIndexedRayObjects": [
+    {
+      "path": "lights[6].visibility.coneRays",
+      "count": 193
+    },
+    {
+      "path": "lights[6].visibility.omniRays",
+      "count": 257
+    },
+    {
+      "path": "playerCone.visibility.coneRays",
+      "count": 193
+    },
+    {
+      "path": "playerCone.visibility.omniRays",
+      "count": 257
+    }
+  ],
+  "canonicalizationFunction": "Exact injected observer SteelMothNativeEffectCapture.stable/canonical",
+  "boundary": "The original CDP returnByValue JSON is retained byte-for-byte. Its four typed visibility ray arrays were persisted as indexed objects. This separately labeled sidecar restores only those four arrays, then uses the original canonicalizer; its complete bytes reproduce the in-browser scene hash exactly. No image, runtime state or rendered frame was edited or rerendered."
+}

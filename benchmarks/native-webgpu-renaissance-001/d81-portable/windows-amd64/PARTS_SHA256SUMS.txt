@@ -1,0 +1,5 @@
+4d5419bb213106d5b940450193951fccae06b47a1e23822ccdc33f19aacd6ffd  steelmoth-native-evaluator-windows-amd64.zip.part00
+d03338238fe9caa7f68d97563af02b7f519adc36e4e408b36a2974d97f66dad6  steelmoth-native-evaluator-windows-amd64.zip.part01
+3f1aaaf433961427346c3244c04778adc39ed86b916bd0df3aa007fa9d2c002f  steelmoth-native-evaluator-windows-amd64.zip.part02
+43a02536090f1cc4fffd21b462a895f09dd2a6346da96feb066246ba72ac5e36  steelmoth-native-evaluator-windows-amd64.zip.part03
+dc798372434022f4b7641970561a8db6eb29b8b7d756664db3c94c167b1fe125  steelmoth-native-evaluator-windows-amd64.zip.part04

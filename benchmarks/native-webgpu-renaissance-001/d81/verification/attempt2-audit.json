@@ -1,0 +1,189 @@
+{
+  "schema": "steelmoth-verification-d81-unchanged-retry-audit/v1",
+  "workflow": {
+    "runId": 48213285461,
+    "attempt": 2,
+    "jobId": 147998641813,
+    "artifactId": 16242187505,
+    "conclusion": "failure"
+  },
+  "rawArtifact": {
+    "gitBlob": "f21e12aaa683aeba2e15927c2b4cdbe7905c5d4c",
+    "bytes": 1699905,
+    "sha256": "e4e90275a905080f2ea0cce8180c3b3489b14a40609741afe3e07e7c5b6a8485",
+    "independentlyVerifiedGitBlob": true
+  },
+  "previousAttempt": {
+    "rawGitBlob": "66924162f85bed75f44cfa9ddee40410507d57a4",
+    "auditGitBlob": "fe4093adf691319a38d14604b54de943e1937b24"
+  },
+  "source": {
+    "candidate": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+    "actualMergeCheckout": "c34a7d0b30bb6d82ed52d10ff21617386895dfe5",
+    "entireTree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9",
+    "fullTreeEqualityIndependentlyVerified": true,
+    "closureFiles": 33,
+    "all33PrePostAndPreviousAttemptHashesEqual": true,
+    "timeoutSourceUnchanged": true,
+    "sm702Closure": {
+      "webgpu-forward-lighting-smoke.html": "95818a47a67d6670536762225ba34d0db5afdba64f5a925d3b8135904beabf61",
+      "tools/sm702_forward_fixtures.js": "27a94526dd14b195b42acb221f94297368bb314f6ff3fb72b8908ac32c36cc2d",
+      "tools/experiments/sm702_water_baseline.js": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d",
+      "tools/experiments/sm702_foliage_baseline.js": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a",
+      "tools/experiments/sm702_transparent_fx_baseline.js": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7",
+      "tools/validate_sm702_forward_browser.py": "53894843316e4c1258c4557013b2d1e5545456440f0394865b55e6c3963320ad",
+      "tools/run_sm702_target_campaign.py": "3800422237bc926f47c8dec8af24123b74dd7a62c8fae2e25225f80441f894ab",
+      "tools/validate_sm702_target_report.py": "a124a2ded89317a2d134bfb8e0c251535ea7f644b3b08ac28a176f39beac95b6",
+      "tools/validate_webgpu_ssgi_browser.py": "e2d9c1b48e781a0fe352d92d58a89ec916fdce944b7668e6865c521ec8b13c4c",
+      "tools/validate_sm603_target_report.py": "9f30eb8083ea4650f049a1a63abd9d688efaf2efa9ec5aeac54889304acd593b",
+      "engine/webgpu_resources.js": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+      "engine/webgpu_performance.js": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+      "engine/pseudo_depth.js": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+      "engine/foliagefx.js": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+      "engine/webgpu_gbuffer.js": "21800dff4b2e606e8319a4a822ff8f959d136ec53abbf3e86b91e5f4e3a2ab1f",
+      "engine/webgpu_ownership.js": "f9bc0458367511482d0d240c7034003a94bc9826fa581ed7ee970847325a8ed2",
+      "engine/webgpu_depth_hierarchy.js": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+      "engine/webgpu_lighting.js": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+      "engine/webgpu_occluders.js": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+      "engine/webgpu_clusters.js": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+      "engine/webgpu_dominance.js": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+      "engine/webgpu_dso.js": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+      "engine/webgpu_dso_hierarchy.js": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+      "engine/webgpu_gtao.js": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+      "engine/webgpu_gtao_stabilization.js": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+      "engine/webgpu_gtao_readback.js": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+      "engine/webgpu_visibility.js": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+      "engine/webgpu_ssgi.js": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+      "engine/webgpu_ordering.js": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+      "engine/webgpu_forward_lighting.js": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+      "engine/webgpu_water.js": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+      "engine/webgpu_foliage.js": "6c79d95fcf808bdc8bfb38fcea5f2be6ae6a3cdd1129cb17a39f87800acf518a",
+      "engine/webgpu_transparent_fx.js": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7"
+    }
+  },
+  "result": {
+    "sm702Passed": true,
+    "sm702Checks": 86,
+    "checksIdenticalToAttempt1": true,
+    "compilation": [
+      {
+        "label": "baseline water",
+        "messages": []
+      },
+      {
+        "label": "baseline foliage",
+        "messages": []
+      },
+      {
+        "label": "baseline transparent",
+        "messages": []
+      },
+      {
+        "label": "baseline procedural",
+        "messages": []
+      },
+      {
+        "label": "candidate water",
+        "messages": []
+      },
+      {
+        "label": "candidate foliage",
+        "messages": []
+      },
+      {
+        "label": "candidate transparent",
+        "messages": []
+      },
+      {
+        "label": "candidate procedural",
+        "messages": []
+      },
+      {
+        "label": "water-advanced",
+        "messages": []
+      },
+      {
+        "label": "foliage-advanced",
+        "messages": []
+      },
+      {
+        "label": "transparent-advanced",
+        "messages": []
+      },
+      {
+        "label": "fixture-water-composition",
+        "messages": []
+      },
+      {
+        "label": "fixture-foliage-composition",
+        "messages": []
+      }
+    ],
+    "validationErrors": [],
+    "uncapturedErrors": [],
+    "sm702JavascriptExceptions": [],
+    "sm505Passed": false,
+    "overallVerificationPassed": false
+  },
+  "sm505": {
+    "report": {
+      "ok": false,
+      "error": "Connection timed out",
+      "browserVersion": {
+        "jsVersion": "15.8.62.31",
+        "product": "Chrome/158.0.8127.88",
+        "protocolVersion": "1.3",
+        "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+      },
+      "browserExitCode": 0,
+      "javascriptExceptions": [],
+      "webgpuScreenshot": {
+        "bytes": 162668,
+        "file": "sm505-presentation-browser.webgpu.png",
+        "presentationBackend": "webgpu"
+      },
+      "failureScreenshot": {
+        "bytes": 43192,
+        "file": "sm505-presentation-browser.failure.png"
+      },
+      "softwareProfile": "swiftshader-vulkan; pixel-qualified native/retained canvas interop run 48187336644",
+      "browserEvents": []
+    },
+    "nativeBeforeFallback": {
+      "completedFrames": 2,
+      "submittedFrames": 3,
+      "waitingForGPU": true
+    },
+    "intentionalFallback": {
+      "error": {
+        "message": "sm505-hosted-fallback-probe",
+        "name": "Error"
+      },
+      "completedFrames": 5,
+      "submittedFrames": 6
+    },
+    "failureState": {
+      "requestedBackend": "webgpu",
+      "activeBackend": "webgpu",
+      "presentationBackend": "webgl2",
+      "status": "ready-platform",
+      "webgpuPresenter": null,
+      "lastError": null
+    },
+    "sceneSequence": 296,
+    "presentationCanvasCount": 1,
+    "call": "awaited backend select('webgpu') after deliberate fallback",
+    "observerTimeoutSeconds": 30,
+    "globalWorkloadDeadlineSeconds": 240
+  },
+  "interpretation": "The single unchanged retry reproduces the pending WebGPU reinitialization/observer timeout. Both attempts saved native output and established WebGL2 fallback before reselection. This is now a repeated bounded gate failure; it must not be dismissed as a lone transport flake or covered by the separate passing ordinary-game campaign/effects jobs. No further blind retry or timeout relaxation is justified here.",
+  "next": "Native-scene specialist owns concrete reinitialization diagnosis. Original attempts remain preserved; no feature/runtime source was altered by this reviewer.",
+  "acceptance": {
+    "status": "Draft/HOLD",
+    "overallVerification": false,
+    "physicalGPU": false,
+    "ownerArt": false,
+    "autoPromotion": false
+  }
+}

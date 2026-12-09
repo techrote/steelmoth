@@ -1,0 +1,151 @@
+{
+  "schema": "steelmoth-native-portable-durable-blobs/v1",
+  "sourceCommit": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+  "sourceTree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9",
+  "entries": [
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/steelmoth-native-evaluator-linux-amd64.zip.part00",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ddbb41c6e6266c97f70b174adae44e10bca2880",
+      "bytes": 8388608,
+      "sha256": "8136f4e2633a059018f3f2fe66d2d621daf0682d0625f7d0a0b156a7389fabe6"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/steelmoth-native-evaluator-linux-amd64.zip.part01",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fec5f6440f8a874511c78e1b3c23422cdfb8191",
+      "bytes": 8388608,
+      "sha256": "de55736f31e7f301e8b82419cc245d3117ab14894633261dd4214270d1218a6d"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/steelmoth-native-evaluator-linux-amd64.zip.part02",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7774a7c295c95c022d53b25143d065b7f8676f52",
+      "bytes": 8388608,
+      "sha256": "8f8aaf334cf38681c986e613a0ebe3b0dca27165e3edc50805d2f8f23e3e6e54"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/steelmoth-native-evaluator-linux-amd64.zip.part03",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cb78c6438e3eb16944be93c09b262e7c7b37af5",
+      "bytes": 8388608,
+      "sha256": "214bd6085503949f395c714e3236dfbbc3d5c526cfd33bb9c169a0a280f2637f"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/steelmoth-native-evaluator-linux-amd64.zip.part04",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f683a54b1b65fe3175dcef7e5e2b936c73bcb0c",
+      "bytes": 1076724,
+      "sha256": "3dd595ff185506ca9ab70696261e9397b88e71d897cc358ba4835c9f16f94a9d"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa9ffd8946c082f8b0a9298c349cdce59c0126e1",
+      "bytes": 2477,
+      "sha256": "c123dc45cec833e0153c79cf83800901e3d710ea128eaff3a727fb5df0ebe5f2"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/PARTS_SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edf4943b035e7446fd112c0b93b3c7e10abaa1be",
+      "bytes": 580,
+      "sha256": "2b0370c698fb01bf8d9782d30a97a131ba924089d305944a8ba794ed42bde27d"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a841211bb54b57fd8fade93993167a76454fb75",
+      "bytes": 1057,
+      "sha256": "8179e5c0ea526a5f80fc1678e42c2caf759a782fc3f722d7f47364a63fa0fadf"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/linux-amd64/REASSEMBLE.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "c0b647767e0198bc945337cdb9467cb6fab354b3",
+      "bytes": 1219,
+      "sha256": "2e1a11c192d341aca3431b39e63f1e77b62a4256687d11c313d801f3cc47c1c7"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/steelmoth-native-evaluator-windows-amd64.zip.part00",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ce6fefd23767b222b1727762a3ef67b55f90974",
+      "bytes": 8388608,
+      "sha256": "4d5419bb213106d5b940450193951fccae06b47a1e23822ccdc33f19aacd6ffd"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/steelmoth-native-evaluator-windows-amd64.zip.part01",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5432590ba4014dbd853dd5a15fab87752a7de2a2",
+      "bytes": 8388608,
+      "sha256": "d03338238fe9caa7f68d97563af02b7f519adc36e4e408b36a2974d97f66dad6"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/steelmoth-native-evaluator-windows-amd64.zip.part02",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "492c0706daec42578b07d6a62e405b02c67d88a1",
+      "bytes": 8388608,
+      "sha256": "3f1aaaf433961427346c3244c04778adc39ed86b916bd0df3aa007fa9d2c002f"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/steelmoth-native-evaluator-windows-amd64.zip.part03",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66ef67dba3d36c9a0f7d858cb29849ad69a3a1fe",
+      "bytes": 8388608,
+      "sha256": "43a02536090f1cc4fffd21b462a895f09dd2a6346da96feb066246ba72ac5e36"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/steelmoth-native-evaluator-windows-amd64.zip.part04",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3efada957279c5b885260bdd01db7ebac49fd3ab",
+      "bytes": 1136056,
+      "sha256": "dc798372434022f4b7641970561a8db6eb29b8b7d756664db3c94c167b1fe125"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c09e9d935e26f48368353eb33e3a7bbd46193d2",
+      "bytes": 2491,
+      "sha256": "ecea164d05a3a869a452fdde6c29466650626f71491cdf7d1e87c4465e82bdab"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/PARTS_SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0328e9114ef27e2ae7270b13727bd979894a497",
+      "bytes": 590,
+      "sha256": "b958d5b518f01c7186e9ac813b13bf006d9970854bb141e3a53a877cca69e8ce"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "afe33f0907dd563abc08986adeb67a14eaa4627b",
+      "bytes": 1171,
+      "sha256": "3bfb83cee1b6ee908021ba75c8658dfb2bf013bb03543c4223dee27820705378"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81-portable/windows-amd64/REASSEMBLE.cmd",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "051f93718c3600c1e3a61f20b6a1c97e6987c2c9",
+      "bytes": 1588,
+      "sha256": "c2e0bd6cd71036ff1cfeb12b6d413cc3f874963b3cd1f32eea86943500515b1c"
+    }
+  ]
+}

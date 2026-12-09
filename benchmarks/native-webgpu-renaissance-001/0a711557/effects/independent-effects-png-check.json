@@ -1,0 +1,210 @@
+{
+  "ok": true,
+  "method": "Independent PIL RGB decode / NumPy absolute channel difference; original artifact PNG bytes; no regenerated image",
+  "pairs": {
+    "all-effects": {
+      "changedPixels": 66121,
+      "pixels": 518400,
+      "changedPercent": 12.7548225308642,
+      "meanAbsoluteRGB8": 0.5949607767489712,
+      "maxChannelDifferenceRGB8": 19,
+      "boundsInclusive": [
+        83,
+        0,
+        843,
+        447
+      ],
+      "imageSha256": "e3c0d96bf5b9e65662518fb075a8547a097e65e10c9193eb450a7b6434d3bcf2",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "atmosphere-only": {
+      "changedPixels": 63146,
+      "pixels": 518400,
+      "changedPercent": 12.180941358024691,
+      "meanAbsoluteRGB8": 0.5914197530864198,
+      "maxChannelDifferenceRGB8": 19,
+      "boundsInclusive": [
+        83,
+        0,
+        457,
+        335
+      ],
+      "imageSha256": "ec67480cab882bb1bfa4355246bb62f92e8566826ce2648afa821e6983701a02",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "foliage-only": {
+      "changedPixels": 0,
+      "pixels": 518400,
+      "changedPercent": 0,
+      "meanAbsoluteRGB8": 0,
+      "maxChannelDifferenceRGB8": 0,
+      "boundsInclusive": null,
+      "imageSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "frozen-hdr-night-vs-original": {
+      "changedPixels": 515044,
+      "pixels": 518400,
+      "changedPercent": 99.35262345679013,
+      "meanAbsoluteRGB8": 15.021769547325103,
+      "maxChannelDifferenceRGB8": 122,
+      "boundsInclusive": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "imageSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "referenceSha256": "36d4be69ea2f756111af66f7d3e66c7954a6554e9047973f631416204ecf2273",
+      "reportedMetricsMatch": true
+    },
+    "gtao-only": {
+      "changedPixels": 3297,
+      "pixels": 518400,
+      "changedPercent": 0.6359953703703703,
+      "meanAbsoluteRGB8": 0.00903420781893004,
+      "maxChannelDifferenceRGB8": 7,
+      "boundsInclusive": [
+        124,
+        70,
+        843,
+        381
+      ],
+      "imageSha256": "8cc1e1726b3ec35fbd866f95d0842e146a410046582a8538f9f31e421159dee0",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "night": {
+      "changedPixels": 0,
+      "pixels": 518400,
+      "changedPercent": 0,
+      "meanAbsoluteRGB8": 0,
+      "maxChannelDifferenceRGB8": 0,
+      "boundsInclusive": null,
+      "imageSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "original": {
+      "changedPixels": 515044,
+      "pixels": 518400,
+      "changedPercent": 99.35262345679013,
+      "meanAbsoluteRGB8": 15.021769547325103,
+      "maxChannelDifferenceRGB8": 122,
+      "boundsInclusive": [
+        0,
+        0,
+        959,
+        539
+      ],
+      "imageSha256": "36d4be69ea2f756111af66f7d3e66c7954a6554e9047973f631416204ecf2273",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "shadow-detail": {
+      "changedPixels": 8213,
+      "pixels": 518400,
+      "changedPercent": 1.5842978395061726,
+      "meanAbsoluteRGB8": 0.032234439300411526,
+      "maxChannelDifferenceRGB8": 9,
+      "boundsInclusive": [
+        203,
+        0,
+        455,
+        290
+      ],
+      "imageSha256": "7773d95c52a3b2b220b940c91cb006422b654cd9c67261fc78ab2502007f0cb6",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "shadow-raw": {
+      "changedPixels": 8531,
+      "pixels": 518400,
+      "changedPercent": 1.6456404320987654,
+      "meanAbsoluteRGB8": 0.04968106995884774,
+      "maxChannelDifferenceRGB8": 16,
+      "boundsInclusive": [
+        203,
+        0,
+        455,
+        290
+      ],
+      "imageSha256": "0d4976806bb79c6656ce3aa4142499951252e5dbbd07d5dfa728494417f12741",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "shadow-soft": {
+      "changedPixels": 0,
+      "pixels": 518400,
+      "changedPercent": 0,
+      "meanAbsoluteRGB8": 0,
+      "maxChannelDifferenceRGB8": 0,
+      "boundsInclusive": null,
+      "imageSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "ssgi-foliage": {
+      "changedPixels": 0,
+      "pixels": 518400,
+      "changedPercent": 0,
+      "meanAbsoluteRGB8": 0,
+      "maxChannelDifferenceRGB8": 0,
+      "boundsInclusive": null,
+      "imageSha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183",
+      "referenceSha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183",
+      "reportedMetricsMatch": true
+    },
+    "ssgi-only": {
+      "changedPixels": 24,
+      "pixels": 518400,
+      "changedPercent": 0.004629629629629629,
+      "meanAbsoluteRGB8": 0.0000154320987654321,
+      "maxChannelDifferenceRGB8": 1,
+      "boundsInclusive": [
+        144,
+        1,
+        655,
+        447
+      ],
+      "imageSha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    },
+    "ssgi-water": {
+      "changedPixels": 19,
+      "pixels": 518400,
+      "changedPercent": 0.0036651234567901233,
+      "meanAbsoluteRGB8": 0.000018647119341563785,
+      "maxChannelDifferenceRGB8": 2,
+      "boundsInclusive": [
+        425,
+        264,
+        505,
+        291
+      ],
+      "imageSha256": "b00da674c7a2a75cef4c6d9301a7f786844faefb172b6cbcf80da3cff01d4858",
+      "referenceSha256": "4758068e34d2f9c672c538af09a8dadd8a353d48c19f428253a0b25f29b28183",
+      "reportedMetricsMatch": true
+    },
+    "water-only": {
+      "changedPixels": 19,
+      "pixels": 518400,
+      "changedPercent": 0.0036651234567901233,
+      "meanAbsoluteRGB8": 0.000018647119341563785,
+      "maxChannelDifferenceRGB8": 2,
+      "boundsInclusive": [
+        425,
+        264,
+        505,
+        291
+      ],
+      "imageSha256": "82cc8645e2eb4a2185f6431ba8617eb2e245f81a6dcc8b5c476424d1b886004f",
+      "referenceSha256": "38ba34229c190e2bab69ed7a7801c907008809c943b669049a1773e74dc17157",
+      "reportedMetricsMatch": true
+    }
+  }
+}

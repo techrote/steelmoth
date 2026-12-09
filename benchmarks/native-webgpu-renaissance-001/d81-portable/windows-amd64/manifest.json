@@ -1,0 +1,67 @@
+{
+  "schema": "steelmoth-native-evaluator-archive-parts/v1",
+  "sourceCommit": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+  "sourceTree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9",
+  "target": "windows-amd64",
+  "actionsArtifact": {
+    "id": 16242727020,
+    "runId": 48213285424,
+    "outerZipSha256": "09d69dd0e1fe1b743a1ce454cb7ee6e9e91d672b744976e0fe67db4f45daa55d"
+  },
+  "archive": {
+    "name": "steelmoth-native-evaluator-windows-amd64.zip",
+    "bytes": 34690488,
+    "sha256": "4fe9bc5c1d223c93959c3b4f1645019f0dd672dc5a522951c321c22ed3906826",
+    "gitBlobSha1": "40516edfbb587e1ec787255234412e1f95e2afbf"
+  },
+  "parts": [
+    {
+      "name": "steelmoth-native-evaluator-windows-amd64.zip.part00",
+      "index": 0,
+      "offset": 0,
+      "bytes": 8388608,
+      "sha256": "4d5419bb213106d5b940450193951fccae06b47a1e23822ccdc33f19aacd6ffd",
+      "gitBlobSha1": "5ce6fefd23767b222b1727762a3ef67b55f90974"
+    },
+    {
+      "name": "steelmoth-native-evaluator-windows-amd64.zip.part01",
+      "index": 1,
+      "offset": 8388608,
+      "bytes": 8388608,
+      "sha256": "d03338238fe9caa7f68d97563af02b7f519adc36e4e408b36a2974d97f66dad6",
+      "gitBlobSha1": "5432590ba4014dbd853dd5a15fab87752a7de2a2"
+    },
+    {
+      "name": "steelmoth-native-evaluator-windows-amd64.zip.part02",
+      "index": 2,
+      "offset": 16777216,
+      "bytes": 8388608,
+      "sha256": "3f1aaaf433961427346c3244c04778adc39ed86b916bd0df3aa007fa9d2c002f",
+      "gitBlobSha1": "492c0706daec42578b07d6a62e405b02c67d88a1"
+    },
+    {
+      "name": "steelmoth-native-evaluator-windows-amd64.zip.part03",
+      "index": 3,
+      "offset": 25165824,
+      "bytes": 8388608,
+      "sha256": "43a02536090f1cc4fffd21b462a895f09dd2a6346da96feb066246ba72ac5e36",
+      "gitBlobSha1": "66ef67dba3d36c9a0f7d858cb29849ad69a3a1fe"
+    },
+    {
+      "name": "steelmoth-native-evaluator-windows-amd64.zip.part04",
+      "index": 4,
+      "offset": 33554432,
+      "bytes": 1136056,
+      "sha256": "dc798372434022f4b7641970561a8db6eb29b8b7d756664db3c94c167b1fe125",
+      "gitBlobSha1": "3efada957279c5b885260bdd01db7ebac49fd3ab"
+    }
+  ],
+  "disposition": {
+    "autoWebGPUPromoted": false,
+    "draft": true,
+    "hold": true,
+    "ownerAccepted": false,
+    "physicalGPUAccepted": false
+  },
+  "boundary": "Byte-exact backup of the directly downloadable playable ZIP. Concatenate parts in index order and verify the whole SHA256. No language toolchain is required to reconstruct or run the evaluator."
+}
