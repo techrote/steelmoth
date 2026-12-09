@@ -1,0 +1,729 @@
+{
+  "schema": "steelmoth-native-r34-sm702-gpu-audit/v1",
+  "repository": "techrote/steelmoth",
+  "workflow": {
+    "run": 48210555656,
+    "job": 147985372081,
+    "artifact": 16240029409
+  },
+  "rawArtifact": {
+    "gitBlob": "b330545fe02848f5ad36f183e493d22c0fc5df46",
+    "bytes": 1714108,
+    "sha256": "5f49550fb5c95fff2c8db98c6c9979edf2c999051d917df9d19ecb3a73cce903",
+    "independentGitByteHashVerified": true
+  },
+  "sourceIdentity": {
+    "candidate": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+    "actualVerificationCheckout": "845f2f21382c4f0a4dcd9852a3f211a2143313da",
+    "checkoutKind": "GitHub pull-request merge checkout",
+    "actualMergeParents": [
+      "19701149dfbfa7378b853f0d365ca24b8402b399",
+      "0a711557c6441ede820d468da5dede6ee2cfbb27"
+    ],
+    "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+    "mergeTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+    "fullTreeEqual": true,
+    "recordedCommit": "845f2f21382c4f0a4dcd9852a3f211a2143313da",
+    "recordedCommitAfter": "845f2f21382c4f0a4dcd9852a3f211a2143313da",
+    "trackedSourceCleanBefore": true,
+    "trackedSourceCleanAfter": true,
+    "allRecordedFilesByteStable": true,
+    "independentCandidateClosureComparison": {
+      "count": 33,
+      "allMatch": true,
+      "method": "Fetched every recorded closure file directly at exact candidate0a711, hashed raw UTF-8 bytes independently with Python SHA256, compared to actual pre/post browser report.",
+      "fileSha256": {
+        "webgpu-forward-lighting-smoke.html": "95818a47a67d6670536762225ba34d0db5afdba64f5a925d3b8135904beabf61",
+        "tools/sm702_forward_fixtures.js": "27a94526dd14b195b42acb221f94297368bb314f6ff3fb72b8908ac32c36cc2d",
+        "tools/experiments/sm702_water_baseline.js": "542b9a63da85c3e4577286d9beb6590312a95fe6e1bbcd5d1671c3d5e7c3f80d",
+        "tools/experiments/sm702_foliage_baseline.js": "32f85778d29f780023572f7da894116a043ccd9f723c82eec9e1e9593c15343a",
+        "tools/experiments/sm702_transparent_fx_baseline.js": "c32a7e75a2de7a6997568201cdb21ea16e4bd72bb5232ee97c51e3a65af242e7",
+        "tools/validate_sm702_forward_browser.py": "53894843316e4c1258c4557013b2d1e5545456440f0394865b55e6c3963320ad",
+        "tools/run_sm702_target_campaign.py": "3800422237bc926f47c8dec8af24123b74dd7a62c8fae2e25225f80441f894ab",
+        "tools/validate_sm702_target_report.py": "a124a2ded89317a2d134bfb8e0c251535ea7f644b3b08ac28a176f39beac95b6",
+        "tools/validate_webgpu_ssgi_browser.py": "e2d9c1b48e781a0fe352d92d58a89ec916fdce944b7668e6865c521ec8b13c4c",
+        "tools/validate_sm603_target_report.py": "9f30eb8083ea4650f049a1a63abd9d688efaf2efa9ec5aeac54889304acd593b",
+        "engine/webgpu_resources.js": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8",
+        "engine/webgpu_performance.js": "682aecb7732826b14e9265724b8fbef1347f8025ed594171c8c32957f4cf2c2c",
+        "engine/pseudo_depth.js": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a",
+        "engine/foliagefx.js": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e",
+        "engine/webgpu_gbuffer.js": "21800dff4b2e606e8319a4a822ff8f959d136ec53abbf3e86b91e5f4e3a2ab1f",
+        "engine/webgpu_ownership.js": "f9bc0458367511482d0d240c7034003a94bc9826fa581ed7ee970847325a8ed2",
+        "engine/webgpu_depth_hierarchy.js": "d19f5d843dd1662591d3c93eb5e4dbfc12c963d24ec7ffe1af21229aaaff2d6d",
+        "engine/webgpu_lighting.js": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730",
+        "engine/webgpu_occluders.js": "37d809f3c66c9248c50d024ecb4de773144c44a82497d6f42c0bb634282d55ec",
+        "engine/webgpu_clusters.js": "f998ca3df1da1b6bd2d1ac7c28a5d61324d599867f772fc6165923393e5f3f56",
+        "engine/webgpu_dominance.js": "2a59ea9c646e4522bd3d9f2eba754ecaea2831b40ef3c6c6a0fa16bb90ade423",
+        "engine/webgpu_dso.js": "b61a2a28265247f7424b0e98d1e4f0aedd1496bf1cbce073377d96b4ca930234",
+        "engine/webgpu_dso_hierarchy.js": "a250bb5c1b212c851d82292ddf11cb677a36202eda011c8b97812ab7e92dd34b",
+        "engine/webgpu_gtao.js": "3806c9fdf589514ae41324e2f5ea66646349b4ad3a40dcc1ab1ae51bcd54e771",
+        "engine/webgpu_gtao_stabilization.js": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5",
+        "engine/webgpu_gtao_readback.js": "734984d46d64eb7c8f60498825db0754fb67716644a8244a4d6e8c427b418558",
+        "engine/webgpu_visibility.js": "fc6e0fe37ac0736bcdc6f2234fabe89c5a75aab63f24ee446cf387cd6ebf291f",
+        "engine/webgpu_ssgi.js": "630f2fe39d3569df506f7bb55eb3205b419bb56e963ed64395bb523534b243e8",
+        "engine/webgpu_ordering.js": "a7624c10f4dea76515d70a6fd443e4707dca970085443088b3c0dbee74d89f60",
+        "engine/webgpu_forward_lighting.js": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2",
+        "engine/webgpu_water.js": "4fac93e46b886a429b28cc51e0ce152644ccaaf22fb70abe580dad3760cf8dab",
+        "engine/webgpu_foliage.js": "6c79d95fcf808bdc8bfb38fcea5f2be6ae6a3cdd1129cb17a39f87800acf518a",
+        "engine/webgpu_transparent_fx.js": "f72bde7d17efcd7e67cb43e10fca0aee7125177f613ce29334c5bc0d977778c7"
+      },
+      "gitBlobs": {
+        "webgpu-forward-lighting-smoke.html": "0ca1fd94fdca339648c48a42ce0c5902dada5f27",
+        "tools/sm702_forward_fixtures.js": "63398ba451d0401f285164ad4b49aac5d27132aa",
+        "tools/experiments/sm702_water_baseline.js": "132f07811114a6b40208abc6357c98163129f3be",
+        "tools/experiments/sm702_foliage_baseline.js": "57c703ce0ba2703b6b5a209a2fca18d2b2d27ed8",
+        "tools/experiments/sm702_transparent_fx_baseline.js": "f8fc7245ee3b045bceca55a256dcf2cc8d070eb0",
+        "tools/validate_sm702_forward_browser.py": "faddefd8cab3dd1ef47fc1710a7e05c5298a220d",
+        "tools/run_sm702_target_campaign.py": "dd9448de9607347154719fc52b94937c88365e93",
+        "tools/validate_sm702_target_report.py": "bd5bfea51940d455a6f3eeca80a2eeeab52fd100",
+        "tools/validate_webgpu_ssgi_browser.py": "eb9dc3908af200241b1225542f6ec203cb7d0463",
+        "tools/validate_sm603_target_report.py": "70ef11e724142820de609b96097c7013f6e03ee3",
+        "engine/webgpu_resources.js": "843e72e30bfeb3c0fb60db18f9184fec24d0e5c6",
+        "engine/webgpu_performance.js": "775ef035b8a82d4e001b080f1dc6ed0a93332b81",
+        "engine/pseudo_depth.js": "9933f621434d5f7bd0e9fc25512c1dd3e7a99380",
+        "engine/foliagefx.js": "00eaf3e60a229dfb398ae22a50357584ca625bdf",
+        "engine/webgpu_gbuffer.js": "665a28292ebf38b3c173f5310711f4e13f34ec30",
+        "engine/webgpu_ownership.js": "ab51785b227243d8b8327ab741619437c73f5549",
+        "engine/webgpu_depth_hierarchy.js": "df06cc34ac9675ad152ee8216f39338943d2ccdc",
+        "engine/webgpu_lighting.js": "f050637142fb542b48afabccbc7f23fb8b9ffba0",
+        "engine/webgpu_occluders.js": "8839138e12b3e66a7754585786a51e6fd7ee4b15",
+        "engine/webgpu_clusters.js": "3a3a152b12555394d1aaf3741e113028ce275367",
+        "engine/webgpu_dominance.js": "a382fae2ef7ddcfc2f2702a14a63203372d1b334",
+        "engine/webgpu_dso.js": "310e3f2bc2c2473207686ddd7771746f7740711f",
+        "engine/webgpu_dso_hierarchy.js": "150232b09604f34099e90fd23d3ea7b727720cb8",
+        "engine/webgpu_gtao.js": "751f89b5769b8a66557b7b87f541533c72db63b0",
+        "engine/webgpu_gtao_stabilization.js": "425fe15376e5b16ce0a64ce9d23e4facdcc3e504",
+        "engine/webgpu_gtao_readback.js": "f012ea221abb7d8dc416e1369b017817342640f9",
+        "engine/webgpu_visibility.js": "bc4b7f6ffed2bf6db6b1b798d6c6d2d39ef3b021",
+        "engine/webgpu_ssgi.js": "e90cf02d8a3bd548252a85a7ad79bd13ef096435",
+        "engine/webgpu_ordering.js": "e50872322ca9686055b40b4ca511ac2a476f9491",
+        "engine/webgpu_forward_lighting.js": "d295f27fca96dc709f392173f763e3602f315c9d",
+        "engine/webgpu_water.js": "662c2f3282aa45166a85c4ff96084196eaac3ce2",
+        "engine/webgpu_foliage.js": "495fe208105b8833aa9a6d9b51800b0695fe7c3d",
+        "engine/webgpu_transparent_fx.js": "9fa43906bb2cfcce4f97c377c126a63edb0e90c1"
+      }
+    },
+    "pinnedBaselineLocalGitLookup": {
+      "available": false,
+      "error": "fatal: path 'engine/webgpu_water.js' exists on disk, but not in 'cb068323a7a93e6273d879126fe261f951d589f7'"
+    },
+    "provenanceBoundary": "The job checked out merge845f2f, not candidate0a711. Their complete Git trees are identical, and all33 reported closure byte hashes independently match0a711. Frozen baseline SHA gates passed; the retained report separately records that its shallow checkout could not resolve the older baseline commit path."
+  },
+  "result": {
+    "ok": true,
+    "passed": 86,
+    "total": 86,
+    "checks": [
+      {
+        "ok": true,
+        "label": "bounded benchmark scene and rotation"
+      },
+      {
+        "ok": true,
+        "label": "bounded benchmark window"
+      },
+      {
+        "ok": true,
+        "label": "exact pinned water baseline"
+      },
+      {
+        "ok": true,
+        "label": "exact pinned foliage baseline"
+      },
+      {
+        "ok": true,
+        "label": "exact pinned transparent baseline"
+      },
+      {
+        "ok": true,
+        "label": "baseline water compiles"
+      },
+      {
+        "ok": true,
+        "label": "baseline foliage compiles"
+      },
+      {
+        "ok": true,
+        "label": "baseline transparent compiles"
+      },
+      {
+        "ok": true,
+        "label": "baseline procedural compiles"
+      },
+      {
+        "ok": true,
+        "label": "candidate water compiles"
+      },
+      {
+        "ok": true,
+        "label": "candidate foliage compiles"
+      },
+      {
+        "ok": true,
+        "label": "candidate transparent compiles"
+      },
+      {
+        "ok": true,
+        "label": "candidate procedural compiles"
+      },
+      {
+        "ok": true,
+        "label": "water-advanced compiles"
+      },
+      {
+        "ok": true,
+        "label": "foliage-advanced compiles"
+      },
+      {
+        "ok": true,
+        "label": "transparent-advanced compiles"
+      },
+      {
+        "ok": true,
+        "label": "actual generated Material-v2 height/AO preserved with zero emissive",
+        "details": {
+          "g2": [
+            0.501953125,
+            0,
+            0.7998046875,
+            0
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "label": "positive actual SSGI/DSO/GTAO/SM307 witnesses",
+        "details": {
+          "indirectMax": 0.00649261474609375,
+          "dsoMax": 1,
+          "gtaoMin": 0.9799804091453552,
+          "ambientMin": 0.7998046875,
+          "ssgiHistoryValid": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "fixture-water-composition compiles"
+      },
+      {
+        "ok": true,
+        "label": "fixture-foliage-composition compiles"
+      },
+      {
+        "ok": true,
+        "label": "advanced disabled preserves actual frozen mixed pixels exactly"
+      },
+      {
+        "ok": true,
+        "label": "actual mixed linear HDR finite"
+      },
+      {
+        "ok": true,
+        "label": "enabled candidate changes actual mixed output"
+      },
+      {
+        "ok": true,
+        "label": "actual staged commands follow SM402 order"
+      },
+      {
+        "ok": true,
+        "label": "tiny/medium foliage actual output records byte unchanged",
+        "details": {
+          "comparedRecords": 3,
+          "recordBytes": 48,
+          "differingWords": 0,
+          "firstDifferences": []
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual large foliage compute receives bounded positive diffuse irradiance",
+        "details": {
+          "macroMax": 0.00046026971540413797
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual water native own diffuse uses SM307 B once with shared support/surface guard",
+        "details": {
+          "tested": 3417,
+          "positivePixels": 1538,
+          "maxError": 2.3558735847469675e-7,
+          "tolerance": 0.00002
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual foliage readback applies native SM307 ambient B once",
+        "details": {
+          "tested": 3,
+          "maxError": 2.8453450750046128e-11
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual explicitly clear glass receives zero diffuse GI"
+      },
+      {
+        "ok": true,
+        "label": "actual explicitly frosted glass receives positive diffuse GI",
+        "details": {
+          "value": [
+            0.00041675567626953125,
+            0.0002498626708984375,
+            0.0002655982971191406,
+            0.449951171875
+          ]
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual tagged glass canonical RGB/G and ambient B once",
+        "details": {
+          "expected": [
+            0.12317093796618286,
+            0.17880146241188055,
+            0.21229551148172468
+          ],
+          "actual": [
+            0.1231689453125,
+            0.1788330078125,
+            0.2122802734375
+          ],
+          "maxError": 0.000031545400619448216,
+          "ambientB": 0.7998046875,
+          "directG": 0
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual world-additive pixels byte unchanged"
+      },
+      {
+        "ok": true,
+        "label": "actual top-alpha pixels byte unchanged"
+      },
+      {
+        "ok": true,
+        "label": "actual post-effects pixels byte unchanged"
+      },
+      {
+        "ok": true,
+        "label": "actual objective pixels byte unchanged"
+      },
+      {
+        "ok": true,
+        "label": "actual guide pixels byte unchanged"
+      },
+      {
+        "ok": true,
+        "label": "water native pseudo-depth guard exposes visible floor and hidden actor/donor pixels",
+        "details": {
+          "visible": 1894,
+          "hidden": 1523
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual refraction samples reject native ownership-depth boundaries",
+        "details": {
+          "tested": 2174,
+          "rejected": 36,
+          "maxError": 0
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 0"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 0",
+        "details": {
+          "maxError": 0.00003114998936648572,
+          "directG": 0,
+          "surfaceVisible": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 45"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 45",
+        "details": {
+          "maxError": 0.000027986699342674726,
+          "directG": 0,
+          "surfaceVisible": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 90"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 90",
+        "details": {
+          "maxError": 0.00007002978723497089,
+          "directG": 1,
+          "surfaceVisible": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 135"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 135",
+        "details": {
+          "maxError": 0.00003114998936648572,
+          "directG": 0,
+          "surfaceVisible": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 180"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 180",
+        "details": {
+          "maxError": 0.000052763137221356615,
+          "directG": 0,
+          "surfaceVisible": true
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 225"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 225",
+        "details": {
+          "maxError": 0,
+          "directG": 1,
+          "surfaceVisible": false
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 270"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 270",
+        "details": {
+          "maxError": 0,
+          "directG": 1,
+          "surfaceVisible": false
+        }
+      },
+      {
+        "ok": true,
+        "label": "moving actor/light bounded actual mixed output 315"
+      },
+      {
+        "ok": true,
+        "label": "actual moving light glass RGB/G/B oracle 315",
+        "details": {
+          "maxError": 0,
+          "directG": 0,
+          "surfaceVisible": false
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual translated actor/light produce causal mixed response"
+      },
+      {
+        "ok": true,
+        "label": "actual tagged glass positive direct contribution and hard DSO G0 remain causal across light motion"
+      },
+      {
+        "ok": true,
+        "label": "dim-warm actual unsaturated canonical RGB direct contribution",
+        "details": {
+          "directG": 1,
+          "directRGB": [
+            0.054091724184592946,
+            0.053347570568273696,
+            0.05034471689916798
+          ],
+          "maxError": 0.000032773487927934
+        }
+      },
+      {
+        "ok": true,
+        "label": "dim-blue actual unsaturated canonical RGB direct contribution",
+        "details": {
+          "directG": 1,
+          "directRGB": [
+            0.002036982527343835,
+            0.013146792664141314,
+            0.06669444179214458
+          ],
+          "maxError": 0.00005947194216016083
+        }
+      },
+      {
+        "ok": true,
+        "label": "actual unsaturated tagged glass follows changed canonical light RGB"
+      },
+      {
+        "ok": true,
+        "label": "actual changed donor ownership uses current bounded irradiance"
+      },
+      {
+        "ok": true,
+        "label": "actual changed donor ownership uses current bounded irradiance"
+      },
+      {
+        "ok": true,
+        "label": "actual changed donor ownership uses current bounded irradiance"
+      },
+      {
+        "ok": true,
+        "label": "actual changed donor ownership uses current bounded irradiance"
+      },
+      {
+        "ok": true,
+        "label": "actual partial deletion/reveal rejects changed history"
+      },
+      {
+        "ok": true,
+        "label": "stale actual SSGI producer cannot feed advanced forward passes"
+      },
+      {
+        "ok": true,
+        "label": "actual room reset clears borrowed indirect"
+      },
+      {
+        "ok": true,
+        "label": "actual camera reset clears borrowed indirect"
+      },
+      {
+        "ok": true,
+        "label": "actual light reset clears borrowed indirect"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 0"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 1"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 2"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 3"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 4"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 5"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 6"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 7"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 8"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 9"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 10"
+      },
+      {
+        "ok": true,
+        "label": "actual repeated HDR and energy clamp frame 11"
+      },
+      {
+        "ok": true,
+        "label": "HDR clamp witness has positive current donor work"
+      },
+      {
+        "ok": true,
+        "label": "actual own SSGI composed output cannot feed prior direct radiance"
+      },
+      {
+        "ok": true,
+        "label": "new odd producer starts with neutral prior colour"
+      },
+      {
+        "ok": true,
+        "label": "actually resized forward water rejects stale native extent"
+      },
+      {
+        "ok": true,
+        "label": "actual resized odd water/foliage outputs finite"
+      },
+      {
+        "ok": true,
+        "label": "WebGPU validation and uncaptured errors empty"
+      }
+    ],
+    "validationErrors": [],
+    "uncapturedErrors": [],
+    "compilation": [
+      {
+        "label": "baseline water",
+        "messages": []
+      },
+      {
+        "label": "baseline foliage",
+        "messages": []
+      },
+      {
+        "label": "baseline transparent",
+        "messages": []
+      },
+      {
+        "label": "baseline procedural",
+        "messages": []
+      },
+      {
+        "label": "candidate water",
+        "messages": []
+      },
+      {
+        "label": "candidate foliage",
+        "messages": []
+      },
+      {
+        "label": "candidate transparent",
+        "messages": []
+      },
+      {
+        "label": "candidate procedural",
+        "messages": []
+      },
+      {
+        "label": "water-advanced",
+        "messages": []
+      },
+      {
+        "label": "foliage-advanced",
+        "messages": []
+      },
+      {
+        "label": "transparent-advanced",
+        "messages": []
+      },
+      {
+        "label": "fixture-water-composition",
+        "messages": []
+      },
+      {
+        "label": "fixture-foliage-composition",
+        "messages": []
+      }
+    ],
+    "javascriptExceptions": [],
+    "correctness": {
+      "measurement": "small deterministic correctness fixtures",
+      "fixtureExtents": {
+        "baseline-mixed": [
+          67,
+          51
+        ],
+        "candidate-mixed": [
+          67,
+          51
+        ],
+        "actor-before": [
+          67,
+          51
+        ],
+        "indirect": [
+          17,
+          13
+        ],
+        "visibility": [
+          67,
+          51
+        ],
+        "water-indirect": [
+          67,
+          51
+        ],
+        "guard": [
+          67,
+          51
+        ],
+        "actor-after": [
+          67,
+          51
+        ]
+      },
+      "boundary": "Actual small correctness fixture extents are listed here. Full-HD configuration applies to requested timing only, never to Firefox correctness timings."
+    },
+    "browser": {
+      "protocolVersion": "1.3",
+      "product": "Chrome/158.0.8127.88",
+      "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "jsVersion": "15.8.62.31"
+    },
+    "gpu": {
+      "realWebGPU": true,
+      "isFallbackAdapter": true,
+      "devicePixelRatio": 1,
+      "adapterInfo": {
+        "vendor": "google",
+        "architecture": "swiftshader",
+        "device": "",
+        "description": ""
+      },
+      "adapterFeatures": [
+        "depth32float-stencil8",
+        "rg11b10ufloat-renderable",
+        "bgra8unorm-storage",
+        "texture-compression-bc",
+        "chromium-experimental-sampling-resource-table",
+        "core-features-and-limits",
+        "chromium-experimental-timestamp-query-inside-passes",
+        "float32-filterable",
+        "indirect-first-instance",
+        "texture-compression-astc-sliced-3d",
+        "float32-blendable",
+        "subgroup-size-control",
+        "texture-compression-unaligned",
+        "texture-compression-astc",
+        "texture-compression-etc2",
+        "depth-clip-control",
+        "texture-compression-bc-sliced-3d",
+        "clip-distances",
+        "timestamp-query",
+        "texture-component-swizzle",
+        "subgroups"
+      ],
+      "deviceFeatures": [
+        "core-features-and-limits"
+      ],
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+    },
+    "targetAcceptance": false
+  },
+  "boundary": "Actual small GPU correctness fixtures (67x51 mixed,17x13 indirect), not Full-HD performance evidence. SwiftShader software adapter and explicit unsafe WebGPU flags do not qualify default browser enablement, physical GPU performance or owner/art acceptance. This component suite does not establish ordinary-room water-mask coverage; that is separately checked by the corrected ordinary-game13-case observer."
+}

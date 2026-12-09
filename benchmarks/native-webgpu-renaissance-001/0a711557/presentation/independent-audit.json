@@ -1,0 +1,329 @@
+{
+  "schema": "steelmoth-native-presentation-independent-audit/v1",
+  "ok": true,
+  "candidateCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+  "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+  "artifactId": 16239834818,
+  "archiveSha256": "cbdd243df34c9fc8438081447d7bb29a9de9e10463b84722a2a7d2c47b2c3d4b",
+  "reportSha256": "c05aff7873a8bf4acbe55bfb03cb69e0e54336db0580c1a0b358c2c31f0849ff",
+  "portableProofSha256": "86dc175c90dff23c398697a4febbd58d66979327c5a44c9f2684c139f10e7a64",
+  "runtimeFilesMatchedToGitVerifiedPortable": 76,
+  "internalHashesVerified": 10,
+  "captureHashesVerified": 6,
+  "sourceUnchanged": true,
+  "browser": "Chrome/158.0.8127.88",
+  "configuration": {
+    "adapterRequest": "software",
+    "dpr": 1,
+    "effectRoom": null,
+    "expectedPresentation": "webgpu",
+    "gameQuery": {
+      "rendererBackend": "webgpu",
+      "webgpuQuality": "Medium"
+    },
+    "height": 540,
+    "mode": "presentation",
+    "nativeEffectProfile": "default",
+    "observerStageDiagnostics": false,
+    "requestedBackend": "webgpu",
+    "seed": 1397572098,
+    "softwareProfile": "swiftshader-vulkan",
+    "stageCompletionProbe": false,
+    "width": 960
+  },
+  "stages": [
+    {
+      "stage": "initial",
+      "backend": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 1,
+      "completedFrames": 1,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 0
+      }
+    },
+    {
+      "stage": "controlsAndMovement",
+      "backend": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 1,
+      "completedFrames": 2,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 77.07756666666678
+      }
+    },
+    {
+      "stage": "switchToWebGL2",
+      "backend": "webgl2",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 0,
+      "completedFrames": null,
+      "foliageFrame": null
+    },
+    {
+      "stage": "switchToWebGPU",
+      "backend": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 1,
+      "completedFrames": 1,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 77.07756666666678
+      }
+    },
+    {
+      "stage": "resize-small",
+      "backend": "webgpu",
+      "canvas": [
+        480,
+        270
+      ],
+      "presentationCanvases": 1,
+      "completedFrames": 2,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 77.07756666666678
+      }
+    },
+    {
+      "stage": "resize-restored",
+      "backend": "webgpu",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 1,
+      "completedFrames": 3,
+      "foliageFrame": {
+        "descriptorKey": "signal_orchard|authored:3|bridge:0|foliage-v401|exclude:objective_module,objective_relay|q:3",
+        "foregroundCount": 0,
+        "instanceCount": 20,
+        "quality": 3,
+        "roomId": "signal_orchard",
+        "source": "original-gameplay-foliage",
+        "timeSeconds": 77.07756666666678
+      }
+    },
+    {
+      "stage": "deviceLoss",
+      "backend": "webgl2",
+      "canvas": [
+        960,
+        540
+      ],
+      "presentationCanvases": 0,
+      "completedFrames": null,
+      "foliageFrame": null
+    }
+  ],
+  "retirements": [
+    {
+      "name": "backend switch closes native effect resources",
+      "ok": true,
+      "coordinatorClosed": true,
+      "producers": {
+        "atmosphere": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "gtao": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "ssgi": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "temporal": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        }
+      }
+    },
+    {
+      "name": "device.destroy closes native effect resources",
+      "ok": true,
+      "coordinatorClosed": true,
+      "producers": {
+        "atmosphere": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "gtao": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "ssgi": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        },
+        "temporal": {
+          "closed": null,
+          "slotCleared": true,
+          "wasAllocated": false
+        }
+      }
+    }
+  ],
+  "captures": [
+    {
+      "bytes": 572258,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 1,
+      "dpr": 1,
+      "file": "00-ordinary-startup-webgpu.png",
+      "position": [
+        136,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "0aa81d49e44fa03cfc208d4a6c397be686d74c08793a8f25b80e175348c73cff"
+    },
+    {
+      "bytes": 572508,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 2,
+      "dpr": 1,
+      "file": "00-controls-and-movement-webgpu.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "87a17ca16226397ff0d7d71a3cbe9379650f61b2004b026b829bf75bf17c186f"
+    },
+    {
+      "bytes": 400082,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 3,
+      "dpr": 1,
+      "file": "00-independent-graphics-controls.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "c0b554a9615b899db8707f56c7e9be8a5496d8ff94ba55c36317744ecfcfc54f"
+    },
+    {
+      "bytes": 46180,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": null,
+      "dpr": 1,
+      "file": "11-explicit-webgl2-fallback.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgl2",
+      "room": "signal_orchard",
+      "sha256": "f60274bc6cedef0a0065e8041302c45a62490464e50c4cb8ccee855675df7b98"
+    },
+    {
+      "bytes": 572620,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": 1,
+      "dpr": 1,
+      "file": "12-restored-webgpu.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgpu",
+      "room": "signal_orchard",
+      "sha256": "3beecb6401a9757704732fd0732a70d3b44bdefdb7db4f158dcb3bc732eefcf7"
+    },
+    {
+      "bytes": 46184,
+      "canvas": [
+        960,
+        540
+      ],
+      "completed": [],
+      "completedFrames": null,
+      "dpr": 1,
+      "file": "13-actual-device-loss-fallback.png",
+      "position": [
+        149.2000000000002,
+        152
+      ],
+      "presentationBackend": "webgl2",
+      "room": "signal_orchard",
+      "sha256": "9c64ab9eb9d5a7aaf419799176abfaba51e3eb196159bf9ee69c872cd7a405bc"
+    }
+  ],
+  "visualReview": {
+    "startup": "Personally viewed actual960x540 Night/Off output: terrain, floor boundaries, foliage, machinery and player/beam are readable while the scene remains dark.",
+    "controls": "Personally viewed all7 native effect labels/values; retained backend select still truncates WebGPU to WebG, while adjacent status reports native presentation.",
+    "scope": "Subjective readability review only; no owner art acceptance."
+  },
+  "physicalAcceptance": false,
+  "ownerAccepted": false,
+  "performanceAcceptance": false,
+  "autoWebGPUPromoted": false,
+  "boundary": "Actual ordinary native presentation plus movement, backend reselect,960\u2192480\u2192960 resize and GPUDevice.destroy fallback on hosted SwiftShader. Optional effects are Off in this artifact; allocated On lifecycle is a separate graphics artifact. Foreground classifier count was0 at these poses; actual overlapping-actor algorithm progression is separately covered by the source regression."
+}

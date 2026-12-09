@@ -1,0 +1,98 @@
+{
+  "boundary": "Only the expected runtime/offline ownership asset revision assertion changes. The current explicit declared revision remains mandatory; independently stale app and service-worker URLs are rejected. Original failure evidence is retained. No runtime, ownership, shader, gameplay, admission or package content changes.",
+  "correctedValidatorGitBlob": "59cdc144a0d104d16f024c20d4dfb37274807b3e",
+  "ok": true,
+  "originalExtractedChecks": {
+    "failed": [
+      "tools/validate_webapp_v123.py"
+    ],
+    "total": 85
+  },
+  "originalSourceChecks": {
+    "failed": [
+      "webapp-v123"
+    ],
+    "total": 166
+  },
+  "originalValidatorGitBlob": "4c5bb49f8f39f5b8984900834bea09a8f4370765",
+  "originalVerificationRun": 48210555656,
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "results": [
+    {
+      "label": "original validator with actual r34 runtime",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/steelmoth-r34-cache-contract/tools/validate_webapp_v123.py\", line 42, in <module>\n    assert token in web and token in sw, token\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: webgpu_ownership.js?v=sm202-1\n",
+      "stdout": ""
+    },
+    {
+      "label": "declared-revision validator with unchanged runtime",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "WEBAPP V1.2.3 PASS: version/cache closure, 9 rooms/27 objectives, Material-v2 assets, staged SM-101 transforms through SM-204 canonical lighting runtime present, 193/257-ray visibility profile declared\n"
+    },
+    {
+      "label": "reject stale ownership URL in webapp.js",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/steelmoth-r34-cache-contract/tools/validate_webapp_v123.py\", line 42, in <module>\n    assert token in web and token in sw, token\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: webgpu_ownership.js?v=renaissance-001-4\n",
+      "stdout": ""
+    },
+    {
+      "label": "reject stale ownership URL in sw.js",
+      "returncode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/tmp/steelmoth-r34-cache-contract/tools/validate_webapp_v123.py\", line 42, in <module>\n    assert token in web and token in sw, token\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: webgpu_ownership.js?v=renaissance-001-4\n",
+      "stdout": ""
+    }
+  ],
+  "runtimeCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+  "runtimeInputsRestored": true,
+  "runtimeTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+  "schema": "steelmoth-r34-cache-validator-repair/v1",
+  "sourceInputGitBlobs": {
+    "0Play-Webapp-v1.2.3.bat": "c8178edb9875262a6aa536fcd76d24b91406adaa",
+    "DEPLOYMENT_MANIFEST.json": "7dacd409361bbe6a843d2a66e0850ec1b58cf4c3",
+    "assets/generated/atlas.json": "fb481b836cddb6ba0cfab11422d6141d78fde391",
+    "assets/generated/sprite_bumpmap.png": "e3d3100935d6a1e77f9fa50f5aed5e188791a3e2",
+    "assets/generated/sprite_material_height_material.png": "b8674b851294813f8015296bc2c74a34679b6816",
+    "assets/generated/sprite_material_normal_roughness.png": "b9dc04484f0e5c44134b270f14d9a304a4beb084",
+    "assets/generated/sprite_runtime_atlas.png": "8a48fd0354169cab2bb6ade51f29f6ef93e28f31",
+    "assets/generated/sprite_specularmap.png": "693ec817b61a4d280fa46fc4ad6bb957b2a5ca9a",
+    "engine/backend_runtime.js": "9e0015ad9187d256c7f8abfeb2772773d33ff6fc",
+    "engine/editor.js": "928866f88436ecc63851cd7b7c6cf4f2b769e3e8",
+    "engine/foliagefx.js": "00eaf3e60a229dfb398ae22a50357584ca625bdf",
+    "engine/game.js": "0253e7fabeac7ac88a2cc0c4fc24c23ca6c54f50",
+    "engine/pseudo_depth.js": "9933f621434d5f7bd0e9fc25512c1dd3e7a99380",
+    "engine/render_scene.js": "1dd2b65758d0b3a7513154ab931cbeee143ac2cb",
+    "engine/render_transform.js": "531b8a30bcc341eecd8d121adad77a0af56fd509",
+    "engine/render_transform_integration.js": "8935bee4c12ef11774dfa37bfcff2cf1b3c18659",
+    "engine/render_transform_scene_adapter.js": "0dba518ccee6f858174fb93dd0ab3974999557e3",
+    "engine/surfacefx.js": "a23d1386cc4e7bc7bef237dff7939182f07e3c87",
+    "engine/webgl2_scene_adapter.js": "7cf902277329cc55b4ead30548dc53c027b8676c",
+    "engine/webgpu_depth_hierarchy.js": "df06cc34ac9675ad152ee8216f39338943d2ccdc",
+    "engine/webgpu_device.js": "c1413d620a8a90ff28156844ef6b5d55c88e4c83",
+    "engine/webgpu_gbuffer.js": "665a28292ebf38b3c173f5310711f4e13f34ec30",
+    "engine/webgpu_lighting.js": "f050637142fb542b48afabccbc7f23fb8b9ffba0",
+    "engine/webgpu_ownership.js": "ab51785b227243d8b8327ab741619437c73f5549",
+    "engine/webgpu_resources.js": "843e72e30bfeb3c0fb60db18f9184fec24d0e5c6",
+    "engine/webgpu_scene_presenter.js": "116b72581c3bfb1499ee986d91cce1f02afaf5e3",
+    "engine/webgpu_validation.js": "452db02c94b2c47c522f1ad70f58bed2597d8fa7",
+    "game_data/effects.json": "cfe6a88b43232cc14cde12c82a6f5a85b049d571",
+    "game_data/luts.json": "a4381b3464abecd456a283a7b5a2fdc1fb644e19",
+    "game_data/maps.json": "8eb97f91f056b3119d5a2c725aed1d2c3bd3e3a0",
+    "game_data/sprites.json": "b6be9dab39adfd3ef3b02171e9de83d91d8ec34e",
+    "game_data/story.json": "3fdcef6fbed518931af4421c9a219d5ef6e4f5f1",
+    "game_manifest.json": "52b3c224bf92cc31e074fb68adf7961e0dc347ac",
+    "index.html": "9ce3ce997916ac7528225ee3e174a83d69201342",
+    "manifest.webmanifest": "bfdfb31aa38feb1cc6489d174a8705ea7ceec7c6",
+    "style.css": "32ab5c778180ee0b8eb588c7be352e14c6dc48ef",
+    "sw.js": "cd32ef3f7ea02002d8f76c41cbbb14cd2a1280ba",
+    "tools/validate_webapp_v123.py": "4c5bb49f8f39f5b8984900834bea09a8f4370765",
+    "webapp.js": "c573b43b8b03da9816189f68d39cc161c563e359",
+    "webgpu-depth-hierarchy-smoke.html": "deea0d2511cf399903949ec085c66bad11717a4d",
+    "webgpu-gbuffer-smoke.html": "bcbf4c3eb48c0a4ee81ac87a414d5857b327ac8d",
+    "webgpu-lighting-smoke.html": "9cd7a444c80528a42c185d03aee078c4a729bf02",
+    "webgpu-ownership-smoke.html": "8f1070b6ef81df95ed627497a74f972d5ca9f01e",
+    "webgpu-resources-smoke.html": "9ec9a25e41f60b29c6032a910d4557f599c52893",
+    "webgpu-smoke.html": "d19eab513e0ca013803cc63e94691f2cd4024281",
+    "webgpu-validation-smoke.html": "abd361614b5751f047c2c5e2bd5c96dcdca66348"
+  }
+}
