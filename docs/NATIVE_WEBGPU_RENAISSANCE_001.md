@@ -89,8 +89,12 @@ or collectibles. Required outcomes include nine rooms, 27 objectives, nine
 fragments, eight door transitions, Mote recruitment/release, controls, editor
 undo/redo, persistence, backend lifecycle and exact source retention.
 
-On `600c6e2f`, both WebGL2 and Auto nine-room campaigns passed in the run above.
-The native campaign runs after the ordinary presentation gate. Later candidate
+On `600c6e2f`, WebGPU, WebGL2 and Auto nine-room campaigns passed in the run above.
+Native job `147907879670` retained 120 passing checks, 7,485 actual simulation updates,
+113 rendered frames and 14 PNGs: all nine rooms, 27 ordered objectives, eight real
+forward doors, nine fragments, Mote recruitment/release, complete save reload and
+actual device-loss fallback. Native artifact `16231730344` has ZIP SHA-256
+`35ed4de39b27e5838b55e2608cd7240b8b8c8e70c2c3a5f3076cd8016d9c9ee4`. Later candidate
 heads must repeat the campaign; success on an older head is not final-head evidence.
 
 The standalone evaluator contains a local read-only host, the actual runtime and
@@ -113,7 +117,10 @@ and Auto admission remain separate, unfulfilled gates.
 
 After the ordinary presentation gate, the native presenter now instantiates the
 optional effects coordinator. GTAO and SSGI have independent Off/Medium/High/Ultra
-settings; water and foliage lighting have separate switches. Raw/Detail/Soft
+settings; water and foliage lighting have separate switches. The optional
+quarter-resolution atmosphere uses 12/16/20 samples, the same-light DSO and
+canonical L0 owner/depth, and adds its result in linear HDR. It never invents
+floor ownership. Every effect remains Off by default. Raw/Detail/Soft
 shadow modes preserve independent light ownership. Original/Night grading is
 native-only and does not mutate the authored graphics or WebGL2 settings.
 
@@ -122,3 +129,32 @@ Original grade. Night removes the destructive negative shadow toe and excess
 contrast while retaining exposure, palette and emissive lighting. Matched actual
 captures must establish its visual result. This is implemented candidate code;
 the following hosted run must validate GPU execution and all combined settings.
+
+## Animation, atmosphere and matched measurement checkpoint
+
+The scene bridge now carries the original Game.render clock from procedural
+layer descriptors into RenderScene.frame.timeMs. Native water and foliage no
+longer receive a permanent zero time. The original Game.render method passed
+104 clock/route/scale assertions; no alternate wall clock was introduced.
+
+The production atmosphere shader ran in Chromium 141 with SwiftShader on the
+local host: 28 GPU checks across nine cases passed, including three quality
+levels, additive HDR, Off, wrong light, macro blockage and foreground ownership.
+The source-hashed report is retained in
+[atmosphere-gpu-probe.json](../benchmarks/native-webgpu-renaissance-001/atmosphere-gpu-probe.json).
+This isolated GPU evidence does not replace the ordinary-game capture matrix.
+
+The evaluator builder now stages exact committed Git blobs before compiling,
+so Windows checkout CRLF conversion cannot produce different runtime source
+under the same commit identity. Prior packages remain retained as earlier
+checkpoint evidence; final source packages must be rebuilt and compared.
+
+The first hosted stock Firefox headless attempt failed before the game existed:
+that Windows environment refused WebGL2 context creation. The original failure
+artifact is retained. A windowed attempt keeps the stock WebGPU preference and
+records early bootstrap/capability errors without waiting for a generic timeout.
+
+[Matched GPU measurement design](NATIVE_WEBGPU_MATCHED_BENCHMARK.md) records the
+exact boundary, alternating kernel order, raw timestamp spans and byte-identical
+HDR/residual requirement. Reference remains the default until actual evidence
+supports a change. The final report must identify the precise measured head.

@@ -64,7 +64,7 @@ async function testInitializationCancellation(){
   assert(e.events.includes('_buildCompositePipelines'));assert(e.events.includes('_uploadBackdrop'));e.p.close();assert(e.owned.every(r=>!r.live));
 }
 
-const renderStages=['gb','depth','shadows','occluders','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water','direct','completion','ambient','indirect'];
+const renderStages=['gb','depth','shadows','occluders','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water','direct','completion','ambient','indirect','atmosphere'];
 function prepareRender(e){
   const p=e.p;p.width=64;p.height=36;p.ready=true;p.canvas={remove(){}};p.context=e.context;
   const fields=['gb','depth','shadows','occ','clusters','dominance','dso','dsoHierarchy','bloom','bloomTemporal','visibility','lighting','water'];
@@ -73,7 +73,9 @@ function prepareRender(e){
     const run=async()=>e.stage('render:'+r.name,r);r.renderInstances=run;r.buildFromOwnership=run;r.render=run;r.update=run;r.sourceFromPaths=()=>({});r.invalidate=()=>{};
   }
   p.effects=Object.assign(e.resource('effects'),{
-    beginFrame(){e.events.push('effects-begin');return{waterLighting:false,foliageLighting:false,presentationGrade:'Original'}},
+    beginFrame(){e.events.push('effects-begin');return{waterLighting:false,foliageLighting:false,presentationGrade:'Original',atmosphere:'Medium'}},
+    async updateAtmosphere(){await e.stage('render:atmosphere')},
+    encodeAtmosphere(){e.events.push('atmosphere-compose')},
     async updateAmbient(){await e.stage('render:ambient')},
     async resolveColour(){await e.stage('render:indirect');return{label:'resolved-colour'}},
     ambientProducer(){return null},invalidate(){e.events.push('effects-invalidate')}
@@ -104,9 +106,19 @@ async function testRenderCancellation(){
   }
   const e=environment(),scene=prepareRender(e),originalSettings=JSON.stringify(scene.settings);await e.p._drain(scene);
   assert.equal(e.p.presentedFrames,1,'live render still presents');assert.equal(e.state.failures,0);assert(e.events.includes('post'));assert(e.events.includes('submit'));
-  assert.deepEqual(e.events.filter(x=>['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:lighting','render:indirect','opaque-composite'].includes(x)),['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:shadows','render:lighting','render:indirect','opaque-composite'],'ambient follows canonical depth; SSGI follows direct-only light and precedes world composition');
+  assert.deepEqual(e.events.filter(x=>['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:lighting','render:indirect','render:atmosphere','opaque-composite'].includes(x)),['effects-begin','render:gb','background-receivers','render:depth','render:ambient','render:shadows','render:direct','render:shadows','render:lighting','render:indirect','render:atmosphere','opaque-composite'],'ambient follows canonical depth; SSGI follows direct-only light; atmosphere follows resolved opaque light and precedes world composition');
   assert.equal(JSON.stringify(scene.settings),originalSettings,'native grade cannot mutate shared game graphics');
   assert.deepEqual(e.events.slice(e.events.indexOf('post')),['post','fx:overlay:post-effects','fx:topLegacy:top-additive','fx:topHd:top-additive','fx:topLegacy:top-alpha','fx:topHd:top-alpha','fx:overlay:objective','fx:overlay:guide','submit','render:completion'],'real _render must execute canonical ordering and await completion before counting a frame');e.p.close();
+}
+
+async function testAtmosphereOffBypassesProducer(){
+  const e=environment(),scene=prepareRender(e);
+  e.p.effects.beginFrame=()=>({waterLighting:false,foliageLighting:false,presentationGrade:'Original',atmosphere:'Off'});
+  e.p.effects.updateAtmosphere=()=>{throw new Error('Off atmosphere must not allocate or update a producer')};
+  await e.p._drain(scene);
+  assert.equal(e.p.presentedFrames,1);assert.equal(e.state.failures,0);
+  assert(!e.events.includes('render:atmosphere'),'Off atmosphere skips its awaited stage');
+  e.p.close();assert(e.owned.every(r=>!r.live));
 }
 
 async function testRebuildCancellation(){
@@ -119,7 +131,7 @@ async function testRebuildCancellation(){
 }
 
 async function testUnexpectedFailuresStillReport(){
-  for(const name of ['gb','ambient','indirect']){
+  for(const name of ['gb','ambient','indirect','atmosphere']){
     const e=environment('render:'+name),scene=prepareRender(e),drain=e.p._drain(scene);await until(()=>e.state.entered);
     e.gate.reject(new Error('actual live '+name+' producer failure'));await drain;
     assert.equal(e.state.failures,1);assert.match(e.p.lastError,/actual live .* producer failure/);assert.equal(e.p.ready,false);assert.equal(e.p.closed,false);e.p.close();
@@ -129,6 +141,6 @@ async function testUnexpectedFailuresStillReport(){
 }
 
 (async()=>{
-  await testInitializationCancellation();await testRenderCancellation();await testRebuildCancellation();await testUnexpectedFailuresStillReport();
-  console.log('SM-505 PRESENTER LIFECYCLE PASS: 12 deferred initialization and 17 render cancellation boundaries (all original 15 plus ambient and indirect), streamed lighting, effects close, resize cancellation, live success, canonical post/top/overlay ordering, immutable grade inputs, closed-entry refusal and real-failure reporting');
+  await testInitializationCancellation();await testRenderCancellation();await testAtmosphereOffBypassesProducer();await testRebuildCancellation();await testUnexpectedFailuresStillReport();
+  console.log('SM-505 PRESENTER LIFECYCLE PASS: 12 deferred initialization and 18 render cancellation boundaries (all original 15 plus ambient, indirect and atmosphere), streamed lighting, effects close, resize cancellation, live success, canonical post/top/overlay ordering, immutable grade inputs, closed-entry refusal and real-failure reporting');
 })().catch(error=>{console.error(error?.stack||error);process.exit(1)});

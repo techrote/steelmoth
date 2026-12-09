@@ -293,6 +293,9 @@ def main() -> int:
             z.extractall(extract)
         unpack=extract/'steelmoth'
         required=[
+            'engine/webgpu_atmosphere.js','tools/validate_webgpu_atmosphere.js','tools/validate_webgpu_atmosphere_gpu.js',
+            'tools/validate_native_scene_clock.js','tools/native_effect_capture.js','tools/validate_native_effect_capture.py',
+            'tools/native_frame_timing.js','tools/validate_native_frame_timing.js','tools/run_native_frame_benchmark.py','tools/validate_native_frame_benchmark.py',
             'tools/validate_webgpu_dark_bloom_radius.js',
             'engine/webgpu_night_grade.js','engine/webgpu_scene_effects.js','tools/validate_native_night_grade.js','tools/validate_webgpu_scene_effects.js',
             'engine/webgpu_gtao_native.js','tools/native_gameplay_campaign.js','tools/run_native_gameplay_campaign.py','tools/native_stage_completion_probe.js','tools/run_native_gameplay_firefox.py','tools/validate_native_gameplay_firefox.py',
@@ -367,6 +370,11 @@ def main() -> int:
             report['baseline_crlf_entries_normalized']=sum_normalized
             report['baseline_sha256_errors']=sum_errors
             checks=[
+                ["node","tools/validate_native_scene_clock.js"],
+                ["node","tools/validate_webgpu_atmosphere.js"],
+                [sys.executable,"tools/validate_native_effect_capture.py"],
+                ["node","tools/validate_native_frame_timing.js"],
+                [sys.executable,"tools/validate_native_frame_benchmark.py"],
                 ['node','tools/validate_webgpu_dark_bloom_radius.js'],
                 ['node','tools/validate_native_night_grade.js'],
                 ['node','tools/validate_webgpu_scene_effects.js'],

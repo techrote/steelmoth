@@ -9,13 +9,13 @@
   const LEVELS=Object.freeze(['Off','Medium','High','Ultra']);
   const SHADOW_MODES=Object.freeze(['Raw','Detail','Soft']);
   const GRADES=Object.freeze(['Original','Night']);
-  const DEFAULTS=Object.freeze({gtao:'Off',ssgi:'Off',waterLighting:false,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Original'});
+  const DEFAULTS=Object.freeze({gtao:'Off',ssgi:'Off',atmosphere:'Off',waterLighting:false,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Original'});
   const clone=v=>v==null?v:JSON.parse(JSON.stringify(v));
   const finite=(v,f=0)=>Number.isFinite(Number(v))?Number(v):f;
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const level=v=>LEVELS.find(n=>n.toLowerCase()===String(v??'').toLowerCase())||'Off';
   function normalizeOptions(value={}){
-    return{gtao:level(value.gtao),ssgi:level(value.ssgi),
+    return{gtao:level(value.gtao),ssgi:level(value.ssgi),atmosphere:level(value.atmosphere),
       waterLighting:value.waterLighting===true,foliageLighting:value.foliageLighting===true,
       shadowEdges:SHADOW_MODES.find(n=>n.toLowerCase()===String(value.shadowEdges??DEFAULTS.shadowEdges).toLowerCase())||DEFAULTS.shadowEdges,
       presentationGrade:GRADES.find(n=>n.toLowerCase()===String(value.presentationGrade??DEFAULTS.presentationGrade).toLowerCase())||DEFAULTS.presentationGrade};
@@ -53,7 +53,7 @@
     return{GTAO:target?.SteelMothWebGPUGTAONative,Temporal:target?.SteelMothWebGPUGTAOReadback,
       GTAOQuality:target?.SteelMothWebGPUGTAOStabilization,SSGI:target?.SteelMothWebGPUSSGI,
       Forward:target?.SteelMothWebGPUForwardLighting,Lighting:target?.SteelMothWebGPULighting,
-      };
+      Atmosphere:target?.SteelMothWebGPUAtmosphere};
   }
   class WebGPUSceneEffects{
     constructor(options={}){
@@ -62,8 +62,8 @@
       this.width=Math.max(1,Math.round(options.width||640));this.height=Math.max(1,Math.round(options.height||360));
       this.api=options.api||defaultAPI(options.root||root);this.options=normalizeOptions();this.closed=false;this.generation=1;
       this.frameCount=0;this.invalidationCount=0;this.lastInvalidationReason='uninitialized';this._busy=false;this.lightRevision=0;
-      this.gtao=null;this.temporal=null;this.ssgi=null;this.previousLights=null;this.meta=null;this._direct=null;
-      this.worldScale=1;this.effective={gtao:false,ssgi:false};this.lastLightDiscontinuity=null;
+      this.gtao=null;this.temporal=null;this.ssgi=null;this.atmosphere=null;this.previousLights=null;this.meta=null;this._direct=null;
+      this.worldScale=1;this.effective={gtao:false,ssgi:false,atmosphere:false};this.lastLightDiscontinuity=null;
       const device=this.device;if(device.lost?.then)device.lost.then(()=>{if(this.device===device&&!this.closed)this.close();});
     }
     _assertOpen(){if(this.closed)throw new Error('Native effects coordinator is closed');}
@@ -75,13 +75,14 @@
       if(this.ssgi&&(previousOptions.gtao!==this.options.gtao||previousOptions.shadowEdges!==this.options.shadowEdges))this.ssgi.invalidate('direct-input-option-change');
       this.worldScale=clamp(finite(scene.settings?.worldScale,1),1/16,16);
       const lit=scene.settings?.lighting!==false;
-      this.effective={gtao:lit&&this.options.gtao!=='Off',ssgi:lit&&this.options.ssgi!=='Off'};
+      this.effective={gtao:lit&&this.options.gtao!=='Off',ssgi:lit&&this.options.ssgi!=='Off',atmosphere:lit&&this.options.atmosphere!=='Off'};
       if(!this.effective.gtao){this._drop('temporal');this._drop('gtao');}
       if(!this.effective.ssgi)this._drop('ssgi');
+      if(!this.effective.atmosphere)this._drop('atmosphere');
       const lights=this.api.Lighting?.buildCanonicalLights?.(scene,scene.settings||{})||[],current=lightState(lights,this.worldScale);
       const change=lightDiscontinuity(this.previousLights,current);if(change.reject)this.lightRevision++;
       this.previousLights=current;this.lastLightDiscontinuity=change;
-      const materialKeys=['lighting','emissive','ambient','normalStrength','heightStrength','roughnessScale','metalnessScale','materialAOStrength','pbrSpecular','selfShadowing','selfShadowBias','contactShadows','contactShadowStrength','shadows'];
+      const materialKeys=['lighting','emissive','ambient','normalStrength','heightStrength','roughnessScale','metalnessScale','materialAOStrength','pbrSpecularStrength','selfShadowing','selfShadowBias','contactShadows','contactShadowStrength','shadows'];
       const materialSignature=JSON.stringify([context.quality||'Medium',...materialKeys.map(key=>scene.settings?.[key]??null)]);
       if(this.materialSignature!==materialSignature){this.lightRevision++;this.materialSignature=materialSignature;}
       const camera=[scene.frame?.cameraRevision??'fixed-room',scene.frame?.logicalSize||[this.width,this.height],this.worldScale];
@@ -117,31 +118,43 @@
         return this.ssgi.bindings().composed;
       }finally{this._busy=false;}
     }
+    async updateAtmosphere(scene,hierarchy,gbuffer,dso){
+      this._assertOpen();if(!this.effective.atmosphere)return null;
+      if(this._busy)throw new Error('Native effects refuse overlapping atmosphere updates');this._busy=true;
+      try{
+        if(!this.api.Atmosphere?.WebGPUAtmosphere)throw new Error('Native atmosphere dependency is unavailable');
+        if(!this.atmosphere)this.atmosphere=new this.api.Atmosphere.WebGPUAtmosphere({device:this.device,queue:this.queue,width:this.width,height:this.height});
+        const source=this.atmosphere.sourceFromPaths(hierarchy,gbuffer,dso,scene,scene.settings||{});
+        await this.atmosphere.update(source,{enabled:true,quality:this.options.atmosphere,worldScale:this.worldScale,wait:false});this._assertOpen();
+        return this.atmosphere;
+      }finally{this._busy=false;}
+    }
+    encodeAtmosphere(encoder,targetView){this._assertOpen();return this.effective.atmosphere&&this.atmosphere?.valid?this.atmosphere.encode(encoder,targetView):false;}
     forwardSource(lighting,gbuffer,hierarchy,visibility,opaqueResolvedView){
       this._assertOpen();if(!this.api.Forward?.sourceFromPaths)throw new Error('Native forward lighting dependency is unavailable');
       return this.api.Forward.sourceFromPaths({lighting,gbuffer,hierarchy,visibility,ssgi:this.effective.ssgi?this.ssgi:null,opaqueResolvedView,worldScale:this.worldScale});
     }
     invalidate(reason='explicit'){
       this._assertOpen();this.invalidationCount++;this.lastInvalidationReason=String(reason);this.previousLights=null;this.meta=null;
-      for(const p of [this.gtao,this.temporal,this.ssgi ])p?.invalidate?.(reason);
+      for(const p of [this.gtao,this.temporal,this.ssgi,this.atmosphere])p?.invalidate?.(reason);
     }
     diagnostics(){
       return{schema:SCHEMA,closed:this.closed,extent:{width:this.width,height:this.height},generation:this.generation,options:clone(this.options),
         effective:{...this.effective},frameCount:this.frameCount,meta:clone(this.meta),lastLightDiscontinuity:clone(this.lastLightDiscontinuity),
         invalidationCount:this.invalidationCount,lastInvalidationReason:this.lastInvalidationReason,
-        gtao:this.gtao?.diagnostics?.()||null,temporal:this.temporal?.diagnostics?.()||null,ssgi:this.ssgi?.diagnostics?.()||null,
+        gtao:this.gtao?.diagnostics?.()||null,temporal:this.temporal?.diagnostics?.()||null,ssgi:this.ssgi?.diagnostics?.()||null,atmosphere:this.atmosphere?.diagnostics?.()||null,
         policy:'Independent opt-in effects; canonical native ownership and lights; one ambient composition; direct-only SSGI colour history; no Auto admission change.',
         historyPolicy:'Room/device/backend/camera changes reject history. Light topology, colour/energy/range discontinuities, movement over 6 authored units or cone turns over 6 degrees reject SSGI history. Small continuous light motion retains bounded one-frame colour donors.',
         targetHardwareEvidence:false};
     }
-    close(){if(this.closed)return;this.closed=true;this.generation++;for(const name of ['temporal','gtao','ssgi'])this._drop(name);this.previousLights=null;this.meta=null;this._direct=null;}
+    close(){if(this.closed)return;this.closed=true;this.generation++;for(const name of ['temporal','gtao','ssgi','atmosphere'])this._drop(name);this.previousLights=null;this.meta=null;this._direct=null;}
   }
   function createRuntime(options={}){
     const target=options.root||null,location=options.location||target?.location||null;
     let storage=options.storage||null;try{storage=storage||target?.localStorage||null;}catch(_error){}
     let selection=normalizeOptions(),source='default',revision=0;
     try{const saved=storage?.getItem?.(STORAGE_KEY);if(saved){selection=normalizeOptions(JSON.parse(saved));source='storage';}}catch(_error){}
-    try{const query=new URLSearchParams(location?.search||''),read={gtao:'webgpuGTAO',ssgi:'webgpuSSGI',waterLighting:'webgpuWaterLighting',foliageLighting:'webgpuFoliageLighting',shadowEdges:'webgpuShadowEdges',presentationGrade:'webgpuPresentationGrade'};
+    try{const query=new URLSearchParams(location?.search||''),read={gtao:'webgpuGTAO',ssgi:'webgpuSSGI',atmosphere:'webgpuAtmosphere',waterLighting:'webgpuWaterLighting',foliageLighting:'webgpuFoliageLighting',shadowEdges:'webgpuShadowEdges',presentationGrade:'webgpuPresentationGrade'};
       for(const [name,key]of Object.entries(read))if(query.has(key)){const value=query.get(key);selection[name]=/Lighting$/.test(name)?value==='1'||value==='true':value;source='query';}
       selection=normalizeOptions(selection);
     }catch(_error){}
@@ -159,7 +172,7 @@
         let section=doc.querySelector('#webgpuEffectsSettings');
         if(!section){
           section=doc.createElement('section');section.id='webgpuEffectsSettings';const title=doc.createElement('h3');title.textContent='WEBGPU EFFECTS';section.appendChild(title);
-          for(const [name,label,choices]of [['gtao','Ambient occlusion',LEVELS],['ssgi','Indirect light',LEVELS],['shadowEdges','Shadow edges',SHADOW_MODES],['presentationGrade','Night visibility',GRADES]]){
+          for(const [name,label,choices]of [['gtao','Ambient occlusion',LEVELS],['ssgi','Indirect light',LEVELS],['atmosphere','Flashlight atmosphere',LEVELS],['shadowEdges','Shadow edges',SHADOW_MODES],['presentationGrade','Night visibility',GRADES]]){
             const row=doc.createElement('label');row.textContent=label+' ';const select=doc.createElement('select');select.id='webgpuEffect_'+name;
             for(const choice of choices){const option=doc.createElement('option');option.value=choice;option.textContent=choice;select.appendChild(option);}
             select.addEventListener('change',()=>runtime.setOptions({[name]:select.value},{source:'ui'}));row.appendChild(select);section.appendChild(row);

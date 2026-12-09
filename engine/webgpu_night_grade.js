@@ -26,7 +26,7 @@
     return{schema:SCHEMA,mode,authored:{shadowLift:finite(settings.shadowLift,-.10),contrast:finite(settings.contrast,1.12)},
       effective:{shadowLift:finite(effective.shadowLift,-.10),contrast:finite(effective.contrast,1.12)},
       policy:'Native post only; Night neutralizes negative shadow lift and contrast above one. Other authored controls and all WebGL2 settings remain unchanged.',
-      addsSceneLight:false,raisesTrueBlack:false};
+      addsSceneLight:false,addsBlackOffset:false};
   }
   return{SCHEMA,MODES,apply,diagnostics};
 });

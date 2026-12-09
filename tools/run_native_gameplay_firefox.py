@@ -28,6 +28,15 @@ from run_native_gameplay_campaign import (PRELOAD, sha, source_equal, source_ide
 ROOT = Path(__file__).resolve().parents[1]
 PRELOAD_URL = '/__native_gameplay_firefox_observer__/preload.js'
 
+FIREFOX_CONSOLE_OBSERVER = r"""
+globalThis.__smNativeFirefoxConsole=[];
+(()=>{const original=console.error;console.error=function(...values){
+  const text=values.map(value=>{try{return String(value?.stack||value?.message||value)}catch(_){return '<unprintable>'}}).join(' ');
+  __smNativeFirefoxConsole.push(text.slice(0,4000));if(__smNativeFirefoxConsole.length>32)__smNativeFirefoxConsole.shift();
+  return original.apply(this,values);
+}})();
+"""
+
 
 def observer_payload(root):
     original = (root / 'index.html').read_bytes()
@@ -36,7 +45,7 @@ def observer_payload(root):
         raise ValueError('ordinary index has no head insertion point')
     tag = ('\n<script src="' + PRELOAD_URL + '"></script>\n').encode('ascii')
     served = original[:marker.end()] + tag + original[marker.end():]
-    preload = PRELOAD.encode('utf-8')
+    preload = (PRELOAD + '\n' + FIREFOX_CONSOLE_OBSERVER).encode('utf-8')
     return {'index': served, 'preload': preload, 'identity': {
         'originalIndexSha256': hashlib.sha256(original).hexdigest(),
         'servedIndexSha256': hashlib.sha256(served).hexdigest(),
@@ -200,7 +209,7 @@ def run(args, out, report):
         report['localUrl'] = f'http://127.0.0.1:{server.server_port}/index.html?{query}'
         session.call(driver.set_page_load_timeout, min(60, session.remaining()))
         session.call(driver.get, report['localUrl'])
-        session.wait("document.body?.dataset.ready==='1' && !!globalThis.game?.renderSceneBridge && !!globalThis.steelMothBackendRuntime",
+        session.wait("(()=>{const body=document.body;if(!globalThis.game && body?.querySelector('pre') && body.innerText.includes('could not start'))throw new Error('Ordinary game startup: '+body.innerText.slice(0,3000));return body?.dataset.ready==='1' && !!globalThis.game?.renderSceneBridge && !!globalThis.steelMothBackendRuntime})()",
                      'ordinary Firefox game/bootstrap')
         if args.backend == 'webgpu':
             session.wait("""(()=>{const r=steelMothBackendRuntime;return r.presentationBackend==='webgpu'||String(r.status).startsWith('fallback')})()""",
@@ -273,7 +282,7 @@ webgl2:e?gl.getParameter(e.UNMASKED_RENDERER_WEBGL):null}})()""")
         if session:
             try:
                 session.deadline = time.monotonic() + 10
-                report['failureState'] = session.evaluate("({runtime:globalThis.steelMothBackendRuntime?.diagnostics?.(),game:globalThis.game?.diagnostics?.(),campaign:globalThis.nativeCampaign?.report,errors:globalThis.__smNativeCampaignErrors||[]})")
+                report['failureState'] = session.evaluate("({runtime:globalThis.steelMothBackendRuntime?.diagnostics?.(),game:globalThis.game?.diagnostics?.(),campaign:globalThis.nativeCampaign?.report,errors:globalThis.__smNativeCampaignErrors||[],consoleErrors:globalThis.__smNativeFirefoxConsole||[],document:{ready:document.body?.dataset.ready||null,title:document.title,text:(document.body?.innerText||'').slice(0,6000),navigatorGPU:!!navigator.gpu}})")
                 report['captures'].append(capture(session, out, 'failure-preserved'))
             except Exception as error:
                 report['failureCaptureError'] = str(error)
@@ -344,9 +353,12 @@ def main():
         except Exception as error:
             report['ok'] = False; report['sourceError'] = str(error)
         report['durationSeconds'] = time.monotonic() - started
+        log = out / 'geckodriver.log'
+        report['browserLogTail'] = log.read_text(errors='replace')[-6000:] if log.is_file() else ''
         write_json(out / 'report.json', report)
         files = sorted(p for p in out.rglob('*') if p.is_file() and p.name != 'SHA256SUMS.txt')
         (out / 'SHA256SUMS.txt').write_text(''.join(f'{sha(p)}  {p.relative_to(out).as_posix()}\n' for p in files), encoding='utf-8')
+    failure = report.get('failureState') or {}
     campaign = report.get('campaign') or (report.get('failureState') or {}).get('campaign') or {}
     print('NATIVE_FIREFOX_GAMEPLAY_JSON ' + json.dumps({
         'ok': report['ok'], 'sourceCommit': (report.get('source') or {}).get('commit'),
@@ -355,6 +367,9 @@ def main():
         'nativeCapability': report.get('nativeCapability'), 'fallbackGameplayPassed': report.get('fallbackGameplayPassed', False),
         'rooms': len(campaign.get('rooms') or []), 'objectives': len(campaign.get('objectives') or []),
         'captures': len(report['captures']), 'error': str(report.get('error', report.get('sourceError', '')))[:4000],
+        'bootstrapDocument': failure.get('document'),
+        'pageConsoleErrors': (failure.get('consoleErrors') or [])[-8:],
+        'browserLogTail': report['browserLogTail'],
         'recentChecks': [{'name': item.get('name'), 'ok': item.get('ok')} for item in (campaign.get('checks') or [])[-12:]]}), flush=True)
     if report['ok']:
         return 0

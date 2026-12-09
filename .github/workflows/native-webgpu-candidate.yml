@@ -86,6 +86,52 @@ jobs:
           name: native-stage-probe-${{ github.run_id }}
           path: artifacts/native-stage-probe
           if-no-files-found: error
+  effects:
+    name: Matched ordinary-game graphics captures
+    needs: [interop, presentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: python tools/run_native_gameplay_campaign.py --mode effects --effect-room 1 --adapter software --software-profile ${{ needs.interop.outputs.software_profile }} --backend webgpu --out artifacts/native-effects --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-effects-${{ github.run_id }}
+          path: artifacts/native-effects
+          if-no-files-found: error
+
+  matched-timing:
+    name: Matched GPU command timing (room ${{ matrix.room }})
+    needs: [interop, presentation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        room: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r tools/requirements-ci.txt
+      - run: python tools/run_native_frame_benchmark.py --room ${{ matrix.room }} --software-profile ${{ needs.interop.outputs.software_profile }} --warmup 10 --samples 30 --repeats 3 --out artifacts/native-timing-room-${{ matrix.room }} --timeout 1800
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-matched-timing-room-${{ matrix.room }}-${{ github.run_id }}
+          path: artifacts/native-timing-room-${{ matrix.room }}
+          if-no-files-found: error
+
   campaign:
     name: Nine-room native WebGPU campaign
     needs: [interop, presentation]
@@ -209,7 +255,7 @@ jobs:
               raise SystemExit('Installed Firefox unavailable')
           assets=SeleniumManager().binary_paths(['--browser','firefox','--browser-path',str(browser)])
           driver=pathlib.Path(assets['driver_path'])
-          command=[sys.executable,'tools/run_native_gameplay_firefox.py','--browser',str(browser),'--geckodriver',str(driver),'--backend','${{ matrix.backend }}','--mode','${{ matrix.mode }}','--out','artifacts/firefox-${{ matrix.backend }}','--timeout','1800']
+          command=[sys.executable,'tools/run_native_gameplay_firefox.py','--browser',str(browser),'--geckodriver',str(driver),'--window-mode','windowed','--backend','${{ matrix.backend }}','--mode','${{ matrix.mode }}','--out','artifacts/firefox-${{ matrix.backend }}','--timeout','1800']
           result=subprocess.run(command,check=False)
           if result.returncode==2:
               print('FIREFOX NATIVE UNSUPPORTED: fallback evidence retained; this is not native WebGPU qualification.')

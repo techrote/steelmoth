@@ -69,8 +69,9 @@ class EvaluatorPackagingTests(unittest.TestCase):
         self.assertEqual(command[1], 'build')
         stage = Path(kwargs['cwd'])
         self.assertNotEqual(stage, self.root)
-        self.assertEqual((stage / 'tools/native_evaluator/main.go').read_bytes(),
-                         (self.root / 'tools/native_evaluator/main.go').read_bytes())
+        committed = self.real_run(['git', '-C', str(self.root), 'show', 'HEAD:tools/native_evaluator/main.go'],
+                                  capture_output=True, check=True).stdout
+        self.assertEqual((stage / 'tools/native_evaluator/main.go').read_bytes(), committed)
         self.assertEqual(kwargs['env']['CGO_ENABLED'], '0')
         self.assertEqual(kwargs['env']['GOTOOLCHAIN'], 'local')
         output = Path(command[command.index('-o') + 1])
@@ -236,6 +237,28 @@ class EvaluatorPackagingTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'ZIP source mismatch'):
                 self.build('corrupt.zip')
         self.assertFalse((self.base / 'corrupt.zip').exists())
+
+
+    def test_clean_crlf_checkout_still_packages_exact_committed_bytes(self):
+        self.git('config', 'core.autocrlf', 'true')
+        name = 'tools/native_evaluator/main.go'
+        source = self.root / name
+        original = source.read_bytes()
+        self.assertIn(b'\n', original)
+        source.write_bytes(original.replace(b'\n', b'\r\n'))
+        # Refresh the index after changing conversion settings. Git must
+        # normalize the working copy back to exactly the existing HEAD blob.
+        self.git('add', '--', name)
+        self.assertEqual(self.git('rev-parse', ':' + name), self.git('rev-parse', 'HEAD:' + name))
+        self.assertEqual(self.git('status', '--porcelain=v1', '--untracked-files=no'), '')
+        report = self.build('crlf.zip')
+        with zipfile.ZipFile(report['archive']) as archive:
+            prefix = 'steelmoth-native-evaluator/'
+            value = json.loads(archive.read(prefix + 'EVALUATOR_SOURCE.json'))
+            self.assertEqual(archive.read(prefix + name), original)
+            self.assertEqual(value['source']['fileSha256'][name], hashlib.sha256(original).hexdigest())
+            self.assertNotEqual(value['source']['checkoutFileSha256'][name], value['source']['fileSha256'][name])
+            self.assertEqual(value['source']['gitBlobSha1'][name], self.git('rev-parse', 'HEAD:' + name))
 
     def test_false_go_program_cannot_build_evaluator(self):
         def non_go(command, **kwargs):

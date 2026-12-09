@@ -7,6 +7,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PY = sys.executable
 
 CHECKS = [
+    ("native-scene-clock", "regression", ["node", "tools/validate_native_scene_clock.js"]),
+    ("native-atmosphere", "regression", ["node", "tools/validate_webgpu_atmosphere.js"]),
+    ("native-effects-capture", "regression", [PY, "tools/validate_native_effect_capture.py"]),
+    ("native-frame-timing", "regression", ["node", "tools/validate_native_frame_timing.js"]),
+    ("native-frame-evidence", "regression", [PY, "tools/validate_native_frame_benchmark.py"]),
     ("native-dark-bloom-radius", "regression", ["node", "tools/validate_webgpu_dark_bloom_radius.js"]),
     ("native-night-grade", "regression", ["node", "tools/validate_native_night_grade.js"]),
     ("native-scene-effects", "regression", ["node", "tools/validate_webgpu_scene_effects.js"]),

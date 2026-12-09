@@ -58,21 +58,61 @@ def source_identity(root, extra_observers=()):
     files = {p for pattern in ('engine/*.js', 'game_data/*.json', 'assets/generated/**/*', 'icons/**/*')
              for p in root.glob(pattern) if p.is_file()}
     files.update(root / name for name in ('index.html', 'style.css', 'webapp.js', 'sw.js',
-                                        'manifest.webmanifest', 'DEPLOYMENT_MANIFEST.json'))
+                                        'manifest.webmanifest', 'DEPLOYMENT_MANIFEST.json', 'game_manifest.json', 'WEBAPP_VERSION.txt'))
     result = {'runtimeFileSha256': {p.relative_to(root).as_posix(): sha(p) for p in sorted(files)},
               'observerSha256': {name: sha(ROOT / 'tools' / name) for name in
                                 ('native_gameplay_campaign.js', 'run_native_gameplay_campaign.py') + tuple(extra_observers)},
               'boundary': 'Runtime asset hashes identify the exact served candidate; observer hashes identify the injected controller and runner. No fixture scene is substituted.'}
+    verified_checkout = False
     try:
-        result.update(commit=git('rev-parse', 'HEAD'), tree=git('rev-parse', 'HEAD^{tree}'),
-                      status=git('status', '--porcelain=v1', '--untracked-files=all'))
+        if Path(git('rev-parse', '--show-toplevel')).resolve() == Path(root).resolve():
+            result.update(commit=git('rev-parse', 'HEAD'), tree=git('rev-parse', 'HEAD^{tree}'),
+                          status=git('status', '--porcelain=v1', '--untracked-files=all'))
+            verified_checkout = True
     except subprocess.CalledProcessError:
-        result.update(commit=None, tree=None, status='extracted evaluator; file hashes authoritative')
+        pass
+    if not verified_checkout:
+        result.update(commit=None, tree=None, status='extracted runtime; file hashes authoritative')
+        external = root / 'NATIVE_SOURCE_IDENTITY.json'
+        embedded = root / 'EVALUATOR_SOURCE.json'
+        if external.is_file():
+            manifest = json.loads(external.read_text(encoding='utf-8'))
+            if manifest.get('schema') != 'steelmoth-runtime-snapshot/v1' or manifest.get('repository') != 'techrote/steelmoth':
+                raise ValueError('unrecognized external runtime identity manifest')
+            for key in ('commit', 'tree'):
+                value = manifest.get(key)
+                if not isinstance(value, str) or len(value) != 40 or any(c not in '0123456789abcdef' for c in value):
+                    raise ValueError('external runtime identity missing exact ' + key)
+            for name, expected in result['runtimeFileSha256'].items():
+                recorded = (manifest.get('files') or {}).get(name) or {}
+                payload = (root / name).read_bytes()
+                blob = hashlib.sha1(b'blob ' + str(len(payload)).encode('ascii') + b'\0' + payload).hexdigest()
+                if recorded.get('sha256') != expected or recorded.get('gitBlobSha1') != blob:
+                    raise ValueError('external Git blob/runtime identity mismatch: ' + name)
+            result.update(commit=manifest['commit'], tree=manifest['tree'],
+                          status='external GitHub tree/blob manifest; no local Git checkout',
+                          identityManifestSha256=sha(external),
+                          sourceProvenance={'kind':'externally-verified-runtime-snapshot',
+                                            'manifest':'NATIVE_SOURCE_IDENTITY.json',
+                                            'runtimeFilesVerified':len(result['runtimeFileSha256']),
+                                            'boundary':'Exact runtime bytes checked against supplied Git blob identities. Commit/tree association was verified externally, not inferred from a local Git repository.'})
+        elif embedded.is_file():
+            manifest = json.loads(embedded.read_text(encoding='utf-8'))
+            source = manifest.get('source') or {}
+            if manifest.get('schema') != 'steelmoth-native-evaluator/v1':
+                raise ValueError('unrecognized embedded evaluator identity')
+            for name, expected in result['runtimeFileSha256'].items():
+                if (source.get('fileSha256') or {}).get(name) != expected:
+                    raise ValueError('extracted evaluator/runtime source mismatch: ' + name)
+            result.update(commit=source.get('commit'), tree=source.get('tree'),
+                          status='extracted evaluator; embedded exact-source runtime hashes verified',
+                          identityManifestSha256=sha(embedded),
+                          sourceProvenance={'kind':'verified-extracted-evaluator','manifest':'EVALUATOR_SOURCE.json'})
     return result
 
 
 def source_equal(before, after):
-    return all(before.get(key) == after.get(key) for key in ('commit', 'tree', 'runtimeFileSha256', 'observerSha256'))
+    return all(before.get(key) == after.get(key) for key in ('commit', 'tree', 'runtimeFileSha256', 'observerSha256', 'identityManifestSha256'))
 
 
 def validate_campaign(payload, requested):
@@ -161,6 +201,143 @@ SOFTWARE_PROFILES = {
 }
 
 
+
+def validate_effect_capture(payload):
+    """Reject missing, nonmatching or overstated native effect evidence."""
+    errors = []
+    expected = {
+        'original': {'gtao': 'Off', 'ssgi': 'Off', 'atmosphere': 'Off', 'waterLighting': False, 'foliageLighting': False, 'shadowEdges': 'Soft', 'presentationGrade': 'Original'},
+        'night': {'gtao': 'Off', 'ssgi': 'Off', 'atmosphere': 'Off', 'waterLighting': False, 'foliageLighting': False, 'shadowEdges': 'Soft', 'presentationGrade': 'Night'},
+    }
+    baseline = expected['night']
+    for name, change in (
+        ('shadow-raw', {'shadowEdges': 'Raw'}), ('shadow-detail', {'shadowEdges': 'Detail'}),
+        ('shadow-soft', {}), ('gtao-only', {'gtao': 'Medium'}), ('ssgi-only', {'ssgi': 'Medium'}),
+        ('water-only', {'waterLighting': True}), ('foliage-only', {'foliageLighting': True}),
+        ('atmosphere-only', {'atmosphere': 'Medium'}),
+        ('all-effects', {'gtao': 'Medium', 'ssgi': 'Medium', 'atmosphere': 'Medium', 'waterLighting': True, 'foliageLighting': True, 'shadowEdges': 'Detail'}),
+    ):
+        expected[name] = {**baseline, **change}
+    if payload.get('schema') != 'steelmoth-native-effects-capture/v1' or payload.get('ok') is not True or payload.get('controlsRestored') is not True:
+        errors.append('complete native capture and restored controls required')
+    for name in ('physicalAcceptance', 'visualAcceptance', 'performanceAcceptance'):
+        if payload.get(name) is not False:
+            errors.append('capture cannot assert ' + name)
+    identity = payload.get('identity') or {}
+    for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256', 'frozenHDRSha256'):
+        value = identity.get(key)
+        if not isinstance(value, str) or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+            errors.append('missing exact input hash ' + key)
+    cases = payload.get('cases') or []
+    if [item.get('name') for item in cases] != list(expected):
+        errors.append('all eleven independent native option cases required in order')
+    for item in cases:
+        name = item.get('name')
+        if item.get('options') != expected.get(name) or item.get('completedFrames') != 3:
+            errors.append('incorrect option isolation or completed frames: ' + str(name))
+        if item.get('extent') != identity.get('extent') or item.get('quality') != identity.get('quality'):
+            errors.append('native extent or quality changed: ' + str(name))
+        for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256'):
+            if item.get(key) != identity.get(key):
+                errors.append('input changed across native cases: ' + str(name) + '/' + key)
+        option_hash = hashlib.sha256(json.dumps(item.get('options'), sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        if item.get('optionsSha256') != option_hash:
+            errors.append('native option fingerprint mismatch: ' + str(name))
+        if not (item.get('capture') or {}).get('sha256'):
+            errors.append('actual compositor capture missing: ' + str(name))
+    grades = payload.get('gradePairs') or []
+    if [item.get('name') for item in grades] != ['grade-original', 'grade-night']:
+        errors.append('Original/Night optical pair missing')
+    for item in grades:
+        mode = 'Original' if item.get('name') == 'grade-original' else 'Night'
+        if item.get('kind') != 'frozen-HDR-production-post-and-all-overlays' or (item.get('options') or {}).get('presentationGrade') != mode:
+            errors.append('optical pair mode or production stage identity mismatch')
+        for key in ('sceneSha256', 'gameplaySha256', 'graphicsSha256'):
+            if item.get(key) != identity.get(key):
+                errors.append('optical pair source changed: ' + key)
+        if item.get('frozenHDRSha256') != identity.get('frozenHDRSha256') or item.get('queueCompleted') is not True:
+            errors.append('optical pair did not use one completed identical HDR source')
+        if not (item.get('capture') or {}).get('sha256'):
+            errors.append('optical pair actual capture missing')
+    return errors
+
+
+def effect_image_differences(payload, out):
+    from PIL import Image
+    import numpy as np
+    def pixels(item):
+        return np.asarray(Image.open(out / item['capture']['file']).convert('RGB'), dtype=np.int16)
+    cases = {item['name']: item for item in payload['cases']}
+    baseline = pixels(cases['night'])
+    result = {}
+    for name, item in cases.items():
+        current = pixels(item)
+        if current.shape != baseline.shape:
+            raise RuntimeError('effect screenshots have different actual extents')
+        absolute = np.abs(current - baseline)
+        changed = np.any(absolute != 0, axis=2)
+        result[name] = {'reference': 'night', 'pixels': int(changed.size),
+                        'changedPixels': int(changed.sum()), 'changedPercent': float(changed.mean() * 100),
+                        'meanAbsoluteRGB8': float(absolute.mean()), 'p95AbsoluteRGB8': float(np.percentile(absolute, 95))}
+    grades = {item['name']: item for item in payload['gradePairs']}
+    first, second = pixels(grades['grade-original']), pixels(grades['grade-night'])
+    if first.shape != second.shape:
+        raise RuntimeError('strict grade pair screenshot extents differ')
+    changed = np.any(first != second, axis=2)
+    result['frozen-hdr-night-vs-original'] = {'pixels': int(changed.size),
+        'changedPixels': int(changed.sum()), 'changedPercent': float(changed.mean() * 100),
+        'meanAbsoluteRGB8': float(np.abs(first-second).mean()),
+        'boundary': 'Pixel difference quantifies changed output only; it is not an art-quality acceptance metric.'}
+    return result
+
+
+def run_effect_captures(cdp, out, args, report):
+    journey = []
+    for index in range(args.effect_room):
+        checkpoint = cdp.evaluate(f'nativeCampaign.room({index})')
+        journey.append(checkpoint)
+        write_json(out / f'effects-journey-{index:02d}.json', checkpoint)
+        report['captures'].append(capture(cdp, out, f'effects-journey-{index:02d}-{checkpoint["key"]}'))
+        cdp.evaluate('nativeCampaign.next()')
+    cdp.evaluate("nativeCampaign.tap('Enter');nativeCampaign.render('ordinary effect room')")
+    report['effectJourney'] = journey
+    source = (ROOT / 'tools/native_effect_capture.js').read_text(encoding='utf-8')
+    (out / 'injected-effect-capture.js').write_text(source, encoding='utf-8')
+    cdp.evaluate(source)
+    cdp.evaluate('globalThis.nativeEffectCapture=new SteelMothNativeEffectCapture.NativeEffectCapture(nativeCampaign)')
+    captures = {}
+    result = None
+    try:
+        report['effectIdentity'] = cdp.evaluate('nativeEffectCapture.initialize()')
+        write_json(out / 'effects-frozen-ordinary-scene.json', cdp.evaluate('nativeEffectCapture.frozenScene'))
+        for mode in ('Original', 'Night'):
+            item = cdp.evaluate('nativeEffectCapture.grade(' + json.dumps(mode) + ')')
+            shot = capture(cdp, out, 'effects-' + item['name'])
+            captures[item['name']] = shot
+            report['captures'].append(shot)
+            write_json(out / ('effects-' + item['name'] + '.json'), {**item, 'capture': shot})
+        for name in cdp.evaluate('SteelMothNativeEffectCapture.cases.map(item=>item.name)'):
+            item = cdp.evaluate('nativeEffectCapture.fullCase(' + json.dumps(name) + ')')
+            shot = capture(cdp, out, 'effects-' + name)
+            captures[name] = shot
+            report['captures'].append(shot)
+            write_json(out / ('effects-' + name + '.json'), {**item, 'capture': shot})
+            print('NATIVE_EFFECT_CAPTURE_CASE_JSON ' + json.dumps({
+                'name': name, 'options': item['options'], 'completedFrames': item['completedFrames'],
+                'sceneSha256': item['sceneSha256'], 'pngSha256': shot['sha256']}), flush=True)
+    finally:
+        result = cdp.evaluate('nativeEffectCapture.close()')
+        for item in result.get('cases', []) + result.get('gradePairs', []):
+            item['capture'] = captures.get(item['name'])
+        report['effectCapture'] = result
+        write_json(out / 'effects-comparison.json', result)
+    failures = validate_effect_capture(result)
+    if failures:
+        raise RuntimeError('; '.join(failures))
+    result['pixelDifferences'] = effect_image_differences(result, out)
+    write_json(out / 'effects-comparison.json', result)
+
+
 def main():
     from diagnose_sm505_presentation import ObserverCDP
     from validate_webgpu_ssgi_browser import browser_path, stop_browser, wait_for_page
@@ -171,7 +348,8 @@ def main():
     parser.add_argument('--backend', choices=('webgpu', 'webgl2', 'auto'), default='webgpu')
     parser.add_argument('--adapter', choices=('software', 'default'), default='software')
     parser.add_argument('--software-profile', choices=tuple(SOFTWARE_PROFILES), default=None, help='Software profile; defaults to the pixel-qualified swiftshader-vulkan profile. baseline preserves the original failing environment for diagnosis')
-    parser.add_argument('--mode', choices=('presentation', 'campaign'), default='campaign')
+    parser.add_argument('--mode', choices=('presentation', 'campaign', 'effects'), default='campaign')
+    parser.add_argument('--effect-room', type=int, default=1, help='Authored room index reached through real campaign controls for --mode effects')
     parser.add_argument('--stage-probe', action='store_true', help='Diagnostic producer completion fences; serializes stages and is invalid for performance claims')
     parser.add_argument('--width', type=int, default=960)
     parser.add_argument('--height', type=int, default=540)
@@ -184,6 +362,10 @@ def main():
         parser.error('extent 320..3840 by 180..2160, timeout 30..3600, render interval 1..600 required')
     if args.adapter != 'software' and args.software_profile != 'baseline':
         parser.error('--software-profile requires --adapter software')
+    if not 0 <= args.effect_room <= 8:
+        parser.error('--effect-room must be between 0 and 8')
+    if args.mode == 'effects' and args.backend != 'webgpu':
+        parser.error('--mode effects requires --backend webgpu')
     root, out = args.root.resolve(), args.out.resolve()
     if out.exists():
         parser.error('--out must be new; preserve original attempts')
@@ -195,12 +377,13 @@ def main():
                                 'adapterRequest': args.adapter, 'softwareProfile': args.software_profile if args.adapter == 'software' else None,
                                 'width': args.width, 'height': args.height,
                                 'dpr': 1, 'mode': args.mode, 'seed': 1397572098,
-                                'stageCompletionProbe': args.stage_probe},
+                                'stageCompletionProbe': args.stage_probe,
+                                'effectRoom': args.effect_room if args.mode == 'effects' else None},
               'host': {'platform': platform.platform(), 'processor': platform.processor()},
               'captures': [], 'physicalAcceptance': False, 'performanceAcceptance': False,
               'boundary': 'Actual ordinary-game browser screenshots and authored campaign regression. Default-adapter execution is not automatically physical-target qualification. Software durations are not GPU-performance acceptance.'}
     cdp = proc = server = None
-    extra_observers = ('native_stage_completion_probe.js',) if args.stage_probe else ()
+    extra_observers = (('native_stage_completion_probe.js',) if args.stage_probe else ()) + (('native_effect_capture.js',) if args.mode == 'effects' else ())
     started = time.monotonic()
     try:
         report['source'] = source_identity(root, extra_observers)
@@ -255,6 +438,8 @@ def main():
                     report['captures'].append(capture(cdp, out, '00-ordinary-startup-' + expected_backend))
                     report['controlsAndMovement'] = cdp.evaluate('nativeCampaign.modalAndInputChecks()')
                     report['captures'].append(capture(cdp, out, '00-controls-and-movement-' + expected_backend))
+                    if args.mode == 'effects':
+                        run_effect_captures(cdp, out, args, report)
                     if args.mode == 'campaign':
                         for room_index in range(9):
                             checkpoint = cdp.evaluate(f'nativeCampaign.room({room_index})')
@@ -369,7 +554,7 @@ def main():
             'adapter': report.get('adapter'), 'configuration': report['configuration'],
             'rooms': len((report.get('campaign') or {}).get('rooms') or []),
             'objectives': len((report.get('campaign') or {}).get('objectives') or []),
-            'captures': len(report['captures']), 'sourceUnchanged': report.get('sourceUnchanged'),
+            'captures': len(report['captures']), 'effectCases': len((report.get('effectCapture') or {}).get('cases') or []), 'sourceUnchanged': report.get('sourceUnchanged'),
             'deviceLossFallback': (report.get('deviceLoss') or {}).get('runtime', {}).get('presentationBackend')}))
     return 0 if report['ok'] else 1
 

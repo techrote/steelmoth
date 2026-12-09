@@ -135,3 +135,5 @@ The root/foot authority, per-pixel ownership representation, shared depth hierar
 Historical context in `RAG_REFERENCE_STEELMOTH.md` remains useful for intent and provenance, but source-level implementation claims should defer to the imported code, its validation records, the SM-004 audit, implemented subsystem contracts, and current verification reports.
 
 - [Native WebGPU Renaissance 001](NATIVE_WEBGPU_RENAISSANCE_001.md) — cumulative Draft/HOLD candidate, ordinary-game evidence and remaining admission gates.
+
+- [Native matched GPU benchmark](NATIVE_WEBGPU_MATCHED_BENCHMARK.md): exact ordinary-scene command timing, output identity and explicit software/physical boundaries.

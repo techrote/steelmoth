@@ -36,7 +36,10 @@ and owner acceptance remain required before release/default promotion.
 `EVALUATOR_SOURCE.json` records the exact Git commit/tree and SHA-256 of every
 packaged source/runtime file, launcher executable, and launcher build toolchain.
 `SHA256SUMS.txt` provides an independent extraction inventory. Runtime engine,
-map and image bytes are copied from that committed source without rewriting.
+map and image bytes come directly from the exact committed Git blobs. Windows
+checkout CRLF conversion and other checkout filters cannot alter packaged
+runtime bytes. Committed BAT line endings are retained. Git blob IDs and the
+separate checkout hashes are recorded; checkout hashes detect build-time drift.
 The launcher itself is compiled from `tools/native_evaluator/main.go`, included
 with its tests. All runtime JavaScript source is included. The manifest also
 records the traversed ordinary HTML/module/data/atlas dependency graph, so a
@@ -71,7 +74,7 @@ hard link. A concurrent publisher cannot overwrite an existing candidate.
 The executable is compiled from the verified staged Go source that is included
 in the ZIP. The archive includes the matching engine/launcher source.
 
-Run the 14 adversarial Python packaging tests with:
+Run the 15 adversarial Python packaging tests with:
 
 ```text
 python tools/validate_native_evaluator.py
@@ -79,7 +82,8 @@ python tools/validate_native_evaluator.py
 
 These tests exercise missing dependencies, link/path aliases, dirty sources,
 source drift, deterministic inventories, archive corruption and publication
-races. They stub Go compilation to isolate packaging behavior; the actual clean
+races, including a clean CRLF checkout that must still package the original Git
+blob bytes. They stub Go compilation to isolate packaging behavior; the actual clean
 build and Go HTTP tests separately compile and execute the launcher.
 
 Run the launcher HTTP/integrity tests on Linux/macOS with:

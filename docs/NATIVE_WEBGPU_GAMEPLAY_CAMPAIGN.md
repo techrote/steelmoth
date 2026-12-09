@@ -131,3 +131,45 @@ own terms. No case claims physical GPU, performance or owner acceptance.
 
 Run `python tools/validate_native_gameplay_firefox.py` for the five observer and
 capability negative controls. These do not substitute for browser execution.
+
+## Matched ordinary native effect captures
+
+Run the real controller to an authored room, then compare isolated native options:
+
+```text
+python tools/run_native_gameplay_campaign.py --adapter software --backend webgpu --mode effects --effect-room 1 --out artifacts/native-effects --timeout 1800
+```
+
+Room indices are zero based. Room 1 is Wet Relay; the controller reaches it by
+completing room 0's real objectives and walking through its door. It then holds
+the actual gameplay position, state, authored graphics, camera, native extent,
+quality and logical time. There is no fixture or teleport. Every full case
+replays the same captured ordinary RenderScene through the production presenter.
+
+The eleven cases are Original grade, Night grade, Raw/Detail/Soft shadow edges,
+GTAO only, SSGI only, water lighting only, foliage lighting only, atmosphere only,
+and their
+combined Medium configuration. Effect cases use Night grade for readability.
+Histories are explicitly invalidated before three completed frames, retaining
+real prior direct-colour donors for SSGI. Each case has a compositor PNG, native
+option fingerprint, common scene/gameplay/authored-quality hashes and complete
+producer diagnostics. `effects-frozen-ordinary-scene.json` retains the actual
+captured scene. Pixel differences against the Night baseline describe changed
+output; they do not approve its artistic quality.
+
+A separate strict Original/Night optical pair copies the actual composed
+RGBA16F HDR world once and hashes its exact bytes. Both captures replay the
+production post pass and every original GPU post/effect/top/objective/guide
+layer from that identical input. These observer submissions are separately
+labelled; they do not increment or impersonate complete presenter frames and
+are not full-frame performance samples. Original native options are restored
+and the observer-owned HDR texture is destroyed after capture.
+
+Changing effects or grade changes quality. These comparisons cannot establish
+an optimization speedup at matched quality. Such timing requires identical
+scene/settings and separate raw GPU/host timing evidence. Physical performance
+and owner acceptance remain false in all capture reports.
+
+`python tools/validate_native_effect_capture.py` runs seven negative controls
+for scene/quality drift, missing cases/captures, wrong effect isolation,
+uncompleted frames and false acceptance claims.

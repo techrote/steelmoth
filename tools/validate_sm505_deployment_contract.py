@@ -13,9 +13,9 @@ def main():
     sw=read('sw.js'); manifest=json.loads(read('DEPLOYMENT_MANIFEST.json'))
     deploy=read('DEPLOY.md'); readme=read('README_WEBAPP.md')
     index=read('index.html'); webapp=read('webapp.js'); device=read('engine/webgpu_device.js')
-    revision='small-machine-web-v1.2.3-r31'; assets='renaissance-001-1'
-    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r31 cache',errors)
-    need(manifest.get('distribution_revision')==31,'distribution_revision must be 31',errors)
+    revision='small-machine-web-v1.2.3-r32'; assets='renaissance-001-2'
+    need(f"const CACHE = '{revision}'" in sw,'service worker must identify the cumulative r32 cache',errors)
+    need(manifest.get('distribution_revision')==32,'distribution_revision must be 32',errors)
     need(manifest.get('service_worker_cache')==revision,'manifest/cache disagreement',errors)
     need(manifest.get('renderer_candidate')=='native-webgpu-renaissance-001','native candidate identity missing',errors)
     need(manifest.get('renderer_presentation_asset_revision')==assets,'native presentation revision missing',errors)
@@ -24,7 +24,7 @@ def main():
     need("const AUTO_WEBGPU_ENABLED=false" in device,'source Auto admission gate changed',errors)
     for path in [f'engine/game.js?v={assets}',f'webapp.js?v={assets}']:
         need(path in sw and path in index,f'entry asset revision disagrees: {path}',errors)
-    for name in ['webgl2_scene_adapter','webgpu_scene_presenter','backend_runtime','webgpu_gtao_native','webgpu_night_grade','webgpu_scene_effects']:
+    for name in ['webgl2_scene_adapter','webgpu_scene_presenter','backend_runtime','webgpu_gtao_native','webgpu_night_grade','webgpu_scene_effects','webgpu_atmosphere']:
         path=f'engine/{name}.js?v={assets}'
         need(path in sw and path in webapp,f'presentation import/cache disagrees: {path}',errors)
     for name in ['webgpu_gtao','webgpu_gtao_readback','webgpu_ssgi']:
@@ -37,11 +37,11 @@ def main():
         defaults=json.loads(run.stdout) if run.returncode==0 else {}
     except ValueError:
         defaults={}
-    need(defaults=={'gtao':'Off','ssgi':'Off','waterLighting':False,'foliageLighting':False,'shadowEdges':'Soft','presentationGrade':'Original'},'optional effects must remain independent and opt-in; inherited baseline defaults changed',errors)
+    need(defaults=={'gtao':'Off','ssgi':'Off','waterLighting':False,'foliageLighting':False,'atmosphere':'Off','shadowEdges':'Soft','presentationGrade':'Original'},'optional effects must remain independent and opt-in; inherited baseline defaults changed',errors)
     if errors:
         print('NATIVE DEPLOYMENT CONTRACT FAIL',file=sys.stderr)
         for error in errors: print(' -',error,file=sys.stderr)
         return 1
-    print('NATIVE DEPLOYMENT CONTRACT PASS: r31 import/cache/manifest coherence, opt-in native effects, exact baseline defaults, Draft/HOLD and unchanged Auto gate')
+    print('NATIVE DEPLOYMENT CONTRACT PASS: r32 import/cache/manifest coherence, opt-in native effects, exact baseline defaults, Draft/HOLD and unchanged Auto gate')
     return 0
 if __name__=='__main__': raise SystemExit(main())

@@ -11,6 +11,13 @@
   const clone=value=>{if(value==null)return value;if(typeof structuredClone==='function'){try{return structuredClone(value)}catch(_e){}}return JSON.parse(JSON.stringify(value))};
   const strip=(record,keys)=>{const out={};for(const [k,v] of Object.entries(record||{}))if(!keys.has(k))out[k]=clone(v);return out};
 
+  function renderTimeMs(guide,water,grass,foliage){
+    // Game.render(now) puts now/1000 on these descriptors. Reuse that authored
+    // render clock, including zero and frozen/replayed time; never sample wall time.
+    for(const descriptor of [guide,water,grass,foliage])if(typeof descriptor?.time==='number'&&Number.isFinite(descriptor.time))return descriptor.time*1000;
+    return null;
+  }
+
   class WebGL2SceneAdapter{
     constructor(renderer,originals){this.renderer=renderer;this.originals=originals}
     replaySprite(s){
@@ -73,7 +80,7 @@
       if(!this.active||this.disabled)return this.originals.end(...args);if(this.lastError)return this.fallback(args,new Error(this.lastError));
       try{
         const [grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone]=args;
-        const scene=this.builder.finalize({logicalSize:[640,360],grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone});
+        const scene=this.builder.finalize({logicalSize:[640,360],timeMs:renderTimeMs(guide,water,grass,foliage),grade,lights,occluders,settings,effects,guide,water,objectiveMarker,grass,foliage,playerCone});
         this.lastScene=scene;this.game.renderScene=scene;this.renderer.lastRenderScene=scene;if(root)root.steelMothLastRenderScene=scene;
         const runtime=this.game?.backendRuntime||root?.steelMothBackendRuntime;const consumed=runtime?.consumeScene?.(scene)===true;const result=consumed?scene:this.adapter.consume(scene);this.active=false;this.builder=null;this.pending=[];return result;
       }catch(error){return this.fallback(args,error)}
@@ -102,7 +109,7 @@
     return install;
   }
 
-  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable};
+  const api={CAPTURE_METHODS,WebGL2SceneAdapter,RenderSceneBridge,attachGame,installWhenGameAvailable,renderTimeMs};
   if(root&&root.window===root){root.SteelMothWebGL2SceneAdapter=api;installWhenGameAvailable(root)}
   return api;
 });

@@ -195,6 +195,33 @@ def runtime_graph(paths):
             'boundary': 'Static ordinary-game graph plus complete engine/data/generated directories; browser campaign execution qualifies dynamic behavior.'}
 
 
+
+def committed_sources(root, commit, paths):
+    """Resolve exact Git blobs, independently of platform checkout filters."""
+    result = subprocess.run(['git', '-C', str(root), 'ls-tree', '-r', '-z', '--full-tree', commit],
+                            check=True, capture_output=True, timeout=30)
+    objects = {}
+    for record in result.stdout.split(b'\0'):
+        if not record:
+            continue
+        metadata, raw_name = record.split(b'\t', 1)
+        mode, kind, object_id = metadata.split()
+        name = raw_name.decode('utf-8')
+        if name not in paths:
+            continue
+        if kind != b'blob' or mode not in (b'100644', b'100755'):
+            raise ValueError('committed package source must be a regular Git blob: ' + name)
+        objects[name] = object_id.decode('ascii')
+    if set(objects) != set(paths):
+        raise ValueError('package source is missing from the exact committed tree')
+    return objects
+
+
+def committed_bytes(root, object_id):
+    return subprocess.run(['git', '-C', str(root), 'cat-file', 'blob', object_id],
+                          check=True, capture_output=True, timeout=30).stdout
+
+
 def write_zip(stage, target, epoch):
     timestamp = dt.datetime.fromtimestamp(max(epoch, 315532800), dt.timezone.utc)
     date = (timestamp.year, timestamp.month, timestamp.day, timestamp.hour, timestamp.minute, timestamp.second)
@@ -225,7 +252,6 @@ def build(root, out, target):
     if out.exists() or out.suffix.lower() != '.zip':
         raise ValueError('output must be a new .zip path; preserve prior candidates')
     paths = source_files(root)
-    graph = runtime_graph(paths)
     tracked = set(git(root, 'ls-files').splitlines())
     untracked = [name for name in paths if name not in tracked]
     if untracked:
@@ -235,7 +261,9 @@ def build(root, out, target):
     commit = git(root, 'rev-parse', 'HEAD')
     tree = git(root, 'rev-parse', 'HEAD^{tree}')
     epoch = int(git(root, 'show', '-s', '--format=%ct', 'HEAD'))
-    source_hashes = {name: sha(path.read_bytes()) for name, path in paths.items()}
+    checkout_hashes = {name: sha(path.read_bytes()) for name, path in paths.items()}
+    objects = committed_sources(root, commit, paths)
+    source_hashes = {}
     go = shutil.which('go')
     if not go:
         raise ValueError('Go toolchain is needed to build the standalone launcher; it is not needed to play')
@@ -248,7 +276,10 @@ def build(root, out, target):
         stage = Path(temp) / 'stage'; stage.mkdir()
         for name, path in paths.items():
             destination = stage / name; destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(path.read_bytes())
+            payload = committed_bytes(root, objects[name])
+            destination.write_bytes(payload)
+            source_hashes[name] = sha(payload)
+        graph = runtime_graph({name: stage / name for name in paths})
         env = {**os.environ, 'GOOS': goos, 'GOARCH': goarch, 'CGO_ENABLED': '0',
                'GOTOOLCHAIN': 'local', 'GOWORK': 'off', 'GO111MODULE': 'off'}
         command = [go, 'build', '-trimpath', '-buildvcs=false', '-ldflags=-s -w',
@@ -265,7 +296,9 @@ def build(root, out, target):
         metadata = {
             'schema': 'steelmoth-native-evaluator/v1',
             'source': {'commit': commit, 'tree': tree, 'commitTimestamp': epoch,
-                       'fileSha256': source_hashes},
+                       'fileSha256': source_hashes, 'gitBlobSha1': objects,
+                       'checkoutFileSha256': checkout_hashes,
+                       'byteSource': 'exact committed Git blobs; checkout line endings/filters do not alter package bytes'},
             'files': dict(sorted(file_hashes.items())), 'runtimeGraph': graph,
             'launcher': {'target': target, 'executable': executable, 'sha256': file_hashes[executable],
                          'toolchain': toolchain, 'cgo': False,
@@ -278,7 +311,7 @@ def build(root, out, target):
         (stage / 'SHA256SUMS.txt').write_text(''.join(f'{digest}  {name}\n' for name, digest in sorted(file_hashes.items())) +
                                            f'{sha((stage / "EVALUATOR_SOURCE.json").read_bytes())}  EVALUATOR_SOURCE.json\n', encoding='utf-8')
         current_paths = source_files(root)
-        if commit != git(root, 'rev-parse', 'HEAD') or set(current_paths) != set(paths) or any(sha(path.read_bytes()) != source_hashes[name] for name, path in current_paths.items()):
+        if commit != git(root, 'rev-parse', 'HEAD') or set(current_paths) != set(paths) or any(sha(path.read_bytes()) != checkout_hashes[name] for name, path in current_paths.items()):
             raise ValueError('source changed during evaluator build')
         descriptor, staged_archive = tempfile.mkstemp(prefix='.' + out.stem + '-', suffix='.tmp', dir=out.parent)
         os.close(descriptor); staged_archive = Path(staged_archive)

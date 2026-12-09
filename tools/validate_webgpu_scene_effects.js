@@ -9,7 +9,7 @@ async function main(){
   same(E.normalizeOptions(),E.DEFAULTS,'new effects remain opt-in with original grade');
   const stored=new Map([[E.STORAGE_KEY,'{broken']]),storage={getItem:k=>stored.get(k),setItem:(k,v)=>stored.set(k,v)};
   const runtime=E.createRuntime({storage,location:{search:'?webgpuGTAO=High&webgpuSSGI=Medium&webgpuWaterLighting=1&webgpuPresentationGrade=Night'}});
-  same(runtime.settings(),{gtao:'High',ssgi:'Medium',waterLighting:true,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Night'},'valid query survives malformed old storage');
+  same(runtime.settings(),{gtao:'High',ssgi:'Medium',atmosphere:'Off',waterLighting:true,foliageLighting:false,shadowEdges:'Soft',presentationGrade:'Night'},'valid query survives malformed old storage');
   runtime.setOptions({gtao:'Off',foliageLighting:true},{persist:false});check(runtime.settings().ssgi==='Medium'&&runtime.settings().waterLighting,'effect controls are independent');
   same(runtime.diagnostics().autoWebGPUEnabled,false,'effects runtime never promotes Auto');
   same(E.lightState([lamp()],1),E.lightState(scene(3).lights,3),'native and authored light state agree');
@@ -47,6 +47,7 @@ async function main(){
   coordinator.beginFrame(scene(3),{gtao:'High',ssgi:'High'});check(coordinator.temporal.reason==='gtao-quality-change'&&coordinator.ssgi.reason==='direct-input-option-change','GTAO quality change rejects both affected histories');
   coordinator.beginFrame(scene(3),{gtao:'High',ssgi:'High',shadowEdges:'Detail'});check(coordinator.ssgi.reason==='direct-input-option-change','shadow reconstruction mode rejects direct colour history');
   const priorRevision=coordinator.meta.lightRevision,changedMaterial=scene(3);changedMaterial.settings.ambient=.3;coordinator.beginFrame(changedMaterial,{gtao:'High',ssgi:'High',shadowEdges:'Detail'});check(coordinator.meta.lightRevision!==priorRevision,'ambient/material change rejects donor radiance');
+  const priorSpecularRevision=coordinator.meta.lightRevision;changedMaterial.settings.pbrSpecularStrength=1.5;coordinator.beginFrame(changedMaterial,{gtao:'High',ssgi:'High',shadowEdges:'Detail'});check(coordinator.meta.lightRevision!==priorSpecularRevision,'actual pbrSpecularStrength setting rejects old direct-colour donors');
   coordinator.invalidate('room-change');check(!coordinator.temporal.valid&&!coordinator.ssgi.valid,'room changes invalidate both temporal histories');
   coordinator.beginFrame(scene(3),{});check(made.every(p=>p.closed)&&!coordinator.ambientProducer(),'Off releases all optional producers');
   same(await coordinator.resolveColour(lighting,gb,depth,visibility),base,'Off restores original cached direct view');
