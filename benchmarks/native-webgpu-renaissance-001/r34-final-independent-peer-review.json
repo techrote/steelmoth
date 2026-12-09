@@ -1,0 +1,219 @@
+{
+  "schema": "steelmoth-native-independent-integration-review/v2",
+  "reviewer": "qualification specialist",
+  "scope": "Reviewed exact r34 water, foliage and diagnostic-readback integration; subsequent hosted qualification binds the published candidate separately",
+  "runtimeQualified": false,
+  "physicalAcceptance": false,
+  "ownerAcceptance": false,
+  "autoPromotion": false,
+  "source": [
+    {
+      "path": "engine/webgl2_scene_adapter.js",
+      "sha": "7cf902277329cc55b4ead30548dc53c027b8676c"
+    },
+    {
+      "path": "engine/webgpu_scene_presenter.js",
+      "sha": "116b72581c3bfb1499ee986d91cce1f02afaf5e3"
+    },
+    {
+      "path": "tools/native_effect_capture.js",
+      "sha": "03e1b5f4705d9384c55584e87e6b5f5c21cab4fb"
+    },
+    {
+      "path": "tools/validate_sm505_foliage_snapshot.js",
+      "sha": "c2411c5621b76c5c11513e5a358263af6186107d"
+    },
+    {
+      "path": "tools/validate_native_water_capture.js",
+      "sha": "e83137989584f835737340e53dcfd0133c118fc9"
+    },
+    {
+      "path": "tools/validate_native_foliage_receiver_capture.js",
+      "sha": "1ef1a4a981eb21bd843a83a199d9fffd22f0ce99"
+    },
+    {
+      "path": "tools/run_native_gameplay_campaign.py",
+      "sha": "e56ef927f314691f01589557211fae9040146061"
+    },
+    {
+      "path": "tools/validate_native_effect_capture.py",
+      "sha": "02756cc1ed4cd27fec48ca9ea2edb5f9f38f573b"
+    },
+    {
+      "path": "engine/webgpu_foliage.js",
+      "sha": "495fe208105b8833aa9a6d9b51800b0695fe7c3d"
+    },
+    {
+      "path": "engine/webgpu_gbuffer.js",
+      "sha": "665a28292ebf38b3c173f5310711f4e13f34ec30"
+    },
+    {
+      "path": "engine/webgpu_ownership.js",
+      "sha": "ab51785b227243d8b8327ab741619437c73f5549"
+    },
+    {
+      "path": "tools/validate_native_readback_cleanup.js",
+      "sha": "80acf4da799c71eb70935eeb0c1a9f698d759f8b"
+    },
+    {
+      "path": "tools/validate_native_foliage_controls.js",
+      "sha": "7c20694064abeb7c251228465424fb667886c63c"
+    }
+  ],
+  "checks": [
+    {
+      "command": "node tools/validate_sm505_foliage_snapshot.js",
+      "exitCode": 0,
+      "checks": 40,
+      "boundary": "Original Game.update and actual actor-source method execute with the real foliage generator, interaction/depth classifier and buffer packing; GPU orchestration is mocked."
+    },
+    {
+      "command": "node tools/validate_native_water_capture.js",
+      "exitCode": 0,
+      "checks": 73,
+      "boundary": "Canvas/field/output decoding, stale-frame rejection and temporary-buffer cleanup with injected readback faults."
+    },
+    {
+      "command": "node tools/validate_native_foliage_receiver_capture.js",
+      "exitCode": 0,
+      "checks": 24,
+      "boundary": "Bounded actual production pack/support/diffuse helpers with mocked GPU readback records; no ordinary GPU qualification."
+    },
+    {
+      "command": "node tools/validate_sm505_presenter_lifecycle.js",
+      "exitCode": 0,
+      "initializationCancellationBoundaries": 12,
+      "renderCancellationBoundaries": 18
+    },
+    {
+      "command": "python3 tools/validate_native_effect_capture.py",
+      "exitCode": 0,
+      "tests": 13
+    },
+    {
+      "command": "node tools/validate_native_readback_cleanup.js",
+      "executor": "Node24.22.3 on the recovered execution host",
+      "exitCode": 0,
+      "ok": true,
+      "checks": 111,
+      "boundary": "Production readback methods under successful copies and fault-injected partial allocations, encode/copy/submit/map/decode failures; no GPU timing or physical qualification claim."
+    },
+    {
+      "command": "node tools/validate_native_foliage_controls.js",
+      "executor": "Node24.22.3 on the recovered execution host",
+      "exitCode": 0,
+      "ok": true,
+      "checks": 40,
+      "boundary": "Original WebGL2 uniform behavior, actual authored foliage generation and production native encode/packing with mocked GPU. Enabled/default WGSL and uniform bytes match published668; no shader/ABI or actor-bend expansion. Physical GPU output remains a separate gate."
+    }
+  ],
+  "review": [
+    "Verified snapshot field set against the native instance packer and raster; copied nested UV arrays and a second native clone prevent live-source aliasing across GPU awaits.",
+    "Descriptor signature and room identity are consistent with the original Game.buildFoliageDescriptor format; the 208-instance cap equals the retained FOLIAGE_HARD_CAP.",
+    "Ordinary native presence, geometry, front blend, quality and wind clock are sourced solely from the original gameplay snapshot. A zero wind clock remains zero when render time advances or wind is frozen.",
+    "Real overlap reaches foreground through original Game.update; a causal negative using the old update(0) authority does not. Room rebuild, backend reselection, explicit empty state and frozen replay are covered.",
+    "Ordering diagnostics, lastFoliageFrame and receiver evidence use the same consumed snapshot; lastFoliageFrame is published after completed GPU presentation and cleared on retirement.",
+    "Water observation guards presenter/device/queue/producer/registry/field/output/canvas identities, revisions, generation/lifecycle and submission/completion/render counters across source hashing, GPU mapping and output hashing.",
+    "Water source-to-field coverage is exact. GPU alpha sampling reports narrowly bounded texel-boundary rounding ambiguity separately, rather than claiming every ambiguous edge is bit-exact.",
+    "Receiver support and diffuse calculations remain labeled CPU references. The numerical colour residual is explicitly not a separately rendered GI-only pass.",
+    "All-on full campaign uses the existing runner without observer changes: same 9 rooms, 27 objectives, 126 campaign checks and 16 native captures, with additional allocated-resource checkpoints and actual device.destroy fallback."
+  ],
+  "findings": [
+    {
+      "id": "water-readback-async-identity",
+      "status": "resolved in reviewed observer",
+      "detail": "Previous observer could mix old readback bytes with changed same-presenter water state. New stamps and 73-check fault suite reject changes and release the observer buffer."
+    },
+    {
+      "id": "native-foliage-private-zero-dt-authority",
+      "status": "resolved in reviewed runtime",
+      "detail": "Private zero-dt classification could not pass the actual overlap debounce. Native now consumes the already-advanced canonical gameplay snapshot."
+    },
+    {
+      "id": "diagnostic-readback-map-rejection-cleanup",
+      "status": "resolved and independently verified in real Node",
+      "detail": "All three helpers now retire every successfully allocated temporary buffer through partial allocation, encoding, submission, mapping and decoding failures. Cleanup attempts continue when another cleanup throws, preserve the original error, and leave borrowed production resources intact. Independently executed 111-check permanent validator on exact reconstructed modules; all pass."
+    }
+  ],
+  "disposition": "Independent source and CPU/mocked-GPU review clear for publication. Actual hosted browser/campaign/portable qualification and physical GPU/owner acceptance are separate. Draft/HOLD remains.",
+  "candidateCommit": "0a711557c6441ede820d468da5dede6ee2cfbb27",
+  "candidateTree": "67b5979cad1209a746c2d6362a2367455e5a63f9",
+  "byteReview": {
+    "foliageShadersUnchanged": true,
+    "otherChangesOnlyReadback": {
+      "engine/webgpu_gbuffer.js": true,
+      "engine/webgpu_ownership.js": true
+    },
+    "foliageOnlyReadbackAndRenderParameterSuppression": true,
+    "instancePackingGenerationClassificationAndShadersUnchanged": true
+  },
+  "dependencyClosure": [
+    {
+      "path": "engine/webgpu_foliage.js",
+      "bytes": 24340,
+      "gitBlobSha1": "495fe208105b8833aa9a6d9b51800b0695fe7c3d",
+      "sha256": "6c79d95fcf808bdc8bfb38fcea5f2be6ae6a3cdd1129cb17a39f87800acf518a"
+    },
+    {
+      "path": "engine/webgpu_gbuffer.js",
+      "bytes": 26244,
+      "gitBlobSha1": "665a28292ebf38b3c173f5310711f4e13f34ec30",
+      "sha256": "21800dff4b2e606e8319a4a822ff8f959d136ec53abbf3e86b91e5f4e3a2ab1f"
+    },
+    {
+      "path": "engine/webgpu_ownership.js",
+      "bytes": 17521,
+      "gitBlobSha1": "ab51785b227243d8b8327ab741619437c73f5549",
+      "sha256": "f9bc0458367511482d0d240c7034003a94bc9826fa581ed7ee970847325a8ed2"
+    },
+    {
+      "path": "tools/validate_native_readback_cleanup.js",
+      "bytes": 4804,
+      "gitBlobSha1": "80acf4da799c71eb70935eeb0c1a9f698d759f8b",
+      "sha256": "71625e5f860a03c9d3c55e2c0ec80a222549345565eac4abddeaabcb4329a996"
+    },
+    {
+      "path": "engine/foliagefx.js",
+      "bytes": 35731,
+      "gitBlobSha1": "00eaf3e60a229dfb398ae22a50357584ca625bdf",
+      "sha256": "ad7c3e419cfd36c02ec592070091575c381760017c6b5ad6080cf61482b96a5e"
+    },
+    {
+      "path": "engine/webgpu_lighting.js",
+      "bytes": 31282,
+      "gitBlobSha1": "f050637142fb542b48afabccbc7f23fb8b9ffba0",
+      "sha256": "17dbe981e3ae1df13b14d431c2961781f6339a8ae228ff1ae99559ffba4bc730"
+    },
+    {
+      "path": "engine/webgpu_forward_lighting.js",
+      "bytes": 17927,
+      "gitBlobSha1": "d295f27fca96dc709f392173f763e3602f315c9d",
+      "sha256": "b281dd5d200a63521817bf8af6ecaa690af2e7c69a1d3c2d91d4553e5a8771d2"
+    },
+    {
+      "path": "engine/webgpu_resources.js",
+      "bytes": 19955,
+      "gitBlobSha1": "843e72e30bfeb3c0fb60db18f9184fec24d0e5c6",
+      "sha256": "07b1353c89fbf88ca10b0b84eddb265ce5480427381d5fb015a9eda3dedb08c8"
+    },
+    {
+      "path": "engine/render_transform.js",
+      "bytes": 8360,
+      "gitBlobSha1": "531b8a30bcc341eecd8d121adad77a0af56fd509",
+      "sha256": "c378de881341dc8bd0edb1f43972f688ac605b8ef91a832138b6a67afd0e25a8"
+    },
+    {
+      "path": "engine/pseudo_depth.js",
+      "bytes": 4429,
+      "gitBlobSha1": "9933f621434d5f7bd0e9fc25512c1dd3e7a99380",
+      "sha256": "056ef5829322a4c0f89d49d60a1a6074a3f59108e0bf36b08e2be2c3d26b173a"
+    },
+    {
+      "path": "engine/webgpu_gtao_stabilization.js",
+      "bytes": 20123,
+      "gitBlobSha1": "425fe15376e5b16ce0a64ce9d23e4facdcc3e504",
+      "sha256": "f41a946b3cedad96d76738a0af2fe5c194da7069ed3d06825bf32f198ffa30a5"
+    }
+  ],
+  "reviewedBlobsMatchPublishedTree": true
+}

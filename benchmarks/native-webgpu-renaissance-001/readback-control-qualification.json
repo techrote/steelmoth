@@ -1,0 +1,149 @@
+{
+  "schema": "steelmoth-native-readback-control-qualification/v1",
+  "basis": {
+    "candidateBefore": "668d68189d0f0a38e676aff13ce9ef6d72c5f32d",
+    "baseBlobs": {
+      "engine/webgpu_foliage.js": "47db71c382079c4cd10c9c1c7ec0ec8d5f9fde3e",
+      "engine/webgpu_gbuffer.js": "99c3225974b4e52efae0b2b961c57d3fa6540ecc",
+      "engine/webgpu_ownership.js": "e1ee68340f074c3d7111c407ad287701fead610a"
+    },
+    "finalBlobs": {
+      "engine/webgpu_foliage.js": "495fe208105b8833aa9a6d9b51800b0695fe7c3d",
+      "engine/webgpu_gbuffer.js": "665a28292ebf38b3c173f5310711f4e13f34ec30",
+      "engine/webgpu_ownership.js": "ab51785b227243d8b8327ab741619437c73f5549",
+      "tools/validate_native_readback_cleanup.js": "80acf4da799c71eb70935eeb0c1a9f698d759f8b",
+      "tools/validate_native_foliage_controls.js": "7c20694064abeb7c251228465424fb667886c63c"
+    }
+  },
+  "changes": {
+    "temporaryReadbacks": "Foliage, material-pixel and ownership-depth helpers retire their owned temporary buffers on success, partial allocation, encode/copy/submit failure, map rejection and decode failure. Cleanup cannot replace the original exception or destroy borrowed producer resources.",
+    "animationControl": "A separate renderSettings helper maps foliageFX=false to quality0 and zero wind/interaction/bend only for rendering and reference shading. Shared descriptor normalization, generated instances, authority quality/count and WGSL are unchanged.",
+    "normalFrames": "The readback helpers remain untimed observer/component APIs; no ordinary rendering passes, texture usage flags, submitted draws or shader code were added."
+  },
+  "verification": {
+    "finalReconstructedNode": {
+      "cleanup": {
+        "ok": true,
+        "checks": 111,
+        "boundary": "Production readback methods under successful copies and fault-injected partial allocations, encode/copy/submit/map/decode failures; no GPU timing or physical qualification claim."
+      },
+      "controls": {
+        "ok": true,
+        "checks": 40,
+        "boundary": "Original WebGL2 uniform behavior, actual authored foliage generation and production native encode/packing with mocked GPU. Enabled/default WGSL and uniform bytes match published668; no shader/ABI or actor-bend expansion. Physical GPU output remains a separate gate."
+      },
+      "exitCodes": [
+        0,
+        0
+      ],
+      "sourceIdentity": "Independently recomputed standard Git blob hashes of all three runtime and both permanent validator files equal the final durable blob IDs."
+    },
+    "earlierExecution": "111 cleanup checks also passed before host disconnection. Reconstructed exact modules then passed the same111 checks in functions V8 with mock GPU/assertion adapter; restored exact bytes were subsequently re-run in real Node as recorded above.",
+    "defaultByteEvidence": {
+      "baselineSourceBlob": "47db71c382079c4cd10c9c1c7ec0ec8d5f9fde3e",
+      "baseWGSLGitBlob": "2b6db8c1c2eae265be5ca911f35bbb3a500fca52",
+      "advancedWGSLGitBlob": "d7ffae7e3afdfe42b82bd5566f2e545b841b889d",
+      "acceptedUniformCases": [
+        {
+          "width": 960,
+          "height": 540,
+          "time": 97.01586666667079,
+          "settings": {},
+          "count": 20,
+          "lightCount": 17,
+          "debugMode": "final",
+          "expectedHex": "c00300001c02000014000000110000002008c24214ae473f85eb513f6666663f0000803f9a99993e0000000003000000010000000000803f0000000000000000"
+        },
+        {
+          "width": 960,
+          "height": 540,
+          "time": 97.01586666667079,
+          "settings": {
+            "foliageFX": true
+          },
+          "count": 20,
+          "lightCount": 17,
+          "debugMode": "final",
+          "expectedHex": "c00300001c02000014000000110000002008c24214ae473f85eb513f6666663f0000803f9a99993e0000000003000000010000000000803f0000000000000000"
+        },
+        {
+          "width": 640,
+          "height": 360,
+          "time": 0,
+          "settings": {
+            "foliageQuality": 2,
+            "worldScale": 1.5,
+            "ambient": 0.1
+          },
+          "count": 128,
+          "lightCount": 4,
+          "debugMode": "indirect",
+          "expectedHex": "800200006801000080000000040000000000000014ae473f85eb513f6666663f0000803fcdcccc3d0800000002000000010000000000c03f0000000000000000"
+        },
+        {
+          "width": 1280,
+          "height": 720,
+          "time": 22.5,
+          "settings": {
+            "foliageQuality": 1,
+            "worldScale": 2.25,
+            "foliageWindStrength": 2,
+            "foliageBendAmount": 0.7,
+            "foliageShadingStrength": 1.2
+          },
+          "count": 72,
+          "lightCount": 17,
+          "debugMode": "depth",
+          "expectedHex": "00050000d002000048000000110000000000b4410000004085eb513f9a99993f3333333f9a99993e040000000100000001000000000010400000000000000000"
+        },
+        {
+          "width": 64,
+          "height": 48,
+          "time": 5,
+          "settings": {
+            "foliageQuality": 0,
+            "worldScale": 0.75,
+            "lighting": false
+          },
+          "count": 4,
+          "lightCount": 0,
+          "debugMode": "classification",
+          "expectedHex": "400000003000000004000000000000000000a04014ae473f85eb513f6666663f0000803f9a99993e0600000000000000000000000000403f0000000000000000"
+        },
+        {
+          "width": 640,
+          "height": 360,
+          "time": 19,
+          "settings": {
+            "foliageFX": true,
+            "advancedLighting": true,
+            "indirectWeight": 0.4,
+            "worldScale": 1,
+            "foliageWindSpeed": 1.8,
+            "ambient": 0.4
+          },
+          "count": 208,
+          "lightCount": 50,
+          "debugMode": "forward-support",
+          "expectedHex": "8002000068010000d0000000110000000000984114ae473f6666e63f6666663f0000803fcdcccc3e0900000003000000010000000000803f0000000000000000"
+        },
+        {
+          "width": 200,
+          "height": 100,
+          "time": 1.25,
+          "settings": {
+            "foliageWindStrength": 0,
+            "foliageBendAmount": 0,
+            "ambient": 0,
+            "worldScale": 1.5
+          },
+          "count": 0,
+          "lightCount": 2,
+          "debugMode": "final",
+          "expectedHex": "c80000006400000000000000020000000000a03f0000000085eb513f6666663f00000000000000000000000003000000010000000000c03f0000000000000000"
+        }
+      ]
+    }
+  },
+  "limits": "Mock-device/CPU verification and independent source review. Actual hosted GPU/ordinary-game qualification belongs to the newly published cumulative source; physical GPU, browser default enablement, art/owner acceptance and Auto promotion are not established by this report."
+}
