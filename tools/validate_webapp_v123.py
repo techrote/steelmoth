@@ -38,7 +38,7 @@ assert "k.startsWith('small-machine-web-')" in web and 'clearLocalPreviewCaches'
 for token in [f'engine/game.js?v={ASSET_REVISION}','engine/surfacefx.js?v=1.2.3','engine/foliagefx.js?v=1.2.3']:
     assert token in h, token
 # Runtime modules must be loaded by the app and included in the offline core.
-for token in ['render_transform.js?v=sm101-1','render_transform_integration.js?v=sm101-1','render_transform_scene_adapter.js?v=sm101-1','webgpu_device.js?v=sm102-1','webgpu_resources.js?v=sm103-1','pseudo_depth.js?v=sm201-1',f'webgpu_gbuffer.js?v={ASSET_REVISION}','webgpu_ownership.js?v=sm202-1','webgpu_depth_hierarchy.js?v=sm203-1','webgpu_lighting.js?v=sm204-1',f'webgpu_scene_presenter.js?v={ASSET_REVISION}',f'backend_runtime.js?v={ASSET_REVISION}']:
+for token in ['render_transform.js?v=sm101-1','render_transform_integration.js?v=sm101-1','render_transform_scene_adapter.js?v=sm101-1','webgpu_device.js?v=sm102-1','webgpu_resources.js?v=sm103-1','pseudo_depth.js?v=sm201-1',f'webgpu_gbuffer.js?v={ASSET_REVISION}',f'webgpu_ownership.js?v={ASSET_REVISION}','webgpu_depth_hierarchy.js?v=sm203-1','webgpu_lighting.js?v=sm204-1',f'webgpu_scene_presenter.js?v={ASSET_REVISION}',f'backend_runtime.js?v={ASSET_REVISION}']:
     assert token in web and token in sw, token
 # SM-104's validation module is intentionally test-only: existence and its smoke
 # entrypoint are required, but normal gameplay/offline bootstrap must not load it.
