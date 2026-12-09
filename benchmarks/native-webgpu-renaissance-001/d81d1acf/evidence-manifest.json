@@ -1,0 +1,407 @@
+{
+  "schema": "steelmoth-durable-evidence-handoff/v1",
+  "repository": "techrote/steelmoth",
+  "candidateCommit": "d81d1acf8f3fdbea37102138bbb272f9050d993d",
+  "candidateTree": "f9f2c2c45fda65fbeb9b40dc7e6e5f792e7419f9",
+  "workflowRun": 48213285424,
+  "artifacts": [
+    {
+      "kind": "presentation",
+      "id": 16242647462,
+      "bytes": 2286510,
+      "sha256": "42b4dc6f97dc85fde8e398a31c3416137e4a0d28cead503180439f85a4285dc3",
+      "gitBlobSha1": "d4b9774364b20e06ca1d6f286f9d9b69e73b9685"
+    },
+    {
+      "kind": "effects",
+      "id": 16242905323,
+      "bytes": 11580957,
+      "sha256": "fa03d4b14b6e2fb71291197bd5654f92c0f20f04e7f1c53d2ee5e4faac932327",
+      "gitBlobSha1": "70a9aaa35c7a32dfc9e42609f4cbfff0f8e31a00"
+    }
+  ],
+  "entries": [
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/artifact.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b9774364b20e06ca1d6f286f9d9b69e73b9685"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/artifact.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70a9aaa35c7a32dfc9e42609f4cbfff0f8e31a00"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/independent-native-scene-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0220159ae034d0456cc188e73462bd69d6ade68",
+      "bytes": 44204,
+      "sha256": "bdf8bd6ad1b7a2bb557d09b95b72270715ee8db20ef633a031cc071386fc7825"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e941d114ab7ea8f9165d6dfe2787a12df9bc624c",
+      "bytes": 1989187,
+      "sha256": "4f217478ec97589e6556683d932b307df8d07d48372de36843d7bcd489933abc"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/injected-campaign.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+      "bytes": 21916,
+      "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f00b4e4c90d6d5fc92c8c6aacfdb6f8dae28592",
+      "bytes": 4181,
+      "sha256": "b68cf1ce2e94cd5d23ad186b1235fcd148babe34861aeb7352e9945185418aa4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/image-identities.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c82ef6e7a6d1209e1e66ced59dd799a20880669",
+      "bytes": 4570,
+      "sha256": "9b7430222c644af1e4efc0f298d76f0a241356e915dc419a3ab38909e4252e17"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-comparison.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b59db826eab4f583cd5fa5d958da397d4a8a9ba3",
+      "bytes": 459614,
+      "sha256": "fc0a228d229854c68b1c8a75f0234011f447944069acc754fe7afa77d9e51aaa"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-frozen-ordinary-scene.canonical.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22d94d75ab6fff27f0431e4f4e7cee904efc7bbb",
+      "bytes": 458095,
+      "sha256": "60e5f5ee78e9fca0c0a5d55f4a131dd7e087762b3b9401cf9128ec9e0ce5715c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/frozen-scene-serialization-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bc4666026f1a5645ff090ead71f61bbb58a58d2",
+      "bytes": 1558,
+      "sha256": "c80dfdd29cc001845dda8749f8a5308c2fb266d7cec0b70f814f9873fd8ebed7"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-frozen-ordinary-scene.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d4ddb794add832f8fd1ac719fbea2627af0fbbc",
+      "bytes": 732525,
+      "sha256": "ab7801eb1f62552bc17c6e01a67cc324fbead5445d4c5ef29eece1a0ce661e67"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/injected-effect-capture.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "03e1b5f4705d9384c55584e87e6b5f5c21cab4fb",
+      "bytes": 32903,
+      "sha256": "7d0e7166d792a1ff7d99d57dbc8fad79df4b16c8e3452bdd66a5de9867395972"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/observer-stages.jsonl",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59942b11c1b14ca7e6186ea61de75d30b0eb1fbb",
+      "bytes": 21825,
+      "sha256": "0c491e8502d65a3a9cfeed5849347b6b8bc35e5c99bc6a65f47f830d073869b1"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/audit-captures.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a06a02f90673f744ade9824273fa09b92822f160",
+      "bytes": 11050,
+      "sha256": "d696a425070bfe7501efcb45ca73ad973df42ed373b201effbef8c93499f62f9"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/00-controls-and-movement-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b051a5003757388fed6021858788fb858a96802",
+      "bytes": 570178,
+      "sha256": "da54461c34cc958547fd03adbdf130b45a1a06cbee780c692696f7724404cf4c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/00-independent-graphics-controls.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a86c4ee478b7508a89ab26f6d52b810cffdb1069",
+      "bytes": 400193,
+      "sha256": "3789228c5c4873e9371efd73a9e0bfec823c194f961cd045aa3eba60e9a70d83"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/00-ordinary-startup-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fca8315824c4e5521a1dfc789f6d2311145b541a",
+      "bytes": 572260,
+      "sha256": "d5df416565ccfa3494d9d0d540d3e6789aa74f90fbf97bc3efebf2acfa65da23"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/11-explicit-webgl2-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3579d63c00a70cca14f39902b031f98910ab26eb",
+      "bytes": 93985,
+      "sha256": "797ee68f32e8cd8c864dfa6687d71fb5d82616bba3abd0c3eb491919e91a1fed"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/12-restored-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "501017cc6c4bbb4a0bebf815e99368f0b61ed40e",
+      "bytes": 599197,
+      "sha256": "8ffb6afde03be19f28add17c878bdd0ad21122997d13aa34f38610e27a96551e"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/13-actual-device-loss-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae87ba1a5c831a54bcb583ff4dfb40c667ba249d",
+      "bytes": 94070,
+      "sha256": "84c1c27df05da39ad1d7ff3ff56c2b36589d5dcaf9dfb56c383de8b6dfbd2abc"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-all-effects.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a22f5bffeb9eaf2d0fc7fd4162c3ceac8228be84",
+      "bytes": 599195,
+      "sha256": "aae2f3371c8449ec85abd2aa87a83681fd98f203602d450d4e9fe9ef818ef0a2"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-atmosphere-only.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "872524f417bde4218125a264e7d7552409bf187b",
+      "bytes": 598405,
+      "sha256": "22d6e790e4f6b77cc2db87a8f8230b507b1613d6502c1b68a025e54aa095a0f8"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-foliage-only.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85e4c56a9607110b515ac2b73d40ac5fa477864",
+      "bytes": 600663,
+      "sha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-grade-night.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85e4c56a9607110b515ac2b73d40ac5fa477864",
+      "bytes": 600663,
+      "sha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-grade-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dad98c6d621ae1c8ca25a86cdf687b04bc699d5",
+      "bytes": 190689,
+      "sha256": "a277e17fcde6a06bb68b4e29f2fea3b4c8783a0458700b232cffbb9b6728990a"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-gtao-only.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42372303029bcfb6bbd81df73476cbc1cf16c4cf",
+      "bytes": 600471,
+      "sha256": "3b248f5902bc7dffee1716ca47cc05dbcbf7510b26c3e6767ca3e2125032e83f"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-journey-00-signal_orchard.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74b6a234e2de3573ba395cce0b7d1596c3ee2b90",
+      "bytes": 591236,
+      "sha256": "fee730dafe20dbfd7ca231bb33a77feb657cd669598d0553d867e629cc8b000b"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-night.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85e4c56a9607110b515ac2b73d40ac5fa477864",
+      "bytes": 600663,
+      "sha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-original.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dad98c6d621ae1c8ca25a86cdf687b04bc699d5",
+      "bytes": 190689,
+      "sha256": "a277e17fcde6a06bb68b4e29f2fea3b4c8783a0458700b232cffbb9b6728990a"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-shadow-detail.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e67f6f9d0bca172e6791c107403008a9d686654",
+      "bytes": 601326,
+      "sha256": "7039079f06a27661fee88d5094079e0e42cfeff249be566e86e9f21e5fabc803"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-shadow-raw.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4315dbfe8fcfd7ab3ae709055ab53ee2e97d9efa",
+      "bytes": 601195,
+      "sha256": "dab564e9038e0db0603bf88abb5b9b6b52db3ef9d23de6c87d907a63b1e58921"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-shadow-soft.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85e4c56a9607110b515ac2b73d40ac5fa477864",
+      "bytes": 600663,
+      "sha256": "5e075144620f6607e952e95672086daf662feefae56026d30233b0a1092d41f4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-ssgi-foliage.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29df34fb81b05237123f05d45e918059318fbdd6",
+      "bytes": 600669,
+      "sha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-ssgi-only.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29df34fb81b05237123f05d45e918059318fbdd6",
+      "bytes": 600669,
+      "sha256": "fcd607bbaa243b7022242f04318788c656fd3b446d2d4961bae0028d5d8bf22b"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-ssgi-water.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b99e846e29dc99c8d982ddcdcbf6e1d041b379bc",
+      "bytes": 600674,
+      "sha256": "23b6e1e14f9677a1c9abaff9b3eb45bf6e14026f02251cf31773f45e644416ac"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/effects-water-only.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4df737f1e3dd4f645e073ffe5e582d03b69c4036",
+      "bytes": 600672,
+      "sha256": "76c5df38020c7b83aa1fb281b80aa2f8560a6d660904f621f422b7782cccce04"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/independent-native-scene-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e8b62d5f329f033d766d691dd016c27efb30f95",
+      "bytes": 64570,
+      "sha256": "36b6fa903aacda1407e1102bc08ea202df87ac7594ddf2c469f22ae1de74b1ef"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d913bcf45c8961d30813b7d4adf43511afd7b8c",
+      "bytes": 520701,
+      "sha256": "4a2eea4aa19a8e68e934f5fd2ddd094c5b5aedae0944c67ffaba8f574d43693b"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/injected-campaign.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+      "bytes": 21916,
+      "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99ebfa79c5aff7fdcbdb768526b474154a2130a5",
+      "bytes": 910,
+      "sha256": "29063ff5ab0f2eaf149883610498b8c9670aaf6567b8fc54309b7729baf74ce4"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/image-identities.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fea905441c8f27512f24cbe86542475176fb3f9a",
+      "bytes": 1281,
+      "sha256": "35f1e686aef2ecc8b339a028ea89268cecefb9e20e2881dc06849dec73a34175"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/runtime-unchanged-git-compare.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b9967e9a538921055fa6612de69fb4d86056dfd",
+      "bytes": 1939,
+      "sha256": "0eec346f4fc00ca4a0f40a90994d3b5f7bdad70372dc609ba27d651dd015785c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/00-controls-and-movement-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd11e21ceba7c88752102971b03d85400e2e4e2c",
+      "bytes": 572768,
+      "sha256": "8af816adfae089b9e97dbb36a356c3b603c975eeb91182e01589a0ab17336089"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/00-independent-graphics-controls.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19cd1f6d4c0563ad6c33f8aa0fd6ee550d26054c",
+      "bytes": 400202,
+      "sha256": "bc9bf6c176e12dff896abc2721f9e2598b6d0f5a4cfcfef15cf48fde3478e6e7"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/00-ordinary-startup-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77526282beb3d41171c1fb2c6455fb2010ad1045",
+      "bytes": 572653,
+      "sha256": "e2ac34d3d74e7e22a7cf8b89c6c8b2e1da204d919f808f7ff8a440b2298762fe"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/11-explicit-webgl2-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd45091af442c13ba83a181e19ff54346cc185f7",
+      "bytes": 45196,
+      "sha256": "528e9eaab723ac57352ad81329ad3a67f119f1b9f77eb3bb78731913a3ccfcbc"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/12-restored-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a910d7d254b26b860296dec6665653bbc867d85a",
+      "bytes": 572836,
+      "sha256": "9e053e11b087b721d2a1dd39db7de5f0e0ede54bbe51474085cc01d03a12afe3"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/d81d1acf/presentation/13-actual-device-loss-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8501a56513ebe98146f891ca25bbe56b9ad0e101",
+      "bytes": 45213,
+      "sha256": "7bd871efb58376e379568cb4fde2835ad97070928216f61cd35effbf5d1d9cae"
+    }
+  ],
+  "boundary": "Exact original raw artifacts, reports and PNGs are retained. The separately labeled canonical sidecar restores only four CDP-persisted typed visibility-ray arrays and exactly reproduces the complete recorded browser scene hash. Direct final portable Git proof binds all76 runtime files. Software adapter evidence; Draft/HOLD pending physical GPU and owner acceptance.",
+  "reproduceGraphicsAudit": "python benchmarks/native-webgpu-renaissance-001/d81d1acf/effects/audit-captures.py --portable-proof benchmarks/native-webgpu-renaissance-001/d81-runtime-git-byte-proof.json --runner tools/run_native_gameplay_campaign.py"
+}

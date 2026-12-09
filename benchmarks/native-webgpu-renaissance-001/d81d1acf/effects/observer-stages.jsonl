@@ -1,0 +1,132 @@
+{"utc": "2026-12-09T02:33:09.685822+00:00", "kind": "observer-start", "boundary": "Diagnostic scalar reads and protocol phase logging only. No producer fences, scene edits, quality changes or performance acceptance."}
+{"utc": "2026-12-09T02:33:10.334778+00:00", "kind": "call-enter", "id": 1, "method": "Page.navigate", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:33:10.347709+00:00", "kind": "call-complete", "id": 1, "seconds": 0.012931403999999702}
+{"utc": "2026-12-09T02:33:24.691448+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgl2", "status": "ready-platform", "room": "signal_orchard", "rendering": null, "pending": false, "submittedFrames": null, "completedFrames": null, "waitingForGPU": null, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:33:39.693671+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgl2", "status": "ready-platform", "room": "signal_orchard", "rendering": null, "pending": false, "submittedFrames": null, "completedFrames": null, "waitingForGPU": null, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:33:54.695625+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgl2", "status": "ready-platform", "room": "signal_orchard", "rendering": null, "pending": false, "submittedFrames": null, "completedFrames": null, "waitingForGPU": null, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:34:02.563672+00:00", "kind": "call-enter", "id": 2, "method": "Runtime.evaluate", "expression": "globalThis.nativeCampaign=new NativeGameplayCampaign({\"backend\": \"webgpu\", \"renderEverySteps\": 120}); nativeCampaign.start()", "expressionBytes": 124}
+{"utc": "2026-12-09T02:34:06.264972+00:00", "kind": "call-complete", "id": 2, "seconds": 3.701299333999998}
+{"utc": "2026-12-09T02:34:06.265153+00:00", "kind": "call-enter", "id": 3, "method": "Runtime.evaluate", "expression": "nativeCampaign.snapshot()", "expressionBytes": 25}
+{"utc": "2026-12-09T02:34:06.275659+00:00", "kind": "call-complete", "id": 3, "seconds": 0.01050620899999899}
+{"utc": "2026-12-09T02:34:06.280529+00:00", "kind": "call-enter", "id": 4, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:34:06.537722+00:00", "kind": "call-complete", "id": 4, "seconds": 0.2571891959999846}
+{"utc": "2026-12-09T02:34:06.540177+00:00", "kind": "call-enter", "id": 5, "method": "Runtime.evaluate", "expression": "nativeCampaign.modalAndInputChecks()", "expressionBytes": 36}
+{"utc": "2026-12-09T02:34:08.657249+00:00", "kind": "call-complete", "id": 5, "seconds": 2.1170690420000255}
+{"utc": "2026-12-09T02:34:08.657427+00:00", "kind": "call-enter", "id": 6, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:34:08.920258+00:00", "kind": "call-complete", "id": 6, "seconds": 0.26282721100000117}
+{"utc": "2026-12-09T02:34:08.922590+00:00", "kind": "call-enter", "id": 7, "method": "Runtime.evaluate", "expression": "nativeCampaign.openGraphicsControls()", "expressionBytes": 37}
+{"utc": "2026-12-09T02:34:09.700445+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "signal_orchard", "rendering": true, "pending": false, "submittedFrames": 3, "completedFrames": 2, "waitingForGPU": true, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:34:11.048621+00:00", "kind": "call-complete", "id": 7, "seconds": 2.1260300200000017}
+{"utc": "2026-12-09T02:34:11.048765+00:00", "kind": "call-enter", "id": 8, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:34:11.241490+00:00", "kind": "call-complete", "id": 8, "seconds": 0.19272112999999536}
+{"utc": "2026-12-09T02:34:11.243958+00:00", "kind": "call-enter", "id": 9, "method": "Runtime.evaluate", "expression": "nativeCampaign.closeGraphicsControls()", "expressionBytes": 38}
+{"utc": "2026-12-09T02:34:13.366431+00:00", "kind": "call-complete", "id": 9, "seconds": 2.122471098999995}
+{"utc": "2026-12-09T02:34:13.366630+00:00", "kind": "call-enter", "id": 10, "method": "Runtime.evaluate", "expression": "nativeCampaign.room(0)", "expressionBytes": 22}
+{"utc": "2026-12-09T02:34:26.766037+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "signal_orchard", "rendering": true, "pending": false, "submittedFrames": 8, "completedFrames": 7, "waitingForGPU": true, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:34:41.768029+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "signal_orchard", "rendering": true, "pending": false, "submittedFrames": 13, "completedFrames": 12, "waitingForGPU": true, "capturePhase": null, "lastError": null}}
+{"utc": "2026-12-09T02:34:43.629429+00:00", "kind": "call-complete", "id": 10, "seconds": 30.262795667999995}
+{"utc": "2026-12-09T02:34:43.633963+00:00", "kind": "call-enter", "id": 11, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:34:43.891154+00:00", "kind": "call-complete", "id": 11, "seconds": 0.2571899339999959}
+{"utc": "2026-12-09T02:34:43.893922+00:00", "kind": "call-enter", "id": 12, "method": "Runtime.evaluate", "expression": "nativeCampaign.next()", "expressionBytes": 21}
+{"utc": "2026-12-09T02:34:51.125822+00:00", "kind": "call-complete", "id": 12, "seconds": 7.231899231}
+{"utc": "2026-12-09T02:34:51.125979+00:00", "kind": "call-enter", "id": 13, "method": "Runtime.evaluate", "expression": "nativeCampaign.tap('Enter');nativeCampaign.render('ordinary effect room')", "expressionBytes": 73}
+{"utc": "2026-12-09T02:34:53.389927+00:00", "kind": "call-complete", "id": 13, "seconds": 2.2639457970000194}
+{"utc": "2026-12-09T02:34:53.390307+00:00", "kind": "call-enter", "id": 14, "method": "Runtime.evaluate", "expression": "'use strict';\n\n// Observer for real, already-played ordinary game state. Full cases replay the\n// exact captured RenderScene through the production presenter. Grade optics\n// reuse one copied HDR world and the original production post/overlay stages.\n(() => {\n  const BASE = Object.freeze({gtao:'Off'", "expressionBytes": 32903}
+{"utc": "2026-12-09T02:34:53.392318+00:00", "kind": "call-complete", "id": 14, "seconds": 0.0020124620000103732}
+{"utc": "2026-12-09T02:34:53.392394+00:00", "kind": "call-enter", "id": 15, "method": "Runtime.evaluate", "expression": "globalThis.nativeEffectCapture=new SteelMothNativeEffectCapture.NativeEffectCapture(nativeCampaign); true", "expressionBytes": 105}
+{"utc": "2026-12-09T02:34:53.392896+00:00", "kind": "call-complete", "id": 15, "seconds": 0.000503000000009024}
+{"utc": "2026-12-09T02:34:53.392930+00:00", "kind": "call-enter", "id": 16, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.initialize()", "expressionBytes": 32}
+{"utc": "2026-12-09T02:34:56.774644+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 18, "completedFrames": 17, "waitingForGPU": true, "capturePhase": "frame:frozen grade source 1:before", "lastError": null}}
+{"utc": "2026-12-09T02:35:00.776425+00:00", "kind": "call-complete", "id": 16, "seconds": 7.3834897829999875}
+{"utc": "2026-12-09T02:35:00.776699+00:00", "kind": "call-enter", "id": 17, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.frozenScene", "expressionBytes": 31}
+{"utc": "2026-12-09T02:35:00.851597+00:00", "kind": "call-complete", "id": 17, "seconds": 0.07489595600000598}
+{"utc": "2026-12-09T02:35:00.871317+00:00", "kind": "call-enter", "id": 18, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.grade(\"Original\")", "expressionBytes": 37}
+{"utc": "2026-12-09T02:35:01.013844+00:00", "kind": "call-complete", "id": 18, "seconds": 0.1425282799999934}
+{"utc": "2026-12-09T02:35:01.013987+00:00", "kind": "call-enter", "id": 19, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:01.140949+00:00", "kind": "call-complete", "id": 19, "seconds": 0.12695969400002127}
+{"utc": "2026-12-09T02:35:01.142447+00:00", "kind": "call-enter", "id": 20, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.grade(\"Night\")", "expressionBytes": 34}
+{"utc": "2026-12-09T02:35:01.282980+00:00", "kind": "call-complete", "id": 20, "seconds": 0.14053036100000327}
+{"utc": "2026-12-09T02:35:01.283128+00:00", "kind": "call-enter", "id": 21, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:01.542774+00:00", "kind": "call-complete", "id": 21, "seconds": 0.259641954000017}
+{"utc": "2026-12-09T02:35:01.545354+00:00", "kind": "call-enter", "id": 22, "method": "Runtime.evaluate", "expression": "SteelMothNativeEffectCapture.cases.map(item=>item.name)", "expressionBytes": 55}
+{"utc": "2026-12-09T02:35:01.546017+00:00", "kind": "call-complete", "id": 22, "seconds": 0.0006654559999788034}
+{"utc": "2026-12-09T02:35:01.546081+00:00", "kind": "call-enter", "id": 23, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"original\")", "expressionBytes": 40}
+{"utc": "2026-12-09T02:35:07.058821+00:00", "kind": "call-complete", "id": 23, "seconds": 5.512735690999989}
+{"utc": "2026-12-09T02:35:07.058974+00:00", "kind": "call-enter", "id": 24, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:07.189205+00:00", "kind": "call-complete", "id": 24, "seconds": 0.13022820599999818}
+{"utc": "2026-12-09T02:35:07.191137+00:00", "kind": "call-enter", "id": 25, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"night\")", "expressionBytes": 37}
+{"utc": "2026-12-09T02:35:11.784654+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 26, "completedFrames": 25, "waitingForGPU": true, "capturePhase": "frame:night settle 2:before", "lastError": null}}
+{"utc": "2026-12-09T02:35:12.669295+00:00", "kind": "call-complete", "id": 25, "seconds": 5.478154035000017}
+{"utc": "2026-12-09T02:35:12.669493+00:00", "kind": "call-enter", "id": 26, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:12.923044+00:00", "kind": "call-complete", "id": 26, "seconds": 0.2535481840000102}
+{"utc": "2026-12-09T02:35:12.926078+00:00", "kind": "call-enter", "id": 27, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"shadow-raw\")", "expressionBytes": 42}
+{"utc": "2026-12-09T02:35:18.102843+00:00", "kind": "call-complete", "id": 27, "seconds": 5.176764386000002}
+{"utc": "2026-12-09T02:35:18.102998+00:00", "kind": "call-enter", "id": 28, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:18.355727+00:00", "kind": "call-complete", "id": 28, "seconds": 0.25272331599998665}
+{"utc": "2026-12-09T02:35:18.358681+00:00", "kind": "call-enter", "id": 29, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"shadow-detail\")", "expressionBytes": 45}
+{"utc": "2026-12-09T02:35:23.818959+00:00", "kind": "call-complete", "id": 29, "seconds": 5.460276450999999}
+{"utc": "2026-12-09T02:35:23.819158+00:00", "kind": "call-enter", "id": 30, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:24.071535+00:00", "kind": "call-complete", "id": 30, "seconds": 0.2523725460000037}
+{"utc": "2026-12-09T02:35:24.074432+00:00", "kind": "call-enter", "id": 31, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"shadow-soft\")", "expressionBytes": 43}
+{"utc": "2026-12-09T02:35:26.790682+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 34, "completedFrames": 33, "waitingForGPU": true, "capturePhase": "frame:shadow-soft settle 1:before", "lastError": null}}
+{"utc": "2026-12-09T02:35:29.543482+00:00", "kind": "call-complete", "id": 31, "seconds": 5.469050234999997}
+{"utc": "2026-12-09T02:35:29.543729+00:00", "kind": "call-enter", "id": 32, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:29.804981+00:00", "kind": "call-complete", "id": 32, "seconds": 0.2612477630000001}
+{"utc": "2026-12-09T02:35:29.808368+00:00", "kind": "call-enter", "id": 33, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"gtao-only\")", "expressionBytes": 41}
+{"utc": "2026-12-09T02:35:35.833856+00:00", "kind": "call-complete", "id": 33, "seconds": 6.025487430000027}
+{"utc": "2026-12-09T02:35:35.834036+00:00", "kind": "call-enter", "id": 34, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:36.088906+00:00", "kind": "call-complete", "id": 34, "seconds": 0.2548644299999978}
+{"utc": "2026-12-09T02:35:36.092892+00:00", "kind": "call-enter", "id": 35, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"ssgi-only\")", "expressionBytes": 41}
+{"utc": "2026-12-09T02:35:41.791755+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": false, "pending": false, "submittedFrames": 41, "completedFrames": 41, "waitingForGPU": false, "capturePhase": "frame:ssgi-only settle 2:completed", "lastError": null}}
+{"utc": "2026-12-09T02:35:41.906145+00:00", "kind": "call-complete", "id": 35, "seconds": 5.813252709000039}
+{"utc": "2026-12-09T02:35:41.906299+00:00", "kind": "call-enter", "id": 36, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:42.155346+00:00", "kind": "call-complete", "id": 36, "seconds": 0.24904232400001547}
+{"utc": "2026-12-09T02:35:42.158457+00:00", "kind": "call-enter", "id": 37, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"water-only\")", "expressionBytes": 42}
+{"utc": "2026-12-09T02:35:47.675178+00:00", "kind": "call-complete", "id": 37, "seconds": 5.516720055999997}
+{"utc": "2026-12-09T02:35:47.675344+00:00", "kind": "call-enter", "id": 38, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:47.938011+00:00", "kind": "call-complete", "id": 38, "seconds": 0.2626633689999949}
+{"utc": "2026-12-09T02:35:47.940798+00:00", "kind": "call-enter", "id": 39, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"foliage-only\")", "expressionBytes": 44}
+{"utc": "2026-12-09T02:35:53.391839+00:00", "kind": "call-complete", "id": 39, "seconds": 5.451040775999957}
+{"utc": "2026-12-09T02:35:53.391994+00:00", "kind": "call-enter", "id": 40, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:53.654982+00:00", "kind": "call-complete", "id": 40, "seconds": 0.26298454400000537}
+{"utc": "2026-12-09T02:35:53.658194+00:00", "kind": "call-enter", "id": 41, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"ssgi-water\")", "expressionBytes": 42}
+{"utc": "2026-12-09T02:35:56.800670+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 49, "completedFrames": 48, "waitingForGPU": true, "capturePhase": "frame:ssgi-water settle 1:before", "lastError": null}}
+{"utc": "2026-12-09T02:35:59.522194+00:00", "kind": "call-complete", "id": 41, "seconds": 5.863999877000026}
+{"utc": "2026-12-09T02:35:59.522344+00:00", "kind": "call-enter", "id": 42, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:35:59.770123+00:00", "kind": "call-complete", "id": 42, "seconds": 0.24777432500002305}
+{"utc": "2026-12-09T02:35:59.773390+00:00", "kind": "call-enter", "id": 43, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"ssgi-foliage\")", "expressionBytes": 44}
+{"utc": "2026-12-09T02:36:05.723255+00:00", "kind": "call-complete", "id": 43, "seconds": 5.94986408699998}
+{"utc": "2026-12-09T02:36:05.723415+00:00", "kind": "call-enter", "id": 44, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:05.970604+00:00", "kind": "call-complete", "id": 44, "seconds": 0.24718557800002827}
+{"utc": "2026-12-09T02:36:05.974238+00:00", "kind": "call-enter", "id": 45, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"atmosphere-only\")", "expressionBytes": 47}
+{"utc": "2026-12-09T02:36:11.645918+00:00", "kind": "call-complete", "id": 45, "seconds": 5.671679611000002}
+{"utc": "2026-12-09T02:36:11.646123+00:00", "kind": "call-enter", "id": 46, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:11.831360+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": false, "pending": false, "submittedFrames": 56, "completedFrames": 56, "waitingForGPU": false, "capturePhase": "case:atmosphere-only:complete", "lastError": null}}
+{"utc": "2026-12-09T02:36:11.908377+00:00", "kind": "call-complete", "id": 46, "seconds": 0.26225164600003836}
+{"utc": "2026-12-09T02:36:11.911056+00:00", "kind": "call-enter", "id": 47, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.fullCase(\"all-effects\")", "expressionBytes": 43}
+{"utc": "2026-12-09T02:36:18.516186+00:00", "kind": "call-complete", "id": 47, "seconds": 6.605129438999995}
+{"utc": "2026-12-09T02:36:18.516348+00:00", "kind": "call-enter", "id": 48, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:18.769585+00:00", "kind": "call-complete", "id": 48, "seconds": 0.25323410999999396}
+{"utc": "2026-12-09T02:36:18.773012+00:00", "kind": "call-enter", "id": 49, "method": "Runtime.evaluate", "expression": "nativeEffectCapture.close()", "expressionBytes": 27}
+{"utc": "2026-12-09T02:36:20.944533+00:00", "kind": "call-complete", "id": 49, "seconds": 2.1715197080000053}
+{"utc": "2026-12-09T02:36:21.465630+00:00", "kind": "call-enter", "id": 50, "method": "Runtime.evaluate", "expression": "nativeCampaign.switchBackend('webgl2')", "expressionBytes": 38}
+{"utc": "2026-12-09T02:36:21.487536+00:00", "kind": "call-complete", "id": 50, "seconds": 0.021906741999998758}
+{"utc": "2026-12-09T02:36:21.487642+00:00", "kind": "call-enter", "id": 51, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:21.929733+00:00", "kind": "call-complete", "id": 51, "seconds": 0.4420881940000072}
+{"utc": "2026-12-09T02:36:21.931150+00:00", "kind": "call-enter", "id": 52, "method": "Runtime.evaluate", "expression": "nativeCampaign.switchBackend('webgpu')", "expressionBytes": 38}
+{"utc": "2026-12-09T02:36:26.848713+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 1, "completedFrames": 0, "waitingForGPU": true, "capturePhase": "frame:restored original native controls:completed", "lastError": null}}
+{"utc": "2026-12-09T02:36:27.776676+00:00", "kind": "call-complete", "id": 52, "seconds": 5.845523659999969}
+{"utc": "2026-12-09T02:36:27.780485+00:00", "kind": "call-enter", "id": 53, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:28.034441+00:00", "kind": "call-complete", "id": 53, "seconds": 0.25395423300000175}
+{"utc": "2026-12-09T02:36:28.040141+00:00", "kind": "call-enter", "id": 54, "method": "Runtime.evaluate", "expression": "nativeCampaign.render(\"resize-small\")", "expressionBytes": 37}
+{"utc": "2026-12-09T02:36:34.761311+00:00", "kind": "call-complete", "id": 54, "seconds": 6.721169755000005}
+{"utc": "2026-12-09T02:36:34.767550+00:00", "kind": "call-enter", "id": 55, "method": "Runtime.evaluate", "expression": "nativeCampaign.render(\"resize-restored\")", "expressionBytes": 40}
+{"utc": "2026-12-09T02:36:41.852992+00:00", "kind": "read-only-heartbeat", "state": {"ready": "1", "backend": "webgpu", "status": "ready", "room": "wet_relay", "rendering": true, "pending": false, "submittedFrames": 2, "completedFrames": 2, "waitingForGPU": false, "capturePhase": "frame:restored original native controls:completed", "lastError": null}}
+{"utc": "2026-12-09T02:36:43.614253+00:00", "kind": "call-complete", "id": 55, "seconds": 8.846702732999972}
+{"utc": "2026-12-09T02:36:43.617997+00:00", "kind": "call-enter", "id": 56, "method": "Runtime.evaluate", "expression": "nativeCampaign.deviceLoss()", "expressionBytes": 27}
+{"utc": "2026-12-09T02:36:43.656887+00:00", "kind": "call-complete", "id": 56, "seconds": 0.038890313000024435}
+{"utc": "2026-12-09T02:36:43.656976+00:00", "kind": "call-enter", "id": 57, "method": "Runtime.evaluate", "expression": "nativeCampaign.report.checks.filter(item=>item.name.includes('native effect resources'))", "expressionBytes": 88}
+{"utc": "2026-12-09T02:36:43.678530+00:00", "kind": "call-complete", "id": 57, "seconds": 0.0215527710000174}
+{"utc": "2026-12-09T02:36:43.678632+00:00", "kind": "call-enter", "id": 58, "method": "Page.captureScreenshot", "expression": "", "expressionBytes": 0}
+{"utc": "2026-12-09T02:36:44.096360+00:00", "kind": "call-complete", "id": 58, "seconds": 0.4177234270000554}
+{"utc": "2026-12-09T02:36:44.098107+00:00", "kind": "observer-stop", "heartbeatStopped": true}
