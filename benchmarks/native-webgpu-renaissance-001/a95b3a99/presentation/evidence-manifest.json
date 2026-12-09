@@ -1,0 +1,142 @@
+{
+  "schema": "steelmoth-durable-evidence-handoff/v1",
+  "candidateCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a",
+  "candidateTree": "f463d8f7641166b88cae8b08be10b2379ad53e1d",
+  "entries": [
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/job.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30e504b06cc64139ca33775750c4267400354506"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/report.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e53b3852f7695eb2caa889fdb81e6bed05a7004d",
+      "bytes": 520714,
+      "sha256": "df4880c1e2a55c37a5e15e5c9f43bb769bee77bdbf516aa4df88878c16c8d134"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/SHA256SUMS.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e60caf7859c0d4e098d2628a8b7a33f708904d9",
+      "bytes": 910,
+      "sha256": "0a71b2722df033e8ca66db1e591daa0221cd5d4d9637564ea31aeaa85260e5c1"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/injected-campaign.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e3ddc90b315dc679b617c5509e9b6ce2e3cee0",
+      "bytes": 21916,
+      "sha256": "c3e148cb638a607a0d8dd087fdec49ce6700a46bf99f200fdc9d20439a14288c"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/preload.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88f5d38bfc5c4e767589b984b8d8f963d1d1ac0d",
+      "bytes": 1114,
+      "sha256": "55718f34cfff57b8eddcbb34daff264a7819d2f845278d925fa1929f1026568f"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/00-controls-and-movement-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4c45e0be24589ec256672e6ef90e49bf996719a",
+      "bytes": 571818,
+      "sha256": "d4093828fbc3d764649bcd678caee7c7728eec6591282f0e6af3dd9c387ae40f"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/00-independent-graphics-controls.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "65f569492f89eeb23ff65b30172724d3abf9ba85",
+      "bytes": 399930,
+      "sha256": "7ce2465e0d0dd853568708534d8c22a97c2d0799fee126043df3a47c46be86cf"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/00-ordinary-startup-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8863a175c2ae19e29ded4b8a34ea6306c864d77d",
+      "bytes": 572809,
+      "sha256": "ed1500192e078fa8216061e061214f83d60f901106dbcbe4bf98fcd66fa8fe40"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/11-explicit-webgl2-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4be8c3cfdc6505b090bda902338a04195d17e27c",
+      "bytes": 46002,
+      "sha256": "f9c5a903c9d069f478224d5beefaf8d5637722e2710c451e5341a3066ed49b80"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/12-restored-webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f3b4bf192b5583dedd59fd4eb64fb54dcfed968",
+      "bytes": 571766,
+      "sha256": "61bb5d5cb764115c64a12e3d91a926ba0833200e562543f9d73fe1f3655de8f8"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/13-actual-device-loss-fallback.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3679b8f25457e49627791ddcd8bdcb7edc158cc7",
+      "bytes": 45999,
+      "sha256": "3c83e3cc579898117b7aa82434185e4d73704475b4291108ab45787e7115c39d"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/sm505-observer/sm505-presentation-browser.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d4a8e944212727fd15aec12734748c646d3fe85",
+      "bytes": 273876,
+      "sha256": "0b0f17366f243ec32f153722f9ba62fdcb9ef983c05131b6ff7ae5d637f3d388"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/sm505-observer/sm505-presentation-browser.webgpu.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff3df66348e9b5915850b3eafcddaca4ecec6970",
+      "bytes": 162539,
+      "sha256": "37d9f823367e8b847a287cc7a6a83bde9ae9fc262e8676eb3f7b284b13165578"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/sm505-observer/sm505-presentation-browser.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac12677fd608e71def7f4fee8c0c1310b3f2717a",
+      "bytes": 43294,
+      "sha256": "6c7f4d0c71b335fbc26387cea36f04d9917ce477bf7e2e4f83a26fc12f9b6d47"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/presentation/artifact.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb18628ef8e187e75bd645eee9a3993fb8d05744",
+      "bytes": 2285765,
+      "sha256": "ba96fca1b3b343e5ea8bf161b49c5abb1d7bd875533f04332f5a06d4b33a6ce3"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/sm505-observer/sm505-independent-phase-audit.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "978fa502b5c5e541e23ac46a0a8f64e417833cd8",
+      "bytes": 6656,
+      "sha256": "090243f33ed9af8d1506060ab3cd77a8fd4d38188112af7359c54ab640ded3b2"
+    },
+    {
+      "path": "benchmarks/native-webgpu-renaissance-001/a95b3a99/audit-tools/audit_native_presentation.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18480bb82abf3363756c43059dd1f94f867dd7db",
+      "bytes": 15356,
+      "sha256": "ffbb28c75735319972dfbe32337d1fad787ca5976efea867585eebc0544fbe1b"
+    }
+  ],
+  "boundary": "Original final presentation artifact, reports and images are unchanged. SM505 phase audit independently checks actual readiness/completion and original global budget; raw full GPU archive is preserved separately by the lighting specialist. Exact 76-file source proof is checked by the read-only final auditor against the named candidate, independent of a diagnostic branch HEAD."
+}

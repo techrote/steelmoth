@@ -1,0 +1,287 @@
+﻿2026-12-09T02:51:31.7749759Z Current runner version: '2.338.2'
+2026-12-09T02:51:31.7790310Z ##[group]Runner Image Provisioner
+2026-12-09T02:51:31.7791753Z Hosted Compute Agent
+2026-12-09T02:51:31.7792804Z Version: 20261111.635
+2026-12-09T02:51:31.7793904Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T02:51:31.7795242Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T02:51:31.7796584Z Worker ID: {48479246-d6fa-40f3-a0a4-3a8af3716a12}
+2026-12-09T02:51:31.7797968Z Region: eastus
+2026-12-09T02:51:31.7799301Z Cloud: Azure
+2026-12-09T02:51:31.7800331Z ##[endgroup]
+2026-12-09T02:51:31.7802837Z ##[group]Operating System
+2026-12-09T02:51:31.7803931Z Ubuntu
+2026-12-09T02:51:31.7804799Z 26.04.1
+2026-12-09T02:51:31.7805781Z LTS
+2026-12-09T02:51:31.7806737Z ##[endgroup]
+2026-12-09T02:51:31.7807810Z ##[group]Runner Image
+2026-12-09T02:51:31.7808818Z Image: ubuntu-26.04
+2026-12-09T02:51:31.7810165Z Version: 20261129.15.1
+2026-12-09T02:51:31.7812327Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-09T02:51:31.7815206Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-09T02:51:31.7818790Z ##[endgroup]
+2026-12-09T02:51:31.7821981Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T02:51:31.7826035Z Actions: read
+2026-12-09T02:51:31.7827125Z Contents: read
+2026-12-09T02:51:31.7840254Z Metadata: read
+2026-12-09T02:51:31.7841229Z ##[endgroup]
+2026-12-09T02:51:31.7844707Z Secret source: Actions
+2026-12-09T02:51:31.7846298Z Cache mode: write
+2026-12-09T02:51:31.7847604Z Prepare workflow directory
+2026-12-09T02:51:31.8402289Z Prepare all required actions
+2026-12-09T02:51:31.8484182Z Getting action download info
+2026-12-09T02:51:32.1289614Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T02:51:32.2340120Z Download action repository 'actions/setup-python@v5' (SHA:a26af69be951a213d495a4c3e4e4022e16d87065)
+2026-12-09T02:51:32.3227534Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-09T02:51:32.5204695Z Complete job name: Ordinary WebGPU presentation and actual device-loss fallback
+2026-12-09T02:51:32.6299926Z ##[group]Run actions/checkout@v4
+2026-12-09T02:51:32.6300961Z with:
+2026-12-09T02:51:32.6301498Z   ref: a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a
+2026-12-09T02:51:32.6302181Z   repository: techrote/steelmoth
+2026-12-09T02:51:32.6307129Z   token: ***
+2026-12-09T02:51:32.6307613Z   ssh-strict: true
+2026-12-09T02:51:32.6308100Z   ssh-user: git
+2026-12-09T02:51:32.6308603Z   persist-credentials: true
+2026-12-09T02:51:32.6309295Z   clean: true
+2026-12-09T02:51:32.6309790Z   sparse-checkout-cone-mode: true
+2026-12-09T02:51:32.6310364Z   fetch-depth: 1
+2026-12-09T02:51:32.6310846Z   fetch-tags: false
+2026-12-09T02:51:32.6311345Z   show-progress: true
+2026-12-09T02:51:32.6311835Z   lfs: false
+2026-12-09T02:51:32.6312288Z   submodules: false
+2026-12-09T02:51:32.6312779Z   set-safe-directory: true
+2026-12-09T02:51:32.6313339Z   allow-unsafe-pr-checkout: false
+2026-12-09T02:51:32.6314198Z ##[endgroup]
+2026-12-09T02:51:32.9246654Z Syncing repository: techrote/steelmoth
+2026-12-09T02:51:32.9250009Z ##[group]Getting Git version info
+2026-12-09T02:51:32.9251336Z Working directory is '/home/runner/work/steelmoth/steelmoth'
+2026-12-09T02:51:32.9253441Z [command]/usr/bin/git version
+2026-12-09T02:51:32.9254447Z git version 2.56.1
+2026-12-09T02:51:32.9265537Z ##[endgroup]
+2026-12-09T02:51:32.9284891Z Temporarily overriding HOME='/home/runner/work/_temp/2a79b64e-4242-460b-9dee-537bdd9a6806' before making global git config changes
+2026-12-09T02:51:32.9287771Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:51:32.9292499Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:51:32.9384582Z Deleting the contents of '/home/runner/work/steelmoth/steelmoth'
+2026-12-09T02:51:32.9390235Z ##[group]Initializing the repository
+2026-12-09T02:51:32.9397147Z [command]/usr/bin/git init /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:51:32.9515173Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T02:51:32.9516993Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T02:51:32.9518514Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T02:51:32.9519950Z hint: call:
+2026-12-09T02:51:32.9520608Z hint:
+2026-12-09T02:51:32.9521451Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T02:51:32.9522457Z hint:
+2026-12-09T02:51:32.9523392Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T02:51:32.9524947Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T02:51:32.9526182Z hint:
+2026-12-09T02:51:32.9526850Z hint: 	git branch -m <name>
+2026-12-09T02:51:32.9527625Z hint:
+2026-12-09T02:51:32.9528638Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T02:51:32.9530580Z Initialized empty Git repository in /home/runner/work/steelmoth/steelmoth/.git/
+2026-12-09T02:51:32.9560590Z [command]/usr/bin/git remote add origin https://github.com/techrote/steelmoth
+2026-12-09T02:51:32.9610813Z ##[endgroup]
+2026-12-09T02:51:32.9613007Z ##[group]Disabling automatic garbage collection
+2026-12-09T02:51:32.9616985Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T02:51:32.9668418Z ##[endgroup]
+2026-12-09T02:51:32.9670383Z ##[group]Setting up auth
+2026-12-09T02:51:32.9679722Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:51:32.9742721Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:51:33.0312264Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:51:33.0352653Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:51:33.0660199Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:51:33.0705479Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:51:33.1031239Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T02:51:33.1079802Z ##[endgroup]
+2026-12-09T02:51:33.1089982Z ##[group]Fetching the repository
+2026-12-09T02:51:33.1092324Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a
+2026-12-09T02:51:49.1007431Z From https://github.com/techrote/steelmoth
+2026-12-09T02:51:49.1009365Z  * branch            a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a -> FETCH_HEAD
+2026-12-09T02:51:49.1012900Z ##[endgroup]
+2026-12-09T02:51:49.1014112Z ##[group]Determining the checkout info
+2026-12-09T02:51:49.1015755Z ##[endgroup]
+2026-12-09T02:51:49.1024391Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T02:51:49.1105020Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T02:51:49.1152899Z ##[group]Checking out the ref
+2026-12-09T02:51:49.1154009Z [command]/usr/bin/git checkout --progress --force a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a
+2026-12-09T02:51:50.2320940Z Updating files:  45% (682/1491)
+2026-12-09T02:51:50.4963735Z Updating files:  46% (686/1491)
+2026-12-09T02:51:50.5708128Z Updating files:  47% (701/1491)
+2026-12-09T02:51:50.5771049Z Updating files:  48% (716/1491)
+2026-12-09T02:51:50.7622616Z Updating files:  49% (731/1491)
+2026-12-09T02:51:50.7711138Z Updating files:  50% (746/1491)
+2026-12-09T02:51:50.7906189Z Updating files:  51% (761/1491)
+2026-12-09T02:51:50.8044838Z Updating files:  52% (776/1491)
+2026-12-09T02:51:50.8169346Z Updating files:  53% (791/1491)
+2026-12-09T02:51:50.8273475Z Updating files:  54% (806/1491)
+2026-12-09T02:51:50.8360781Z Updating files:  55% (821/1491)
+2026-12-09T02:51:50.8455016Z Updating files:  56% (835/1491)
+2026-12-09T02:51:50.8518348Z Updating files:  57% (850/1491)
+2026-12-09T02:51:50.8582136Z Updating files:  58% (865/1491)
+2026-12-09T02:51:50.8766903Z Updating files:  59% (880/1491)
+2026-12-09T02:51:50.8966884Z Updating files:  60% (895/1491)
+2026-12-09T02:51:50.9096621Z Updating files:  61% (910/1491)
+2026-12-09T02:51:50.9135040Z Updating files:  62% (925/1491)
+2026-12-09T02:51:50.9264128Z Updating files:  63% (940/1491)
+2026-12-09T02:51:50.9365465Z Updating files:  64% (955/1491)
+2026-12-09T02:51:50.9486233Z Updating files:  65% (970/1491)
+2026-12-09T02:51:50.9515523Z Updating files:  66% (985/1491)
+2026-12-09T02:51:50.9534519Z Updating files:  67% (999/1491)
+2026-12-09T02:51:50.9551264Z Updating files:  68% (1014/1491)
+2026-12-09T02:51:50.9593828Z Updating files:  69% (1029/1491)
+2026-12-09T02:51:50.9606015Z Updating files:  70% (1044/1491)
+2026-12-09T02:51:50.9618687Z Updating files:  71% (1059/1491)
+2026-12-09T02:51:50.9712737Z Updating files:  72% (1074/1491)
+2026-12-09T02:51:50.9767771Z Updating files:  73% (1089/1491)
+2026-12-09T02:51:50.9783398Z Updating files:  74% (1104/1491)
+2026-12-09T02:51:50.9801497Z Updating files:  75% (1119/1491)
+2026-12-09T02:51:50.9904744Z Updating files:  76% (1134/1491)
+2026-12-09T02:51:50.9920182Z Updating files:  77% (1149/1491)
+2026-12-09T02:51:50.9920743Z Updating files:  78% (1163/1491)
+2026-12-09T02:51:50.9921257Z Updating files:  79% (1178/1491)
+2026-12-09T02:51:50.9921803Z Updating files:  80% (1193/1491)
+2026-12-09T02:51:50.9938422Z Updating files:  81% (1208/1491)
+2026-12-09T02:51:50.9953332Z Updating files:  82% (1223/1491)
+2026-12-09T02:51:50.9968072Z Updating files:  83% (1238/1491)
+2026-12-09T02:51:50.9979387Z Updating files:  84% (1253/1491)
+2026-12-09T02:51:50.9989543Z Updating files:  85% (1268/1491)
+2026-12-09T02:51:51.0001354Z Updating files:  86% (1283/1491)
+2026-12-09T02:51:51.0015442Z Updating files:  87% (1298/1491)
+2026-12-09T02:51:51.0026933Z Updating files:  88% (1313/1491)
+2026-12-09T02:51:51.0042599Z Updating files:  89% (1327/1491)
+2026-12-09T02:51:51.0053830Z Updating files:  90% (1342/1491)
+2026-12-09T02:51:51.0063533Z Updating files:  91% (1357/1491)
+2026-12-09T02:51:51.0073900Z Updating files:  92% (1372/1491)
+2026-12-09T02:51:51.0084343Z Updating files:  93% (1387/1491)
+2026-12-09T02:51:51.0094064Z Updating files:  94% (1402/1491)
+2026-12-09T02:51:51.0105250Z Updating files:  95% (1417/1491)
+2026-12-09T02:51:51.0116071Z Updating files:  96% (1432/1491)
+2026-12-09T02:51:51.0129303Z Updating files:  97% (1447/1491)
+2026-12-09T02:51:51.0144165Z Updating files:  98% (1462/1491)
+2026-12-09T02:51:51.0157978Z Updating files:  99% (1477/1491)
+2026-12-09T02:51:51.0158718Z Updating files: 100% (1491/1491)
+2026-12-09T02:51:51.0159433Z Updating files: 100% (1491/1491), done.
+2026-12-09T02:51:51.0182993Z Note: switching to 'a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a'.
+2026-12-09T02:51:51.0183588Z 
+2026-12-09T02:51:51.0183864Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T02:51:51.0184620Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T02:51:51.0185518Z state without impacting any branches by switching back to a branch.
+2026-12-09T02:51:51.0186066Z 
+2026-12-09T02:51:51.0186426Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T02:51:51.0187279Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T02:51:51.0187778Z 
+2026-12-09T02:51:51.0187975Z   git switch -c <new-branch-name>
+2026-12-09T02:51:51.0188264Z 
+2026-12-09T02:51:51.0188451Z Or undo this operation with:
+2026-12-09T02:51:51.0188743Z 
+2026-12-09T02:51:51.0189140Z   git switch -
+2026-12-09T02:51:51.0189378Z 
+2026-12-09T02:51:51.0189750Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T02:51:51.0190647Z 
+2026-12-09T02:51:51.0191099Z HEAD is now at a95b3a9 Observe SM-505 reselection within the existing workload deadline
+2026-12-09T02:51:51.0337865Z ##[endgroup]
+2026-12-09T02:51:51.0399354Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T02:51:51.0431410Z a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a
+2026-12-09T02:51:51.0740808Z ##[group]Run actions/setup-python@v5
+2026-12-09T02:51:51.0741185Z with:
+2026-12-09T02:51:51.0741422Z   python-version: 3.11
+2026-12-09T02:51:51.0741706Z   check-latest: false
+2026-12-09T02:51:51.0744880Z   token: ***
+2026-12-09T02:51:51.0745136Z   update-environment: true
+2026-12-09T02:51:51.0745419Z   allow-prereleases: false
+2026-12-09T02:51:51.0745693Z   freethreaded: false
+2026-12-09T02:51:51.0745942Z ##[endgroup]
+2026-12-09T02:51:51.2324056Z ##[group]Installed versions
+2026-12-09T02:51:51.2474591Z (node:2422) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:51:51.2475947Z Successfully set up CPython (3.11.18)
+2026-12-09T02:51:51.2477104Z ##[endgroup]
+2026-12-09T02:51:51.2499241Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:51:51.2651872Z ##[group]Run python -m pip install -r tools/requirements-ci.txt
+2026-12-09T02:51:51.2652592Z [36;1mpython -m pip install -r tools/requirements-ci.txt[0m
+2026-12-09T02:51:51.2708668Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:51:51.2709292Z env:
+2026-12-09T02:51:51.2709731Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:51.2710448Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:51:51.2711141Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:51.2711756Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:51.2712376Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:51:51.2713011Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:51:51.2713541Z ##[endgroup]
+2026-12-09T02:51:52.6202667Z Collecting Pillow>=10.0 (from -r tools/requirements-ci.txt (line 1))
+2026-12-09T02:51:52.8428046Z   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+2026-12-09T02:51:53.0868858Z Collecting numpy>=1.26 (from -r tools/requirements-ci.txt (line 2))
+2026-12-09T02:51:53.1575114Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-12-09T02:51:53.3330048Z Collecting scipy>=1.11 (from -r tools/requirements-ci.txt (line 3))
+2026-12-09T02:51:53.4024290Z   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-12-09T02:51:53.5360765Z Collecting websocket-client>=1.8 (from -r tools/requirements-ci.txt (line 4))
+2026-12-09T02:51:53.6054778Z   Downloading websocket_client-1.9.2-py3-none-any.whl.metadata (8.3 kB)
+2026-12-09T02:51:53.6841390Z Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+2026-12-09T02:51:54.0959252Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 22.2 MB/s  0:00:00
+2026-12-09T02:51:54.1661198Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-12-09T02:51:54.2856265Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 143.2 MB/s  0:00:00
+2026-12-09T02:51:54.3556235Z Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-12-09T02:51:54.6169360Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 135.8 MB/s  0:00:00
+2026-12-09T02:51:54.6863601Z Downloading websocket_client-1.9.2-py3-none-any.whl (95 kB)
+2026-12-09T02:51:54.8546191Z Installing collected packages: websocket-client, Pillow, numpy, scipy
+2026-12-09T02:52:01.4011689Z 
+2026-12-09T02:52:01.4026562Z Successfully installed Pillow-13.0.0 numpy-2.4.6 scipy-1.17.1 websocket-client-1.9.2
+2026-12-09T02:52:01.5276691Z ##[group]Run python tools/run_native_gameplay_campaign.py --mode presentation --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/native-presentation --timeout 600
+2026-12-09T02:52:01.5278743Z [36;1mpython tools/run_native_gameplay_campaign.py --mode presentation --adapter software --software-profile swiftshader-vulkan --backend webgpu --out artifacts/native-presentation --timeout 600[0m
+2026-12-09T02:52:01.5316375Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:52:01.5316694Z env:
+2026-12-09T02:52:01.5317026Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:01.5317580Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:52:01.5318115Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:01.5318600Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:01.5319389Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:52:01.5319958Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:52:01.5320403Z ##[endgroup]
+2026-12-09T02:54:23.6016419Z NATIVE GAMEPLAY PASS webgpu presentation /home/runner/work/steelmoth/steelmoth/artifacts/native-presentation
+2026-12-09T02:54:23.6022050Z NATIVE_GAMEPLAY_SUMMARY_JSON {"sourceCommit": "a95b3a9932ddfdbb6566e7423fde7565fcfb6c5a", "adapter": {"webgpu": {"vendor": "google", "architecture": "swiftshader", "subgroupMinSize": 4, "subgroupMaxSize": 4}, "isFallbackAdapter": true, "webgl2": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}, "configuration": {"requestedBackend": "webgpu", "expectedPresentation": "webgpu", "adapterRequest": "software", "softwareProfile": "swiftshader-vulkan", "width": 960, "height": 540, "dpr": 1, "mode": "presentation", "seed": 1397572098, "stageCompletionProbe": false, "observerStageDiagnostics": false, "nativeEffectProfile": "default", "effectRoom": null, "gameQuery": {"rendererBackend": "webgpu", "webgpuQuality": "Medium"}}, "rooms": 0, "objectives": 0, "captures": 6, "effectCases": 0, "sourceUnchanged": true, "deviceLossFallback": "webgl2"}
+2026-12-09T02:54:23.6383783Z ##[group]Run actions/upload-artifact@v4
+2026-12-09T02:54:23.6384155Z with:
+2026-12-09T02:54:23.6384409Z   name: native-presentation-48216291486
+2026-12-09T02:54:23.6384759Z   path: artifacts/native-presentation
+2026-12-09T02:54:23.6385081Z   if-no-files-found: error
+2026-12-09T02:54:23.6385361Z   compression-level: 6
+2026-12-09T02:54:23.6385621Z   overwrite: false
+2026-12-09T02:54:23.6385887Z   include-hidden-files: false
+2026-12-09T02:54:23.6386165Z env:
+2026-12-09T02:54:23.6386460Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:23.6386978Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-09T02:54:23.6387493Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:23.6387948Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:23.6388408Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-09T02:54:23.6389099Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-09T02:54:23.6389523Z ##[endgroup]
+2026-12-09T02:54:23.8268445Z (node:3034) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:54:23.8270063Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:54:23.8377325Z With the provided path, there will be 11 files uploaded
+2026-12-09T02:54:23.8395137Z Artifact name is valid!
+2026-12-09T02:54:23.8396158Z Root directory input is valid!
+2026-12-09T02:54:24.0814020Z Beginning upload of artifact content to blob storage
+2026-12-09T02:54:24.2139889Z (node:3034) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-09T02:54:24.3930623Z Uploaded bytes 2285765
+2026-12-09T02:54:24.4127741Z Finished uploading artifact content to blob storage!
+2026-12-09T02:54:24.4130825Z SHA256 digest of uploaded artifact zip is ba96fca1b3b343e5ea8bf161b49c5abb1d7bd875533f04332f5a06d4b33a6ce3
+2026-12-09T02:54:24.4132650Z Finalizing artifact upload
+2026-12-09T02:54:24.7250808Z Artifact native-presentation-48216291486.zip successfully finalized. Artifact ID 16242862809
+2026-12-09T02:54:24.7253183Z Artifact native-presentation-48216291486 has been successfully uploaded! Final size is 2285765 bytes. Artifact ID is 16242862809
+2026-12-09T02:54:24.7262020Z Artifact download URL: https://github.com/techrote/steelmoth/actions/runs/48216291486/artifacts/16242862809
+2026-12-09T02:54:24.7537662Z Post job cleanup.
+2026-12-09T02:54:24.8933613Z (node:3048) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-09T02:54:24.8935018Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-09T02:54:24.9121284Z Post job cleanup.
+2026-12-09T02:54:25.0289514Z [command]/usr/bin/git version
+2026-12-09T02:54:25.0338479Z git version 2.56.1
+2026-12-09T02:54:25.0376686Z Temporarily overriding HOME='/home/runner/work/_temp/2efc9fd8-b99a-4c70-aa58-14be0f8e9506' before making global git config changes
+2026-12-09T02:54:25.0379186Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:54:25.0394689Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/steelmoth/steelmoth
+2026-12-09T02:54:25.0446306Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:54:25.0497785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:54:25.0893569Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:54:25.0924918Z http.https://github.com/.extraheader
+2026-12-09T02:54:25.0940247Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T02:54:25.1001853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:54:25.1360288Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:54:25.1402740Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:54:25.1966889Z Cleaning up orphan processes
+2026-12-09T02:54:25.2399376Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

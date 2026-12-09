@@ -1,0 +1,178 @@
+{
+  "archive": {
+    "bytes": 1714315,
+    "file": "artifact.zip",
+    "gitBlobSha1": "6b31694b3e3000ca14dc5c40ab5569cd63ec599d",
+    "sha256": "8c7760b787160c7a348a07c28f99a979fc2084f9fd05648d295d80657a774e38"
+  },
+  "browserEvents": {
+    "allEvents": [
+      {
+        "method": "Log.entryAdded",
+        "params": {
+          "entry": {
+            "level": "warning",
+            "lineNumber": 291,
+            "source": "rendering",
+            "stackTrace": {
+              "callFrames": [
+                {
+                  "columnNumber": 63,
+                  "functionName": "_updateWaterField",
+                  "lineNumber": 291,
+                  "scriptId": "46",
+                  "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+                },
+                {
+                  "columnNumber": 47,
+                  "functionName": "_render",
+                  "lineNumber": 350,
+                  "scriptId": "46",
+                  "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+                }
+              ]
+            },
+            "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+            "timestamp": 1796784875944.175,
+            "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+          }
+        }
+      }
+    ],
+    "count": 1,
+    "errorCount": 0,
+    "errors": [],
+    "warnings": [
+      {
+        "classification": "canvas2d-readback-performance-hint",
+        "event": {
+          "method": "Log.entryAdded",
+          "params": {
+            "entry": {
+              "level": "warning",
+              "lineNumber": 291,
+              "source": "rendering",
+              "stackTrace": {
+                "callFrames": [
+                  {
+                    "columnNumber": 63,
+                    "functionName": "_updateWaterField",
+                    "lineNumber": 291,
+                    "scriptId": "46",
+                    "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+                  },
+                  {
+                    "columnNumber": 47,
+                    "functionName": "_render",
+                    "lineNumber": 350,
+                    "scriptId": "46",
+                    "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+                  }
+                ]
+              },
+              "text": "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+              "timestamp": 1796784875944.175,
+              "url": "http://127.0.0.1:46215/engine/webgpu_scene_presenter.js?v=renaissance-001-4"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "browserExitCode": 0,
+  "browserVersion": {
+    "jsVersion": "15.8.62.31",
+    "product": "Chrome/158.0.8127.88",
+    "protocolVersion": "1.3",
+    "revision": "@0cefb18236a23db1ebb6b2bc040fbbaf8cbe759e",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  },
+  "captures": [
+    {
+      "bytes": 162539,
+      "file": "sm505-presentation-browser.webgpu.png",
+      "gitBlobSha1": "ff3df66348e9b5915850b3eafcddaca4ecec6970",
+      "height": 437,
+      "sha256": "37d9f823367e8b847a287cc7a6a83bde9ae9fc262e8676eb3f7b284b13165578",
+      "width": 780
+    },
+    {
+      "bytes": 43294,
+      "file": "sm505-presentation-browser.png",
+      "gitBlobSha1": "ac12677fd608e71def7f4fee8c0c1310b3f2717a",
+      "height": 437,
+      "sha256": "6c7f4d0c71b335fbc26387cea36f04d9917ce477bf7e2e4f83a26fc12f9b6d47",
+      "width": 780
+    }
+  ],
+  "final": {
+    "active": "webgl2",
+    "autoWebGPUEnabled": false,
+    "presentation": "webgl2",
+    "presenterAbsent": true,
+    "status": "ready",
+    "zeroNativeCanvasSourceAssertionPassed": true
+  },
+  "intentionalFallback": {
+    "active": "webgl2",
+    "expectedError": {
+      "message": "sm505-hosted-fallback-probe",
+      "name": "Error"
+    },
+    "presentation": "webgl2",
+    "status": "fallback-runtime",
+    "trigger": "fallback-runtime"
+  },
+  "interpretation": "A primitive acknowledgment returns separately from actual asynchronous device/presenter initialization. The original 240-second workload deadline and 30-second CDP receive timeout remain in the tested observer. Selection and a genuine completed native frame are both mandatory; manager-ready alone is rejected. Earlier failed artifacts remain retained.",
+  "javascriptExceptions": [],
+  "ok": true,
+  "report": {
+    "bytes": 273876,
+    "file": "sm505-presentation-browser.json",
+    "gitBlobSha1": "2d4a8e944212727fd15aec12734748c646d3fe85",
+    "sha256": "0b0f17366f243ec32f153722f9ba62fdcb9ef983c05131b6ff7ae5d637f3d388"
+  },
+  "reselectedCompletedFrames": 1,
+  "reselectionWait": {
+    "completed": true,
+    "elapsedSeconds": 45.84739015700001,
+    "globalDeadlineRemainingSeconds": 173.165182053,
+    "lastState": {
+      "activeBackend": "webgpu",
+      "completedFrames": 1,
+      "error": null,
+      "presentationBackend": "webgpu",
+      "presentationCanvasCount": 1,
+      "presenterClosed": false,
+      "presenterReady": true,
+      "requestedBackend": "webgpu",
+      "runtimeError": null,
+      "selection": "fulfilled",
+      "selectionElapsedMs": 42620.29999999999,
+      "selectionInvokeDelayMs": 0.09999999997671694,
+      "status": "ready"
+    },
+    "name": "ordinary WebGPU reselection",
+    "pollCount": 220,
+    "requestReturnedSeconds": 0.004052037000008113
+  },
+  "softwareProfile": "swiftshader-vulkan; pixel-qualified native/retained canvas interop run 48187336644",
+  "sourceBinding": "SM505 report has no complete runtime file map. Candidate and merge-checkout full-tree association is independently checked by the workflow/graphics provenance audit; the ordinary-presentation report below carries the complete served runtime map.",
+  "sourceObserver": {
+    "gitBlobSha1": "b9366418e61b100d6c45f5f230ebab6c09a24eda",
+    "sha256": "a32798324e01d10db0a7334639bb0070841290c6cf641c2e03c5314d444861f0"
+  },
+  "startup": {
+    "active": "webgpu",
+    "autoWebGPUEnabled": false,
+    "canvasCount": 1,
+    "completedFrames": 2,
+    "extent": {
+      "height": 435,
+      "width": 775
+    },
+    "presentation": "webgpu",
+    "presentedFrames": 2,
+    "requested": "webgpu"
+  }
+}
